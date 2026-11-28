@@ -7,7 +7,7 @@ COMMENT =		ncurses Spotify client
 
 GH_ACCOUNT =		hrkfdn
 GH_PROJECT =		ncspot
-GH_TAGNAME =		v1.5.0
+GH_TAGNAME =		v1.5.1
 
 CATEGORIES =		audio
 
