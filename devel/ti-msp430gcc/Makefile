@@ -20,10 +20,6 @@ DIST_SUBDIR =		ti-msp430gcc-$V
 DISTFILES =		msp430-gcc-source.tar.bz2 \
 			msp430-gcc-support-files.zip
 
-.if ${MACHINE_ARCH} == "powerpc64"
-PATCH_LIST =		patch-* vecstep-*
-.endif
-
 WANTLIB += c gmp m mpc mpfr ${COMPILER_LIBCXX} z
 
 BUILD_DEPENDS =		archivers/bzip2 \

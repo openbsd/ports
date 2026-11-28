@@ -33,10 +33,6 @@ CFLAGS +=		-fgnu89-inline
 
 SEPARATE_BUILD =	Yes
 
-.if ${MACHINE_ARCH} == "powerpc64"
-PATCH_LIST =		patch-* vecstep-*
-.endif
-
 # This file confuses 'make update-patches'
 post-extract:
 	rm ${WRKSRC}/gcc/config/avr32/avr32.c.orig

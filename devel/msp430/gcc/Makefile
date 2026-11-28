@@ -13,10 +13,6 @@ DISTFILES=		gcc-core-${TOOL_V}${EXTRACT_SUFX} \
 LTS_PATCHES=		msp430-gcc-4.6.3-20120406-sf3540953.patch \
 			msp430-gcc-4.6.3-20120406-sf3559978.patch
 
-.if ${MACHINE_ARCH} == "powerpc64"
-PATCH_LIST =		patch-* vecstep-*
-.endif
-
 WANTLIB +=		c gmp mpc mpfr
 
 BUILD_DEPENDS=		${RUN_DEPENDS}

@@ -13,10 +13,6 @@ WANTLIB += ${COMPILER_LIBCXX} c gmp isl m mpc mpfr z
 
 SUBST_VARS +=	V
 
-.if ${MACHINE_ARCH} == "powerpc64"
-PATCH_LIST =	patch-* vecstep-*
-.endif
-
 BUILD_DEPENDS +=	devel/${CONFIG}/binutils
 LIB_DEPENDS =		devel/gmp \
 			devel/mpfr \

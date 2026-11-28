@@ -1,6 +1,9 @@
 Fix build with libc++19, backport of
 https://gcc.gnu.org/cgit/gcc/patch/?id=a995fded34fe488153b06bb41e026277f01efded
 
+- system.h: rename vec_step to workaround powerpc/clang bug
+  8046a7e2aeeae80c15d99d55ae04755aedf46a2f
+
 Index: gcc/system.h
 --- gcc/system.h.orig
 +++ gcc/system.h
@@ -36,7 +39,7 @@ Index: gcc/system.h
  #if defined (INCLUDE_ALGORITHM) || !defined (HAVE_SWAP_IN_UTILITY)
  # include <algorithm>
  #endif
-@@ -229,12 +210,28 @@ extern int errno;
+@@ -229,6 +210,9 @@ extern int errno;
  #ifdef INCLUDE_SET
  # include <set>
  #endif
@@ -46,11 +49,10 @@ Index: gcc/system.h
  #ifdef INCLUDE_VECTOR
  # include <vector>
  #endif
- # include <cstring>
- # include <new>
+@@ -237,6 +221,19 @@ extern int errno;
  # include <utility>
-+#endif
-+
+ #endif
+ 
 +/* There are an extraordinary number of issues with <ctype.h>.
 +   The last straw is that it varies with the locale.  Use libiberty's
 +   replacement instead.  */
@@ -62,6 +64,20 @@ Index: gcc/system.h
 +
 +#if !defined (errno) && defined (HAVE_DECL_ERRNO) && !HAVE_DECL_ERRNO
 +extern int errno;
- #endif
- 
++#endif
++
  /* Some of glibc's string inlines cause warnings.  Plus we'd rather
+    rely on (and therefore test) GCC's string builtins.  */
+ #define __NO_STRING_INLINES
+@@ -1243,5 +1240,11 @@ void gcc_stablesort (void *, size_t, size_t,
+ /* Format string particle for printing a SIZE_AMOUNT with N being the width
+    of the number.  */
+ #define PRsa(n) "%" #n PRIu64 "%c"
++
++/* Workaround clang on PowerPC which has vec_step as reserved keyword
++   rather than function-like macro defined in <altivec.h>.  See PR114369.  */
++#if defined(__clang__) && defined(__powerpc__)
++#define vec_step vec_step_
++#endif
+ 
+ #endif /* ! GCC_SYSTEM_H */

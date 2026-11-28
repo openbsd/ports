@@ -27,10 +27,6 @@ PATCHFILES.p = 	gcc-ctype-inline-pgmread.patch \
 		gcc-xtensa-rearrange-DI-mode-constant-loading.patch
 PATCH_DIST_STRIP = -p1
 
-.if ${MACHINE_ARCH} == "powerpc64"
-PATCH_LIST =	patch-* vecstep-*
-.endif
-
 BUILD_DEPENDS +=	devel/${CONFIG}/binutils
 LIB_DEPENDS =		devel/gmp \
 			devel/libmpc \

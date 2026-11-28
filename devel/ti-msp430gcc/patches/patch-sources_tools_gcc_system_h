@@ -2,6 +2,9 @@ Fix build with clang as system compiler.
 
 /usr/include/c++/v1/exception:267:5: error: no member named 'fancy_abort' in namespace 'std::__1'; did you mean simply 'fancy_abort'?
 
+- system.h: rename vec_step to workaround powerpc/clang bug
+  8046a7e2aeeae80c15d99d55ae04755aedf46a2f
+
 Index: sources/tools/gcc/system.h
 --- sources/tools/gcc/system.h.orig
 +++ sources/tools/gcc/system.h
@@ -13,3 +16,15 @@ Index: sources/tools/gcc/system.h
  #endif
  
  /* Some of glibc's string inlines cause warnings.  Plus we'd rather
+@@ -1062,5 +1063,11 @@ helper_const_non_const_cast (const char *p)
+ 
+ /* Get definitions of HOST_WIDE_INT and HOST_WIDEST_INT.  */
+ #include "hwint.h"
++
++/* Workaround clang on PowerPC which has vec_step as reserved keyword
++   rather than function-like macro defined in <altivec.h>.  See PR114369.  */
++#if defined(__clang__) && defined(__powerpc__)
++#define vec_step vec_step_
++#endif
+ 
+ #endif /* ! GCC_SYSTEM_H */

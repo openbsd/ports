@@ -16,10 +16,6 @@ SITES= 		${SITE_GCC:=releases/gcc-$(VERSION)/}
 
 COMPILER =	base-clang ports-gcc base-gcc
 
-.if ${MACHINE_ARCH} == "powerpc64"
-PATCH_LIST =	patch-* vecstep-*
-.endif
-
 BUILD_DEPENDS+=	devel/bison \
 		devel/xtensa-elf/binutils
 

@@ -1,6 +1,9 @@
 Fix build with libc++19
 https://gcc.gnu.org/cgit/gcc/patch/?id=a995fded34fe488153b06bb41e026277f01efded
 
+- system.h: rename vec_step to workaround powerpc/clang bug
+  8046a7e2aeeae80c15d99d55ae04755aedf46a2f
+
 Index: gcc/system.h
 --- gcc/system.h.orig
 +++ gcc/system.h
@@ -46,12 +49,10 @@ Index: gcc/system.h
  #ifdef INCLUDE_VECTOR
  # include <vector>
  #endif
-@@ -243,6 +227,19 @@ extern int errno;
- # include <new>
- # include <utility>
+@@ -245,6 +229,19 @@ extern int errno;
  # include <type_traits>
-+#endif
-+
+ #endif
+ 
 +/* There are an extraordinary number of issues with <ctype.h>.
 +   The last straw is that it varies with the locale.  Use libiberty's
 +   replacement instead.  */
@@ -63,6 +64,21 @@ Index: gcc/system.h
 +
 +#if !defined (errno) && defined (HAVE_DECL_ERRNO) && !HAVE_DECL_ERRNO
 +extern int errno;
++#endif
++
+ /* Some of glibc's string inlines cause warnings.  Plus we'd rather
+    rely on (and therefore test) GCC's string builtins.  */
+ #define __NO_STRING_INLINES
+@@ -1298,6 +1295,12 @@ void gcc_stablesort_r (void *, size_t, size_t, sort_r_
+ #ifdef __cplusplus
+ #undef NULL
+ #define NULL nullptr
++#endif
++
++/* Workaround clang on PowerPC which has vec_step as reserved keyword
++   rather than function-like macro defined in <altivec.h>.  See PR114369.  */
++#if defined(__clang__) && defined(__powerpc__)
++#define vec_step vec_step_
  #endif
  
- /* Some of glibc's string inlines cause warnings.  Plus we'd rather
+ /* Return true if STR string starts with PREFIX.  */

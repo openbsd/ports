@@ -21,10 +21,6 @@ LIBELF =	libelf-0.8.13
 SITES.elf =	https://github.com/earlephilhower/esp-quick-toolchain/raw/master/blobs/
 DISTFILES.elf =	${LIBELF}${EXTRACT_SUFX}
 
-.if ${MACHINE_ARCH} == "powerpc64"
-PATCH_LIST =	patch-* vecstep-*
-.endif
-
 MODULES =		lang/python
 
 BUILD_DEPENDS +=	devel/${CONFIG}/binutils \

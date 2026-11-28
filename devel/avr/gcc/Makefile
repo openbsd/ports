@@ -18,10 +18,6 @@ SITES= 		${SITE_GCC:=releases/gcc-$(V)/}
 EXTRACT_SUFX=	.tar.xz
 DIST_SUBDIR=	gcc
 
-.if ${MACHINE_ARCH} == "powerpc64"
-PATCH_LIST =	patch-* vecstep-*
-.endif
-
 BUILD_DEPENDS+=		devel/bison		\
 			${RUN_DEPENDS}
 RUN_DEPENDS=		devel/avr/binutils>=2.30
