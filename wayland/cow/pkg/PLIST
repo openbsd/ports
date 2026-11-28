@@ -1,5 +1,7 @@
 @bin bin/cow
-bin/cow-start
+bin/cow-applications
+@bin bin/cow-appmenu
+bin/cow-terminal
 @bin bin/cowbar
 @bin bin/cowbuttons
 @bin bin/cowclock
@@ -9,6 +11,7 @@ bin/cow-start
 @bin bin/cowpager
 @bin bin/cowrearrange
 @bin bin/moocow
+@man man/man1/cow-appmenu.1
 @man man/man1/cow-module-cmd.1
 @man man/man1/cow.1
 @man man/man1/cowbar.1
@@ -21,12 +24,20 @@ bin/cow-start
 @man man/man1/cowrearrange.1
 @man man/man1/moocow.1
 share/cow/
+share/cow/applications.menu
+share/cow/cow-defaults.conf
 share/cow/icons/
 share/cow/icons/default.png
+share/cow/starter-panel.conf
 share/doc/pkg-readmes/${PKGSTEM}
 share/examples/cow/
-share/examples/cow/after-start.sh
+@sample ${SYSCONFDIR}/cow/
 share/examples/cow/cow.conf
+@sample ${SYSCONFDIR}/cow/cow.conf
+share/examples/cow/cowbar.conf
+@sample ${SYSCONFDIR}/cow/cowbar.conf
+share/examples/cow/cowclock.conf
+@sample ${SYSCONFDIR}/cow/cowclock.conf
 share/examples/cow/river/
 share/examples/cow/river/init
 share/examples/cow/themes/
@@ -92,6 +103,14 @@ share/examples/cow/themes/celticbow/png/button/spin2_in.png
 share/examples/cow/themes/celticbow/png/decor/
 share/examples/cow/themes/celticbow/png/decor/knots.png
 share/examples/cow/themes/celticbow/theme.conf
+share/examples/cow/themes/ctwm/
+share/examples/cow/themes/ctwm/COPYRIGHT
+share/examples/cow/themes/ctwm/README.md
+share/examples/cow/themes/ctwm/cowpager.conf
+share/examples/cow/themes/ctwm/theme.conf
+share/examples/cow/themes/ctwm/xpm/
+share/examples/cow/themes/ctwm/xpm/background8.xpm
+share/examples/cow/themes/ctwm/xpm/plaid.xpm
 share/examples/cow/themes/default/
 share/examples/cow/themes/default/svg/
 share/examples/cow/themes/default/svg/button-close.svg

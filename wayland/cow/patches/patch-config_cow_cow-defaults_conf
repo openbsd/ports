@@ -1,0 +1,17 @@
+Index: config/cow/cow-defaults.conf
+--- config/cow/cow-defaults.conf.orig
++++ config/cow/cow-defaults.conf
+@@ -457,11 +457,8 @@ script {
+ # Run external commands.  Replace these examples with the terminal, launcher,
+ # and power-management commands available on your system.
+ bind L+Return terminal
+-bind A+question exec rofi -levenshtein-sort -show run -bg '#66ba66' \
+-    -fg black -hlbg white -hlfg black -bc 'blue' -bw 4 \
+-    -columns 1 -lines 5 -fixed-num-lines 1 -width 40 \
+-    -terminal xterm -hide-scrollbar -font "Bitstream Vera Sans 12"
+-bind L+F12 exec systemctl suspend
++bind A+question exec fuzzel
++bind L+F12 exec apm -S
+ 
+ # -----------------------------------------------------------------------------
+ # Mouse and decoration bindings
