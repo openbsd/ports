@@ -6,10 +6,10 @@ COMMENT =		diffusion model inference system
 
 GH_ACCOUNT =		leejet
 GH_PROJECT =		stable-diffusion.cpp
-GH_TAGNAME =		master-990-530fa39
+GH_TAGNAME =		master-1151-d68f288
 PKGNAME =		stable-diffusion.cpp-0.0.${GH_TAGNAME:S/master-//:C/-.+//g}
 
-VERSION.ggml =		c1f80e507db1d0ce49f3bf7f81bc79246d7a2611
+VERSION.ggml =		e9e6fe2c4c460eb7e6293c512acd6df777b4a7ac
 DISTFILES.ggml =	${VERSION.ggml}.tar.gz
 SITES.ggml =		https://github.com/leejet/ggml/archive/
 
@@ -27,7 +27,7 @@ MAINTAINER =		Volker Schlecht <volker@openbsd.org>
 # MIT
 PERMIT_PACKAGE =	Yes
 
-WANTLIB += ${COMPILER_LIBCXX} c m sharpyuv webp webpmux
+WANTLIB += ${COMPILER_LIBCXX} c m sharpyuv webp webpdemux webpmux
 
 MODULES =		devel/cmake
 COMPILER =		base-clang ports-gcc
@@ -55,7 +55,7 @@ LIB_DEPENDS +=		graphics/vulkan-loader
 WANTLIB +=		vulkan
 .endif
 
-DOCDIR =		${PREFIX}/share/doc/stable-diffusion.cpp/
+DOCDIR =		${PREFIX}/share/doc/stable-diffusion.cpp
 
 post-extract:
 	cd ${WRKSRC} && rm -r ./ggml && mv ../ggml-${VERSION.ggml} ./ggml && \
@@ -68,7 +68,16 @@ post-install:
 	rm -r ${PREFIX}/lib/libggml*
 	rm -rf ${PREFIX}/lib/cmake
 	${INSTALL_DATA_DIR} ${DOCDIR}
-	${INSTALL_DATA} ${WRKSRC}/docs/* ${DOCDIR}
-	${INSTALL_DATA} ${WRKSRC}/examples/server/api.md ${DOCDIR}
+	${INSTALL_DATA_DIR} ${DOCDIR}/{development,dgl,guides,models,server}
+	${INSTALL_DATA} ${WRKSRC}/docs/*.md ${DOCDIR}
+	rm -f ${DOCDIR}/build.md
+	${INSTALL_DATA} ${WRKSRC}/docs/development/*.md ${DOCDIR}/development
+	${INSTALL_DATA} ${WRKSRC}/docs/guides/*.md ${DOCDIR}/guides
+	${INSTALL_DATA} ${WRKSRC}/docs/models/*.md ${DOCDIR}/models
+	${INSTALL_DATA} ${WRKSRC}/examples/server/*.md ${DOCDIR}/server
+	cd ${WRKSRC}/docs/dgl && find * -type d -exec ${INSTALL_DATA_DIR} \
+		"${DOCDIR}/dgl/{}" \;
+	cd ${WRKSRC}/docs/dgl && find * -type f -exec ${INSTALL_DATA} \
+		"{}" "${DOCDIR}/dgl/{}" \;
 
 .include <bsd.port.mk>
