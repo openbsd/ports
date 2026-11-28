@@ -5475,9 +5475,7 @@ bin/dtsession_res
 @bin bin/dtsrkdump
 @bin bin/dtsrload
 @bin bin/dtstyle
-@mode 4755
 @bin bin/dtterm
-@mode
 @bin bin/dttypes
 @bin bin/dtwm
 @bin bin/huffcode
@@ -5576,6 +5574,8 @@ config/svc/
 config/svc/CDE.lcx
 config/sys.dtprofile
 copyright
+dtksh/
+dtksh/DtFuncs.dtsh
 include/
 include/Dt/
 include/Dt/Action.h
@@ -5737,8 +5737,6 @@ lib/cde/
 lib/cde/dtdocbook/
 lib/cde/dtdocbook/tcl/
 lib/cde/dtdocbook/tcl/docbook.tcl
-lib/dtksh/
-lib/dtksh/DtFuncs.dtsh
 @static-lib lib/libDtHelp.a
 lib/libDtHelp.la
 @lib lib/libDtHelp.so.${LIBDtHelp_VERSION}

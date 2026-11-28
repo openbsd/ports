@@ -1,8 +1,7 @@
 COMMENT=		Common Desktop Environment
 
-# 2026-05-17
-DISTNAME=		cde-2.5.4pre0
-REVISION=		2
+# 2026-11-27, upstream Git commit 1b27530c01818084d0a1f89d988b1dadec294780
+DISTNAME=		cde-2.5.4pre1
 
 CATEGORIES=		x11
 
@@ -84,8 +83,6 @@ CONFIGURE_ARGS=		--with-tcl=${MODTCL_LIBDIR} \
 
 DEBUG_PACKAGES=		${BUILD_PACKAGES}
 
-FAKE_FLAGS=		TERMINFO="${DESTDIR}${TRUEPREFIX}/share/terminfo"
-
 # not pre-configure to prevent running configure twice (configure.ac timestamp change)
 post-patch:
 	for p in `find ${WRKSRC} -type f | xargs grep -l '/usr/bin/X11'`; do \
@@ -100,10 +97,16 @@ pre-configure:
 	@${MODTCL_TCLSH_ADJ} ${WRKSRC}/programs/dtdocbook/tcl/docbook.tcl
 	@${SUBST_CMD} ${WRKSRC}/programs/dtlogin/Makefile.am
 
+# XXX keep existing resource links so pkg_add can upgrade older installations
 pre-install:
-	mkdir -p ${PREFIX}/share/terminfo
+.for d in backdrops palettes
+	${INSTALL_DATA_DIR} ${PREFIX}/share/${d}
+	ln -s share/${d} ${PREFIX}/${d}
+.endfor
 
 post-install:
+	cd ${WRKBUILD} && ${MAKE_PROGRAM} install-terminfo \
+	    DESTDIR="${WRKINST}" TERMINFO="${TRUEPREFIX}/share/terminfo"
 	${INSTALL_DATA_DIR} ${PREFIX}/share/{doc/cde,examples}/
 	mv ${WRKINST}/etc/cde ${PREFIX}/share/examples/
 .for d in CONTRIBUTORS COPYING HISTORY README.md

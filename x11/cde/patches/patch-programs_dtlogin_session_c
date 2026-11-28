@@ -3,7 +3,7 @@ Use setusercontext(3) to set up the user session in dtlogin, like xenodm(1).
 Index: programs/dtlogin/session.c
 --- programs/dtlogin/session.c.orig
 +++ programs/dtlogin/session.c
-@@ -103,6 +103,12 @@
+@@ -107,6 +107,12 @@
  #include <Dt/SvcPam.h>
  #endif
  
@@ -16,7 +16,7 @@ Index: programs/dtlogin/session.c
  int ApplyFontPathMods(struct display *d, Display *dpy); // fontpath.c
  
  #ifdef SIA
-@@ -350,6 +356,62 @@ ErrorHandler( Display *dpy, XErrorEvent *event )
+@@ -354,6 +360,62 @@ ErrorHandler( Display *dpy, XErrorEvent *event )
  
      Display 		*dpy;
  
@@ -79,7 +79,7 @@ Index: programs/dtlogin/session.c
  void
  ManageSession( struct display *d )
  {
-@@ -401,6 +463,10 @@ ManageSession( struct display *d )
+@@ -405,6 +467,10 @@ ManageSession( struct display *d )
  	 */
  
  	dpy = XOpenDisplay(d->name);
@@ -90,7 +90,7 @@ Index: programs/dtlogin/session.c
  	for (i = ScreenCount(dpy) - 1; i >= 0; i--)
  	{
  	    Window	tmproot = RootWindow(dpy, i);
-@@ -1388,7 +1454,41 @@ StartClient( struct verify_info *verify, struct displa
+@@ -1392,7 +1458,41 @@ StartClient( struct verify_info *verify, struct displa
  #endif /* SUNAUTH */
  
  
