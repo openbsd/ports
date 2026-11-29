@@ -2,7 +2,7 @@ COMMENT=	BLAKE3 cryptographic hash function reference in C
 
 GH_ACCOUNT=	BLAKE3-team
 GH_PROJECT=	BLAKE3
-GH_TAGNAME=	1.8.7
+GH_TAGNAME=	1.8.8
 PKGNAME=	${DISTNAME:L}
 
 CATEGORIES=	security
