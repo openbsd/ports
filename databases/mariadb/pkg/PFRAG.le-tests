@@ -255,6 +255,8 @@ share/mysql-test/plugin/mroonga/mroonga/storage/r/create_table_table_normalizer_
 share/mysql-test/plugin/mroonga/mroonga/storage/r/create_table_table_token_filters_multiple_token_filters.result
 share/mysql-test/plugin/mroonga/mroonga/storage/r/create_table_table_token_filters_one_token_filter.result
 share/mysql-test/plugin/mroonga/mroonga/storage/r/create_table_table_token_filters_stop_word.result
+share/mysql-test/plugin/mroonga/mroonga/storage/r/database_path_prefix_absolute.result
+share/mysql-test/plugin/mroonga/mroonga/storage/r/database_path_prefix_too_long.result
 share/mysql-test/plugin/mroonga/mroonga/storage/r/delete_fulltext_column.result
 share/mysql-test/plugin/mroonga/mroonga/storage/r/delete_index_btree_many_records.result
 share/mysql-test/plugin/mroonga/mroonga/storage/r/delete_index_hash_id_no_unique.result
@@ -264,6 +266,7 @@ share/mysql-test/plugin/mroonga/mroonga/storage/r/delete_unsigned_bigint.result
 share/mysql-test/plugin/mroonga/mroonga/storage/r/drop_database_TODO_SPLIT_ME.result
 share/mysql-test/plugin/mroonga/mroonga/storage/r/drop_database_no_table.result
 share/mysql-test/plugin/mroonga/mroonga/storage/r/drop_table_TODO_SPLIT_ME.result
+share/mysql-test/plugin/mroonga/mroonga/storage/r/escape.result
 share/mysql-test/plugin/mroonga/mroonga/storage/r/flush_logs.result
 share/mysql-test/plugin/mroonga/mroonga/storage/r/foreign_key_alter_add.result
 share/mysql-test/plugin/mroonga/mroonga/storage/r/foreign_key_alter_drop.result
@@ -859,6 +862,8 @@ share/mysql-test/plugin/mroonga/mroonga/storage/t/create_table_table_normalizer_
 share/mysql-test/plugin/mroonga/mroonga/storage/t/create_table_table_token_filters_multiple_token_filters.test
 share/mysql-test/plugin/mroonga/mroonga/storage/t/create_table_table_token_filters_one_token_filter.test
 share/mysql-test/plugin/mroonga/mroonga/storage/t/create_table_table_token_filters_stop_word.test
+share/mysql-test/plugin/mroonga/mroonga/storage/t/database_path_prefix_absolute.test
+share/mysql-test/plugin/mroonga/mroonga/storage/t/database_path_prefix_too_long.test
 share/mysql-test/plugin/mroonga/mroonga/storage/t/delete_fulltext_column.test
 share/mysql-test/plugin/mroonga/mroonga/storage/t/delete_index_btree_many_records.test
 share/mysql-test/plugin/mroonga/mroonga/storage/t/delete_index_hash_id_no_unique.test
@@ -868,6 +873,7 @@ share/mysql-test/plugin/mroonga/mroonga/storage/t/delete_unsigned_bigint.test
 share/mysql-test/plugin/mroonga/mroonga/storage/t/drop_database_TODO_SPLIT_ME.test
 share/mysql-test/plugin/mroonga/mroonga/storage/t/drop_database_no_table.test
 share/mysql-test/plugin/mroonga/mroonga/storage/t/drop_table_TODO_SPLIT_ME.test
+share/mysql-test/plugin/mroonga/mroonga/storage/t/escape.test
 share/mysql-test/plugin/mroonga/mroonga/storage/t/flush_logs.test
 share/mysql-test/plugin/mroonga/mroonga/storage/t/foreign_key_alter_add.test
 share/mysql-test/plugin/mroonga/mroonga/storage/t/foreign_key_alter_drop.test

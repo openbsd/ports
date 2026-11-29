@@ -4538,12 +4538,6 @@ share/mysql-test/plugin/metadata_lock_info/metadata_lock_info/t/global_read_lock
 share/mysql-test/plugin/metadata_lock_info/metadata_lock_info/t/privileges.test
 share/mysql-test/plugin/metadata_lock_info/metadata_lock_info/t/table_metadata_lock.test
 share/mysql-test/plugin/metadata_lock_info/metadata_lock_info/t/user_lock.test
-share/mysql-test/plugin/mroonga/mroonga/storage/r/database_path_prefix_absolute.result
-share/mysql-test/plugin/mroonga/mroonga/storage/r/database_path_prefix_too_long.result
-share/mysql-test/plugin/mroonga/mroonga/storage/r/escape.result
-share/mysql-test/plugin/mroonga/mroonga/storage/t/database_path_prefix_absolute.test
-share/mysql-test/plugin/mroonga/mroonga/storage/t/database_path_prefix_too_long.test
-share/mysql-test/plugin/mroonga/mroonga/storage/t/escape.test
 share/mysql-test/plugin/myisam/
 share/mysql-test/plugin/myisam/mtr2/
 share/mysql-test/plugin/myisam/mtr2/README
