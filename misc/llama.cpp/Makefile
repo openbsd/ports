@@ -2,12 +2,12 @@ COMMENT =		LLM inference system
 
 GH_ACCOUNT =		ggml-org
 GH_PROJECT =		llama.cpp
-GH_TAGNAME =		v1.0.0
-BUILD_NUMBER =		12359
+GH_TAGNAME =		v1.1.0
+BUILD_NUMBER =		12807
 
-SHARED_LIBS +=		llama 19.0
-SHARED_LIBS +=		llama-common 20.0
-SHARED_LIBS +=		mtmd 14.0
+SHARED_LIBS +=		llama 20.0
+SHARED_LIBS +=		llama-common 21.0
+SHARED_LIBS +=		mtmd 15.0
 
 CATEGORIES =		misc
 
@@ -22,10 +22,10 @@ SITES.ui =		https://huggingface.co/buckets/ggml-org/llama-ui/resolve/b${BUILD_NU
 DISTFILES.ui =		${DISTNAME}-ui-dist{dist}.tar.gz
 
 EXTRACT_CASES =	*-ui-dist.tar.gz) \
-			mkdir -p ${WRKBUILD}/tools/ui/dist ; \
-			tar -C ${WRKBUILD}/tools/ui/dist \
+			mkdir -p ${WRKSRC}/ui/apps/chat/dist ; \
+			tar -C ${WRKSRC}/ui/apps/chat/dist \
 				-xzf ${FULLDISTDIR}/${DISTNAME}-ui-dist.tar.gz; \
-			echo "ggml-org/llama-ui|b${BUILD_NUMBER}" > ${WRKBUILD}/tools/ui/.ui-stamp;;
+			echo "ggml-org/llama-ui|b${BUILD_NUMBER}" > ${WRKSRC}/ui/apps/chat/.ui-stamp;;
 
 MODULES =		devel/cmake
 COMPILER =		base-clang ports-gcc
