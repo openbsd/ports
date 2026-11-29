@@ -8,6 +8,7 @@ GH_ACCOUNT =		leejet
 GH_PROJECT =		stable-diffusion.cpp
 GH_TAGNAME =		master-1151-d68f288
 PKGNAME =		stable-diffusion.cpp-0.0.${GH_TAGNAME:S/master-//:C/-.+//g}
+EPOCH =			0
 
 VERSION.ggml =		e9e6fe2c4c460eb7e6293c512acd6df777b4a7ac
 DISTFILES.ggml =	${VERSION.ggml}.tar.gz
