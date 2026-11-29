@@ -3,19 +3,22 @@ NOT_FOR_ARCHS =		sparc64
 
 COMMENT =		Sequoia-PGP command line tool
 
-VERSION =		1.4.0
-SITES =			https://gitlab.com/sequoia-pgp/sequoia-sq/-/archive/v${VERSION}/
-DISTNAME =		sequoia-sq-v${VERSION}
-PKGNAME =		${DISTNAME:S/v//}
+VERSION =		1.5.1
+SITES =			https://gitlab.com/sequoia-pgp/sequoia-sq/-/archive/sequoia-sq/v${VERSION}/
+DISTNAME =		sequoia-sq-sequoia-sq-v${VERSION}
+PKGNAME =		sequoia-sq-${VERSION}
 
 HOMEPAGE =		https://sequoia-pgp.org/
 
-MAINTAINER =		Volker Schlecht <openbsd-ports@schlecht.dev>
+MAINTAINER =		Volker Schlecht <volker@openbsd.org>
 
 CATEGORIES =		security
 
 # LGPL 2.0 or later
 PERMIT_PACKAGE =	Yes
+
+WANTLIB += ${MODCARGO_WANTLIB} gmp m sqlite3
+WANTLIB += lib/nettle3/hogweed lib/nettle3/nettle
 
 MODULES =		devel/cargo \
 			lang/clang
@@ -32,12 +35,10 @@ LIB_DEPENDS =		\
 MAKE_ENV =		LIBCLANG_PATH=${LOCALBASE}/llvm${MODCLANG_VERSION}/lib \
 			ASSET_OUT_DIR=${WRKSRC}/assets
 
+MODCARGO_INSTALL_TARGET_PATHS +=	./tool
 MODCARGO_RUSTFLAGS +=	-C link-arg="-Wl,-rpath,${LOCALBASE}/lib/nettle3"
 MODCARGO_RUSTFLAGS +=	-L native=${LOCALBASE}/lib/nettle3
 MAKE_ENV +=		PKG_CONFIG_PATH=${LOCALBASE}/lib/nettle3/pkgconfig
-
-WANTLIB += ${MODCARGO_WANTLIB} crypto gmp m sqlite3 ssl
-WANTLIB += lib/nettle3/hogweed lib/nettle3/nettle
 
 .include "crates.inc"
 
