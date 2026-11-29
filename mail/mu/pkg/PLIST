@@ -8,9 +8,11 @@
 @man man/man1/mu-index.1
 @man man/man1/mu-info.1
 @man man/man1/mu-init.1
+@man man/man1/mu-labels.1
 @man man/man1/mu-mkdir.1
 @man man/man1/mu-move.1
 @man man/man1/mu-remove.1
+@man man/man1/mu-scm.1
 @man man/man1/mu-server.1
 @man man/man1/mu-verify.1
 @man man/man1/mu-view.1
@@ -20,6 +22,7 @@
 @man man/man7/mu-query.7
 %%guile%%
 share/doc/mu/
+share/doc/mu/IDEAS.org
 share/doc/mu/NEWS.org
 share/doc/mu/mu4e-about.org
 share/emacs/
@@ -39,6 +42,8 @@ share/emacs/site-lisp/mu4e/mu4e-context.el
 share/emacs/site-lisp/mu4e/mu4e-context.elc
 share/emacs/site-lisp/mu4e/mu4e-contrib.el
 share/emacs/site-lisp/mu4e/mu4e-contrib.elc
+share/emacs/site-lisp/mu4e/mu4e-dbus.el
+share/emacs/site-lisp/mu4e/mu4e-dbus.elc
 share/emacs/site-lisp/mu4e/mu4e-draft.el
 share/emacs/site-lisp/mu4e/mu4e-draft.elc
 share/emacs/site-lisp/mu4e/mu4e-folders.el
@@ -49,6 +54,8 @@ share/emacs/site-lisp/mu4e/mu4e-helpers.el
 share/emacs/site-lisp/mu4e/mu4e-helpers.elc
 share/emacs/site-lisp/mu4e/mu4e-icalendar.el
 share/emacs/site-lisp/mu4e/mu4e-icalendar.elc
+share/emacs/site-lisp/mu4e/mu4e-labels.el
+share/emacs/site-lisp/mu4e/mu4e-labels.elc
 share/emacs/site-lisp/mu4e/mu4e-lists.el
 share/emacs/site-lisp/mu4e/mu4e-lists.elc
 share/emacs/site-lisp/mu4e/mu4e-main.el
@@ -78,6 +85,8 @@ share/emacs/site-lisp/mu4e/mu4e-speedbar.el
 share/emacs/site-lisp/mu4e/mu4e-speedbar.elc
 share/emacs/site-lisp/mu4e/mu4e-thread.el
 share/emacs/site-lisp/mu4e/mu4e-thread.elc
+share/emacs/site-lisp/mu4e/mu4e-transient.el
+share/emacs/site-lisp/mu4e/mu4e-transient.elc
 share/emacs/site-lisp/mu4e/mu4e-update.el
 share/emacs/site-lisp/mu4e/mu4e-update.elc
 share/emacs/site-lisp/mu4e/mu4e-vars.el

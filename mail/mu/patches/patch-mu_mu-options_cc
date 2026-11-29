@@ -2,7 +2,7 @@
 Index: mu/mu-options.cc
 --- mu/mu-options.cc.orig
 +++ mu/mu-options.cc
-@@ -747,8 +747,8 @@ bool
+@@ -861,8 +861,8 @@ bool
  Options::default_no_color()
  {
  	static const auto no_color =

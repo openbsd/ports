@@ -3,12 +3,12 @@
 Index: mu/mu-cmd-server.cc
 --- mu/mu-cmd-server.cc.orig
 +++ mu/mu-cmd-server.cc
-@@ -120,7 +120,7 @@ Mu::mu_cmd_server(const Mu::Options& opts) try {
- 		   opts.debug ? "yes" : "no",
- 		   have_readline() ? "yes" : "no");
- 
+@@ -111,7 +111,7 @@ report_error(const Mu::Error& err) noexcept
+ static void
+ maybe_setup_readline(const Mu::Options& opts)
+ {
 -	tty = ::isatty(::fileno(stdout));
 +	tty = ::isatty(fileno(stdout));
- 	const auto eval = std::string{opts.server.commands ? "(help :full t)" : opts.server.eval};
- 	if (!eval.empty()) {
- 		server.invoke(eval);
+ 
+ 	// Note, the readline stuff is inactive unless on a tty.
+ 	const auto histpath{opts.runtime_path(RuntimePath::Cache) + "/history"};
