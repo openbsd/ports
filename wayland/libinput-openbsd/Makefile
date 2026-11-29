@@ -20,12 +20,11 @@ CATEGORIES =	x11 wayland
 
 GH_ACCOUNT =	sizeofvoid
 GH_PROJECT =	libopeninput
-GH_COMMIT =	dcf8584ec3f5cde2a2098de25276242d2d815cc7
-REVISION =	1
+GH_COMMIT =	ba39026b50537c685056f7070ed77c9e1e7f63f0
 
-DISTNAME =	libinput-openbsd-1.30.2
+DISTNAME =	libinput-openbsd-1.31.3
 
-SHARED_LIBS =	input	0.3
+SHARED_LIBS =	input	0.4
 
 WANTLIB += epoll-shim m udev
 
