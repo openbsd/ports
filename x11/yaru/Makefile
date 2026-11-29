@@ -1,6 +1,6 @@
 COMMENT=		Ubuntu GNOME theme
 
-GH_TAGNAME=		26.10.3
+GH_TAGNAME=		27.04.0
 GH_ACCOUNT=		ubuntu
 GH_PROJECT=		yaru
 
