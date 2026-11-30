@@ -1,8 +1,7 @@
 COMMENT=	interactive accessibility explorer
 
 GNOME_PROJECT=	accerciser
-GNOME_VERSION=	3.48.0
-REVISION=	0
+GNOME_VERSION=	3.50.0
 
 # BSD 3-clause
 PERMIT_PACKAGE=	Yes
