@@ -1,7 +1,39 @@
 Index: lld/ELF/SyntheticSections.h
 --- lld/ELF/SyntheticSections.h.orig
 +++ lld/ELF/SyntheticSections.h
-@@ -433,6 +433,11 @@ class DynamicReloc { (public)
+@@ -368,6 +368,31 @@ class MipsGotSection final : public SyntheticSection {
+   bool tryMergeGots(FileGot & dst, FileGot & src, bool isPrimary);
+ };
+ 
++#if defined(__OpenBSD__)
++class MipsStubsSection final : public SyntheticSection {
++  static constexpr size_t stubNormalSize = 16;
++  static constexpr size_t stubBigSize = 20;
++
++public:
++  MipsStubsSection(Ctx &);
++  void addSymbols();
++  void recordCall(const Symbol &sym) { callOnly.try_emplace(&sym, true); }
++  void exclude(const Symbol &sym) { callOnly[&sym] = false; }
++  std::optional<uint64_t> getStubVA(const Symbol &sym) const;
++  size_t getSize() const override { return entries.size() * stubSize; }
++  bool isNeeded() const override { return !entries.empty(); }
++  void finalizeContents() override;
++  void writeTo(uint8_t *buf) override;
++
++private:
++  SmallVector<const Symbol *, 0> entries;
++  llvm::DenseMap<const Symbol *, uint32_t> indices;
++  // False entries record exclusions that later calls must not override.
++  llvm::DenseMap<const Symbol *, bool> callOnly;
++  size_t stubSize = stubNormalSize;
++};
++#endif
++
+ class GotPltSection final : public SyntheticSection {
+ public:
+   GotPltSection(Ctx &);
+@@ -433,6 +458,11 @@ class DynamicReloc { (public)
    uint64_t getOffset() const;
    uint32_t getSymIndex(SymbolTableBaseSection *symTab) const;
    bool needsDynSymIndex() const { return isAgainstSymbol; }
@@ -13,7 +45,7 @@ Index: lld/ELF/SyntheticSections.h
  
    /// Computes the addend of the dynamic relocation. Note that this is not the
    /// same as the #addend member variable as it may also include the symbol
-@@ -661,6 +666,7 @@ class SymbolTableBaseSection : public SyntheticSection
+@@ -661,6 +691,7 @@ class SymbolTableBaseSection : public SyntheticSection
    void finalizeContents() override;
    size_t getSize() const override { return getNumSymbols() * entsize; }
    void addSymbol(Symbol *sym);
@@ -21,7 +53,7 @@ Index: lld/ELF/SyntheticSections.h
    unsigned getNumSymbols() const { return symbols.size() + 1; }
    size_t getSymbolIndex(const Symbol &sym);
    ArrayRef<SymbolTableEntry> getSymbols() const { return symbols; }
-@@ -670,6 +676,7 @@ class SymbolTableBaseSection : public SyntheticSection
+@@ -670,6 +701,7 @@ class SymbolTableBaseSection : public SyntheticSection
  
    // A vector of symbols and their string table offsets.
    SmallVector<SymbolTableEntry, 0> symbols;
@@ -29,7 +61,7 @@ Index: lld/ELF/SyntheticSections.h
  
    StringTableSection &strTabSec;
  
-@@ -1462,7 +1469,11 @@ void addVerneed(Ctx &, Symbol &ss);
+@@ -1462,7 +1494,11 @@ void addVerneed(Ctx &, Symbol &ss);
  // placed in it.
  struct PhdrEntry {
    PhdrEntry(Ctx &ctx, unsigned type, unsigned flags)

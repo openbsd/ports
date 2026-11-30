@@ -1,7 +1,17 @@
 Index: lld/ELF/Config.h
 --- lld/ELF/Config.h.orig
 +++ lld/ELF/Config.h
-@@ -443,8 +443,13 @@ struct Config {
+@@ -64,6 +64,9 @@ class IgotPltSection;
+ class InputSection;
+ class IpltSection;
+ class MipsGotSection;
++#if defined(__OpenBSD__)
++class MipsStubsSection;
++#endif
+ class MipsRldMapSection;
+ class PPC32Got2Section;
+ class PPC64LongBranchTargetSection;
+@@ -443,8 +446,13 @@ struct Config {
    ELFKind ekind = ELFNoneKind;
    uint16_t emachine = llvm::ELF::EM_NONE;
    std::optional<uint64_t> imageBase;
@@ -15,7 +25,17 @@ Index: lld/ELF/Config.h
    uint64_t mipsGotSize;
    uint64_t zStackSize;
    unsigned ltoPartitions;
-@@ -632,6 +637,9 @@ struct Ctx : CommonLinkerContext {
+@@ -587,6 +595,9 @@ struct InStruct {
+   std::unique_ptr<SyntheticSection> mipsOptions;
+   std::unique_ptr<SyntheticSection> mipsReginfo;
+   std::unique_ptr<MipsRldMapSection> mipsRldMap;
++#if defined(__OpenBSD__)
++  std::unique_ptr<MipsStubsSection> mipsStubs;
++#endif
+   std::unique_ptr<SyntheticSection> partEnd;
+   std::unique_ptr<SyntheticSection> partIndex;
+   std::unique_ptr<PltSection> plt;
+@@ -632,6 +643,9 @@ struct Ctx : CommonLinkerContext {
    struct ElfSym {
      // __bss_start
      Defined *bss;

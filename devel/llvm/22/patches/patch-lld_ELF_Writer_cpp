@@ -85,7 +85,23 @@ Index: lld/ELF/Writer.cpp
  
    if (ctx.arg.randomizeSectionPadding)
      randomizeSectionPadding(ctx);
-@@ -2031,10 +2046,10 @@ template <class ELFT> void Writer<ELFT>::finalizeSecti
+@@ -2001,8 +2016,15 @@ template <class ELFT> void Writer<ELFT>::finalizeSecti
+     }
+   }
+ 
++#if defined(__OpenBSD__)
++  if (ctx.in.mipsStubs)
++    ctx.in.mipsStubs->addSymbols();
++#endif
+   if (ctx.in.mipsGot)
+     ctx.in.mipsGot->build();
++#if defined(__OpenBSD__)
++  finalizeSynthetic(ctx, ctx.in.mipsStubs.get());
++#endif
+ 
+   removeUnusedSyntheticSections(ctx);
+   ctx.script->diagnoseOrphanHandling();
+@@ -2031,10 +2053,10 @@ template <class ELFT> void Writer<ELFT>::finalizeSecti
        sec->addrExpr = [=] { return i->second; };
    }
  
@@ -99,7 +115,7 @@ Index: lld/ELF/Writer.cpp
      Symbol *sym =
          ctx.symtab->addSymbol(Undefined{ctx.internalFile, "__tls_get_addr",
                                          STB_GLOBAL, STV_DEFAULT, STT_NOTYPE});
-@@ -2300,6 +2315,15 @@ static bool needsPtLoad(OutputSection *sec) {
+@@ -2300,6 +2322,15 @@ static bool needsPtLoad(OutputSection *sec) {
  static uint64_t computeFlags(Ctx &ctx, uint64_t flags) {
    if (ctx.arg.omagic)
      return PF_R | PF_W | PF_X;
@@ -115,7 +131,7 @@ Index: lld/ELF/Writer.cpp
    if (ctx.arg.executeOnly && (flags & PF_X))
      return flags & ~PF_R;
    return flags;
-@@ -2454,34 +2478,22 @@ Writer<ELFT>::createPhdrs(Partition &part) {
+@@ -2454,34 +2485,22 @@ Writer<ELFT>::createPhdrs(Partition &part) {
      addHdr(PT_GNU_EH_FRAME, part.ehFrameHdr->getParent()->getPhdrFlags())
          ->add(part.ehFrameHdr->getParent());
  
@@ -163,7 +179,7 @@ Index: lld/ELF/Writer.cpp
    // PT_OPENBSD_NOBTCFI is an OpenBSD-specific header to mark that the
    // executable is expected to violate branch-target CFI checks.
    if (ctx.arg.zNoBtCfi)
-@@ -2493,7 +2505,19 @@ Writer<ELFT>::createPhdrs(Partition &part) {
+@@ -2493,7 +2512,19 @@ Writer<ELFT>::createPhdrs(Partition &part) {
    // OpenBSD.
    if (ctx.arg.zWxneeded)
      addHdr(PT_OPENBSD_WXNEEDED, PF_X);
@@ -183,7 +199,7 @@ Index: lld/ELF/Writer.cpp
    if (OutputSection *cmd = findSection(ctx, ".note.gnu.property", partNo))
      addHdr(PT_GNU_PROPERTY, PF_R)->add(cmd);
  
-@@ -2587,6 +2611,31 @@ template <class ELFT> void Writer<ELFT>::fixSectionAli
+@@ -2587,6 +2618,31 @@ template <class ELFT> void Writer<ELFT>::fixSectionAli
      }
    };
  
@@ -215,7 +231,7 @@ Index: lld/ELF/Writer.cpp
    for (Partition &part : ctx.partitions) {
      prev = nullptr;
      for (auto &p : part.phdrs)
-@@ -2651,6 +2700,16 @@ static std::string rangeToString(uint64_t addr, uint64
+@@ -2651,6 +2707,16 @@ static std::string rangeToString(uint64_t addr, uint64
  template <class ELFT> void Writer<ELFT>::assignFileOffsets() {
    ctx.out.programHeaders->offset = ctx.out.elfHeader->size;
    uint64_t off = ctx.out.elfHeader->size + ctx.out.programHeaders->size;

@@ -161,7 +161,18 @@ Index: lld/ELF/Relocations.cpp
        (ctx.arg.emachine != EM_LOONGARCH || execOptimizeInLoongArch) &&
        !(isRISCV && expr != R_TLSDESC_PC && expr != R_TLSDESC_CALL) &&
        !sec->file->ppc64DisableTLSRelax;
-@@ -1555,10 +1605,7 @@ void elf::postScanRelocations(Ctx &ctx) {
+@@ -1392,6 +1442,10 @@ void RelocScan::scanEhSection(EhInputSection &s) {
+     if (sym->isUndefined() &&
+         maybeReportUndefined(cast<Undefined>(*sym), offset))
+       continue;
++#if defined(__OpenBSD__)
++    if (ctx.in.mipsStubs)
++      ctx.in.mipsStubs->exclude(*sym);
++#endif
+     process(r.expr, r.type, offset, *sym, r.addend);
+   }
+ }
+@@ -1555,10 +1609,7 @@ void elf::postScanRelocations(Ctx &ctx) {
        } else {
          assert(sym.isFunc() && sym.hasFlag(NEEDS_PLT));
          if (!sym.isDefined()) {
@@ -173,7 +184,7 @@ Index: lld/ELF/Relocations.cpp
            sym.setFlags(NEEDS_COPY);
            if (ctx.arg.emachine == EM_PPC) {
              // PPC32 canonical PLT entries are at the beginning of .glink
-@@ -2203,11 +2250,11 @@ bool ThunkCreator::createThunks(uint32_t pass,
+@@ -2203,11 +2254,11 @@ bool ThunkCreator::createThunks(uint32_t pass,
    return addressesChanged;
  }
  
@@ -190,7 +201,7 @@ Index: lld/ELF/Relocations.cpp
    bool needTlsSymbol = false;
    forEachInputSectionDescription(
        outputSections, [&](OutputSection *os, InputSectionDescription *isd) {
-@@ -2221,7 +2268,7 @@ bool elf::hexagonNeedsTLSSymbol(ArrayRef<OutputSection
+@@ -2221,7 +2272,7 @@ bool elf::hexagonNeedsTLSSymbol(ArrayRef<OutputSection
    return needTlsSymbol;
  }
  
