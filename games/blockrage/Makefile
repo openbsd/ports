@@ -1,3 +1,5 @@
+BROKEN-sparc64 = sound.c:310:5: error: incompatible pointer types assigning to '_S16 *' from 'unsigned char *'
+
 COMMENT =	falling block puzzle game similar to Xixit
 DISTNAME =	blockrage-0.2.3
 CATEGORIES =	games x11
