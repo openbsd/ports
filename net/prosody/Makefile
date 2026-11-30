@@ -1,5 +1,5 @@
 COMMENT =	communications server for Jabber/XMPP written in Lua
-DISTNAME =	prosody-13.0.7
+DISTNAME =	prosody-13.0.8
 CATEGORIES =	net
 HOMEPAGE =	https://prosody.im/
 
