@@ -1,6 +1,6 @@
 COMMENT =	SDL multi protocol (gemini, gopher) navigator
 
-VERSION =	2.0.3
+VERSION =	2.0.4
 DISTNAME =	lagrange-${VERSION}
 
 CATEGORIES =	net x11
