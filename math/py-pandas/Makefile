@@ -1,6 +1,6 @@
 COMMENT=	data analysis and manipulation library
 
-MODPY_DISTV=	3.1.1
+MODPY_DISTV=	3.1.2
 DISTNAME=	pandas-${MODPY_DISTV}
 PKGNAME=	py-${DISTNAME}
 
