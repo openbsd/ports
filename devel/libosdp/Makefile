@@ -1,12 +1,12 @@
 COMMENT =	Open Supervised Device Protocol library
 
-V =		3.2.11
+V =		4.0.0
 PKGNAME =	libosdp-${V}
 
 DIST_TUPLE +=	github osdp-dev libosdp v${V} .
-DIST_TUPLE +=	github osdp-dev c-utils 33c08a2bf9ff7fb295677c28174180dec690270a ./utils
+DIST_TUPLE +=	github osdp-dev c-utils de5fd0b21af0fb1c8327b99cda7f2aec754be761 ./utils
 
-SHARED_LIBS =	osdp	0.0
+SHARED_LIBS =	osdp	1.0
 
 CATEGORIES =	devel
 
