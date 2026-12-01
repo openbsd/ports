@@ -1,7 +1,7 @@
 Index: autosetup/sqlite-config.tcl
 --- autosetup/sqlite-config.tcl.orig
 +++ autosetup/sqlite-config.tcl
-@@ -907,7 +907,7 @@ proc sqlite-handle-soname {} {
+@@ -912,7 +912,7 @@ proc sqlite-handle-soname {} {
          # use it as-is
        } else {
          # Assume it's a suffix
