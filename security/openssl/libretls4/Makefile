@@ -3,14 +3,14 @@ COMMENT =	libtls library used with OpenSSL 4 for testing
 V =		3.8.1
 DISTNAME =	libretls-$V
 PKGNAME =	libretls4-$V
-REVISION =	0
+REVISION =	1
 
-EOPENSSL_V =	eopenssl40
-LDEP_V =	4.0
+EOPENSSL_V =	eopenssl41
+LDEP_V =	4.1
 
 SUBST_VARS +=	EOPENSSL_V
 
-SHARED_LIBS =	tls 5.0
+SHARED_LIBS =	tls 6.0
 
 CATEGORIES =	security net
 
