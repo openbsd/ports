@@ -1,7 +1,7 @@
 Index: CMakeLists.txt
 --- CMakeLists.txt.orig
 +++ CMakeLists.txt
-@@ -3517,7 +3517,7 @@ install(FILES ${CMAKE_CURRENT_SOURCE_DIR}/pcap-namedb.
+@@ -3540,7 +3540,7 @@ install(FILES ${CMAKE_CURRENT_SOURCE_DIR}/pcap-namedb.
  if(NOT MSVC)
      set(prefix ${CMAKE_INSTALL_PREFIX})
      set(exec_prefix "\${prefix}")
@@ -10,7 +10,7 @@ Index: CMakeLists.txt
      set(libdir "\${exec_prefix}/${CMAKE_INSTALL_LIBDIR}")
  
      #
-@@ -3576,10 +3576,10 @@ if(NOT MSVC)
+@@ -3599,10 +3599,10 @@ if(NOT MSVC)
              set(RPATH "")
          endif()
      endif()
