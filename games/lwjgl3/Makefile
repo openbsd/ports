@@ -2,12 +2,11 @@ COMMENT =	lightweight game library for java
 
 ONLY_FOR_ARCHS= amd64 aarch64
 
-V =		3.4.1.2
+V =		3.4.3.0
 DISTNAME =	lwjgl3-${V}
-REVISION =	0
 
-KOTLIN_V =	2.3.0
-MAVEN_V =	20260901
+KOTLIN_V =	2.4.0
+MAVEN_V =	20261130
 
 .if ${MACHINE_ARCH} == "aarch64"
 MAKE_ENV+=	LWJGL_BUILD_ARCH=arm64
@@ -38,10 +37,11 @@ SITES.m = https://kurt.mosiejcz.uk/pub/distfiles/
 PERMIT_PACKAGE =	Yes
 
 # Many of these are needed based upon .jar files
-WANTLIB=	${COMPILER_LIBCXX} GL GLESv2 SDL3 assimp c dbus-1 freetype \
-		gdk-3 glfw glib-2.0 gobject-2.0 gtk-3 harfbuzz lmdb lz4 m \
-		openal opus shaderc_shared spirv-cross-c-shared vulkan \
-		xxhash zstd
+WANTLIB=	${COMPILER_LIBCXX} GL GLESv2 SDL3 SPIRV-Tools-shared assimp \
+		c dbus-1 freetype gdk-3 glfw glib-2.0 gobject-2.0 gtk-3 \
+                harfbuzz lmdb lz4 m openal opus pthread shaderc_shared \
+                spirv-cross-c-shared vulkan xxhash zstd
+
 
 MODULES =	java
 MODJAVA_VER =	25
@@ -61,6 +61,7 @@ LIB_DEPENDS =	archivers/lz4 \
 		graphics/glfw>=3.5.1 \
 		graphics/shaderc \
 		graphics/spirv-cross \
+		graphics/spirv-tools \
 		graphics/vulkan-loader \
 		multimedia/assimp \
 		sysutils/xxhash \
