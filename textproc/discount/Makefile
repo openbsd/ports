@@ -1,6 +1,6 @@
 COMMENT =		fast C implementation of Markdown
 
-DISTNAME =		discount-3.0.1.3
+DISTNAME =		discount-3.0.2.0
 EXTRACT_SUFX =		.tar.bz2
 SHARED_LIBS =		markdown 1.0
 CATEGORIES =		textproc
