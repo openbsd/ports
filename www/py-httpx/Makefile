@@ -1,32 +1,31 @@
-COMMENT =		fully featured HTTP client library
+COMMENT=	fully featured HTTP client library
 
-MODPY_DISTV =		0.28.1
-DISTNAME =		httpx-${MODPY_DISTV}
-PKGNAME =		py-${DISTNAME}
-REVISION =		0
+MODPY_DISTV=	0.29.0
+DISTNAME=	httpx-${MODPY_DISTV}
+PKGNAME=	py-${DISTNAME}
 
-CATEGORIES =		www
+CATEGORIES=	www
 
-HOMEPAGE =		https://www.python-httpx.org/
+HOMEPAGE=	https://www.python-httpx.org/
 
 # BSD
-PERMIT_PACKAGE =	Yes
+PERMIT_PACKAGE=	Yes
 
-MODULES =		lang/python
+MODULES=	lang/python
 
-MODPY_PI =		Yes
-MODPY_PYBUILD =		hatchling
+MODPY_PI=	Yes
+MODPY_PYBUILD=	hatchling
 
-BUILD_DEPENDS =		devel/py-hatch-fancy-pypi-readme
+BUILD_DEPENDS=	devel/py-hatch-fancy-pypi-readme
 
-RUN_DEPENDS =		devel/py-certifi \
-			devel/py-sniffio \
-			net/py-anyio \
-			net/py-idna \
-			www/py-httpcore
+RUN_DEPENDS=	devel/py-certifi \
+		devel/py-sniffio \
+		net/py-anyio \
+		net/py-idna \
+		www/py-httpcore
 
-TEST_DEPENDS =		security/py-trustme \
-			textproc/py-chardet \
-			www/py-uvicorn
+TEST_DEPENDS=	security/py-trustme \
+		textproc/py-chardet \
+		www/py-uvicorn
 
 .include <bsd.port.mk>
