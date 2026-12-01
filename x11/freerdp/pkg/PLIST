@@ -59,6 +59,7 @@ include/freerdp3/freerdp/client/encomsp.h
 include/freerdp3/freerdp/client/file.h
 include/freerdp3/freerdp/client/geometry.h
 include/freerdp3/freerdp/client/location.h
+include/freerdp3/freerdp/client/monitor.h
 include/freerdp3/freerdp/client/printer.h
 include/freerdp3/freerdp/client/rail.h
 include/freerdp3/freerdp/client/rdpdr.h
@@ -71,9 +72,11 @@ include/freerdp3/freerdp/client/tsmf.h
 include/freerdp3/freerdp/client/utils/
 include/freerdp3/freerdp/client/utils/smartcard_cli.h
 include/freerdp3/freerdp/client/video.h
+include/freerdp3/freerdp/client/window_info_service.h
 include/freerdp3/freerdp/codec/
 include/freerdp3/freerdp/codec/audio.h
 include/freerdp3/freerdp/codec/av1.h
+include/freerdp3/freerdp/codec/av2.h
 include/freerdp3/freerdp/codec/bitmap.h
 include/freerdp3/freerdp/codec/bulk.h
 include/freerdp3/freerdp/codec/clear.h
@@ -211,6 +214,7 @@ include/freerdp3/freerdp/utils/string.h
 include/freerdp3/freerdp/utils/warnings.h
 include/freerdp3/freerdp/version.h
 include/freerdp3/freerdp/window.h
+include/freerdp3/freerdp/wts_services.h
 include/winpr3/
 include/winpr3/winpr/
 include/winpr3/winpr/Pathcch.h
@@ -226,10 +230,12 @@ include/winpr3/winpr/cast.h
 include/winpr3/winpr/clipboard.h
 include/winpr3/winpr/cmdline.h
 include/winpr3/winpr/collections.h
+include/winpr3/winpr/com.h
 include/winpr3/winpr/comm.h
 include/winpr3/winpr/config-readers.h
 include/winpr3/winpr/config.h
 include/winpr3/winpr/cred.h
+include/winpr3/winpr/credssp.h
 include/winpr3/winpr/crt.h
 include/winpr3/winpr/crypto.h
 include/winpr3/winpr/custom-crypto.h
