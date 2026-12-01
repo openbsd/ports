@@ -1,4 +1,4 @@
-DISTNAME=	bird-2.20.0
+DISTNAME=	bird-2.20.1
 PORTROACH=	limit:^2\.
 
 COMPILER=	base-clang ports-gcc
