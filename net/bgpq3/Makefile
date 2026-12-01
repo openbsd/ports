@@ -1,18 +1,18 @@
-COMMENT =		generate access/prefix lists for BGP config
+COMMENT=	generate access/prefix lists for BGP config
 
-GH_ACCOUNT =		snar
-GH_PROJECT =		bgpq3
-GH_TAGNAME =		v0.1.36.1
+GH_ACCOUNT=	snar
+GH_PROJECT=	bgpq3
+GH_TAGNAME=	v0.1.38
 
-CATEGORIES =		net
+CATEGORIES=	net
 
 # BSD
-PERMIT_PACKAGE =	Yes
+PERMIT_PACKAGE=	Yes
 
 WANTLIB += c
 
-CONFIGURE_STYLE =	gnu
-NO_TEST =		Yes
+CONFIGURE_STYLE= gnu
+NO_TEST=	Yes
 
 do-install:
 	${INSTALL_PROGRAM} ${WRKSRC}/bgpq3 ${PREFIX}/bin
