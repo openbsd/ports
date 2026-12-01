@@ -6,7 +6,7 @@ http://osr600doc.xinuos.com/en/manC/m4.C.html
 Index: Configurations/unix-Makefile.tmpl
 --- Configurations/unix-Makefile.tmpl.orig
 +++ Configurations/unix-Makefile.tmpl
-@@ -577,7 +577,7 @@ cov-report: $(SHLIBS)
+@@ -613,7 +613,7 @@ cov-report: $(SHLIBS)
  
  ##@ Documentation
  build_generated_pods: $(GENERATED_PODS)
@@ -15,7 +15,7 @@ Index: Configurations/unix-Makefile.tmpl
  build_man_docs: doc/man/.mandocs.stamp ## Create manpages
  
  # The whole manual is formatted in one run.  pod2man is a perl program that
-@@ -763,7 +763,7 @@ _install_sw: install_dev install_modules install_runti
+@@ -821,7 +821,7 @@ _install_sw: install_dev install_modules install_runti
  
  uninstall_sw: uninstall_runtime uninstall_modules uninstall_dev ## Uninstall the software and libraries
  
@@ -24,7 +24,7 @@ Index: Configurations/unix-Makefile.tmpl
  
  uninstall_docs: uninstall_man_docs uninstall_html_docs ## Uninstall manpages and HTML documentation
  	$(RM) -r "$(DESTDIR)$(DOCDIR)"
-@@ -1686,7 +1686,7 @@ EOF
+@@ -1744,7 +1744,7 @@ EOF
                $generator = 'CC="$(CC)" $(PERL)'.$gen_incs.' '.$gen0.$gen_args
                    .' "$(PERLASM_SCHEME)"'.$incs.' '.$cppflags.$defs.' $(PROCESSOR)';
            } elsif ($gen0 =~ /\.m4$/) {

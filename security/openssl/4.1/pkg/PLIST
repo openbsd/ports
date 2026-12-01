@@ -1,6 +1,10 @@
 @option no-default-conflict
 @option is-branch
+@conflict openssl->=3.6v0,<3.7v0
+@conflict openssl->=4.0v0,<4.1v0
 @conflict openssl->=4.1v0,<4.2v0
+@pkgpath security/openssl/3.6
+@pkgpath security/openssl/4.0
 @bin bin/${EOPENSSL_V}
 include/${EOPENSSL_V}/
 include/${EOPENSSL_V}/openssl/
@@ -340,18 +344,22 @@ lib/${EOPENSSL_V}/man/man3/
 @man lib/${EOPENSSL_V}/man/man3/ASN1_STRING_TABLE_add.3
 @man lib/${EOPENSSL_V}/man/man3/ASN1_STRING_TABLE_cleanup.3
 @man lib/${EOPENSSL_V}/man/man3/ASN1_STRING_TABLE_get.3
+@man lib/${EOPENSSL_V}/man/man3/ASN1_STRING_clear_free.3
 @man lib/${EOPENSSL_V}/man/man3/ASN1_STRING_cmp.3
+@man lib/${EOPENSSL_V}/man/man3/ASN1_STRING_copy.3
 @man lib/${EOPENSSL_V}/man/man3/ASN1_STRING_dup.3
 @man lib/${EOPENSSL_V}/man/man3/ASN1_STRING_free.3
 @man lib/${EOPENSSL_V}/man/man3/ASN1_STRING_get0_data.3
 @man lib/${EOPENSSL_V}/man/man3/ASN1_STRING_get_length.3
 @man lib/${EOPENSSL_V}/man/man3/ASN1_STRING_length.3
+@man lib/${EOPENSSL_V}/man/man3/ASN1_STRING_length_set.3
 @man lib/${EOPENSSL_V}/man/man3/ASN1_STRING_new.3
 @man lib/${EOPENSSL_V}/man/man3/ASN1_STRING_new_not_owned.3
 @man lib/${EOPENSSL_V}/man/man3/ASN1_STRING_print.3
 @man lib/${EOPENSSL_V}/man/man3/ASN1_STRING_print_ex.3
 @man lib/${EOPENSSL_V}/man/man3/ASN1_STRING_print_ex_fp.3
 @man lib/${EOPENSSL_V}/man/man3/ASN1_STRING_set.3
+@man lib/${EOPENSSL_V}/man/man3/ASN1_STRING_set0.3
 @man lib/${EOPENSSL_V}/man/man3/ASN1_STRING_set1_data.3
 @man lib/${EOPENSSL_V}/man/man3/ASN1_STRING_set1_string.3
 @man lib/${EOPENSSL_V}/man/man3/ASN1_STRING_to_UTF8.3
