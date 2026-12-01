@@ -1,12 +1,13 @@
---- ckuker.nr.orig	Sat Aug 20 18:19:52 2011
-+++ ckuker.nr	Fri Apr  6 00:32:34 2012
+Index: ckuker.nr
+--- ckuker.nr.orig
++++ ckuker.nr
 @@ -6,8 +6,8 @@ kermit \-
- .B C\(hyKermit 9.0:
+ .B C\(hyKermit 11.0:
  transport\(hy and platform\(hyindependent
  interactive and scriptable communications software.
 +.SH
  .IP
 -
  This document is intended to give the beginner sufficient information to
- make basic (if not advanced) use of C\(hyKermit 9.0.  Although it might be
+ make basic use of C\(hyKermit 11.0.  Although it might be
  rather long for a Unix manual page, it's still far shorter than the
