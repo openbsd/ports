@@ -11,12 +11,10 @@
 USE_NOEXECONLY =	Yes
 .endif
 
-V=		3.5.9
+V=		3.5.10
 PKGNAME=	openssl-${V}
 PKGSPEC=	openssl->=3.5v0,<3.6v0
 EPOCH=		0
-
-REVISION=	0
 
 SHLIBVER=	37.0
 SHARED_LIBS=	crypto ${SHLIBVER} \
