@@ -3,6 +3,7 @@
 @group
 cgit/
 cgit/cgit.css
+cgit/cgit.js
 cgit/cgit.png
 cgit/favicon.ico
 cgit/robots.txt

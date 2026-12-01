@@ -1,24 +1,28 @@
 COMMENT =	web frontend for git repositories
 
-DISTNAME =	cgit-1.2.3
+DISTNAME =	cgit-1.3.1
+EXTRACT_SUFX =	.tar.xz
 CATEGORIES =	www devel
 
-# upstream has git 2.25.1 called out as the specific version to build against
-# https://git.zx2c4.com/cgit/commit/?id=fde897b8171ed2e925b44ec6f69590ec07241017
-DISTFILES =	${DISTNAME}.tar.xz
-DISTFILES.a = 	git-2.25.1.tar.gz
+# see GIT_VER in upstream Makefile
+GIT_VER =	2.54.0
+DISTFILES.git =	git-${GIT_VER}.tar.gz
 
 SITES =		https://git.zx2c4.com/cgit/snapshot/
-SITES.a =	https://www.kernel.org/pub/software/scm/git/
+SITES.git =	https://www.kernel.org/pub/software/scm/git/
 HOMEPAGE =	https://git.zx2c4.com/cgit/about/
 
 # GPLv2
-PERMIT_PACKAGE =	Yes
+PERMIT_PACKAGE =Yes
 
 USE_GMAKE =	yes
 
 BUILD_DEPENDS =	textproc/asciidoc
 LIB_DEPENDS =	converters/libiconv
+
+MODULES =	lang/tcl
+TEST_DEPENDS =	${MODTCL_RUN_DEPENDS}
+MODTCL_VERSION = 9
 
 PREFIX =	${VARBASE}/www
 MAKE_FLAGS +=	V=1 NO_GETTEXT=1 NO_LUA=1 LDFLAGS+='${STATIC} -L${LOCALBASE}/lib'
@@ -26,11 +30,15 @@ MAKE_FLAGS +=	V=1 NO_GETTEXT=1 NO_LUA=1 LDFLAGS+='${STATIC} -L${LOCALBASE}/lib'
 ALL_TARGET =	all doc-man
 
 post-extract:
+	@if ! grep -q "^GIT_VER *= *${GIT_VER}" ${WRKSRC}/Makefile; then grep -H ^GIT_VER ${WRKSRC}/Makefile; echo "GIT_VER (${GIT_VER}) in port does not match upstream"; exit 1; fi
 	rmdir ${WRKSRC}/git
 	mv ${WRKDIR}/git-* ${WRKSRC}/git
 
 post-install:
 	mv ${PREFIX}/htdocs ${PREFIX}/cgit
 	${INSTALL_MAN} ${WRKBUILD}/cgitrc.5 ${WRKINST}${LOCALBASE}/man/man5
+
+pre-test:
+	ln -s ${MODTCL_BIN} ${WRKDIR}/bin/tclsh
 
 .include <bsd.port.mk>

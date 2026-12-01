@@ -3,7 +3,7 @@ Index: Makefile
 +++ Makefile
 @@ -2,11 +2,11 @@ all::
  
- CGIT_VERSION = v1.2.1
+ CGIT_VERSION = v1.3.1
  CGIT_SCRIPT_NAME = cgit.cgi
 -CGIT_SCRIPT_PATH = /var/www/htdocs/cgit
 -CGIT_DATA_PATH = $(CGIT_SCRIPT_PATH)
@@ -18,7 +18,7 @@ Index: Makefile
  libdir = $(prefix)/lib
  filterdir = $(libdir)/cgit/filters
  docdir = $(prefix)/share/doc/cgit
-@@ -90,8 +90,6 @@ install: all
+@@ -91,8 +91,6 @@ install: all
  	$(INSTALL) -m 0644 cgit.png $(DESTDIR)$(CGIT_DATA_PATH)/cgit.png
  	$(INSTALL) -m 0644 favicon.ico $(DESTDIR)$(CGIT_DATA_PATH)/favicon.ico
  	$(INSTALL) -m 0644 robots.txt $(DESTDIR)$(CGIT_DATA_PATH)/robots.txt
