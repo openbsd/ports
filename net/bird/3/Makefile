@@ -1,4 +1,4 @@
-DISTNAME=	bird-3.4.0
+DISTNAME=	bird-3.4.1
 
 COMPILER=	base-clang ports-gcc
 COMPILER_LANGS=	c
