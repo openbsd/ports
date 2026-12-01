@@ -1,6 +1,6 @@
 COMMENT=	Scikit's PEP517 build backend
 
-MODPY_DISTV=	1.1.1
+MODPY_DISTV=	1.1.2
 DISTNAME=	scikit_build_core-${MODPY_DISTV}
 PKGNAME=	py-${DISTNAME:S/_/-/g}
 

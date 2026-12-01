@@ -312,6 +312,12 @@ lib/python${MODPY_VERSION}/site-packages/scikit_build_core/resources/templates/c
 lib/python${MODPY_VERSION}/site-packages/scikit_build_core/resources/templates/common/src/
 lib/python${MODPY_VERSION}/site-packages/scikit_build_core/resources/templates/common/src/${module}/
 lib/python${MODPY_VERSION}/site-packages/scikit_build_core/resources/templates/common/src/${module}/__init__.py.in
+lib/python${MODPY_VERSION}/site-packages/scikit_build_core/resources/templates/ctypes/
+lib/python${MODPY_VERSION}/site-packages/scikit_build_core/resources/templates/ctypes/CMakeLists.txt
+lib/python${MODPY_VERSION}/site-packages/scikit_build_core/resources/templates/ctypes/src/
+lib/python${MODPY_VERSION}/site-packages/scikit_build_core/resources/templates/ctypes/src/${module}/
+lib/python${MODPY_VERSION}/site-packages/scikit_build_core/resources/templates/ctypes/src/${module}/__init__.py.in
+lib/python${MODPY_VERSION}/site-packages/scikit_build_core/resources/templates/ctypes/src/${module}/_core.c
 lib/python${MODPY_VERSION}/site-packages/scikit_build_core/resources/templates/cython/
 lib/python${MODPY_VERSION}/site-packages/scikit_build_core/resources/templates/cython/CMakeLists.txt
 lib/python${MODPY_VERSION}/site-packages/scikit_build_core/resources/templates/cython/src/
