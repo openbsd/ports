@@ -1,6 +1,6 @@
 BROKEN-hppa =		no atomic ops
 COMMENT =		Music Player Daemon
-VER =			0.24.20
+VER =			0.25
 DISTNAME =		mpd-${VER}
 EXTRACT_SUFX =		.tar.xz
 CATEGORIES =		audio
@@ -19,7 +19,7 @@ WANTLIB =		FLAC audiofile avcodec avfilter avformat avutil \
 			shout sndfile sndio sqlite3 \
 			vorbis vorbisenc z ${COMPILER_LIBCXX}
 
-SITES =			https://www.musicpd.org/download/mpd/${VER:R}/
+SITES =			https://www.musicpd.org/download/mpd/${VER}/
 
 COMPILER =		base-clang ports-gcc
 
@@ -70,7 +70,6 @@ CONFIGURE_ARGS	+=	-Dcue=true
 CONFIGURE_ARGS +=	-Dcdio_paranoia=enabled \
 			-Dcurl=enabled \
 			-Dnfs=disabled \
-			-Dmms=disabled \
 			-Dsmbclient=disabled
 
 # commercial
@@ -98,10 +97,12 @@ CONFIGURE_ARGS +=	-Dadplug=disabled \
 			-Dmpg123=disabled \
 			-Dopenmpt=disabled \
 			-Dopus=enabled \
+			-Dpsgplay=disabled \
 			-Dsidplay=disabled \
 			-Dsndfile=enabled \
 			-Dtremor=disabled \
 			-Dvorbis=enabled \
+			-Dvgmstream=disabled \
 			-Dwavpack=disabled \
 			-Dwildmidi=disabled
 

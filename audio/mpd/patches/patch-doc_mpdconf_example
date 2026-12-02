@@ -43,7 +43,7 @@ Index: doc/mpdconf.example
  # most variables to get MPD back into the same general shape it was in before
 @@ -57,12 +62,14 @@
  #
- #state_file			"$XDG_RUNTIME_DIR/mpd/state"
+ #state_file			"$XDG_STATE_HOME/mpd/state"
  #state_file			"~/.mpd/state"
 +state_file			"/var/spool/mpd/mpdstate"
  #
@@ -76,7 +76,7 @@ Index: doc/mpdconf.example
  # This setting is the TCP port that is desired for the daemon to get assigned
  # to.
  #
-@@ -332,11 +342,11 @@ input {
+@@ -341,11 +351,11 @@ input {
  #
  # An example of an sndio output.
  #
