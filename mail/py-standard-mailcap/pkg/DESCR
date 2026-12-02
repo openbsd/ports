@@ -1,0 +1,4 @@
+mailcap was removed from the Python standard library and is no longer
+bundled with default Python installations. The module is provided
+separately here to provide compatibility with software using it to
+handle Mailcap files.
