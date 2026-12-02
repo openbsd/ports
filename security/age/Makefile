@@ -1,7 +1,7 @@
 COMMENT =	simple, modern and secure file encryption tool
 
 MODGO_MODNAME =	filippo.io/age
-MODGO_VERSION =	v1.3.2
+MODGO_VERSION =	v1.4.0
 
 DISTNAME =	age-${MODGO_VERSION}
 

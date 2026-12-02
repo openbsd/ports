@@ -1,4 +1,4 @@
-SHA256 (age-v1.3.2.zip) = Ux+bi5ZoJ9NWdmwCShroa7yu8hyvWMy+VvN48KbOWfc=
+SHA256 (age-v1.4.0.zip) = RgklE1fgaDXauHOSOQK+/XAppFoSZRqjAvvW7dmlY6s=
 SHA256 (go_modules/c2sp.org/!c!c!t!v/age/@v/v0.0.0-20260829155415-4448f2097b2d.mod) = 4zHaz4K7jM0oEf/RsQkwATJURZJDdoP2ANN1sYXCFiI=
 SHA256 (go_modules/c2sp.org/!c!c!t!v/age/@v/v0.0.0-20260829155415-4448f2097b2d.zip) = ZyDiajn96hTA+U/hqk0aESsZ0oSZbN0KQZvXHKeJX7E=
 SHA256 (go_modules/filippo.io/edwards25519/@v/v1.2.0.mod) = dJLHZ9w2G4bpaTPKF5DUksL3w2jD7A4A4QUO3a17qn0=
@@ -42,7 +42,7 @@ SHA256 (go_modules/golang.org/x/text/@v/v0.41.0.zip) = 5j812qrnSdD//5eila2PSDemY
 SHA256 (go_modules/golang.org/x/tools/@v/v0.26.0.mod) = L/wCTGvxTRRqy+FH+5gQTfO8Zgz7Fqdd4chP5QyKNNA=
 SHA256 (go_modules/golang.org/x/tools/@v/v0.49.0.mod) = huNO/qNbiqUqq/8OoYwO8hfwdN/2fve0xwCugzloz2I=
 SHA256 (go_modules/golang.org/x/tools/@v/v0.49.0.zip) = ur0tWgzPTqxJtsl4W+K545smEJeti4prkleLnySHA9U=
-SIZE (age-v1.3.2.zip) = 305919
+SIZE (age-v1.4.0.zip) = 322902
 SIZE (go_modules/c2sp.org/!c!c!t!v/age/@v/v0.0.0-20260829155415-4448f2097b2d.mod) = 159
 SIZE (go_modules/c2sp.org/!c!c!t!v/age/@v/v0.0.0-20260829155415-4448f2097b2d.zip) = 253816
 SIZE (go_modules/filippo.io/edwards25519/@v/v1.2.0.mod) = 42
