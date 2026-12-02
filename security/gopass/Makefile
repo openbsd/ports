@@ -1,8 +1,7 @@
 COMMENT =	pass compatible password manager written in go
 
 MODGO_MODNAME =	github.com/gopasspw/gopass
-MODGO_VERSION =	v1.15.18
-REVISION =	0
+MODGO_VERSION =	v1.17.5
 
 DISTNAME =	gopass-${MODGO_VERSION}
 
@@ -29,8 +28,6 @@ PORTHOME =	${WRKDIR}
 
 post-install:
 	${INSTALL_MAN} ${WRKSRC}/gopass.1 ${PREFIX}/man/man1/
-
-WRKDIST=	${WRKDIR}/github.com/gopasspw/gopass@${MODGO_VERSION}
 
 .include "modules.inc"
 
