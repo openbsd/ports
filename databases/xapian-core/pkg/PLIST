@@ -386,6 +386,7 @@ share/doc/xapian-core/apidoc/html/classXapian_1_1WritableDatabase__inherit__grap
 share/doc/xapian-core/apidoc/html/classes.html
 share/doc/xapian-core/apidoc/html/clipboard.js
 share/doc/xapian-core/apidoc/html/cluster_8h.html
+share/doc/xapian-core/apidoc/html/codefolding.js
 share/doc/xapian-core/apidoc/html/compactor_8h.html
 share/doc/xapian-core/apidoc/html/constants_8h.html
 share/doc/xapian-core/apidoc/html/constinfo_8h.html
@@ -492,7 +493,6 @@ share/doc/xapian-core/apidoc/html/inherit_graph_7.png
 share/doc/xapian-core/apidoc/html/inherit_graph_8.png
 share/doc/xapian-core/apidoc/html/inherit_graph_9.png
 share/doc/xapian-core/apidoc/html/inherits.html
-share/doc/xapian-core/apidoc/html/jquery.js
 share/doc/xapian-core/apidoc/html/keymaker_8h.html
 share/doc/xapian-core/apidoc/html/matchdecider_8h.html
 share/doc/xapian-core/apidoc/html/matchspy_8h.html
@@ -500,6 +500,7 @@ share/doc/xapian-core/apidoc/html/menu.js
 share/doc/xapian-core/apidoc/html/menudata.js
 share/doc/xapian-core/apidoc/html/mset_8h.html
 share/doc/xapian-core/apidoc/html/namespaceXapian.html
+share/doc/xapian-core/apidoc/html/namespaceXapian_1_1C.html
 share/doc/xapian-core/apidoc/html/namespaceXapian_1_1Remote.html
 share/doc/xapian-core/apidoc/html/namespaceXapian_1_1Unicode.html
 share/doc/xapian-core/apidoc/html/namespacemembers.html
