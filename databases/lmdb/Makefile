@@ -7,6 +7,7 @@ OVERSION =	0.9.36
 DIST_TUPLE =	github LMDB lmdb LMDB_${VERSION} .
 DIST_TUPLE +=	github LMDB lmdb LMDB_${OVERSION} .
 PKGNAME =	lmdb-${VERSION}
+REVISION =	0
 
 PORTROACH =	site:https://github.com/LMDB/lmdb/archive/
 
