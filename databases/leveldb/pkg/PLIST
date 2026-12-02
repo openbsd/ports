@@ -14,7 +14,6 @@ include/leveldb/status.h
 include/leveldb/table.h
 include/leveldb/table_builder.h
 include/leveldb/write_batch.h
-lib/cmake/
 lib/cmake/leveldb/
 lib/cmake/leveldb/leveldbConfig.cmake
 lib/cmake/leveldb/leveldbConfigVersion.cmake
