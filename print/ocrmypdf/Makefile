@@ -2,6 +2,7 @@ COMMENT=	add an OCR text layer to scanned PDF files
 
 # 17.x has new deps
 MODPY_DISTV=	16.13.0
+REVISION=	0
 DISTNAME=	ocrmypdf-${MODPY_DISTV}
 
 CATEGORIES=	print
@@ -30,8 +31,8 @@ RUN_DEPENDS=	graphics/py-Pillow \
 		devel/py-tqdm
 
 # other deps
-# can also use jbig2enc, not in ports
-RUN_DEPENDS +=	graphics/tesseract/tesseract \
+RUN_DEPENDS +=	graphics/jbig2enc \
+		graphics/tesseract/tesseract \
 		graphics/tesseract/tessdata,-osd \
 		graphics/pngquant \
 		print/ghostscript/gnu \
