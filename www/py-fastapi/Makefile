@@ -34,6 +34,7 @@ TEST_DEPENDS =		devel/py-dirty-equals \
 			devel/py-pydantic-settings \
 			devel/py-test-timeout \
 			devel/py-test-xdist \
+			devel/py-trio \
 			databases/py-sqlalchemy \
 			textproc/py-orjson \
 			mail/py-email-validator \
