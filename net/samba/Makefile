@@ -1,4 +1,4 @@
-VERSION =		4.25.1
+VERSION =		4.25.2
 DISTNAME =		samba-${VERSION}
 EPOCH =			0
 
@@ -15,17 +15,17 @@ SHARED_LIBS =		dcerpc			3.0 \
 			dcerpc-samr		1.0 \
 			dcerpc-server-core	3.2 \
 			ldb			2.4 \
-			ndr			4.1 \
+			ndr			4.2 \
 			ndr-krb5pac		1.4 \
 			ndr-nbt			2.2 \
 			ndr-standard		6.2 \
 			netapi			3.4 \
-			samba-credentials	3.1 \
+			samba-credentials	3.2 \
 			samba-errors		2.1 \
 			samba-hostconfig	20.0 \
 			samba-passdb		3.2 \
 			samba-policy		0.0 \
-			samba-util		15.0 \
+			samba-util		15.1 \
 			samdb			6.0 \
 			smbclient		6.3 \
 			smbconf			20.0 \
