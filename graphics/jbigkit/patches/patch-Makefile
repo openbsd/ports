@@ -1,11 +1,12 @@
---- Makefile.orig	Tue Apr  8 14:41:53 2014
-+++ Makefile	Tue Apr  8 14:42:35 2014
+Index: Makefile
+--- Makefile.orig
++++ Makefile
 @@ -7,8 +7,6 @@ CC = gcc
- CFLAGS = -O2 -W -Wno-unused-result
- # CFLAGS = -O -g -W -Wall -Wno-unused-result -ansi -pedantic # -DDEBUG
+ CFLAGS = -O2 -W
+ # CFLAGS = -O -g -W -Wall -ansi -pedantic # -DDEBUG
  
 -export CC CFLAGS
 -
- VERSION=2.1
+ VERSION=2.2
  
  all: lib pbm

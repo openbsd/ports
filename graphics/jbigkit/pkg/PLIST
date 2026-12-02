@@ -3,9 +3,9 @@
 include/jbig.h
 include/jbig85.h
 include/jbig_ar.h
-lib/libjbig.a
+@static-lib lib/libjbig.a
 @lib lib/libjbig.so.${LIBjbig_VERSION}
-lib/libjbig85.a
+@static-lib lib/libjbig85.a
 @lib lib/libjbig85.so.${LIBjbig85_VERSION}
 @man man/man1/jbgtopbm.1
 @man man/man1/pbmtojbg.1

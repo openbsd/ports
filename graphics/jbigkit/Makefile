@@ -1,25 +1,26 @@
 COMMENT =	lossless image compression library, with lightweight version
 
-DISTNAME =	jbigkit-2.1
-REVISION =	0
+DISTNAME =	jbigkit-2.2
 
 SHARED_LIBS +=	jbig   3.0 # 2.0
 SHARED_LIBS +=	jbig85 3.0 # 2.0
 
 CATEGORIES =	graphics
 
-HOMEPAGE =	http://www.cl.cam.ac.uk/~mgk25/jbigkit/
+HOMEPAGE =	https://www.cl.cam.ac.uk/~mgk25/jbigkit/
 
 # GPLv2+
 PERMIT_PACKAGE =	Yes
 
 WANTLIB += c
 
-SITES =		http://www.cl.cam.ac.uk/~mgk25/download/
+SITES =		${HOMEPAGE}download/
 
 MAKE_FLAGS =	CC="${CC}" CFLAGS="${CFLAGS} -Wall" \
 		VERSION="${LIBjbig_VERSION}"
 MAKE_ENV =	LD_LIBRARY_PATH="${WRKSRC}/libjbig"
+
+USE_GMAKE =	Yes
 
 do-install:
 	${INSTALL_MAN_DIR} ${PREFIX}/man/man1
