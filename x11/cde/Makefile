@@ -1,7 +1,7 @@
 COMMENT=		Common Desktop Environment
 
-# 2026-11-27, upstream Git commit 1b27530c01818084d0a1f89d988b1dadec294780
-DISTNAME=		cde-2.5.4pre1
+# 2026-12-01, upstream Git commit b7480fe333ed78c4385cbd278c268565bc855c5e
+DISTNAME=		cde-2.5.4pre2
 
 CATEGORIES=		x11
 
