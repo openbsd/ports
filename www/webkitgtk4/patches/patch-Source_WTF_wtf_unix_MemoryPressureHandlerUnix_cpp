@@ -20,7 +20,7 @@ Index: Source/WTF/wtf/unix/MemoryPressureHandlerUnix.cpp
  #include <array>
  #include <sys/sysctl.h>
  #include <sys/types.h>
-@@ -118,6 +120,23 @@ static size_t processMemoryUsage()
+@@ -123,6 +125,23 @@ static size_t processMemoryUsage()
      ProcessMemoryStatus memoryStatus;
      currentProcessMemoryStatus(memoryStatus);
      return (memoryStatus.resident - memoryStatus.shared);
