@@ -116,6 +116,7 @@
      SUBDIR += iview
      SUBDIR += jasper
      SUBDIR += jbig2dec
+     SUBDIR += jbig2enc
      SUBDIR += jbigkit
      SUBDIR += jhead
      SUBDIR += jpeg
