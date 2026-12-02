@@ -2,7 +2,7 @@ ONLY_FOR_ARCHS=	amd64 aarch64 riscv64
 
 COMMENT=	virtual lighttable and darkroom for photographers
 
-V=		5.6.1
+V=		5.6.2
 DISTNAME=	darktable-$V
 PORTROACH=	limitw:1,even skipv:release-$V
 EXTRACT_SUFX=	.tar.xz
