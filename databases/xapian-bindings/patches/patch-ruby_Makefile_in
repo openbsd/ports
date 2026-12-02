@@ -1,7 +1,7 @@
 Index: ruby/Makefile.in
 --- ruby/Makefile.in.orig
 +++ ruby/Makefile.in
-@@ -1340,7 +1340,7 @@ uninstall-local:
+@@ -1342,7 +1342,7 @@ uninstall-local:
  docs/rdocs/index.html: docs/xapian.rb
  	rm -rf docs/rdocs
  	$(MKDIR_P) docs

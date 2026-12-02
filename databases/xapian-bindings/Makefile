@@ -2,7 +2,7 @@ COMMENT-main=	Perl bindings for Xapian
 COMMENT-python=	Python bindings for Xapian
 COMMENT-ruby=	Ruby bindings for Xapian
 
-V=		2.0.0
+V=		2.2.0
 PORTROACH=	limitw:1,even
 DISTNAME=	xapian-bindings-${V}
 
