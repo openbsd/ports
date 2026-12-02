@@ -85,6 +85,8 @@ lib/python${MODPY_VERSION}/site-packages/pydantic/_internal/${MODPY_PYCACHE}__in
 lib/python${MODPY_VERSION}/site-packages/pydantic/_internal/${MODPY_PYCACHE}__init__.${MODPY_PYC_MAGIC_TAG}pyc
 lib/python${MODPY_VERSION}/site-packages/pydantic/_internal/${MODPY_PYCACHE}_config.${MODPY_PYC_MAGIC_TAG}${MODPY_PYOEXTENSION}
 lib/python${MODPY_VERSION}/site-packages/pydantic/_internal/${MODPY_PYCACHE}_config.${MODPY_PYC_MAGIC_TAG}pyc
+lib/python${MODPY_VERSION}/site-packages/pydantic/_internal/${MODPY_PYCACHE}_contextlib.${MODPY_PYC_MAGIC_TAG}${MODPY_PYOEXTENSION}
+lib/python${MODPY_VERSION}/site-packages/pydantic/_internal/${MODPY_PYCACHE}_contextlib.${MODPY_PYC_MAGIC_TAG}pyc
 lib/python${MODPY_VERSION}/site-packages/pydantic/_internal/${MODPY_PYCACHE}_core_metadata.${MODPY_PYC_MAGIC_TAG}${MODPY_PYOEXTENSION}
 lib/python${MODPY_VERSION}/site-packages/pydantic/_internal/${MODPY_PYCACHE}_core_metadata.${MODPY_PYC_MAGIC_TAG}pyc
 lib/python${MODPY_VERSION}/site-packages/pydantic/_internal/${MODPY_PYCACHE}_core_utils.${MODPY_PYC_MAGIC_TAG}${MODPY_PYOEXTENSION}
@@ -111,8 +113,6 @@ lib/python${MODPY_VERSION}/site-packages/pydantic/_internal/${MODPY_PYCACHE}_git
 lib/python${MODPY_VERSION}/site-packages/pydantic/_internal/${MODPY_PYCACHE}_git.${MODPY_PYC_MAGIC_TAG}pyc
 lib/python${MODPY_VERSION}/site-packages/pydantic/_internal/${MODPY_PYCACHE}_import_utils.${MODPY_PYC_MAGIC_TAG}${MODPY_PYOEXTENSION}
 lib/python${MODPY_VERSION}/site-packages/pydantic/_internal/${MODPY_PYCACHE}_import_utils.${MODPY_PYC_MAGIC_TAG}pyc
-lib/python${MODPY_VERSION}/site-packages/pydantic/_internal/${MODPY_PYCACHE}_internal_dataclass.${MODPY_PYC_MAGIC_TAG}${MODPY_PYOEXTENSION}
-lib/python${MODPY_VERSION}/site-packages/pydantic/_internal/${MODPY_PYCACHE}_internal_dataclass.${MODPY_PYC_MAGIC_TAG}pyc
 lib/python${MODPY_VERSION}/site-packages/pydantic/_internal/${MODPY_PYCACHE}_known_annotated_metadata.${MODPY_PYC_MAGIC_TAG}${MODPY_PYOEXTENSION}
 lib/python${MODPY_VERSION}/site-packages/pydantic/_internal/${MODPY_PYCACHE}_known_annotated_metadata.${MODPY_PYC_MAGIC_TAG}pyc
 lib/python${MODPY_VERSION}/site-packages/pydantic/_internal/${MODPY_PYCACHE}_mock_val_ser.${MODPY_PYC_MAGIC_TAG}${MODPY_PYOEXTENSION}
@@ -131,6 +131,8 @@ lib/python${MODPY_VERSION}/site-packages/pydantic/_internal/${MODPY_PYCACHE}_ser
 lib/python${MODPY_VERSION}/site-packages/pydantic/_internal/${MODPY_PYCACHE}_serializers.${MODPY_PYC_MAGIC_TAG}pyc
 lib/python${MODPY_VERSION}/site-packages/pydantic/_internal/${MODPY_PYCACHE}_signature.${MODPY_PYC_MAGIC_TAG}${MODPY_PYOEXTENSION}
 lib/python${MODPY_VERSION}/site-packages/pydantic/_internal/${MODPY_PYCACHE}_signature.${MODPY_PYC_MAGIC_TAG}pyc
+lib/python${MODPY_VERSION}/site-packages/pydantic/_internal/${MODPY_PYCACHE}_type_refs.${MODPY_PYC_MAGIC_TAG}${MODPY_PYOEXTENSION}
+lib/python${MODPY_VERSION}/site-packages/pydantic/_internal/${MODPY_PYCACHE}_type_refs.${MODPY_PYC_MAGIC_TAG}pyc
 lib/python${MODPY_VERSION}/site-packages/pydantic/_internal/${MODPY_PYCACHE}_typing_extra.${MODPY_PYC_MAGIC_TAG}${MODPY_PYOEXTENSION}
 lib/python${MODPY_VERSION}/site-packages/pydantic/_internal/${MODPY_PYCACHE}_typing_extra.${MODPY_PYC_MAGIC_TAG}pyc
 lib/python${MODPY_VERSION}/site-packages/pydantic/_internal/${MODPY_PYCACHE}_utils.${MODPY_PYC_MAGIC_TAG}${MODPY_PYOEXTENSION}
@@ -140,6 +142,7 @@ lib/python${MODPY_VERSION}/site-packages/pydantic/_internal/${MODPY_PYCACHE}_val
 lib/python${MODPY_VERSION}/site-packages/pydantic/_internal/${MODPY_PYCACHE}_validators.${MODPY_PYC_MAGIC_TAG}${MODPY_PYOEXTENSION}
 lib/python${MODPY_VERSION}/site-packages/pydantic/_internal/${MODPY_PYCACHE}_validators.${MODPY_PYC_MAGIC_TAG}pyc
 lib/python${MODPY_VERSION}/site-packages/pydantic/_internal/_config.py
+lib/python${MODPY_VERSION}/site-packages/pydantic/_internal/_contextlib.py
 lib/python${MODPY_VERSION}/site-packages/pydantic/_internal/_core_metadata.py
 lib/python${MODPY_VERSION}/site-packages/pydantic/_internal/_core_utils.py
 lib/python${MODPY_VERSION}/site-packages/pydantic/_internal/_dataclasses.py
@@ -153,7 +156,6 @@ lib/python${MODPY_VERSION}/site-packages/pydantic/_internal/_generate_schema.py
 lib/python${MODPY_VERSION}/site-packages/pydantic/_internal/_generics.py
 lib/python${MODPY_VERSION}/site-packages/pydantic/_internal/_git.py
 lib/python${MODPY_VERSION}/site-packages/pydantic/_internal/_import_utils.py
-lib/python${MODPY_VERSION}/site-packages/pydantic/_internal/_internal_dataclass.py
 lib/python${MODPY_VERSION}/site-packages/pydantic/_internal/_known_annotated_metadata.py
 lib/python${MODPY_VERSION}/site-packages/pydantic/_internal/_mock_val_ser.py
 lib/python${MODPY_VERSION}/site-packages/pydantic/_internal/_model_construction.py
@@ -163,6 +165,7 @@ lib/python${MODPY_VERSION}/site-packages/pydantic/_internal/_schema_gather.py
 lib/python${MODPY_VERSION}/site-packages/pydantic/_internal/_schema_generation_shared.py
 lib/python${MODPY_VERSION}/site-packages/pydantic/_internal/_serializers.py
 lib/python${MODPY_VERSION}/site-packages/pydantic/_internal/_signature.py
+lib/python${MODPY_VERSION}/site-packages/pydantic/_internal/_type_refs.py
 lib/python${MODPY_VERSION}/site-packages/pydantic/_internal/_typing_extra.py
 lib/python${MODPY_VERSION}/site-packages/pydantic/_internal/_utils.py
 lib/python${MODPY_VERSION}/site-packages/pydantic/_internal/_validate_call.py
