@@ -1,15 +1,20 @@
 COMMENT=	Alliance for Open Media AV1 video codec
 
-V=		3.14.1
+V=		3.15.3
+CRHASH=		b98ccec5779f83
+
 DISTNAME=	libaom-$V
 PKGNAME=	aom-$V
-REVISION=	0
 CATEGORIES=	multimedia
 
-SHARED_LIBS=	aom	6.0
+DISTFILES=	${DISTFILES.a}
+DISTFILES.a=	${DISTNAME}-${CRHASH}${EXTRACT_SUFX}
+
+SHARED_LIBS=	aom	7.0
 
 HOMEPAGE=	https://aomedia.org/
 SITES=		https://storage.googleapis.com/aom-releases/
+SITES.a=	https://nerd.hu/distfiles/
 
 MAINTAINER=	Brad Smith <brad@comstyle.com>
 
