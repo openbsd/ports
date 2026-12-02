@@ -1,12 +1,10 @@
 ONLY_FOR_ARCHS =	amd64
 DPB_PROPERTIES =	parallel
 USE_NOBTCFI =		Yes
-USE_WXNEEDED =		Yes
 
 COMMENT =		compatibility layer to run Windows applications
 
-DISTNAME =		wine-11.20
-REVISION =		5
+DISTNAME =		wine-11.23
 
 CATEGORIES =		emulators
 
@@ -21,7 +19,7 @@ PERMIT_PACKAGE =	Yes
 WANTLIB += X11 Xext avcodec avformat avutil c c++abi gettextpo glib-2.0
 WANTLIB += gobject-2.0 gphoto2 gphoto2_port gstaudio-1.0 gstbase-1.0
 WANTLIB += gstreamer-1.0 gsttag-1.0 gstvideo-1.0 intl m pcsclite
-WANTLIB += pthread pulse sane
+WANTLIB += pthread sane sndio
 
 WANTLIB += lib/inotify/inotify lib/libpcap/pcap
 
@@ -42,11 +40,9 @@ RUN_DEPENDS =		audio/generaluser-gs-soundfont \
 			multimedia/gstreamer1/plugins-bad \
 			multimedia/gstreamer1/plugins-good \
 			multimedia/gstreamer1/plugins-ugly \
-			multimedia/pipewire/pipewire \
 			x11/gtk+4,-guic
 
-LIB_DEPENDS =		audio/pulseaudio \
-			devel/gettext,-tools \
+LIB_DEPENDS =		devel/gettext,-tools \
 			devel/libinotify \
 			devel/sdl2 \
 			graphics/ffmpeg \
@@ -88,9 +84,9 @@ CONFIGURE_ARGS+=	--with-cups \
 			--with-pcap \
 			--with-pcsclite \
 			--with-pthread \
-			--with-pulse \
 			--with-sane \
 			--with-sdl \
+			--with-sndio \
 			--with-va \
 			--with-vulkan \
 			--with-xcomposite \
@@ -112,6 +108,7 @@ CONFIGURE_ARGS+=	--without-alsa \
 			--without-hwloc \
 			--without-opencl \
 			--without-oss \
+			--without-pulse \
 			--without-udev
 
 # GSSAPI: Kerberos SSP support needs adaptation to security/heimdal.
@@ -166,6 +163,7 @@ SUBST_VARS+=		CLANG_PE_RESOURCE MODCLANG_VERSION
 
 post-patch:
 	${SUBST_CMD} ${WRKSRC}/dlls/dmloader/loader.c
+	cp -R ${FILESDIR}/winesndio.drv ${WRKSRC}/dlls/
 
 pre-configure:
 	${INSTALL_DATA_DIR} ${CLANG_PE_RESOURCE}/include

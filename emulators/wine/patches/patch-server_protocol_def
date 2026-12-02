@@ -1,7 +1,7 @@
 Index: server/protocol.def
 --- server/protocol.def.orig
 +++ server/protocol.def
-@@ -514,7 +514,8 @@ enum apc_type
+@@ -515,7 +515,8 @@ enum apc_type
      APC_MAP_VIEW_EX,
      APC_UNMAP_VIEW,
      APC_CREATE_THREAD,
@@ -11,7 +11,7 @@ Index: server/protocol.def
  };
  
  struct user_apc
-@@ -652,6 +653,14 @@ union apc_call
+@@ -653,6 +654,14 @@ union apc_call
          unsigned int     attributes;   /* object attributes */
          unsigned int     options;      /* duplicate options */
      } dup_handle;
@@ -26,7 +26,7 @@ Index: server/protocol.def
  };
  
  union apc_result
-@@ -764,6 +773,12 @@ union apc_result
+@@ -765,6 +774,12 @@ union apc_result
          enum apc_type    type;      /* APC_BREAK_PROCESS */
          unsigned int     status;    /* status returned by call */
      } break_process;

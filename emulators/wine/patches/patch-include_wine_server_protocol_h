@@ -1,7 +1,7 @@
 Index: include/wine/server_protocol.h
 --- include/wine/server_protocol.h.orig
 +++ include/wine/server_protocol.h
-@@ -498,7 +498,8 @@ enum apc_type
+@@ -499,7 +499,8 @@ enum apc_type
      APC_MAP_VIEW_EX,
      APC_UNMAP_VIEW,
      APC_CREATE_THREAD,
@@ -11,7 +11,7 @@ Index: include/wine/server_protocol.h
  };
  
  struct user_apc
-@@ -636,6 +637,14 @@ union apc_call
+@@ -637,6 +638,14 @@ union apc_call
          unsigned int     attributes;
          unsigned int     options;
      } dup_handle;
@@ -26,7 +26,7 @@ Index: include/wine/server_protocol.h
  };
  
  union apc_result
-@@ -748,6 +757,12 @@ union apc_result
+@@ -749,6 +758,12 @@ union apc_result
          enum apc_type    type;
          unsigned int     status;
      } break_process;

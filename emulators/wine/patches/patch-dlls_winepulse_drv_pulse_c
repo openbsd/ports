@@ -1,5 +1,3 @@
-Fixes pulseaudio stutted due to coarse OpenBSD kernel timer.
-
 Index: dlls/winepulse.drv/pulse.c
 --- dlls/winepulse.drv/pulse.c.orig
 +++ dlls/winepulse.drv/pulse.c

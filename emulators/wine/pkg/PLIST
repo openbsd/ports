@@ -648,6 +648,8 @@ include/wine/windows/dxgiformat.h
 include/wine/windows/dxgiformat.idl
 include/wine/windows/dxgitype.h
 include/wine/windows/dxgitype.idl
+include/wine/windows/dxprogrammablecapture.h
+include/wine/windows/dxprogrammablecapture.idl
 include/wine/windows/dxva.h
 include/wine/windows/dxva2api.h
 include/wine/windows/dxva2api.idl
@@ -1629,7 +1631,7 @@ lib/wine/x86_64-unix/
 @so lib/wine/x86_64-unix/winedmo.so
 @so lib/wine/x86_64-unix/winegstreamer.so
 @so lib/wine/x86_64-unix/wineps.so
-@so lib/wine/x86_64-unix/winepulse.so
+@so lib/wine/x86_64-unix/winesndio.so
 @so lib/wine/x86_64-unix/winevulkan.so
 @so lib/wine/x86_64-unix/winex11.so
 @so lib/wine/x86_64-unix/winscard.so
@@ -1676,6 +1678,7 @@ lib/wine/x86_64-windows/bthprops.cpl
 @bin lib/wine/x86_64-windows/cabarc.exe
 @so lib/wine/x86_64-windows/cabinet.dll
 @bin lib/wine/x86_64-windows/cacls.exe
+@so lib/wine/x86_64-windows/capabilityaccessmanagerclient.dll
 @so lib/wine/x86_64-windows/cards.dll
 @so lib/wine/x86_64-windows/cdosys.dll
 @bin lib/wine/x86_64-windows/certutil.exe
@@ -2188,6 +2191,7 @@ lib/wine/x86_64-windows/l3codecx.ax
 @so lib/wine/x86_64-windows/mfplay.dll
 @so lib/wine/x86_64-windows/mfreadwrite.dll
 @so lib/wine/x86_64-windows/mfsrcsnk.dll
+@so lib/wine/x86_64-windows/mfwmaaec.dll
 @so lib/wine/x86_64-windows/mgmtapi.dll
 @so lib/wine/x86_64-windows/midimap.dll
 @so lib/wine/x86_64-windows/mlang.dll

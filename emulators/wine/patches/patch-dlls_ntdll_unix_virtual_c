@@ -23,17 +23,34 @@ Index: dlls/ntdll/unix/virtual.c
  #ifdef HAVE_LIBPROCSTAT_H
  # include <libprocstat.h>
  #endif
-@@ -555,6 +558,9 @@ static void *anon_mmap_tryfixed( void *start, size_t s
+@@ -94,6 +97,7 @@
+ WINE_DEFAULT_DEBUG_CHANNEL(virtual);
+ WINE_DECLARE_DEBUG_CHANNEL(module);
+ WINE_DECLARE_DEBUG_CHANNEL(mem_areas);
++WINE_DECLARE_DEBUG_CHANNEL(gsstats);
  
- #ifdef MAP_FIXED_NOREPLACE
-     ptr = mmap( start, size, prot, MAP_FIXED_NOREPLACE | MAP_PRIVATE | MAP_ANON | flags, -1, 0 );
+ struct preload_info
+ {
+@@ -591,6 +595,9 @@ static void *anon_mmap_tryfixed( void *start, size_t s
+ #if defined(__FreeBSD__) || defined(__FreeBSD_kernel__)
+     ptr = mmap( start, size, prot, MAP_FIXED | MAP_EXCL | MAP_PRIVATE | MAP_ANON | flags, -1, 0 );
+     if (ptr == MAP_FAILED && errno == EINVAL) errno = EEXIST;
 +#elif defined(__OpenBSD__) /* OpenBSD defines MAP_TRYFIXED as 0, so be careful if you want to move it down */
 +    ptr = mmap( start, size, prot, MAP_FIXED | __MAP_NOREPLACE | MAP_PRIVATE | MAP_ANON | flags, -1, 0 );
 +    if (ptr == MAP_FAILED && errno == ENOMEM) errno = EEXIST;
- #elif defined(MAP_TRYFIXED)
-     ptr = mmap( start, size, prot, MAP_TRYFIXED | MAP_PRIVATE | MAP_ANON | flags, -1, 0 );
- #elif defined(__FreeBSD__) || defined(__FreeBSD_kernel__)
-@@ -2366,6 +2372,11 @@ static void *get_host_addr_space_limit(void)
+ #elif defined(__APPLE__)
+     mach_vm_address_t result = (mach_vm_address_t)start;
+     kern_return_t ret = mach_vm_map( mach_task_self(), &result, size, 0, VM_FLAGS_FIXED,
+@@ -2199,7 +2206,7 @@ static NTSTATUS map_file_into_view( struct file_view *
+     {
+         /* changes to the file are not guaranteed to be visible in read-only MAP_PRIVATE mappings,
+          * but they are on Linux so we take advantage of it */
+-#ifdef __linux__
++#if defined(__linux__) || defined(__OpenBSD__)
+         flags |= MAP_PRIVATE;
+ #else
+         flags |= MAP_SHARED;
+@@ -2590,6 +2597,11 @@ static void *get_host_addr_space_limit(void)
  #ifdef __APPLE__
      /* See MACH_VM_MAX_ADDRESS_RAW in xnu osfmk/mach/arm/vm_param.h */
      return (void *)0x7ffffe000000;
@@ -45,8 +62,56 @@ Index: dlls/ntdll/unix/virtual.c
  #elif defined _WIN64
      UINT_PTR addr = (UINT_PTR)1 << 63;
  
-@@ -3680,8 +3691,41 @@ static void set_large_address_space(void)
-     user_space_limit = working_set_limit = address_space_limit;
+@@ -2626,7 +2638,7 @@ static BOOL is_write_exec_disallowed( void *addr )
+ {
+     if (mprotect( addr, host_page_size, PROT_READ | PROT_WRITE | PROT_EXEC ))
+     {
+-        if (errno != EACCES) return FALSE;
++        if (errno != EACCES && errno != ENOTSUP) return FALSE;
+         TRACE( "W^X detected, enabling workarounds\n" );
+         return TRUE;
+     }
+@@ -3140,15 +3152,14 @@ static void free_pe_mapping_info( struct pe_mapping_in
+ static unsigned int get_mapping_info( HANDLE handle, ACCESS_MASK access, unsigned int *sec_flags,
+                                       mem_size_t *full_size, struct pe_mapping_info **info_ret )
+ {
+-    struct pe_mapping_info *info;
+-    SIZE_T total, size = 2048;
++    struct pe_mapping_info stack_info, *info = &stack_info;
++    SIZE_T total, size = sizeof(info->image);
+     unsigned int status;
+ 
+     *info_ret = NULL;
++    /* Start on the stack to avoid heap allocations for non-image mappings. */
+     for (;;)
+     {
+-        if (!(info = malloc( offsetof(struct pe_mapping_info, image) + size ))) return STATUS_NO_MEMORY;
+-
+         SERVER_START_REQ( get_mapping_info )
+         {
+             req->handle = wine_server_obj_handle( handle );
+@@ -3163,10 +3174,17 @@ static unsigned int get_mapping_info( HANDLE handle, A
+             info->nt_name.Length = info->nt_name.MaximumLength = reply->name_len;
+         }
+         SERVER_END_REQ;
+-        if (!status && total <= size) break;
+-        free_pe_mapping_info( info );
++        if (!status && total <= size && info != &stack_info) break;
++        if (info == &stack_info)
++        {
++            if (info->shared_file) NtClose( info->shared_file );
++        }
++        else free_pe_mapping_info( info );
+         if (status) return status;
++        if (!total) return STATUS_SUCCESS;
+         size = total;
++        if (!(info = malloc( offsetof(struct pe_mapping_info, image) + size )))
++            return STATUS_NO_MEMORY;
+     }
+ 
+     if (total)
+@@ -3974,8 +3992,41 @@ static void randomize_address_space(void)
+     TRACE( "low %p high %p\n", low_range.start, high_range.end );
  }
  
 +/***********************************************************************
@@ -87,11 +152,13 @@ Index: dlls/ntdll/unix/virtual.c
   *           virtual_alloc_first_thread_data
   */
  struct thread_data *virtual_alloc_first_thread_data(void)
-@@ -3701,7 +3745,11 @@ struct thread_data *virtual_alloc_first_thread_data(vo
-     status = map_view( &view, NULL, signal_stack_mask + 1 + kernel_stack_size, MEM_TOP_DOWN,
-                        VPROT_READ | VPROT_WRITE | VPROT_COMMITTED, 4 * limit_4g, 0, 0 );
+@@ -3998,9 +4049,13 @@ struct thread_data *virtual_alloc_first_thread_data(vo
+     assert( ptr != MAP_FAILED );
+     status = create_view( &view, ptr, size, VPROT_READ | VPROT_WRITE | VPROT_COMMITTED );
      assert( !status );
 +    set_stack_mapping( view->base, view->size );
+     VIRTUAL_DEBUG_DUMP_VIEW( view );
+ 
      thread_data = init_thread_data( view->base );
 +#ifdef __OpenBSD__
 +    thread_data->kernel_stack = thread_data->signal_stack + signal_stack_size;
@@ -99,7 +166,7 @@ Index: dlls/ntdll/unix/virtual.c
      pthread_setspecific( thread_data_key, thread_data );
      return thread_data;
  }
-@@ -3813,12 +3861,17 @@ struct thread_data *virtual_alloc_thread_data(void)
+@@ -4106,12 +4161,17 @@ struct thread_data *virtual_alloc_thread_data(void)
      sigset_t sigset;
      struct file_view *view;
      struct thread_data *data = NULL;
@@ -117,7 +184,7 @@ Index: dlls/ntdll/unix/virtual.c
          data = init_thread_data( view->base );
          VIRTUAL_DEBUG_DUMP_VIEW( view );
      }
-@@ -4083,6 +4136,7 @@ NTSTATUS virtual_alloc_thread_stack( INITIAL_TEB *stac
+@@ -4365,6 +4425,7 @@ NTSTATUS virtual_alloc_thread_stack( INITIAL_TEB *stac
      status = map_view( &view, NULL, size, 0, VPROT_READ | VPROT_WRITE | VPROT_COMMITTED,
                         limit_low, limit_high, 0 );
      if (status != STATUS_SUCCESS) goto done;
@@ -125,7 +192,7 @@ Index: dlls/ntdll/unix/virtual.c
  
  #ifdef VALGRIND_STACK_REGISTER
      VALGRIND_STACK_REGISTER( view->base, (char *)view->base + view->size );
-@@ -4258,8 +4312,288 @@ static NTSTATUS grow_thread_stack( struct thread_data 
+@@ -4541,8 +4602,368 @@ static NTSTATUS grow_thread_stack( struct thread_data 
      return ret;
  }
  
@@ -145,7 +212,57 @@ Index: dlls/ntdll/unix/virtual.c
 +} flipped_code_pages[FLIPPED_CODE_PAGES];
 +static unsigned int flipped_code_pos; /* Ring. Next position is to be allocated */
 +
++#define UNPATCHABLE_SECTION_SLOTS 16 /* How many sections we can mark as unpatchable. If we need more, just run with WINEGSNOPATCH */
++#define SECTION_CHAR_LEN 8 /* dot and 7 characters. Prefilled with 0x00. Dot is not required - so if no dot then it's 8.
++                              Does not support MinGW string const extended sections */
++
++static char unpatchable_section_names[UNPATCHABLE_SECTION_SLOTS][SECTION_CHAR_LEN];
++static int  unpatchable_section_count = -1; /* -1 means that we haven't filled names yet from the env var. Can't use 0 as we might have nothing */
++
  /***********************************************************************
++ *           read_list_of_unpatchable_sections
++ * unpatchable_sections_count is assumed to be -1 here
++ * We want to permit run anyways simply because at some point we might want to re-get the values
++ */
++static void read_list_of_unpatchable_sections( void )
++{
++    const char *str = getenv( "WINEGSPROTSECTIONS" );
++    unpatchable_section_count = 0;
++
++    if (!str) return;
++
++    while(*str && unpatchable_section_count < UNPATCHABLE_SECTION_SLOTS)
++    {
++        size_t len = strcspn( str, "," ); /* comma separated */
++
++        if (len > 0 && len <= SECTION_CHAR_LEN)
++        {
++            memset( unpatchable_section_names[unpatchable_section_count], 0, SECTION_CHAR_LEN ); /* clear */
++            memcpy( unpatchable_section_names[unpatchable_section_count], str, len ); /* and set */
++            unpatchable_section_count++;
++        }
++
++        str += len; /* skip ahead */
++        if (*str == ',') str++; /* skip comma */
++    }
++}
++
++/***********************************************************************
++ *           is_unpatchable_section
++ * checks if section should never be patched with GS patch and should just always drop with Segfault
++ */
++static BOOL is_unpatchable_section( const char *str )
++{
++    if (unpatchable_section_count == -1) read_list_of_unpatchable_sections();
++    for (int i = 0; i < unpatchable_section_count; i++)
++        if (memcmp( unpatchable_section_names[i], str, SECTION_CHAR_LEN) == 0)
++            return TRUE;
++
++    return FALSE;
++}
++
++
++/***********************************************************************
 + *           is_flipped_code_page
 + * Has this page reached retry limit.
 + * Do we even need to retry it (not a page we are actively flipping so error came from somewhere else)
@@ -240,6 +357,36 @@ Index: dlls/ntdll/unix/virtual.c
 +        int uprot = get_unix_prot( vprot );
 +        if((uprot & (PROT_READ | PROT_WRITE | PROT_EXEC)) != (PROT_READ | PROT_EXEC))
 +            goto done;
++    }
++
++    if (view->protect & SEC_IMAGE)
++    {
++        IMAGE_DOS_HEADER *dos;
++        IMAGE_NT_HEADERS *nt;
++        IMAGE_SECTION_HEADER *sec;
++        UINT_PTR offset;
++        char *ptr = view->base;
++        BOOL section_found = FALSE;
++        dos = (IMAGE_DOS_HEADER *)ptr;
++        nt = (IMAGE_NT_HEADERS *)(ptr + dos->e_lfanew);
++        offset = (char *)addr - (char *)view->base;
++        sec = IMAGE_FIRST_SECTION( nt );
++
++        for (i = 0; i < nt->FileHeader.NumberOfSections; i++, sec++)
++        {
++            if ((sec->VirtualAddress <= offset) &&
++                (sec->VirtualAddress + sec->Misc.VirtualSize > offset))
++            {
++                section_found = TRUE;
++                break;
++            }
++        }
++
++        if (section_found && is_unpatchable_section( (char *)sec->Name ))
++        {
++            TRACE_(gsstats)( "[GSR_WP] skipping patching protected section with name %.8s\n", (char *)sec->Name );
++            goto done;
++        }
 +    }
 +
 +    /* check if another thread was faster */
@@ -414,22 +561,19 @@ Index: dlls/ntdll/unix/virtual.c
   *           virtual_handle_fault
   */
  NTSTATUS virtual_handle_fault( struct thread_data *data, EXCEPTION_RECORD *rec, void *stack )
-@@ -4316,6 +4650,14 @@ NTSTATUS virtual_handle_fault( struct thread_data *dat
-                 ret = STATUS_SUCCESS;
+@@ -4611,6 +5032,11 @@ NTSTATUS virtual_handle_fault( struct thread_data *dat
+             mprotect_range( page, host_page_size, 0, VPROT_WRITE | VPROT_WRITECOPY );
+             ret = STATUS_SUCCESS;
          }
-     }
 +#ifdef __OpenBSD__
-+    /* code stub page that we just locked? retry */
-+    else if (err == EXCEPTION_EXECUTE_FAULT)
-+    {
-+        if ((get_unix_prot( vprot ) & PROT_EXEC) && is_flipped_code_page( page ))
++        /* code stub page that we just locked? retry */
++        else if ((get_unix_prot( vprot ) & PROT_EXEC) && is_flipped_code_page( page ))
 +            ret = STATUS_SUCCESS;
-+    }
 +#endif
+     }
      mutex_unlock( &virtual_mutex );
      rec->ExceptionCode = ret;
-     return ret;
-@@ -4432,8 +4774,13 @@ ssize_t virtual_locked_read( int fd, void *addr, size_
+@@ -4728,8 +5154,13 @@ ssize_t virtual_locked_read( int fd, void *addr, size_
      BOOL has_write_watch = FALSE;
      int err = EFAULT;
  
@@ -443,7 +587,7 @@ Index: dlls/ntdll/unix/virtual.c
  
      server_enter_uninterrupted_section( &virtual_mutex, &sigset );
      if (!check_write_access( addr, size, &has_write_watch ))
-@@ -4483,8 +4830,13 @@ ssize_t virtual_locked_recvmsg( int fd, struct msghdr 
+@@ -4779,8 +5210,13 @@ ssize_t virtual_locked_recvmsg( int fd, struct msghdr 
      BOOL has_write_watch = FALSE;
      int err = EFAULT;
  
@@ -457,7 +601,7 @@ Index: dlls/ntdll/unix/virtual.c
  
      server_enter_uninterrupted_section( &virtual_mutex, &sigset );
      for (i = 0; i < hdr->msg_iovlen; i++)
-@@ -5974,7 +6326,59 @@ NTSTATUS WINAPI NtMapViewOfSection( HANDLE handle, HAN
+@@ -6310,7 +6746,59 @@ NTSTATUS WINAPI NtMapViewOfSection( HANDLE handle, HAN
                                  offset_ptr, size_ptr, alloc_type, protect, 0 );
  }
  
@@ -517,7 +661,7 @@ Index: dlls/ntdll/unix/virtual.c
   *             NtMapViewOfSectionEx   (NTDLL.@)
   *             ZwMapViewOfSectionEx   (NTDLL.@)
   */
-@@ -6402,6 +6806,9 @@ NTSTATUS WINAPI NtReadVirtualMemory( HANDLE process, c
+@@ -6739,6 +7227,9 @@ NTSTATUS WINAPI NtReadVirtualMemory( HANDLE process, c
      }
      else
      {
@@ -527,7 +671,7 @@ Index: dlls/ntdll/unix/virtual.c
          SERVER_START_REQ( read_process_memory )
          {
              req->handle = wine_server_obj_handle( process );
-@@ -6410,6 +6817,7 @@ NTSTATUS WINAPI NtReadVirtualMemory( HANDLE process, c
+@@ -6747,6 +7238,7 @@ NTSTATUS WINAPI NtReadVirtualMemory( HANDLE process, c
              if ((status = wine_server_call( req ))) size = 0;
          }
          SERVER_END_REQ;
@@ -535,7 +679,7 @@ Index: dlls/ntdll/unix/virtual.c
      }
      if (bytes_read) *bytes_read = size;
      return status;
-@@ -6427,6 +6835,9 @@ NTSTATUS WINAPI NtWriteVirtualMemory( HANDLE process, 
+@@ -6764,6 +7256,9 @@ NTSTATUS WINAPI NtWriteVirtualMemory( HANDLE process, 
  
      if (virtual_check_buffer_for_read( buffer, size ))
      {
@@ -545,7 +689,7 @@ Index: dlls/ntdll/unix/virtual.c
          SERVER_START_REQ( write_process_memory )
          {
              req->handle     = wine_server_obj_handle( process );
-@@ -6436,6 +6847,7 @@ NTSTATUS WINAPI NtWriteVirtualMemory( HANDLE process, 
+@@ -6773,6 +7268,7 @@ NTSTATUS WINAPI NtWriteVirtualMemory( HANDLE process, 
              size = reply->written;
          }
          SERVER_END_REQ;
@@ -553,3 +697,71 @@ Index: dlls/ntdll/unix/virtual.c
      }
      else
      {
+@@ -7000,7 +7496,66 @@ NTSTATUS WINAPI NtFlushProcessWriteBuffers(void)
+     return STATUS_SUCCESS;
+ }
+ 
+-#else /* __linux__ */
++#elif defined(__OpenBSD__) && defined(__x86_64__)
++
++static pthread_mutex_t process_write_buffers_mutex = PTHREAD_MUTEX_INITIALIZER;
++static void *process_write_buffers_page = NULL;
++
++/**********************************************************************
++ *           NtFlushProcessWriteBuffers  (NTDLL.@)
++ */
++NTSTATUS WINAPI NtFlushProcessWriteBuffers(void)
++{
++    NTSTATUS status = STATUS_SUCCESS;
++    sigset_t sigset;
++
++    server_enter_uninterrupted_section( &process_write_buffers_mutex, &sigset );
++
++    if (!process_write_buffers_page)
++    {
++        void *page = anon_mmap_alloc( host_page_size, PROT_READ | PROT_WRITE );
++
++        if (page == MAP_FAILED)
++        {
++            ERR( "failed to allocate write-buffer barrier page: %s\n", strerror(errno) );
++            status = STATUS_NO_MEMORY;
++            goto done;
++        }
++        if (mlock( page, host_page_size ))
++        {
++            int error = errno;
++            munmap( page, host_page_size );
++            ERR( "failed to lock write-buffer barrier page: %s\n", strerror(error) );
++            status = STATUS_WORKING_SET_QUOTA;
++            goto done;
++        }
++        process_write_buffers_page = page;
++    }
++
++    if (mprotect( process_write_buffers_page, host_page_size, PROT_READ | PROT_WRITE ))
++    {
++        ERR( "failed to make write-buffer barrier page writable: %s\n", strerror(errno) );
++        status = STATUS_ACCESS_DENIED;
++        goto done;
++    }
++
++    /* Keep a dirty, resident PTE so reducing its permissions forces a synchronous
++     * TLB shootdown. The amd64 IPI handlers execute a locked instruction before
++     * acknowledging it, providing a memory barrier on the remote processors.
++     * Keeping the page readable also preserves its mlock across calls. */
++    InterlockedIncrement( (LONG *)process_write_buffers_page );
++    if (mprotect( process_write_buffers_page, host_page_size, PROT_READ ))
++    {
++        ERR( "failed to protect write-buffer barrier page: %s\n", strerror(errno) );
++        status = STATUS_ACCESS_DENIED;
++    }
++
++done:
++    server_leave_uninterrupted_section( &process_write_buffers_mutex, &sigset );
++    return status;
++}
++
++#else
+ 
+ /**********************************************************************
+  *           NtFlushProcessWriteBuffers  (NTDLL.@)

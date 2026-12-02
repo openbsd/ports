@@ -1,10 +1,10 @@
 Index: server/process.c
 --- server/process.c.orig
 +++ server/process.c
-@@ -640,6 +640,9 @@ struct process *create_process( int fd, struct process
-     process->rawinput_device_count = 0;
+@@ -641,6 +641,9 @@ struct process *create_process( int fd, struct process
      process->rawinput_mouse  = NULL;
      process->rawinput_kbd    = NULL;
+     process->views_tree.root = NULL;
 +#ifdef __OpenBSD__
 +    process->signal_targets  = NULL;
 +#endif

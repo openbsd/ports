@@ -9,7 +9,7 @@ https://github.com/NethIafin/wine/issues/38
 Index: loader/main.c
 --- loader/main.c.orig
 +++ loader/main.c
-@@ -126,6 +126,12 @@ static const char *get_self_exe(void)
+@@ -148,6 +148,12 @@ static const char *get_self_exe(void)
  {
  #if defined(__linux__) || defined(__FreeBSD_kernel__) || defined(__NetBSD__)
      return "/proc/self/exe";
@@ -22,15 +22,7 @@ Index: loader/main.c
  #elif defined (__FreeBSD__) || defined(__DragonFly__)
      static int pathname[] = { CTL_KERN, KERN_PROC, KERN_PROC_PATHNAME, -1 };
      size_t path_size = PATH_MAX;
-@@ -156,13 +162,41 @@ static void *try_dlopen( const char *argv0 )
-     else
-         path = build_path( dir, "ntdll.so" );
- 
--    handle = dlopen( path, RTLD_NOW );
-+    handle = dlopen( path, RTLD_NOW | RTLD_NODELETE);
-     free( p );
-     free( dir );
-     free( path );
+@@ -189,6 +195,34 @@ static void *try_dlopen( const char *argv0 )
      return handle;
  }
  

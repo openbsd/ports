@@ -1,0 +1,26 @@
+arc4random_buf
+
+Index: server/mapping.c
+--- server/mapping.c.orig
++++ server/mapping.c
+@@ -225,7 +225,7 @@ static inline mem_size_t round_size( mem_size_t size, 
+     return (size + mask) & ~mask;
+ }
+ 
+-#ifndef HAVE_GETRANDOM
++#if !defined(HAVE_GETRANDOM) && !defined(__OpenBSD__)
+ static ssize_t getrandom( void *buffer, size_t size, unsigned int flags )
+ {
+     static int urandom_fd = -2;
+@@ -242,7 +242,11 @@ static unsigned int map_random(void)
+ 
+     if (!pos)
+     {
++#ifdef __OpenBSD__
++        arc4random_buf( data, sizeof(data) );
++#else
+         if (getrandom( data, sizeof(data), 0 ) == -1) return 0;
++#endif
+         pos = ARRAY_SIZE( data );
+     }
+     return data[--pos];

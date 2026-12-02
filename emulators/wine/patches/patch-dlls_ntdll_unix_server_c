@@ -62,7 +62,7 @@ Index: dlls/ntdll/unix/server.c
      default:
          server_protocol_error( "get_apc_request: bad type %d\n", call->type );
          break;
-@@ -1546,6 +1580,8 @@ static int get_unix_tid(void)
+@@ -1540,6 +1574,8 @@ static int get_unix_tid(void)
      ret = lwpid;
  #elif defined(__DragonFly__)
      ret = lwp_gettid();
@@ -71,7 +71,7 @@ Index: dlls/ntdll/unix/server.c
  #endif
      return ret;
  }
-@@ -1641,9 +1677,18 @@ void server_init_process( struct thread_data *data )
+@@ -1635,9 +1671,18 @@ void server_init_process( struct thread_data *data )
      sigaddset( &server_block_set, SIGHUP );
      sigaddset( &server_block_set, SIGQUIT );
      sigaddset( &server_block_set, SIGUSR1 );
@@ -91,7 +91,7 @@ Index: dlls/ntdll/unix/server.c
  
      /* receive the first thread request fd on the main socket */
      data->request_fd = wine_server_receive_fd( &version );
-@@ -1680,6 +1725,9 @@ void server_init_process( struct thread_data *data )
+@@ -1675,6 +1720,9 @@ void server_init_process( struct thread_data *data )
      {
          req->unix_pid    = getpid();
          req->unix_tid    = get_unix_tid();
@@ -101,7 +101,7 @@ Index: dlls/ntdll/unix/server.c
          req->reply_fd    = reply_pipe;
          req->wait_fd     = data->wait_fd[1];
          req->debug_level = (TRACE_ON(server) != 0);
-@@ -1706,6 +1754,18 @@ void server_init_process( struct thread_data *data )
+@@ -1700,6 +1748,18 @@ void server_init_process( struct thread_data *data )
  
      if (ret) server_protocol_error( "init_first_thread failed with status %x\n", ret );
  
@@ -120,7 +120,7 @@ Index: dlls/ntdll/unix/server.c
      if (!supported_machines_count)
          fatal_error( "'%s' is a 64-bit installation, it cannot be used with a 32-bit wineserver.\n",
                       config_dir );
-@@ -1757,6 +1817,16 @@ void server_init_process_done(void)
+@@ -1751,6 +1811,16 @@ void server_init_process_done(void)
      signal_init_process( data->teb );
      init_teb_data( data );
  
@@ -137,7 +137,7 @@ Index: dlls/ntdll/unix/server.c
      /* Signal the parent process to continue */
      SERVER_START_REQ( init_process_done )
      {
-@@ -1781,14 +1851,26 @@ void server_init_thread( struct thread_data *data )
+@@ -1775,16 +1845,28 @@ void server_init_thread( struct thread_data *data )
  {
      int reply_pipe;
      TEB64 *teb64 = get_teb64( data->teb );
@@ -155,6 +155,8 @@ Index: dlls/ntdll/unix/server.c
 +#endif
 +
      reply_pipe = init_thread_pipe( data );
+     close( reply_pipe );
+ 
      SERVER_START_REQ( init_thread )
      {
          req->unix_tid  = get_unix_tid();

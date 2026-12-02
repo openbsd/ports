@@ -1,0 +1,5 @@
+UNIXLIB   = winesndio.so
+UNIX_LIBS    = $(SNDIO_LIBS) $(PTHREAD_LIBS)
+
+SOURCES = \
+	sndio.c

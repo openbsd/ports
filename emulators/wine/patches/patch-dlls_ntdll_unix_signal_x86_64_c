@@ -66,7 +66,7 @@ Index: dlls/ntdll/unix/signal_x86_64.c
  #elif defined (__APPLE__)
  
  #include <i386/user_ldt.h>
-@@ -776,10 +816,67 @@ __ASM_GLOBAL_FUNC( clear_alignment_flag,
+@@ -736,10 +776,67 @@ __ASM_GLOBAL_FUNC( clear_alignment_flag,
                     __ASM_CFI(".cfi_adjust_cfa_offset -8\n\t")
                     "ret" )
  
@@ -134,7 +134,7 @@ Index: dlls/ntdll/unix/signal_x86_64.c
  static inline struct thread_data *init_handler( void *sigcontext )
  {
      struct thread_data *data = get_current_thread_data();
-@@ -2173,7 +2270,22 @@ static BOOL handle_syscall_trap( struct thread_data *d
+@@ -2172,7 +2269,22 @@ static BOOL handle_syscall_trap( struct thread_data *d
      return TRUE;
  }
  
@@ -157,7 +157,7 @@ Index: dlls/ntdll/unix/signal_x86_64.c
  /***********************************************************************
   *           check_invalid_gsbase
   *
-@@ -2282,6 +2394,11 @@ static void segv_handler( int signal, siginfo_t *sigin
+@@ -2281,6 +2393,11 @@ static void segv_handler( int signal, siginfo_t *sigin
      struct xcontext context;
      EXCEPTION_RECORD rec = { .ExceptionAddress = (void *)RIP_sig(sigcontext) };
  
@@ -169,7 +169,7 @@ Index: dlls/ntdll/unix/signal_x86_64.c
      save_context( data, &context, sigcontext );
  
      switch(TRAP_sig(sigcontext))
-@@ -2317,7 +2434,11 @@ static void segv_handler( int signal, siginfo_t *sigin
+@@ -2316,7 +2433,11 @@ static void segv_handler( int signal, siginfo_t *sigin
          rec.ExceptionInformation[0] = (ERROR_sig(sigcontext) >> 1) & 0x09;
          rec.ExceptionInformation[1] = (ULONG_PTR)siginfo->si_addr;
          if (!virtual_handle_fault( data, &rec, (void *)RSP_sig(sigcontext) ) ||
@@ -181,7 +181,7 @@ Index: dlls/ntdll/unix/signal_x86_64.c
          {
              leave_handler( data, sigcontext );
              return;
-@@ -2373,6 +2494,10 @@ static void trap_handler( int signal, siginfo_t *sigin
+@@ -2372,6 +2493,10 @@ static void trap_handler( int signal, siginfo_t *sigin
      struct xcontext context;
      EXCEPTION_RECORD rec = { .ExceptionAddress = (void *)RIP_sig(sigcontext) };
  
@@ -192,7 +192,7 @@ Index: dlls/ntdll/unix/signal_x86_64.c
      if (handle_syscall_trap( data, sigcontext, siginfo )) return;
  
      save_context( data, &context, sigcontext );
-@@ -2420,6 +2545,10 @@ static void fpe_handler( int signal, siginfo_t *siginf
+@@ -2419,6 +2544,10 @@ static void fpe_handler( int signal, siginfo_t *siginf
      struct xcontext context;
      EXCEPTION_RECORD rec = { .ExceptionAddress = (void *)RIP_sig(sigcontext) };
  
@@ -203,7 +203,7 @@ Index: dlls/ntdll/unix/signal_x86_64.c
      save_context( data, &context, sigcontext );
  
      switch (siginfo->si_code)
-@@ -2491,9 +2620,15 @@ static void fpe_handler( int signal, siginfo_t *siginf
+@@ -2490,9 +2619,15 @@ static void fpe_handler( int signal, siginfo_t *siginf
  static void int_handler( int signal, siginfo_t *siginfo, void *_sigcontext )
  {
      ucontext_t *sigcontext = _sigcontext;
@@ -220,7 +220,7 @@ Index: dlls/ntdll/unix/signal_x86_64.c
      if (p__wine_ctrl_routine)
      {
          if (!NtCreateThreadEx( &handle, THREAD_ALL_ACCESS, NULL, NtCurrentProcess(),
-@@ -2518,6 +2653,11 @@ static void abrt_handler( int signal, siginfo_t *sigin
+@@ -2517,6 +2652,11 @@ static void abrt_handler( int signal, siginfo_t *sigin
                               .ExceptionFlags = EXCEPTION_NONCONTINUABLE,
                               .ExceptionAddress = (void *)RIP_sig(sigcontext) };
  
@@ -232,7 +232,7 @@ Index: dlls/ntdll/unix/signal_x86_64.c
      save_context( data, &context, sigcontext );
      setup_raise_exception( data, sigcontext, &rec, &context );
  }
-@@ -2531,8 +2671,16 @@ static void abrt_handler( int signal, siginfo_t *sigin
+@@ -2530,8 +2670,16 @@ static void abrt_handler( int signal, siginfo_t *sigin
  static void quit_handler( int signal, siginfo_t *siginfo, void *_sigcontext )
  {
      ucontext_t *sigcontext = _sigcontext;
@@ -250,7 +250,7 @@ Index: dlls/ntdll/unix/signal_x86_64.c
      if (is_inside_syscall( data, RSP_sig(sigcontext) )) abort_thread( 0 );
      user_mode_abort_thread( 0, get_syscall_frame( data ));
  }
-@@ -2546,8 +2694,17 @@ static void quit_handler( int signal, siginfo_t *sigin
+@@ -2545,8 +2693,17 @@ static void quit_handler( int signal, siginfo_t *sigin
  static void usr1_handler( int signal, siginfo_t *siginfo, void *_sigcontext )
  {
      ucontext_t *sigcontext = _sigcontext;
@@ -269,7 +269,7 @@ Index: dlls/ntdll/unix/signal_x86_64.c
      if (!data->teb)
      {
          server_select( NULL, 0, SELECT_INTERRUPTIBLE, 0, NULL, NULL );
-@@ -2610,6 +2767,20 @@ static void usr1_handler( int signal, siginfo_t *sigin
+@@ -2609,6 +2766,20 @@ static void usr1_handler( int signal, siginfo_t *sigin
  }
  
  
@@ -290,7 +290,7 @@ Index: dlls/ntdll/unix/signal_x86_64.c
  #if defined(__APPLE__) || defined(__linux__)
  /**********************************************************************
   *		sigsys_handler
-@@ -2805,6 +2976,9 @@ void signal_init_process( TEB *teb )
+@@ -2787,6 +2958,9 @@ void signal_init_process( TEB *teb )
      WOW_TEB *wow_teb = get_wow_teb( teb );
      void *ptr;
  
@@ -300,7 +300,7 @@ Index: dlls/ntdll/unix/signal_x86_64.c
      if (user_shared_data->XState.Size) xstate_size = user_shared_data->XState.Size - sizeof(XSAVE_FORMAT);
      frame_size = offsetof( struct syscall_frame, xstate ) + xstate_size;
      xstate_extended_features = user_shared_data->XState.EnabledFeatures & ~(UINT64)3;
-@@ -2839,12 +3013,18 @@ void signal_init_process( TEB *teb )
+@@ -2821,12 +2995,18 @@ void signal_init_process( TEB *teb )
      if (sigaction( SIGINT, &sig_act, NULL ) == -1) goto error;
      sig_act.sa_sigaction = fpe_handler;
      if (sigaction( SIGFPE, &sig_act, NULL ) == -1) goto error;
@@ -319,7 +319,7 @@ Index: dlls/ntdll/unix/signal_x86_64.c
      sig_act.sa_sigaction = trap_handler;
      if (sigaction( SIGTRAP, &sig_act, NULL ) == -1) goto error;
      sig_act.sa_sigaction = segv_handler;
-@@ -2912,8 +3092,12 @@ void init_syscall_frame( LPTHREAD_START_ROUTINE entry,
+@@ -2894,8 +3074,12 @@ void init_syscall_frame( LPTHREAD_START_ROUTINE entry,
      amd64_get_fsbase( &thread_data->pthread_teb );
  #elif defined(__NetBSD__)
      sysarch( X86_64_SET_GSBASE, &teb );
@@ -332,7 +332,7 @@ Index: dlls/ntdll/unix/signal_x86_64.c
  #else
  # error Please define setting %gs for your architecture
  #endif
-@@ -3022,7 +3206,12 @@ __ASM_GLOBAL_FUNC( signal_start_thread,
+@@ -3005,7 +3189,12 @@ __ASM_GLOBAL_FUNC( signal_start_thread,
   */
  __ASM_GLOBAL_FUNC( __wine_syscall_dispatcher,
                     __ASM_LOCAL_LABEL("__wine_syscall_dispatcher_gs_load") ":\n\t"
@@ -345,7 +345,7 @@ Index: dlls/ntdll/unix/signal_x86_64.c
                     "popq 0x70(%rcx)\n\t"           /* frame->rip */
                     __ASM_CFI(".cfi_adjust_cfa_offset -8\n\t")
                     __ASM_CFI_REG_IS_AT2(rip, rcx, 0xf0,0x00)
-@@ -3053,7 +3242,11 @@ __ASM_GLOBAL_FUNC( __wine_syscall_dispatcher,
+@@ -3036,7 +3225,11 @@ __ASM_GLOBAL_FUNC( __wine_syscall_dispatcher,
                     "movw %ss,0x90(%rcx)\n\t"
                     "movq %rbp,0x98(%rcx)\n\t"
                     __ASM_CFI_REG_IS_AT2(rbp, rcx, 0x98, 0x01)
@@ -357,7 +357,7 @@ Index: dlls/ntdll/unix/signal_x86_64.c
                     "movl %eax,0xb0(%rcx)\n\t"      /* frame->syscall_id */
                     /* Legends of Runeterra hooks the first system call return instruction, and
                      * depends on us returning to it. Adjust the return address accordingly. */
-@@ -3301,7 +3494,12 @@ __ASM_GLOBAL_FUNC( __wine_syscall_dispatcher,
+@@ -3284,7 +3477,12 @@ __ASM_GLOBAL_FUNC( __wine_syscall_dispatcher,
                     "popfq\n\t"
                     "iretq\n"
                     /* RESTORE_FLAGS_INSTRUMENTATION */
@@ -370,7 +370,7 @@ Index: dlls/ntdll/unix/signal_x86_64.c
                     "movq (%r10),%r10\n\t"
                     "test %r10,%r10\n\t"
                     "jz 3b\n\t"
-@@ -3360,7 +3558,12 @@ __ASM_GLOBAL_FUNC( __wine_syscall_dispatcher_return,
+@@ -3343,7 +3541,12 @@ __ASM_GLOBAL_FUNC( __wine_syscall_dispatcher_return,
                     "jmp " __ASM_LOCAL_LABEL("__wine_syscall_dispatcher_return") )
  
  __ASM_GLOBAL_FUNC( __wine_syscall_dispatcher_instrumentation,
@@ -383,7 +383,7 @@ Index: dlls/ntdll/unix/signal_x86_64.c
                     "popq 0x70(%rcx)\n\t"           /* frame->rip */
                     __ASM_CFI(".cfi_adjust_cfa_offset -8\n\t")
                     __ASM_CFI_REG_IS_AT2(rip, rcx, 0xf0,0x00)
-@@ -3378,7 +3581,12 @@ __ASM_GLOBAL_FUNC( __wine_syscall_dispatcher_instrumen
+@@ -3361,7 +3564,12 @@ __ASM_GLOBAL_FUNC( __wine_syscall_dispatcher_instrumen
  __ASM_GLOBAL_FUNC( __wine_unix_call_dispatcher,
                     "movq %rcx,%r10\n\t"
                     __ASM_LOCAL_LABEL("__wine_unix_call_dispatcher_gs_load") ":\n\t"
@@ -396,7 +396,7 @@ Index: dlls/ntdll/unix/signal_x86_64.c
                     "popq 0x70(%rcx)\n\t"           /* frame->rip */
                     __ASM_CFI(".cfi_adjust_cfa_offset -8\n\t")
                     __ASM_CFI_REG_IS_AT2(rip, rcx, 0xf0,0x00)
-@@ -3402,7 +3610,11 @@ __ASM_GLOBAL_FUNC( __wine_unix_call_dispatcher,
+@@ -3385,7 +3593,11 @@ __ASM_GLOBAL_FUNC( __wine_unix_call_dispatcher,
                     __ASM_CFI_CFA_IS_AT2(rcx, 0x88, 0x01)
                     "movq %rbp,0x98(%rcx)\n\t"
                     __ASM_CFI_REG_IS_AT2(rbp, rcx, 0x98, 0x01)

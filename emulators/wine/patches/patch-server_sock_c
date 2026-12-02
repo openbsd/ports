@@ -1,7 +1,7 @@
 Index: server/sock.c
 --- server/sock.c.orig
 +++ server/sock.c
-@@ -1400,7 +1400,23 @@ static void sock_poll_event( struct fd *fd, int event 
+@@ -1402,7 +1402,23 @@ static void sock_poll_event( struct fd *fd, int event 
  
      if (event & (POLLERR | POLLHUP))
          error = sock_error( sock, &event );
@@ -25,7 +25,7 @@ Index: server/sock.c
      switch (sock->state)
      {
      case SOCK_UNCONNECTED:
-@@ -4052,7 +4068,13 @@ DECL_HANDLER(send_socket)
+@@ -4156,7 +4172,13 @@ DECL_HANDLER(send_socket)
           * asyncs will not consume all available space; if there's no space
           * available, the current request won't be immediately satiable.
           */

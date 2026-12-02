@@ -4,7 +4,7 @@ Wine's '?' suffix, matching server/fd.c.
 Index: dlls/ntdll/unix/file.c
 --- dlls/ntdll/unix/file.c.orig
 +++ dlls/ntdll/unix/file.c
-@@ -1372,7 +1372,24 @@ static BOOL fd_is_mount_point( int fd, const struct st
+@@ -1361,7 +1361,24 @@ static BOOL fd_is_mount_point( int fd, const struct st
  
  static unsigned int server_get_unix_name( HANDLE handle, char **unix_name );
  
@@ -29,7 +29,7 @@ Index: dlls/ntdll/unix/file.c
  /* get the stat info and file attributes for a file (by file descriptor) */
  static int fd_get_file_info( HANDLE handle, int fd, unsigned int options,
                               struct stat *st, ULONG *attr, ULONG *reparse_tag )
-@@ -1396,7 +1413,23 @@ static int fd_get_file_info( HANDLE handle, int fd, un
+@@ -1385,7 +1402,23 @@ static int fd_get_file_info( HANDLE handle, int fd, un
          }
      }
  
@@ -53,7 +53,7 @@ Index: dlls/ntdll/unix/file.c
      if (attr_len >= 0 && attr_len >= sizeof(ULONG))
      {
          *attr |= FILE_ATTRIBUTE_REPARSE_POINT;
-@@ -1513,7 +1546,20 @@ static int get_file_info( const char *path, struct sta
+@@ -1502,7 +1535,20 @@ static int get_file_info( const char *path, struct sta
      }
      *attr |= get_file_attributes( st );
  
@@ -74,7 +74,39 @@ Index: dlls/ntdll/unix/file.c
      if (attr_len >= 0 && attr_len >= sizeof(ULONG))
      {
          *attr |= FILE_ATTRIBUTE_REPARSE_POINT;
-@@ -3541,6 +3587,7 @@ static NTSTATUS nt_to_unix_file_name( OBJECT_ATTRIBUTE
+@@ -1898,7 +1944,7 @@ static NTSTATUS get_full_size_info(int fd, FILE_FS_FUL
+     struct stat st;
+     ULONGLONG bsize;
+ 
+-#if !defined(linux) || !defined(HAVE_FSTATFS)
++#if (!defined(linux) && !defined(__OpenBSD__)) || !defined(HAVE_FSTATFS)
+     struct statvfs stfs;
+ #else
+     struct statfs stfs;
+@@ -1912,7 +1958,7 @@ static NTSTATUS get_full_size_info(int fd, FILE_FS_FUL
+     if (!S_ISREG(st.st_mode) && !S_ISDIR(st.st_mode)) return STATUS_INVALID_DEVICE_REQUEST;
+ 
+     /* Linux's fstatvfs is buggy */
+-#if !defined(linux) || !defined(HAVE_FSTATFS)
++#if (!defined(linux) && !defined(__OpenBSD__)) || !defined(HAVE_FSTATFS)
+     if (fstatvfs( fd, &stfs ) < 0) return errno_to_status( errno );
+     bsize = stfs.f_frsize;
+ #else
+@@ -1925,7 +1971,13 @@ static NTSTATUS get_full_size_info(int fd, FILE_FS_FUL
+     if (important_free_bytes != -1) stfs.f_bavail = stfs.f_bfree = important_free_bytes / bsize;
+ #endif
+ 
++#if defined(__OpenBSD__) && defined(HAVE_FSTATFS)
++    if (stfs.f_bavail < 0) stfs.f_bavail = 0;
++    /* FFS can also use 2048-byte fragments. */
++    if (!strcmp( stfs.f_fstypename, "cd9660" ) || !strcmp( stfs.f_fstypename, "udf" ))
++#else
+     if (bsize == 2048)  /* assume CD-ROM */
++#endif
+     {
+         info->BytesPerSector = 2048;
+         info->SectorsPerAllocationUnit = 1;
+@@ -3530,6 +3582,7 @@ static NTSTATUS nt_to_unix_file_name( OBJECT_ATTRIBUTE
      unix_len = name_len * 3 + MAX_DIR_ENTRY_LEN + 3;
      if (!(unix_name = malloc( unix_len ))) return STATUS_NO_MEMORY;
      unix_name[0] = '.';
@@ -82,7 +114,7 @@ Index: dlls/ntdll/unix/file.c
  
      if (!(status = server_get_unix_fd( attr->RootDirectory, 0, &root_fd, &needs_close, &type, NULL )))
      {
-@@ -3797,10 +3844,17 @@ static NTSTATUS resolve_reparse_point( int fd, int roo
+@@ -3786,10 +3839,17 @@ static NTSTATUS resolve_reparse_point( int fd, int roo
  
      if (!(data = malloc( MAXIMUM_REPARSE_DATA_BUFFER_SIZE ))) return STATUS_NO_MEMORY;
  

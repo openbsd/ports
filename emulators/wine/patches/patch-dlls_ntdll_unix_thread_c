@@ -1,7 +1,7 @@
 Index: dlls/ntdll/unix/thread.c
 --- dlls/ntdll/unix/thread.c.orig
 +++ dlls/ntdll/unix/thread.c
-@@ -1121,6 +1121,9 @@ static DECLSPEC_NORETURN void pthread_exit_wrapper( in
+@@ -1145,6 +1145,9 @@ static DECLSPEC_NORETURN void pthread_exit_wrapper( in
      close( data->wait_fd[1] );
      close( data->reply_fd );
      close( data->request_fd );
@@ -11,7 +11,7 @@ Index: dlls/ntdll/unix/thread.c
      pthread_exit( UIntToPtr(status) );
  }
  
-@@ -1314,7 +1317,12 @@ static NTSTATUS spawn_thread( struct thread_data *data
+@@ -1357,7 +1360,12 @@ static NTSTATUS spawn_thread( struct thread_data *data
  
      pthread_sigmask( SIG_BLOCK, &server_block_set, &sigset );
      pthread_attr_init( &attr );
@@ -24,7 +24,7 @@ Index: dlls/ntdll/unix/thread.c
      pthread_attr_setguardsize( &attr, 0 );
      pthread_attr_setscope( &attr, PTHREAD_SCOPE_SYSTEM ); /* force creating a kernel thread */
      InterlockedIncrement( &nb_threads );
-@@ -2115,7 +2123,7 @@ static void set_native_thread_name( HANDLE handle, con
+@@ -2158,7 +2166,7 @@ static void set_native_thread_name( HANDLE handle, con
      len = ntdll_wcstoumbs( name->Buffer, name->Length / sizeof(WCHAR), nameA, sizeof(nameA) - 1, FALSE );
      nameA[len] = '\0';
      pthread_setname_np( nameA );
@@ -33,12 +33,9 @@ Index: dlls/ntdll/unix/thread.c
      unsigned int status;
      char nameA[64];
      int unix_pid, unix_tid, len;
-@@ -2142,9 +2150,13 @@ static void set_native_thread_name( HANDLE handle, con
-         return;
-     }
+@@ -2187,7 +2195,11 @@ static void set_native_thread_name( HANDLE handle, con
  
--    len = ntdll_wcstoumbs( name->Buffer, name->Length / sizeof(WCHAR), nameA, sizeof(nameA), FALSE );
-+    len = ntdll_wcstoumbs( name->Buffer, name->Length / sizeof(WCHAR), nameA, sizeof(nameA) - 1, FALSE );
+     len = ntdll_wcstoumbs( name->Buffer, name->Length / sizeof(WCHAR), nameA, sizeof(nameA) - 1, FALSE );
      nameA[len] = '\0';
 +#ifdef __OpenBSD__
 +    setthrname( unix_tid, nameA );

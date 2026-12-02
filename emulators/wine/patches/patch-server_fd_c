@@ -21,7 +21,7 @@ Index: server/fd.c
  
      if (events == -1)  /* stop waiting on this fd completely */
      {
-@@ -2341,6 +2349,7 @@ static void unmount_device( dev_t dev )
+@@ -2375,6 +2383,7 @@ static void unmount_device( dev_t dev )
  
  #define XATTR_REPARSE XATTR_USER_PREFIX "WINEREPARSE"
  
@@ -29,7 +29,7 @@ Index: server/fd.c
  static int xattr_fset( int filedes, const char *name, const void *value, size_t size )
  {
  #ifdef HAVE_SYS_XATTR_H
-@@ -2390,12 +2399,18 @@ static int xattr_fremove( int filedes, const char *nam
+@@ -2424,12 +2433,18 @@ static int xattr_fremove( int filedes, const char *nam
      return -1;
  #endif
  }
@@ -48,7 +48,7 @@ Index: server/fd.c
  
      if (!fd->unix_name)
      {
-@@ -2415,7 +2430,39 @@ static void set_reparse_point( struct fd *fd, struct a
+@@ -2449,7 +2464,39 @@ static void set_reparse_point( struct fd *fd, struct a
          return;
      }
  
@@ -88,7 +88,7 @@ Index: server/fd.c
      {
          file_set_error();
          return;
-@@ -2447,6 +2494,9 @@ static void get_reparse_point( struct fd *fd, struct a
+@@ -2481,6 +2528,9 @@ static void get_reparse_point( struct fd *fd, struct a
       * Linux won't return any data if the size is too small */
      char buffer[MAXIMUM_REPARSE_DATA_BUFFER_SIZE];
      int ret;
@@ -98,7 +98,7 @@ Index: server/fd.c
  
      if (!fd->unix_name)
      {
-@@ -2472,7 +2522,31 @@ static void get_reparse_point( struct fd *fd, struct a
+@@ -2506,7 +2556,31 @@ static void get_reparse_point( struct fd *fd, struct a
          return;
      }
  
@@ -130,7 +130,7 @@ Index: server/fd.c
      if (ret >= 0)
      {
          if (ret > get_reply_max_size())
-@@ -2527,6 +2601,20 @@ static void delete_reparse_point( struct fd *fd, struc
+@@ -2561,6 +2635,20 @@ static void delete_reparse_point( struct fd *fd, struc
      memcpy( base_name, fd->unix_name, len - 1 );
      base_name[len - 1] = 0;
  
@@ -151,7 +151,7 @@ Index: server/fd.c
      if (rename( fd->unix_name, base_name ) < 0)
      {
          file_set_error();
-@@ -2537,7 +2625,9 @@ static void delete_reparse_point( struct fd *fd, struc
+@@ -2571,7 +2659,9 @@ static void delete_reparse_point( struct fd *fd, struc
      free( fd->unix_name );
      fd->closed->unix_name = fd->unix_name = base_name;
  

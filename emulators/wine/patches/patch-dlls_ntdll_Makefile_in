@@ -9,8 +9,8 @@ Index: dlls/ntdll/Makefile.in
 +UNIX_LIBS    = $(IOKIT_LIBS) $(COREFOUNDATION_LIBS) $(CORESERVICES_LIBS) $(RT_LIBS) $(PTHREAD_LIBS) $(I386_LIBS) $(PROCSTAT_LIBS) $(HWLOC_LIBS) $(UNWIND_LIBS)
  
  EXTRADLLFLAGS = -nodefaultlibs
- i386_EXTRADLLFLAGS = -Wl,--image-base,0x7bc00000
-@@ -53,6 +53,7 @@ SOURCES = \
+ 
+@@ -51,6 +51,7 @@ SOURCES = \
  	unix/debug.c \
  	unix/env.c \
  	unix/file.c \
@@ -18,7 +18,7 @@ Index: dlls/ntdll/Makefile.in
  	unix/loader.c \
  	unix/loadorder.c \
  	unix/process.c \
-@@ -60,6 +61,7 @@ SOURCES = \
+@@ -58,6 +59,7 @@ SOURCES = \
  	unix/security.c \
  	unix/serial.c \
  	unix/server.c \

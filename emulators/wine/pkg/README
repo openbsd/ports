@@ -45,18 +45,23 @@ and/or VKD3D-Proton for D3D12:
 Both come with installation instructions and/or install scripts that
 install the dll's into the wine prefix and update winecfg.
 
-Audio
-=====
+MIDI
+====
 
-Pulseaudio requires pipewire which doesn't autospawn. Therefore, you
-need to run the following before launching wine:
+If software requires MIDI support, this can be provided with
+fluidsynth and a soundfont, for example:
 
-	$ ${LOCALBASE}/bin/pipewire &
-
-unless this is taken care of by the desktop manager or in the startup
-scripts like .xsession.
+	# pkg_add fluidsynth generaluser-gs-soundfont
+	$ fluidsynth -a sndio -m sndio \
+		${LOCALBASE}/share/generaluser-gs/GeneralUser-GS.sf2
 
 Debugging
 =========
 
-See WINEDEBUG in wine(1).
+For debugging, use egdb(1) with the native loader, like for example:
+
+	$ egdb ${PREFIX}/lib/wine/x86_64-unix/wine wine.core
+
+(ntdll.so replaces the launcher with the native loader.)
+
+For warnings and traces, see WINEDEBUG in wine(1).

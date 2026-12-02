@@ -1,0 +1,14 @@
+sndio is the only audio driver built on OpenBSD.
+
+Index: dlls/mmdevapi/main.c
+--- dlls/mmdevapi/main.c.orig
++++ dlls/mmdevapi/main.c
+@@ -120,7 +120,7 @@ fail:
+ 
+ static BOOL WINAPI init_driver(INIT_ONCE *once, void *param, void **context)
+ {
+-    static WCHAR default_list[] = L"pulse,alsa,oss,coreaudio";
++    static WCHAR default_list[] = L"sndio";
+     DriverFuncs driver;
+     HKEY key;
+     WCHAR reg_list[256], *p, *next, *driver_list = default_list;
