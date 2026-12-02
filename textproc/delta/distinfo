@@ -54,7 +54,7 @@ SHA256 (cargo/ctrlc-3.4.2.tar.gz) = tGeGLMhhDKb8mhUy13d87ggE5nirRUEIl7k5ZJWZSgs=
 SHA256 (cargo/darling-0.21.3.tar.gz) = nN8zcJCEGkEeKn8965GHRFhR+RswnAwKKeBfdKAKSMA=
 SHA256 (cargo/darling_core-0.21.3.tar.gz) = EkcZXs1+PIX4PI0qNm5CENWI6AITPh41UYCphwtRfqQ=
 SHA256 (cargo/darling_macro-0.21.3.tar.gz) = 04MI34LRCA3gr+5dBp+hSwMmqIwU8VxczaNbSmxBTIE=
-SHA256 (cargo/delta-gitu-0.1.27.tar.gz) = u/2kYVW7+HAtpd1AeMOkVE5FZ0quHmKsMwNA9gHvLL0=
+SHA256 (cargo/delta-gitu-0.1.28.tar.gz) = eUDe8YiI4VG3AGdNqvlBLYoMjJA+PFDiN4NHOvDz/58=
 SHA256 (cargo/deranged-0.3.11.tar.gz) = tCtvoEpEC0lciwTQ5xtwfFhfg8ucsoz4zQ2XbDFeMbQ=
 SHA256 (cargo/derive_more-2.1.1.tar.gz) = 11Hp5JFWsCtE+cGBW8uUuYTNzEOW7MMlIcc5RSgIsTQ=
 SHA256 (cargo/derive_more-impl-2.1.1.tar.gz) = eZqXJkkh2GI6lX9sO5AR87VJL1V7u3paGbf6bQa6jcs=
@@ -379,7 +379,7 @@ SHA256 (cargo/zerotrie-0.2.5.tar.gz) = TqJpw70y8KMsMhkHoq6RK6b0ZJuw/HZKFWJ+macJW
 SHA256 (cargo/zerovec-0.11.8.tar.gz) = uwRk4XgGwdl21cuik5nH8I5RbieeK6ST9jEjtfymfdg=
 SHA256 (cargo/zerovec-derive-0.11.6.tar.gz) = NN9vw529Jt3JwQ5qKYRHbhOsziLmTkSHY270lDaSJdo=
 SHA256 (cargo/zmij-1.0.23.tar.gz) = KWZtCrv60ePcTc9hRHMN06OrIlu72sgzGTRbG0TM/Bs=
-SHA256 (delta-0.22.0.tar.gz) = cfsLqFBYqPIG8R6iJ9L5QPYFHJyB3LI4k14QsNyCwJw=
+SHA256 (delta-0.23.0.tar.gz) = 7nkjkB2FNDzUQTPaNd4w7AUP1cZzGMQW+Bc5kFNcVPs=
 SIZE (cargo/adler2-2.0.1.tar.gz) = 13366
 SIZE (cargo/aho-corasick-1.1.2.tar.gz) = 183136
 SIZE (cargo/android_system_properties-0.1.5.tar.gz) = 5243
@@ -436,7 +436,7 @@ SIZE (cargo/ctrlc-3.4.2.tar.gz) = 14171
 SIZE (cargo/darling-0.21.3.tar.gz) = 41398
 SIZE (cargo/darling_core-0.21.3.tar.gz) = 74471
 SIZE (cargo/darling_macro-0.21.3.tar.gz) = 2535
-SIZE (cargo/delta-gitu-0.1.27.tar.gz) = 628056
+SIZE (cargo/delta-gitu-0.1.28.tar.gz) = 599403
 SIZE (cargo/deranged-0.3.11.tar.gz) = 18043
 SIZE (cargo/derive_more-2.1.1.tar.gz) = 88632
 SIZE (cargo/derive_more-impl-2.1.1.tar.gz) = 99094
@@ -761,4 +761,4 @@ SIZE (cargo/zerotrie-0.2.5.tar.gz) = 84204
 SIZE (cargo/zerovec-0.11.8.tar.gz) = 130820
 SIZE (cargo/zerovec-derive-0.11.6.tar.gz) = 23102
 SIZE (cargo/zmij-1.0.23.tar.gz) = 28612
-SIZE (delta-0.22.0.tar.gz) = 667715
+SIZE (delta-0.23.0.tar.gz) = 673096
