@@ -1628,6 +1628,7 @@
      SUBDIR += py-mypy
      SUBDIR += py-mypy-extensions
      SUBDIR += py-nampa
+     SUBDIR += py-nanobind
      SUBDIR += py-nbclient
      SUBDIR += py-nbconvert
      SUBDIR += py-nbformat
