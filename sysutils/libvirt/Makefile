@@ -1,13 +1,13 @@
 COMMENT=		tool/library for managing platform virtualization
 
-DISTNAME=		libvirt-12.9.0
+DISTNAME=		libvirt-12.10.0
 
 CATEGORIES=		sysutils devel emulators
 
-SHARED_LIBS += virt                      2.7 # 0.12009.0
-SHARED_LIBS += virt-qemu                 2.3 # 0.12009.0
-SHARED_LIBS += virt-lxc                  2.2 # 0.12009.0
-SHARED_LIBS += virt-admin                2.2 # 0.12009.0
+SHARED_LIBS += virt                      2.7 # 0.12010.0
+SHARED_LIBS += virt-qemu                 2.3 # 0.12010.0
+SHARED_LIBS += virt-lxc                  2.2 # 0.12010.0
+SHARED_LIBS += virt-admin                2.2 # 0.12010.0
 
 HOMEPAGE=		https://libvirt.org/
 
