@@ -1,7 +1,7 @@
 Index: src/occtl/occtl.c
 --- src/occtl/occtl.c.orig
 +++ src/occtl/occtl.c
-@@ -262,7 +262,7 @@ static int handle_reset_cmd(CONN_TYPE *conn, const cha
+@@ -266,7 +266,7 @@ static int handle_reset_cmd(CONN_TYPE *conn, const cha
  			    cmd_params_st *params)
  {
  	rl_reset_terminal(NULL);

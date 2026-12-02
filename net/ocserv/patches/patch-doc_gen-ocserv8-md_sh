@@ -1,0 +1,9 @@
+Index: doc/gen-ocserv8-md.sh
+--- doc/gen-ocserv8-md.sh.orig
++++ doc/gen-ocserv8-md.sh
+@@ -11,4 +11,4 @@ tmp_config=$(mktemp)
+ trap 'rm -f "$tmp_config"' EXIT
+ 
+ sed 's/^/    /' "$config" >"$tmp_config"
+-sed -e "/@CONFIGFILE@/{r $tmp_config" -e 'd}' "$md" >"$out"
++sed -e "/@CONFIGFILE@/{r $tmp_config" -e 'd' -e '}' "$md" >"$out"

@@ -1,7 +1,7 @@
 Index: tests/multiple-routes
 --- tests/multiple-routes.orig
 +++ tests/multiple-routes
-@@ -51,7 +51,7 @@ echo ok
+@@ -52,7 +52,7 @@ echo ok
  
  echo -n "Checking number of routes... "
  

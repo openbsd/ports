@@ -1,0 +1,11 @@
+Index: src/worker-tun.h
+--- src/worker-tun.h.orig
++++ src/worker-tun.h
+@@ -20,6 +20,7 @@
+ #define OC_WORKER_TUN_H
+ 
+ #if defined(__FreeBSD__) || defined(__OpenBSD__) || defined(__DragonFly__)
++#include <net/if.h>
+ #include <net/if_var.h>
+ #include <netinet/in_var.h>
+ #endif

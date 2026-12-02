@@ -1,0 +1,23 @@
+Index: doc/meson.build
+--- doc/meson.build.orig
++++ doc/meson.build
+@@ -12,7 +12,8 @@ if ronn.found()
+   ocserv8_manpage = custom_target('ocserv.8',
+     input:       ocserv_md,
+     output:      'ocserv.8',
+-    command:     [ronn, '--roff', '@INPUT@', '-o', '@OUTDIR@'],
++    command:     [ronn, '--roff', '--pipe', '@INPUT@'],
++    capture:     true,
+     install:     true,
+     install_dir: get_option('mandir') / 'man8',
+   )
+@@ -27,7 +28,8 @@ foreach page : ['occtl.8', 'ocpasswd.8']
+     custom_target(page,
+       input:       page + '.md',
+       output:      page,
+-      command:     [ronn, '--roff', '@INPUT@', '-o', '@OUTDIR@'],
++      command:     [ronn, '--roff', '--pipe', '@INPUT@'],
++      capture:     true,
+       install:     true,
+       install_dir: get_option('mandir') / 'man8',
+     )

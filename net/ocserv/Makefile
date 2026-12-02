@@ -1,8 +1,7 @@
 COMMENT=	server implementing the AnyConnect SSL VPN protocol
 
-VERSION = 	1.4.0
+VERSION = 	1.6.0
 DISTNAME=	ocserv-${VERSION}
-REVISION=	0
 EXTRACT_SUFX=	.tar.gz
 
 CATEGORIES=	net
@@ -18,16 +17,17 @@ PERMIT_PACKAGE=	Yes
 COMPILER=	base-clang ports-gcc
 COMPILER_LANGS=	c
 
-WANTLIB+=	c curses ev gnutls llhttp lz4 m nettle oath pam protobuf-c
+WANTLIB+=	c ev gnutls llhttp lz4 nettle oath pam protobuf-c
 WANTLIB+=	radcli readline talloc
 
 SITES=		https://gitlab.com/openconnect/ocserv/-/archive/${VERSION}/
 
-MODULES=	lang/ruby
+MODULES=	devel/meson \
+		lang/ruby
+MODRUBY_RUNDEP=	No
 
 BUILD_DEPENDS=	devel/gperf \
 		textproc/groff \
-		textproc/gsed \
 		textproc/ruby-ronn
 LIB_DEPENDS=	archivers/lz4 \
 		devel/libev \
@@ -43,52 +43,40 @@ TEST_DEPENDS=	net/openconnect \
 		sysutils/coreutils \
 		textproc/gsed
 
-USE_GMAKE=		Yes
-
-CONFIGURE_STYLE=	autoreconf
-CONFIGURE_ARGS=		--disable-namespaces \
-			--without-docker-tests \
-			--without-geoip \
-			--without-http-parser \
-			--without-maxmind \
-			--without-nuttcp-tests \
-			--without-pcl-lib
+CONFIGURE_ARGS=	-Dgeoip=disabled \
+		-Dgssapi=disabled \
+		-Dlibnl=disabled \
+		-Dlocal-llhttp=false \
+		-Dmaxmind=disabled \
+		-Dnamespaces=disabled \
+		-Dseccomp=disabled \
+		-Dsock-diag=disabled \
+		-Dsystemd=disabled
 
 CONFIGURE_ENV=	CPPFLAGS="-I${LOCALBASE}/include" \
 		LDFLAGS="-L${LOCALBASE}/lib"
 
-# autoconf requires this (it's used in tests), but the ipcalc we
-# have in ports is not compatible with the one that ocserv wants.
-CONFIGURE_ENV+=	IPCALC=false
-
-AUTOCONF_VERSION=	2.71
-AUTOMAKE_VERSION=	1.16
+TEST_ENV=	OPENCONNECT=${LOCALBASE}/sbin/openconnect
 
 post-extract:
 	find ${WRKSRC}/tests -type f -perm -+x -exec \
 	    sed -i 's,#!/bin/bash,#!${LOCALBASE}/bin/bash,' {} +
-	sed -i 's,/usr/sbin/openconnect,${LOCALBASE}/sbin/openconnect,' \
-	    ${WRKSRC}/tests/common.sh
 	sed -i 's,/etc/ocserv,${SYSCONFDIR}/ocserv,' \
+	    ${WRKSRC}/doc/ocpasswd.8.md \
 	    ${WRKSRC}/doc/ocserv.8.md \
 	    ${WRKSRC}/doc/sample.config \
 	    ${WRKSRC}/src/ocpasswd/ocpasswd.c
-	sed -i 's,/usr/bin/ocserv-fw,${SYSCONFDIR}/ocserv/ocserv-fw,g' \
-	    ${WRKSRC}/src/main-user.c \
-	    ${WRKSRC}/doc/sample.config
+
+# the man page embeds sample.config, so substitute it before the build
+pre-configure:
+	ln -sf ${LOCALBASE}/bin/ronn${MODRUBY_BINREV} ${WRKDIR}/bin/ronn
+	${SUBST_CMD} ${WRKSRC}/doc/sample.config
 
 post-install:
 	${INSTALL_DATA_DIR} ${PREFIX}/share/examples/ocserv
-	cd ${WRKSRC}/doc; ${INSTALL_DATA} profile.xml sample.passwd \
-	    ${PREFIX}/share/examples/ocserv/
+	cd ${WRKSRC}/doc; ${INSTALL_DATA} profile.xml sample.config \
+	    sample.passwd ${PREFIX}/share/examples/ocserv/
 	mv ${PREFIX}/libexec/ocserv-fw ${PREFIX}/share/examples/ocserv/
-	${SUBST_CMD} -c -m ${SHAREMODE} -o ${SHAREOWN} -g ${SHAREGRP} \
-	    ${WRKSRC}/doc/sample.config \
-	    ${PREFIX}/share/examples/ocserv/sample.config
-	cd ${WRKSRC}/doc; \
-	    gsed -i -e '/@CONFIGFILE@/{r sample.config' -e 'd}' ocserv.8.md; \
-	    for i in *.8.md; do ronn${MODRUBY_BINREV} -r $$i; done
-	${INSTALL_MAN} ${WRKSRC}/doc/*.8 ${PREFIX}/man/man8/
 
 # XXX server-cert-ed25519, server-cert-rsa-pss, owasp-headers are known to fail.
 # These tests use socket_wrapper, which is not in ports.

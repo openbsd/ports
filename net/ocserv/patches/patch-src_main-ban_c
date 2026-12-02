@@ -1,7 +1,7 @@
 Index: src/main-ban.c
 --- src/main-ban.c.orig
 +++ src/main-ban.c
-@@ -447,10 +447,10 @@ static bool test_local_ipv6(struct sockaddr_in6 *remot
+@@ -453,10 +453,10 @@ static bool test_local_ipv6(struct sockaddr_in6 *remot
  	unsigned int index = 0;
  
  	for (index = 0; index < 4; index++) {

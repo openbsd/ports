@@ -1,0 +1,26 @@
+Index: src/worker-vpn.c
+--- src/worker-vpn.c.orig
++++ src/worker-vpn.c
+@@ -1897,8 +1897,8 @@ static int tun_mainloop(struct worker_st *ws, struct t
+ 	    tnow->tv_sec >
+ 		    ws->udp_recv_time + WSRCONFIG(ws)->switch_to_tcp_timeout) {
+ 		oclog(ws, LOG_DEBUG,
+-		      "No UDP data received for %li seconds, using TCP instead",
+-		      tnow->tv_sec - ws->udp_recv_time);
++		      "No UDP data received for %lld seconds, using TCP instead",
++		      (long long)(tnow->tv_sec - ws->udp_recv_time));
+ 		DTLS_ACTIVE(ws)->udp_state = UP_INACTIVE;
+ 	}
+ 
+@@ -2557,9 +2557,9 @@ static int connect_handler(worker_st *ws)
+ 
+ 		ret = cstp_printf(ws,
+ 				  "X-CSTP-Session-Timeout: %u\r\n"
+-				  "X-CSTP-Session-Timeout-Remaining: %ld\r\n",
++				  "X-CSTP-Session-Timeout-Remaining: %lld\r\n",
+ 				  ws->user_config->session_timeout_secs,
+-				  MAX(expiration - now, 0));
++				  (long long)MAX(expiration - now, 0));
+ 		SEND_ERR(ret);
+ 	}
+ 
