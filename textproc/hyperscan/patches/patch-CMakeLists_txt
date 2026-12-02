@@ -1,7 +1,7 @@
 Index: CMakeLists.txt
 --- CMakeLists.txt.orig
 +++ CMakeLists.txt
-@@ -230,9 +230,6 @@ else()
+@@ -239,9 +239,6 @@ else()
              set(OPT_C_FLAG "-Os")
              set(OPT_CXX_FLAG "-Os")
          endif ()
@@ -11,7 +11,7 @@ Index: CMakeLists.txt
      endif(OPTIMISE)
  
      # set compiler flags - more are tested and added later
-@@ -478,7 +475,7 @@ else()
+@@ -490,7 +487,7 @@ else()
  endif()
  
  add_subdirectory(util)

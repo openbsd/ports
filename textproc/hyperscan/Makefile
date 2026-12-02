@@ -4,8 +4,12 @@ COMMENT=	high-performance regular expression matching library
 
 GH_ACCOUNT=	intel
 GH_PROJECT=	hyperscan
-GH_TAGNAME=	v5.4.2
-REVISION=	0
+GH_TAGNAME=	v5.4.2.1
+
+# https://github.com/intel/hyperscan/pull/476
+SITES.patch=	https://spacehopper.org/mirrors/
+PATCHFILES.patch= hyperscan-pull-476.patch
+PATCH_DIST_STRIP= -p1
 
 SHARED_LIBS += hs		0.1
 SHARED_LIBS += hs_runtime	0.1

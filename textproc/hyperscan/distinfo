@@ -1,2 +1,4 @@
-SHA256 (hyperscan-5.4.2.tar.gz) = MrDySzETu8Rra/qgXPfPRYQLa1kzPQeMwfYk5MQLK5k=
-SIZE (hyperscan-5.4.2.tar.gz) = 1848851
+SHA256 (hyperscan-5.4.2.1.tar.gz) = cRnvLbRcmKvYFrp4mq6C/f0aCyQLtAqIusLZCTOjRt8=
+SHA256 (hyperscan-pull-476.patch) = UPYgqkUhm7kJaupw4oL8XrOUUZSqg16swzKki3Xcn+4=
+SIZE (hyperscan-5.4.2.1.tar.gz) = 1872753
+SIZE (hyperscan-pull-476.patch) = 11104
