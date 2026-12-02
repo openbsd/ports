@@ -1,3 +1,5 @@
+lib/python${MODPY_VERSION}/
+lib/python${MODPY_VERSION}/site-packages/
 lib/python${MODPY_VERSION}/site-packages/astropy_iers_data/
 lib/python${MODPY_VERSION}/site-packages/astropy_iers_data-${MODPY_DISTV}.dist-info/
 lib/python${MODPY_VERSION}/site-packages/astropy_iers_data-${MODPY_DISTV}.dist-info/METADATA
