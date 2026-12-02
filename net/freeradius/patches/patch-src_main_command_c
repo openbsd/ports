@@ -1,7 +1,7 @@
 Index: src/main/command.c
 --- src/main/command.c.orig
 +++ src/main/command.c
-@@ -2727,11 +2727,11 @@ static int command_stats_pool(rad_listen_t *listener, 
+@@ -2705,11 +2705,11 @@ static int command_stats_pool(rad_listen_t *listener, 
  		return CMD_FAIL;
  	}
  

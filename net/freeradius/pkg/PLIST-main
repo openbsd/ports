@@ -115,6 +115,7 @@ lib/freeradius/
 @so lib/freeradius/rlm_cache.so
 @so lib/freeradius/rlm_cache_rbtree.so
 @so lib/freeradius/rlm_cache_redis.so
+@so lib/freeradius/rlm_cache_sqlite.so
 @so lib/freeradius/rlm_chap.so
 @so lib/freeradius/rlm_counter.so
 @so lib/freeradius/rlm_date.so
@@ -129,6 +130,7 @@ lib/freeradius/
 @so lib/freeradius/rlm_eap_md5.so
 @so lib/freeradius/rlm_eap_mschapv2.so
 @so lib/freeradius/rlm_eap_peap.so
+@so lib/freeradius/rlm_eap_psk.so
 @so lib/freeradius/rlm_eap_pwd.so
 @so lib/freeradius/rlm_eap_sim.so
 @so lib/freeradius/rlm_eap_tls.so
@@ -154,7 +156,6 @@ lib/freeradius/
 @so lib/freeradius/rlm_rediswho.so
 @so lib/freeradius/rlm_replicate.so
 @so lib/freeradius/rlm_rest.so
-@so lib/freeradius/rlm_soh.so
 @so lib/freeradius/rlm_sometimes.so
 @so lib/freeradius/rlm_sql.so
 @so lib/freeradius/rlm_sql_map.so
@@ -230,6 +231,7 @@ share/doc/freeradius/configuration/configurable_failover.rst
 share/doc/freeradius/configuration/dynamic_home_servers.md
 share/doc/freeradius/configuration/load_balance.rst
 share/doc/freeradius/configuration/post_auth_type
+share/doc/freeradius/configuration/reverse_coa.md
 share/doc/freeradius/configuration/session_type
 share/doc/freeradius/configuration/simultaneous_use
 share/doc/freeradius/configuration/snmp
@@ -259,7 +261,6 @@ share/doc/freeradius/modules/rlm_expiration
 @comment share/doc/freeradius/modules/rlm_pam
 share/doc/freeradius/modules/rlm_passwd
 @comment share/doc/freeradius/modules/rlm_python
-share/doc/freeradius/modules/rlm_soh
 share/doc/freeradius/modules/rlm_sql
 share/doc/freeradius/modules/rlm_sqlcounter
 share/doc/freeradius/modules/rlm_sqlippool
@@ -516,8 +517,6 @@ share/examples/freeradius/mods-available/smbpasswd
 @sample ${FREERADIUS_ETC}/mods-available/smbpasswd
 share/examples/freeradius/mods-available/smsotp
 @sample ${FREERADIUS_ETC}/mods-available/smsotp
-share/examples/freeradius/mods-available/soh
-@sample ${FREERADIUS_ETC}/mods-available/soh
 share/examples/freeradius/mods-available/sometimes
 @sample ${FREERADIUS_ETC}/mods-available/sometimes
 share/examples/freeradius/mods-available/sql
@@ -696,7 +695,6 @@ share/examples/freeradius/mods-enabled/proxy_rate_limit
 share/examples/freeradius/mods-enabled/radutmp
 share/examples/freeradius/mods-enabled/realm
 share/examples/freeradius/mods-enabled/replicate
-share/examples/freeradius/mods-enabled/soh
 share/examples/freeradius/mods-enabled/sradutmp
 share/examples/freeradius/mods-enabled/totp
 share/examples/freeradius/mods-enabled/unix
@@ -706,8 +704,6 @@ share/examples/freeradius/panic.gdb
 @sample ${FREERADIUS_ETC}/panic.gdb
 share/examples/freeradius/policy.d/
 @sample ${FREERADIUS_ETC}/policy.d/
-share/examples/freeradius/policy.d/abfab-tr
-@sample ${FREERADIUS_ETC}/policy.d/abfab-tr
 share/examples/freeradius/policy.d/accounting
 @sample ${FREERADIUS_ETC}/policy.d/accounting
 share/examples/freeradius/policy.d/canonicalization
@@ -738,8 +734,6 @@ share/examples/freeradius/sites-available/
 @sample ${FREERADIUS_ETC}/sites-available/
 share/examples/freeradius/sites-available/README
 @sample ${FREERADIUS_ETC}/sites-available/README
-share/examples/freeradius/sites-available/abfab-tls
-@sample ${FREERADIUS_ETC}/sites-available/abfab-tls
 share/examples/freeradius/sites-available/abfab-tr-idp
 @sample ${FREERADIUS_ETC}/sites-available/abfab-tr-idp
 share/examples/freeradius/sites-available/aws-nlb
@@ -780,10 +774,10 @@ share/examples/freeradius/sites-available/proxy-inner-tunnel
 @sample ${FREERADIUS_ETC}/sites-available/proxy-inner-tunnel
 share/examples/freeradius/sites-available/resource-check
 @sample ${FREERADIUS_ETC}/sites-available/resource-check
+share/examples/freeradius/sites-available/reverse-coa
+@sample ${FREERADIUS_ETC}/sites-available/reverse-coa
 share/examples/freeradius/sites-available/robust-proxy-accounting
 @sample ${FREERADIUS_ETC}/sites-available/robust-proxy-accounting
-share/examples/freeradius/sites-available/soh
-@sample ${FREERADIUS_ETC}/sites-available/soh
 share/examples/freeradius/sites-available/status
 @sample ${FREERADIUS_ETC}/sites-available/status
 share/examples/freeradius/sites-available/tls

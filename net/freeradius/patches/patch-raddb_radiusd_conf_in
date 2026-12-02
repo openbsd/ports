@@ -10,7 +10,7 @@ Index: raddb/radiusd.conf.in
  
  #  pidfile: Where to place the PID of the RADIUS server.
  #
-@@ -657,8 +657,8 @@ security {
+@@ -677,8 +677,8 @@ security {
  	#  member.  This can allow for some finer-grained access
  	#  controls.
  	#

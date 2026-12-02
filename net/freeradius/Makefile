@@ -7,10 +7,9 @@ COMMENT-mysql=	freeradius mysql rlm addon
 COMMENT-pgsql=	freeradius pgsql rlm addon
 COMMENT-python3= freeradius python3 rlm addon
 
-V=		3.2.10
+V=		3.2.11
 DISTNAME=	freeradius-server-$V
 EXTRACT_SUFX=	.tar.bz2
-REVISION-main=	0
 
 PKGNAME-main=	freeradius-$V
 PKGNAME-freetds= freeradius-freetds-$V
