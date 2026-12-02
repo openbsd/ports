@@ -1,6 +1,6 @@
 COMMENT =		data validation using Python type hints
 
-MODPY_DISTV =		2.46.5
+MODPY_DISTV =		2.50.5
 DISTNAME =		pydantic_core-${MODPY_DISTV}
 PKGNAME =		py-pydantic-core-${MODPY_DISTV}
 
@@ -30,7 +30,10 @@ TEST_DEPENDS =		devel/py-coverage \
 			devel/py-test-timeout \
 			devel/py-test-run-parallel \
 			devel/py-test-benchmark \
+			devel/py-typing-inspection \
 			math/py-pandas
+# needs https://pypi.org/project/pytest-examples
+MODPY_PYTEST_IGNORE =	tests/test_docstrings.py
 PORTHOME =		${WRKDIR}
 
 .include "crates.inc"
