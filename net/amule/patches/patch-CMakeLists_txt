@@ -1,0 +1,12 @@
+Index: CMakeLists.txt
+--- CMakeLists.txt.orig
++++ CMakeLists.txt
+@@ -396,7 +396,7 @@ endif()
+ # atomic references actually do need the library (see #643). Just
+ # require libatomic unconditionally on 32-bit builds.
+ set (LIBATOMIC "")
+-if (CMAKE_SIZEOF_VOID_P EQUAL 4)
++if (FALSE AND CMAKE_SIZEOF_VOID_P EQUAL 4)
+ 	# Probe with a compiler-driven LINK test, not find_library. With GCC,
+ 	# libatomic ships inside the compiler's own runtime dir (e.g.
+ 	# .../lib/gcc14/) which is not on find_library's filesystem search
