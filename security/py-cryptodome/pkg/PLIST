@@ -309,7 +309,7 @@ lib/python${MODPY_VERSION}/site-packages/Crypto/Protocol/${MODPY_PYCACHE}_argon2
 lib/python${MODPY_VERSION}/site-packages/Crypto/Protocol/${MODPY_PYCACHE}_argon2.${MODPY_PYC_MAGIC_TAG}pyc
 lib/python${MODPY_VERSION}/site-packages/Crypto/Protocol/_argon2.py
 @so lib/python${MODPY_VERSION}/site-packages/Crypto/Protocol/_argon2_core${MODPY_ABI3SO}.so
-@so lib/python${MODPY_VERSION}/site-packages/Crypto/Protocol/_argon2_core_avx2_bmi2${MODPY_ABI3SO}.so
+${AVX2}@so lib/python${MODPY_VERSION}/site-packages/Crypto/Protocol/_argon2_core_avx2_bmi2${MODPY_ABI3SO}.so
 @so lib/python${MODPY_VERSION}/site-packages/Crypto/Protocol/_scrypt${MODPY_ABI3SO}.so
 lib/python${MODPY_VERSION}/site-packages/Crypto/PublicKey/
 lib/python${MODPY_VERSION}/site-packages/Crypto/PublicKey/DSA.py
