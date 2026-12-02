@@ -1,6 +1,6 @@
 COMMENT=	web search application
 
-V=		2.0.0
+V=		2.2.0
 PORTROACH=	limitw:1,even
 DISTNAME=	xapian-omega-${V}
 
