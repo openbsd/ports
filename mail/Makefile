@@ -191,6 +191,7 @@
      SUBDIR += py-imaplib2
      SUBDIR += py-policyd-spf
      SUBDIR += py-spf
+     SUBDIR += py-standard-mailcap
      SUBDIR += pyzor
      SUBDIR += razor-agents
      SUBDIR += rcube-contextmenu
