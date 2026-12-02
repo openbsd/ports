@@ -1,11 +1,14 @@
 COMMENT=	small tools to operate on patch files
 
-DISTNAME=	patchutils-0.4.5
+V=		0.4.5
+REVISION=	0
+DISTNAME=	patchutils-$V
 EXTRACT_SUFX=	.tar.xz
 
 CATEGORIES=	textproc devel
 
-HOMEPAGE=	https://cyberelk.net/tim/software/patchutils/
+# was https://cyberelk.net/tim/software/patchutils/, site gone?
+HOMEPAGE=	https://github.com/twaugh/patchutils/
 
 MAINTAINER=	Stuart Henderson <stu.ports@spacehopper.org>
 
@@ -14,7 +17,7 @@ PERMIT_PACKAGE=	Yes
 
 WANTLIB += c
 
-SITES=		https://cyberelk.net/tim/data/patchutils/stable/
+SITES=		https://github.com/twaugh/patchutils/releases/download/$V/
 
 MODULES=	lang/python
 MODPY_BUILDDEP=	No
