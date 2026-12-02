@@ -1,8 +1,6 @@
 COMMENT=	add an OCR text layer to scanned PDF files
 
-# 17.x has new deps
-MODPY_DISTV=	16.13.0
-REVISION=	0
+MODPY_DISTV=	17.14.2
 DISTNAME=	ocrmypdf-${MODPY_DISTV}
 
 CATEGORIES=	print
@@ -14,21 +12,29 @@ HOMEPAGE=	https://ocrmypdf.readthedocs.io/
 PERMIT_PACKAGE=Yes
 
 MODULES=	lang/python
+MODPY_PYBUILD=	hatchling
 MODPY_PI=	Yes
-MODPY_PYBUILD=	hatch-vcs
 
 # python deps:
-RUN_DEPENDS=	graphics/py-Pillow \
-		textproc/py-coloredlogs \
-		devel/py-deprecation \
+RUN_DEPENDS=	textproc/py-fpdf2>=2.9.0 \
 		graphics/img2pdf \
 		sysutils/py-packaging \
 		textproc/py-pdfminer \
-		print/py-pikepdf \
+		print/py-pikepdf>=10.18 \
+		graphics/py-Pillow \
 		devel/py-pluggy \
-		print/py-reportlab \
+		devel/py-pydantic>=2.14 \
 		devel/py-rich \
-		devel/py-tqdm
+		devel/py-uharfbuzz
+
+# it would like to also have pypdfium2, but build is very awkward.
+# ghostscript is used instead if not present (main disadvantage of
+# this, afaict, is that it's slower).
+
+# pikepdf[pdfa]
+RUN_DEPENDS +=	devel/py-jsonschema \
+		textproc/py-referencing \
+		print/py-fonttools
 
 # other deps
 RUN_DEPENDS +=	graphics/jbig2enc \
@@ -38,8 +44,11 @@ RUN_DEPENDS +=	graphics/jbig2enc \
 		print/ghostscript/gnu \
 		print/unpaper
 
-TEST_DEPENDS=	devel/py-test-xdist \
-		devel/py-hypothesis
+TEST_DEPENDS=	devel/py-test-cov \
+		devel/py-test-xdist \
+		devel/py-hypothesis \
+		math/py-numpy \
+		print/py-reportlab
 
 post-install:
 	${INSTALL_DATA_DIR} \
