@@ -1,6 +1,6 @@
 COMMENT =	CBOR implementation for Ruby
 
-DISTNAME =	cbor-0.5.9.6
+DISTNAME =	cbor-0.6.2.2
 CATEGORIES =	net devel
 
 HOMEPAGE =	https://github.com/cabo/cbor-ruby
