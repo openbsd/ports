@@ -1,0 +1,11 @@
+Index: pac.c
+--- pac.c.orig
++++ pac.c
+@@ -19,6 +19,7 @@
+  *
+  */
+ 
++#include <sys/socket.h>
+ #include <netdb.h>
+ #include <ifaddrs.h>
+ 

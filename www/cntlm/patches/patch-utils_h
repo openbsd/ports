@@ -1,14 +1,11 @@
-Remove local copies of strl{cat,cpy}.
-Use ours from our libc.
-
---- utils.h.orig	Wed Dec  3 02:20:16 2014
-+++ utils.h	Wed Dec  3 02:21:09 2014
-@@ -134,8 +134,6 @@ extern hlist_t hlist_free(hlist_t list);
- extern void hlist_dump(hlist_t list);
+Index: utils.h
+--- utils.h.orig
++++ utils.h
+@@ -24,6 +24,7 @@
  
- extern char *substr(const char *src, int pos, int len);
--extern size_t strlcpy(char *dst, const char *src, size_t siz);
--extern size_t strlcat(char *dst, const char *src, size_t siz);
- extern char *trimr(char *buf);
- extern char *lowercase(char *str);
- extern char *uppercase(char *str);
+ #if defined(__FreeBSD__) || defined(__NetBSD__) || defined(__OpenBSD__)
+ # include <sys/param.h>
++# include <sys/socket.h>
+ #endif
+ #include <pthread.h>
+ #include <netinet/in.h>

@@ -1,0 +1,11 @@
+Index: socket.h
+--- socket.h.orig
++++ socket.h
+@@ -22,6 +22,7 @@
+ #ifndef SOCKET_H
+ #define SOCKET_H
+ 
++#include <sys/socket.h>
+ #include <netinet/in.h>
+ #include <stdint.h>
+ #include <netdb.h>

@@ -1,15 +1,17 @@
 COMMENT =		fast NTLM/NTLMv2 authenticating HTTP proxy
-DISTNAME =		cntlm-0.93beta5
-REVISION =		7
+
+GH_ACCOUNT =		versat
+GH_PROJECT =		cntlm
+GH_TAGNAME =		0.94.1
+
 CATEGORIES =		www
-HOMEPAGE =		https://cntlm.sourceforge.net/
+
+HOMEPAGE =		https://github.com/versat/cntlm
 
 # GPLv2+
 PERMIT_PACKAGE =	Yes
 
-WANTLIB =		c pthread
-
-SITES =			http://distfiles.gentoo.org/distfiles/
+WANTLIB =		c m pthread
 
 MAKE_FLAGS =		CC="${CC}" SYSCONFDIR="${SYSCONFDIR}/cntlm"
 
