@@ -2,7 +2,7 @@ ONLY_FOR_ARCHS =	amd64
 
 COMMENT =		Steam and GOG launchers and Winetricks for Wine
 
-PKGNAME =		wine-extras-20261017
+PKGNAME =		wine-extras-20261202
 
 WINETRICKS_V =		20260125
 DIST_TUPLE =		github Winetricks winetricks ${WINETRICKS_V} .

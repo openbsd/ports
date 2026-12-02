@@ -7,6 +7,7 @@ ulimit -n "$(ulimit -Hn)"
 
 export WINEPREFIX="${WINEPREFIX:-$HOME/.wine}"
 export WINE="${LOCALBASE}/bin/wine"
+export WINEGSPROTSECTIONS=.bind		# satisfy Steam DRM by not patching this section
 
 app_dir="$WINEPREFIX/drive_c/Steam"
 pkg="$app_dir/package"
