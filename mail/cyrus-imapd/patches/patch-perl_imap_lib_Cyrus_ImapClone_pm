@@ -23,7 +23,7 @@ Index: perl/imap/lib/Cyrus/ImapClone.pm
  =cut
  
  sub new {
-@@ -439,6 +443,7 @@ sub _splituser {
+@@ -441,6 +445,7 @@ sub _splituser {
  }
  
  =back

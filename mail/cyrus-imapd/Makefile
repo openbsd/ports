@@ -2,8 +2,9 @@ PORTROACH=		limitw:1,even
 
 COMMENT=		Cyrus IMAP server
 
-V=			3.13.7
+V=			3.14.0-beta1
 DISTNAME=		cyrus-imapd-${V}
+PKGNAME=		cyrus-imapd-${V:S,-,,}
 
 SHARED_LIBS +=  cyrus_min            0.0      # unknown
 SHARED_LIBS +=  cyrus                0.0      # unknown
@@ -43,15 +44,6 @@ BUILD_DEPENDS=		devel/bison \
 			devel/p5-Moo \
 			devel/p5-Type-Tiny \
 			devel/gperf
-
-# needed for documentation and man pages
-BUILD_DEPENDS +=	devel/doxygen \
-			devel/py-gitpython \
-			textproc/py-sphinx \
-			textproc/py-sphinx_rtd_theme \
-			textproc/p5-Pod-POM-View-Restructured \
-			textproc/py-myst-parser \
-			textproc/py-breathe
 
 # xapian support, needed to for compacting databases
 BUILD_DEPENDS +=	net/rsync
@@ -96,6 +88,9 @@ CONFIGURE_ARGS=		--bindir=${PREFIX}/cyrus/bin \
 			--enable-murder \
 			--enable-replication \
 			--enable-srs
+
+CONFIGURE_ARGS +=	--without-sphinx-build \
+			--without-doxygen
 
 # needed for jmap support
 CONFIGURE_ARGS +=	--enable-xapian

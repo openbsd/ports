@@ -21,7 +21,7 @@ uuid_generate_sha1() is not implemented by our libuuid
 Index: lib/util.c
 --- lib/util.c.orig
 +++ lib/util.c
-@@ -380,18 +380,25 @@ EXPORTED int xrenameat(int dirfd, const char *src, con
+@@ -401,18 +401,25 @@ EXPORTED int xrenameat(int dirfd, const char *src, con
  
  #define XOPENDIR_CREATE 1
  #define XOPENDIR_NOSYNC 2
@@ -51,23 +51,16 @@ Index: lib/util.c
  
      char *copy = xstrdup(path);
      const char *leaf = basename(copy);
-@@ -402,6 +409,7 @@ static int xopendirpath(const char *path, int flags)
-                              "filename=<%s>", path);
+@@ -424,6 +431,8 @@ static int xopendirpath(const char *path, int flags)
+                        lf_s("sys.path", path));
              int saved_errno = errno;
              free(copy);
++            free(path);
 +            free(path);
              close(parentfd);
              errno = saved_errno;
              return -1;
-@@ -414,6 +422,7 @@ static int xopendirpath(const char *path, int flags)
-                              "filename=<%s>", path);
-             int saved_errno = errno;
-             free(copy);
-+            free(path);
-             close(parentfd);
-             errno = saved_errno;
-             return -1;
-@@ -429,6 +438,7 @@ static int xopendirpath(const char *path, int flags)
+@@ -452,6 +461,7 @@ static int xopendirpath(const char *path, int flags)
      dirfd = open(path, O_RDONLY, 0600);
  #endif
  
@@ -75,7 +68,7 @@ Index: lib/util.c
      return dirfd;
  }
  
-@@ -1280,7 +1290,7 @@ EXPORTED const char *makeuuid5(const char *nsuuidstr,
+@@ -1320,7 +1330,7 @@ EXPORTED const char *makeuuid5(const char *nsuuidstr,
                                 unsigned const char *value,
                                 size_t len)
  {

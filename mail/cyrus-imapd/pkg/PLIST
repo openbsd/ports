@@ -12,7 +12,6 @@ cyrus/bin/httptest
 @bin cyrus/bin/imtest
 cyrus/bin/lmtptest
 cyrus/bin/mupdatetest
-cyrus/bin/nntptest
 cyrus/bin/pop3test
 cyrus/bin/sieveshell
 cyrus/bin/sivtest
@@ -21,7 +20,6 @@ cyrus/bin/synctest
 cyrus/libexec/
 @bin cyrus/libexec/backupcyrusd
 @bin cyrus/libexec/calalarmd
-@bin cyrus/libexec/fud
 @bin cyrus/libexec/httpd
 @bin cyrus/libexec/idled
 @bin cyrus/libexec/imapd
@@ -46,7 +44,6 @@ cyrus/man/man1/
 @man cyrus/man/man1/imtest.1
 @man cyrus/man/man1/lmtptest.1
 @man cyrus/man/man1/mupdatetest.1
-@man cyrus/man/man1/nntptest.1
 @man cyrus/man/man1/pop3test.1
 @man cyrus/man/man1/sieveshell.1
 @man cyrus/man/man1/sivtest.1
@@ -73,6 +70,7 @@ cyrus/man/man8/
 @man cyrus/man/man8/cyr_deny.8
 @man cyrus/man/man8/cyr_df.8
 @man cyrus/man/man8/cyr_expire.8
+@man cyrus/man/man8/cyr_guesstz.8
 @man cyrus/man/man8/cyr_info.8
 @man cyrus/man/man8/cyr_ls.8
 @man cyrus/man/man8/cyr_synclog.8
@@ -81,8 +79,6 @@ cyrus/man/man8/
 @man cyrus/man/man8/cyr_withlock_run.8
 @man cyrus/man/man8/cyrdump.8
 @man cyrus/man/man8/deliver.8
-@man cyrus/man/man8/fetchnews.8
-@man cyrus/man/man8/fud.8
 @man cyrus/man/man8/httpd.8
 @man cyrus/man/man8/idled.8
 @man cyrus/man/man8/imapd.8
@@ -94,7 +90,6 @@ cyrus/man/man8/
 @man cyrus/man/man8/mbpath.8
 @man cyrus/man/man8/mbtool.8
 @man cyrus/man/man8/mupdate.8
-@man cyrus/man/man8/nntpd.8
 @man cyrus/man/man8/notifyd.8
 @man cyrus/man/man8/pop3d.8
 @man cyrus/man/man8/pop3proxyd.8
@@ -132,6 +127,7 @@ cyrus/sbin/cyr_cd.sh
 @bin cyrus/sbin/cyr_deny
 @bin cyrus/sbin/cyr_df
 @bin cyrus/sbin/cyr_expire
+@bin cyrus/sbin/cyr_guesstz
 @bin cyrus/sbin/cyr_info
 @bin cyrus/sbin/cyr_ls
 @bin cyrus/sbin/cyr_pwd
@@ -222,6 +218,7 @@ include/cyrus/wildmat.h
 include/cyrus/xmalloc.h
 include/cyrus/xsha1.h
 include/cyrus/xunlink.h
+include/cyrus/zeroskip.h
 @static-lib lib/libcyrus.a
 lib/libcyrus.la
 @lib lib/libcyrus.so.${LIBcyrus_VERSION}
@@ -289,10 +286,9 @@ share/doc/cyrus-imapd/
 share/doc/cyrus-imapd/COPYING
 share/doc/cyrus-imapd/README.autocreate
 share/doc/cyrus-imapd/README.autosievefolder
-share/doc/cyrus-imapd/README.cyrusdb.md
-share/doc/cyrus-imapd/README.docs
 share/doc/cyrus-imapd/README.twom.md
 share/doc/cyrus-imapd/README.xapian
+share/doc/cyrus-imapd/README.zeroskip.md
 share/examples/cyrus-imapd/
 share/examples/cyrus-imapd/cyrus_conf/
 share/examples/cyrus-imapd/cyrus_conf/cmu-backend.conf
@@ -324,8 +320,11 @@ share/examples/cyrus-imapd/tools/arbitronsort.pl
 share/examples/cyrus-imapd/tools/cassandane-history-rewrite.sh
 share/examples/cyrus-imapd/tools/clang-format-everything
 share/examples/cyrus-imapd/tools/coverage-report
+share/examples/cyrus-imapd/tools/doxygen-index
+share/examples/cyrus-imapd/tools/find-case-conflicts
 share/examples/cyrus-imapd/tools/find-fixme-markers
 share/examples/cyrus-imapd/tools/fixsearchpath.pl
+share/examples/cyrus-imapd/tools/fixup-zoneinfo.pl
 share/examples/cyrus-imapd/tools/git-version.sh
 share/examples/cyrus-imapd/tools/gperf-build-prop-set.pl
 share/examples/cyrus-imapd/tools/hard-tab-tool
@@ -345,14 +344,18 @@ share/examples/cyrus-imapd/tools/lib/Cyrus/IMAPOptions/App/Command/docs.pm
 share/examples/cyrus-imapd/tools/lib/Cyrus/IMAPOptions/App/Command/manrst.pm
 share/examples/cyrus-imapd/tools/lib/Cyrus/IMAPOptions/App/Command/sample.pm
 share/examples/cyrus-imapd/tools/lib/Cyrus/IMAPOptions/Option.pm
+share/examples/cyrus-imapd/tools/lint-logfmt-keys
 share/examples/cyrus-imapd/tools/masssievec
+share/examples/cyrus-imapd/tools/mk-token-table
 share/examples/cyrus-imapd/tools/mkimap
 share/examples/cyrus-imapd/tools/mkimap.in
-share/examples/cyrus-imapd/tools/mknewsgroups
 share/examples/cyrus-imapd/tools/perl2rst
+share/examples/cyrus-imapd/tools/pod-index
+share/examples/cyrus-imapd/tools/pulse-report
 share/examples/cyrus-imapd/tools/rehash
 share/examples/cyrus-imapd/tools/rehash.in
 share/examples/cyrus-imapd/tools/translatesieve
+share/examples/cyrus-imapd/tools/update-tzdata.sh
 @mode 750
 @owner _cyrus
 @group _cyrus

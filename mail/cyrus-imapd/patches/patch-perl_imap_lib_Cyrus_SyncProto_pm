@@ -23,7 +23,7 @@ Index: perl/imap/lib/Cyrus/SyncProto.pm
  =cut
  
  my $digest = Digest::SHA->new();
-@@ -165,6 +169,7 @@ sub get_mailboxes {
+@@ -173,6 +177,7 @@ sub get_mailboxes {
  }
  
  =back

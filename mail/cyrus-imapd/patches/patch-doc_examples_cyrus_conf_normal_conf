@@ -1,7 +1,7 @@
 Index: doc/examples/cyrus_conf/normal.conf
 --- doc/examples/cyrus_conf/normal.conf.orig
 +++ doc/examples/cyrus_conf/normal.conf
-@@ -5,12 +5,13 @@ START {
+@@ -5,29 +5,30 @@ START {
    recover       cmd="ctl_cyrusdb -r"
  }
  
@@ -16,8 +16,6 @@ Index: doc/examples/cyrus_conf/normal.conf
 +#  pop3          cmd="pop3d" listen="pop3" prefork=0
    pop3s         cmd="pop3d -s" listen="pop3s" prefork=0
    sieve         cmd="timsieved" listen="sieve" prefork=0
- 
-@@ -20,18 +21,18 @@ SERVICES {
  
    # httpd serves CalDAV, CardDAV, JMAP, RSS, etc.; see the httpmodules
    # option in imapd.conf(5) to choose which modules each httpd advertises
@@ -41,7 +39,7 @@ Index: doc/examples/cyrus_conf/normal.conf
  }
  
  EVENTS {
-@@ -56,11 +57,14 @@ EVENTS {
+@@ -52,11 +53,14 @@ EVENTS {
  
    # this is only necessary if caching TLS sessions
    tlsprune      cmd="tls_prune" cron="00 04 * * *"
