@@ -14,6 +14,8 @@ COMMENT=		Chromium browser
 
 V=			158.0.8127.88
 
+REVISION=		0
+
 DISTNAME=		chromium-${V}
 
 DISTFILES+=		${CHROMIUM_DISTFILES} \

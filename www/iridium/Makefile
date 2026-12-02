@@ -13,6 +13,8 @@ COMMENT=		Iridium browser
 
 V=			2026.11.158.1
 
+REVISION=		0
+
 DISTNAME=		iridium-browser-${V}
 PKGNAME=		iridium-${V}
 DISTFILES+=		${IRIDIUM_DISTFILES} \

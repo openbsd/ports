@@ -16,6 +16,8 @@ COMMENT=		Chromium browser sans integration with Google
 V=			158.0.8127.88
 UGV=			${V}-1
 
+REVISION=		0
+
 DISTNAME=		ungoogled-chromium-${V}
 
 DISTFILES+=		${CHROMIUM_DISTFILES} \
