@@ -5,7 +5,7 @@ USE_WXNEEDED =		Yes
 
 COMMENT = JavaScript runtime built on Chrome's V8 JavaScript engine
 
-NODE_VERSION =		v24.22.3
+NODE_VERSION =		v24.23.0
 DISTFILES =		${DISTNAME}-headers.tar.gz \
 			${DISTNAME}.tar.xz
 DIST_TUPLE =		codeberg qbit node-pledge 1.1.4 \
@@ -14,7 +14,6 @@ WRKDIST = ${WRKDIR}/${DISTNAME}
 DISTNAME =		node-${NODE_VERSION}
 PKGNAME =		${DISTNAME:S/v//g}
 EPOCH =			0
-REVISION =		0
 
 CATEGORIES =		lang devel
 
