@@ -2,7 +2,7 @@
 
 FW_DRIVER=	arm64-qcom-dtb
 FW_VER=		2.7
-REVISION=	7
+REVISION=	8
 
 DISTNAME=	devicetree-rebasing-6.17-dts
 

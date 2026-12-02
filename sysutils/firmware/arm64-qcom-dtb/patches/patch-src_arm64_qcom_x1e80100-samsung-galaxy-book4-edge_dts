@@ -1,6 +1,6 @@
 --- src/arm64/qcom/x1e80100-samsung-galaxy-book4-edge.dts.orig
 +++ src/arm64/qcom/x1e80100-samsung-galaxy-book4-edge.dts
-@@ -0,0 +1,1025 @@
+@@ -0,0 +1,1060 @@
 +// SPDX-License-Identifier: BSD-3-Clause
 +/*
 + * Copyright (c) 2023 Qualcomm Innovation Center, Inc. All rights reserved.
@@ -634,6 +634,41 @@
 +		hid-descr-addr = <0x1>;
 +
 +		vdd-supply = <&vreg_misc_3p3>;
++	};
++};
++
++/* Samsung S2MM006 PDIC. */
++&i2c9 {
++	clock-frequency = <400000>;
++
++	status = "okay";
++
++	usbc@33 {
++		compatible = "samsung,s2mm006";
++		reg = <0x33>;
++	};
++};
++
++&i2c15 {
++	clock-frequency = <400000>;
++
++	status = "okay";
++
++	usbc@33 {
++		compatible = "samsung,s2mm006";
++		reg = <0x33>;
++	};
++};
++
++/* Charger IC (ISL9241). */
++&i2c20 {
++	clock-frequency = <100000>;
++
++	status = "okay";
++
++	charger@9 {
++		compatible = "isil,isl9241";
++		reg = <0x09>;
 +	};
 +};
 +
