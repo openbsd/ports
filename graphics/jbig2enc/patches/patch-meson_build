@@ -1,0 +1,15 @@
+This removes part of the meson glue that would try to build leptonica
+from the net if not present, and fails for us, since we don't have a
+giflib.pc
+Index: meson.build
+--- meson.build.orig
++++ meson.build
+@@ -80,7 +80,7 @@ add_project_arguments(
+ 
+ # Pre-resolve giflib with required:true so wrap fallback activates.
+ # Leptonica uses required:false which skips wraps entirely.
+-dependency('giflib')
++#dependency('giflib')
+ lept_dep = dependency('lept', version: '>=1.74')
+ dependencies = [
+     lept_dep,

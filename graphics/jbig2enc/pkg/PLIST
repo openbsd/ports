@@ -1,0 +1,12 @@
+@bin bin/jbig2
+bin/jbig2topdf.py
+include/jbig2arith.h
+include/jbig2comparator.h
+include/jbig2segments.h
+include/jbig2structs.h
+include/jbig2sym.h
+@lib lib/libjbig2enc.so.${LIBjbig2enc_VERSION}
+lib/pkgconfig/jbig2enc.pc
+share/doc/jbig2enc/
+share/doc/jbig2enc/PATENTS
+share/doc/jbig2enc/jbig2enc.html
