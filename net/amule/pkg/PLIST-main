@@ -36,8 +36,11 @@ share/doc/amule/CHANGELOG.md
 share/doc/amule/EC_Protocol.md
 share/doc/amule/INSTALL.md
 share/doc/amule/IP2Country.md
+share/doc/amule/IPv6_Server_Sources.md
 share/doc/amule/LICENSE.md
+share/doc/amule/NAT_T_Protocol.md
 share/doc/amule/README.md
+share/doc/amule/THIRDPARTY.md
 share/doc/amule/amulesig.md
 share/icons/hicolor/128x128/apps/org.amule.aMule.png
 share/icons/hicolor/128x128/mimetypes/application-x-emule-collection.png

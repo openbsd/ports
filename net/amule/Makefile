@@ -2,7 +2,7 @@ COMMENT-main =	another eDonkey P2P file sharing client
 COMMENT-web =	webserver interface to amuled
 COMMENT-daemon =stand-alone daemon/cmdline for amule
 
-V =		3.1.0
+V =		3.2.0
 GH_ACCOUNT =	amule-org
 GH_PROJECT =	amule
 GH_TAGNAME =	$V
@@ -13,7 +13,6 @@ HOMEPAGE =	https://amule-org.github.io/
 
 MULTI_PACKAGES =-main -web -daemon
 
-PKGNAME-main =	amule-$V
 PKGNAME-web =	amuleweb-$V
 PKGNAME-daemon = amuled-$V
 
