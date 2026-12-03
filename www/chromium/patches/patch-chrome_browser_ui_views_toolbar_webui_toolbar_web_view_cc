@@ -19,7 +19,7 @@ Index: chrome/browser/ui/views/toolbar/webui_toolbar_web_view.cc
    if (features::IsWebUIMediaButtonEnabled()) {
      return &media_control_;
    }
-@@ -1959,7 +1959,7 @@ gfx::Size WebUIToolbarWebView::ComputeLayout(
+@@ -1987,7 +1987,7 @@ gfx::Size WebUIToolbarWebView::ComputeLayout(
    button_count += features::IsWebUIAppMenuButtonEnabled();
    button_count +=
        features::IsWebUIGlicButtonEnabled() && glic_control_.IsVisible();

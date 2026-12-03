@@ -93,9 +93,9 @@ SHA256 (cargo/utf8parse-0.2.2.tar.gz) = BqveNhFlet9m04PwCwk9f67Mf6VwccziV4ZgyfEB
 SHA256 (cargo/windows-link-0.2.1.tar.gz) = 8IBSIuV/dSHWpi42+pFjvIkazUIvlx3v6X1k5w0KT+U=
 SHA256 (cargo/windows-sys-0.61.2.tar.gz) = rhNyKby9bN8Pe4CjHfYXZhRQd930lBanKLAss5If8/w=
 SHA256 (cargo/zmij-1.0.23.tar.gz) = KWZtCrv60ePcTc9hRHMN06OrIlu72sgzGTRbG0TM/Bs=
-SHA256 (chromium-158.0.8127.88-lite.tar.xz) = dvWqlJluMaWbmqAZRMW9wYEEP/WFU6/1cvnVdQrNMm0=
-SHA256 (chromium-158.0.8127.88-profdata.tar.xz) = fGOThEnrPTjd+Dp/QDSZlAvNppHyc7loHTC0rXFJWWQ=
-SHA256 (chromium-158.0.8127.88-testdata.tar.xz) = cUc5OcHQ39IqwO3KudbYf2NiOsL8vmLtGL8djxhng9c=
+SHA256 (chromium-158.0.8127.107-lite.tar.xz) = Zgq5Azlto7j7y/OhnMFIQ7pQklrrSi7J19CIXPqU1qY=
+SHA256 (chromium-158.0.8127.107-profdata.tar.xz) = L+iv2i3baZEFWN0sVFYyTMsdjHUkRFAKO7NjVctOoug=
+SHA256 (chromium-158.0.8127.107-testdata.tar.xz) = xzCtGTtIU7iZrj4Nbv8be6FbLYEOw2FaH4MnCSfHzIg=
 SHA256 (google-crubit-dcf92a1baf2c8a6561ed0361502cfec20e2f65f5.tar.gz) = iZqIcUOSXdR4gLARaXScCT1TDom3XFmBkh21WawNuuU=
 SHA256 (microsoft-TypeScript-v7.0.2.tar.gz) = hHLyhLFGX1xIJqZMiIU+zLpmdEbzGkNe0dCyjTc9vAs=
 SHA256 (test_fonts-a28b222b79851716f8358d2800157d9ffe117b3545031ae51f69b7e1e1b9a969.tar.gz) = oosiK3mFFxb4NY0oABV9n/4RezVFAxrlH2m34eG5qWk=
@@ -194,9 +194,9 @@ SIZE (cargo/utf8parse-0.2.2.tar.gz) = 13499
 SIZE (cargo/windows-link-0.2.1.tar.gz) = 6133
 SIZE (cargo/windows-sys-0.61.2.tar.gz) = 2517186
 SIZE (cargo/zmij-1.0.23.tar.gz) = 28612
-SIZE (chromium-158.0.8127.88-lite.tar.xz) = 991136612
-SIZE (chromium-158.0.8127.88-profdata.tar.xz) = 17424728
-SIZE (chromium-158.0.8127.88-testdata.tar.xz) = 1469314120
+SIZE (chromium-158.0.8127.107-lite.tar.xz) = 991016576
+SIZE (chromium-158.0.8127.107-profdata.tar.xz) = 17429368
+SIZE (chromium-158.0.8127.107-testdata.tar.xz) = 1465829132
 SIZE (google-crubit-dcf92a1baf2c8a6561ed0361502cfec20e2f65f5.tar.gz) = 4449463
 SIZE (microsoft-TypeScript-v7.0.2.tar.gz) = 49788068
 SIZE (test_fonts-a28b222b79851716f8358d2800157d9ffe117b3545031ae51f69b7e1e1b9a969.tar.gz) = 33233004

@@ -12,9 +12,7 @@ DPB_PROPERTIES+=	lonesome
 
 COMMENT=		Chromium browser
 
-V=			158.0.8127.88
-
-REVISION=		0
+V=			158.0.8127.107
 
 DISTNAME=		chromium-${V}
 
