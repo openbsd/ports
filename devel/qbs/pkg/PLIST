@@ -4,6 +4,7 @@
 @bin bin/qbs-config
 @bin bin/qbs-config-ui
 @bin bin/qbs-create-project
+@bin bin/qbs-init
 @bin bin/qbs-setup-android
 @bin bin/qbs-setup-qt
 @bin bin/qbs-setup-toolchains
@@ -61,6 +62,7 @@ lib/qbs/plugins/
 @so lib/qbs/plugins/libkeiluvgenerator.so
 @so lib/qbs/plugins/libmakefilegenerator.so
 @so lib/qbs/plugins/libqbs_cpp_scanner.so
+@so lib/qbs/plugins/libqbs_qt_moc_scanner.so
 @so lib/qbs/plugins/libqbs_qt_scanner.so
 @so lib/qbs/plugins/libvisualstudiogenerator.so
 libexec/qbs/
@@ -436,6 +438,11 @@ share/qbs/examples/main-bundle/main-bundle.qbs
 share/qbs/examples/main-bundle/main.cpp
 share/qbs/examples/main-bundle/mylib.cpp
 share/qbs/examples/main-bundle/mylib.h
+share/qbs/examples/nsis/
+share/qbs/examples/nsis/hello.nsi
+share/qbs/examples/nsis/main.cpp
+share/qbs/examples/nsis/nsis.qbs
+share/qbs/examples/nsis/readme.txt
 share/qbs/examples/pkgconfig-provider/
 share/qbs/examples/pkgconfig-provider/main.c
 share/qbs/examples/pkgconfig-provider/pkgconfig-provider.qbs
@@ -558,6 +565,7 @@ share/qbs/imports/qbs/base/NetModule.qbs
 share/qbs/imports/qbs/base/NodeJSApplication.qbs
 share/qbs/imports/qbs/base/ObjectLibrary.qbs
 share/qbs/imports/qbs/base/Plugin.qbs
+share/qbs/imports/qbs/base/QmlModule.qbs
 share/qbs/imports/qbs/base/QtApplication.qbs
 share/qbs/imports/qbs/base/QtGuiApplication.qbs
 share/qbs/imports/qbs/base/QtLupdateRunner.qbs
@@ -644,6 +652,7 @@ share/qbs/modules/codesign/android.qbs
 share/qbs/modules/codesign/apple.qbs
 share/qbs/modules/codesign/codesign.js
 share/qbs/modules/codesign/noop.qbs
+share/qbs/modules/codesign/osslsigncode.qbs
 share/qbs/modules/codesign/signtool.qbs
 share/qbs/modules/config/
 share/qbs/modules/config/build/
