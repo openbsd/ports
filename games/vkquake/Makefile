@@ -4,7 +4,7 @@ PKGNAME =	vkquake-${GH_TAGNAME}
 GH_ACCOUNT =	Novum
 GH_PROJECT =	vkQuake
 GH_TAGNAME =	1.37.0
-REVISION =	1
+REVISION =	2
 
 CATEGORIES =	games x11
 MAINTAINER =	Thomas Frohwein <thfr@openbsd.org>

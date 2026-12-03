@@ -1,0 +1,15 @@
+Fix VSP visibility row overread
+<https://github.com/Novum/vkQuake/commit/dd72ffbf06d6afb04dfe6a09a92056393f45ef23>
+addresses <https://github.com/Novum/vkQuake/issues/1067>
+
+Index: Quake/gl_model.h
+--- Quake/gl_model.h.orig
++++ Quake/gl_model.h
+@@ -702,7 +702,6 @@ typedef struct qmodel_s
+ 	char		*entities;
+ 	unsigned int entities_crc; // entities lump CRC16
+ 
+-	qboolean viswarn;	 // for Mod_DecompressVis()
+ 	qboolean bogus_tree; // BSP node tree doesn't visit nummodelsurfaces surfaces
+ 
+ 	int bspversion;
