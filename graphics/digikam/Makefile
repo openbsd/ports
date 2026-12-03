@@ -4,7 +4,7 @@ USE_WXNEEDED =	Yes
 
 COMMENT =	KDE digital photo and video management utility
 
-V =		9.1.0
+V =		9.2.0
 PKGNAME =	digikam-${V}
 DISTNAME =	digiKam-${V}
 CATEGORIES =	graphics
@@ -13,9 +13,9 @@ HOMEPAGE =	https://www.digikam.org/
 
 MAINTAINER =	Rafael Sadowski <rsadowski@openbsd.org>
 
-SHARED_LIBS +=  digikamcore               11.0  # 8.0
-SHARED_LIBS +=  digikamdatabase           12.0 # 8.0
-SHARED_LIBS +=  digikamgui                10.0  # 8.0
+SHARED_LIBS +=  digikamcore               12.0  # 9.2
+SHARED_LIBS +=  digikamdatabase           13.0  # 9.2
+SHARED_LIBS +=  digikamgui                11.0  # 9.2
 
 # LGPL, GPL and many others
 PERMIT_PACKAGE =	Yes
@@ -26,20 +26,20 @@ WANTLIB += KF6CoreAddons KF6FileMetaData KF6GuiAddons KF6I18n
 WANTLIB += KF6IconThemes KF6IconWidgets KF6JobWidgets KF6KIOCore
 WANTLIB += KF6KIOGui KF6KIOWidgets KF6Notifications KF6NotifyConfig
 WANTLIB += KF6Service KF6Solid KF6SonnetCore KF6SonnetUi KF6ThreadWeaver
-WANTLIB += KF6WidgetsAddons KF6WindowSystem KF6XmlGui KSaneWidgets6
-WANTLIB += Magick++-6.Q16 MagickCore-6.Q16 MagickWand-6.Q16 Qt6Concurrent
-WANTLIB += Qt6Core Qt6DBus Qt6Gui Qt6Multimedia Qt6MultimediaWidgets
-WANTLIB += Qt6Network Qt6NetworkAuth Qt6OpenGL Qt6OpenGLWidgets
-WANTLIB += Qt6Positioning Qt6PrintSupport Qt6Qml Qt6Quick Qt6Sql
-WANTLIB += Qt6StateMachine Qt6Svg Qt6SvgWidgets Qt6WebChannel
-WANTLIB += Qt6WebEngineCore Qt6WebEngineWidgets Qt6Widgets Qt6Xml
-WANTLIB += SM X11 Xext avcodec avdevice avfilter avformat avutil
-WANTLIB += c exiv2 expat exslt glib-2.0 gphoto2 gphoto2_port heif
-WANTLIB += jasper jpeg jxl jxl_threads lcms2 lensfun m opencv_calib3d
-WANTLIB += opencv_core opencv_dnn opencv_features2d opencv_flann
-WANTLIB += opencv_imgcodecs opencv_imgproc opencv_ml opencv_objdetect
-WANTLIB += png swresample swscale tiff usb-1.0 x265 xml2 xslt
-WANTLIB += z
+WANTLIB += KF6Wallet KF6WidgetsAddons KF6WindowSystem KF6XmlGui
+WANTLIB += KSaneWidgets6 Magick++-6.Q16 MagickCore-6.Q16 MagickWand-6.Q16
+WANTLIB += Qt6Concurrent Qt6Core Qt6DBus Qt6Gui Qt6Multimedia
+WANTLIB += Qt6MultimediaWidgets Qt6Network Qt6NetworkAuth Qt6OpenGL
+WANTLIB += Qt6OpenGLWidgets Qt6Positioning Qt6PrintSupport Qt6Qml
+WANTLIB += Qt6Quick Qt6Sql Qt6StateMachine Qt6Svg Qt6SvgWidgets
+WANTLIB += Qt6WebChannel Qt6WebEngineCore Qt6WebEngineWidgets
+WANTLIB += Qt6Widgets Qt6Xml SM X11 Xext avcodec avfilter avformat
+WANTLIB += avutil c exiv2 expat exslt glib-2.0 gphoto2 gphoto2_port
+WANTLIB += heif intl jasper jpeg jxl jxl_threads lcms2 lensfun
+WANTLIB += m opencv_calib3d opencv_core opencv_dnn opencv_features2d
+WANTLIB += opencv_flann opencv_imgcodecs opencv_imgproc opencv_ml
+WANTLIB += opencv_objdetect png swscale tiff usb-1.0 x265 xml2
+WANTLIB += xslt z
 
 SITES =		${SITE_KDE:=stable/digikam/${V}/}
 EXTRACT_SUFX ?=		.tar.xz
@@ -67,7 +67,8 @@ RUN_DEPENDS =	databases/sqlite3 \
 # Depends on exiftool
 RUN_DEPENDS +=	graphics/p5-Image-ExifTool
 
-LIB_DEPENDS =	devel/glib2 \
+LIB_DEPENDS =	devel/gettext,-runtime \
+		devel/glib2 \
 		devel/kf6/kcalendarcore \
 		devel/kf6/kcolorscheme \
 		devel/kf6/kcompletion \
@@ -83,6 +84,7 @@ LIB_DEPENDS =	devel/glib2 \
 		devel/kf6/knotifications \
 		devel/kf6/knotifyconfig \
 		devel/kf6/kservice \
+		devel/kf6/kwallet \
 		devel/kf6/kwidgetsaddons \
 		devel/kf6/kwindowsystem \
 		devel/kf6/kxmlgui \
@@ -106,6 +108,7 @@ LIB_DEPENDS =	devel/glib2 \
 		multimedia/x265 \
 		textproc/libxml \
 		textproc/libxslt \
+		x11/kde-applications/libksane \
 		x11/qt6/qtdeclarative \
 		x11/qt6/qtmultimedia \
 		x11/qt6/qtnetworkauth \
@@ -113,8 +116,7 @@ LIB_DEPENDS =	devel/glib2 \
 		x11/qt6/qtscxml \
 		x11/qt6/qtsvg \
 		x11/qt6/qtwebchannel \
-		x11/qt6/qtwebengine \
-		x11/kde-applications/libksane
+		x11/qt6/qtwebengine
 
 WRKDIST =		${WRKDIR}/${PKGNAME}
 
