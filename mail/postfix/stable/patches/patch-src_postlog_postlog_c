@@ -1,0 +1,13 @@
+Index: src/postlog/postlog.c
+--- src/postlog/postlog.c.orig
++++ src/postlog/postlog.c
+@@ -171,6 +171,9 @@
+   * and so on.
+   */
+ 
++/* OpenBSD: set[ug]id binary MUST say so in this var */
++mode_t _permit_setugid = S_ISGID;
++
+  /*
+   * Access lists.
+   */

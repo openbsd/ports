@@ -139,7 +139,11 @@ sbin/postfix-enable
 sbin/postfix-install
 @bin sbin/postkick
 @bin sbin/postlock
+@mode 2755
+@group _postdrop
 @bin sbin/postlog
+@mode
+@group
 @bin sbin/postmap
 @bin sbin/postmulti
 @mode 2755
