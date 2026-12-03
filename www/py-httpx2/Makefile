@@ -1,6 +1,6 @@
 COMMENT=	HTTP/1.x and HTTP/2 client for Python
 
-MODPY_DISTV=	2.17.0
+MODPY_DISTV=	2.17.1
 GH_ACCOUNT=	pydantic
 GH_PROJECT=	httpx2
 GH_TAGNAME=	v${MODPY_DISTV}
