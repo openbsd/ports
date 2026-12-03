@@ -7,8 +7,9 @@ MODGO_MODULES =	\
 	github.com/nfnt/resize		 v0.0.0-20180221191011-83c6a9932646 \
 	github.com/pmezard/go-difflib	 v1.0.0 \
 	github.com/stretchr/testify	 v1.3.0 \
-	golang.org/x/crypto		 v0.49.0 \
-	golang.org/x/net		 v0.52.0 \
-	golang.org/x/sys		 v0.42.0 \
-	golang.org/x/term		 v0.41.0 \
-	golang.org/x/text		 v0.35.0
+	golang.org/x/crypto		 v0.48.0 \
+	golang.org/x/net		 v0.50.0 \
+	golang.org/x/sys		 v0.41.0 \
+	golang.org/x/term		 v0.40.0 \
+	golang.org/x/text		 v0.34.0
+
