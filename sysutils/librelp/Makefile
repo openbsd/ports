@@ -1,8 +1,8 @@
 COMMENT =	reliable event logging protocol library
 
-DISTNAME =	librelp-1.11.0
+DISTNAME =	librelp-1.14.0
 
-SHARED_LIBS +=  relp                      6.0 # 6.0
+SHARED_LIBS +=  relp                      6.1 # 5.2
 
 CATEGORIES =	sysutils
 
@@ -14,22 +14,20 @@ PERMIT_PACKAGE =	Yes
 WANTLIB =  gmp gnutls hogweed iconv idn2 intl nettle p11-kit pthread
 WANTLIB += tasn1 unistring crypto ssl
 
-SITES =			http://download.rsyslog.com/librelp/
+SITES =		http://download.rsyslog.com/librelp/
 
-MODULES =		lang/python
-MODPY_BUILDDEP =	No
-MODPY_RUNDEP =		No
-
-LIB_DEPENDS =		security/gnutls
-TEST_DEPENDS =		shells/bash \
-			sysutils/coreutils \
-			sysutils/ggrep \
-			${MODPY_RUN_DEPENDS}
+LIB_DEPENDS =	security/gnutls
+TEST_DEPENDS =	shells/bash \
+		sysutils/coreutils \
+		sysutils/ggrep \
+		lang/python/3
 
 SEPARATE_BUILD =	Yes
 
-CONFIGURE_STYLE =	gnu
-CONFIGURE_ARGS =	--disable-valgrind
+CONFIGURE_STYLE = gnu
+CONFIGURE_ARGS =  --disable-valgrind
+CONFIGURE_ENV =   CPPFLAGS="-I${LOCALBASE}/include" \
+		  LDFLAGS="-L${LOCALBASE}/lib"
 
 post-extract:
 	sed -i s,#!/bin/bash,#!${LOCALBASE}/bin/bash, ${WRKSRC}/tests/*.sh
