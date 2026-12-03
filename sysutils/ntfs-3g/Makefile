@@ -1,11 +1,11 @@
 COMMENT =	FUSE NTFS driver with read/write support
 
-V =		2026.2.25
+V =		2026.11.23
 
 DISTNAME =	ntfs-3g_ntfsprogs-${V}
 WRKDIST =	${WRKDIR}/ntfs-3g-${V}
 PKGNAME =	ntfs_3g-${V}
-SHARED_LIBS +=	ntfs-3g		1.0	# 89.0
+SHARED_LIBS +=	ntfs-3g		2.0	# 92.0
 CATEGORIES =	sysutils
 
 HOMEPAGE =	https://www.tuxera.com/company/open-source/
@@ -15,7 +15,7 @@ MAINTAINER =	Helg Bredow <helg@openbsd.org>
 # GPLv2
 PERMIT_PACKAGE =	Yes
 
-WANTLIB += c execinfo uuid fuse>=4 pthread
+WANTLIB += c execinfo uuid fuse>=4 kvm pthread
 
 SITES =		https://tuxera.com/opensource/
 EXTRACT_SUFX =	.tgz
@@ -29,7 +29,6 @@ CONFIGURE_ENV =		CPPFLAGS="-I${LOCALBASE}/include" \
 CONFIGURE_ARGS =	--disable-ldconfig \
 			--disable-mtab \
 			--enable-extras \
-			--enable-mount-helper \
 			--with-fuse=external
 
 post-install:

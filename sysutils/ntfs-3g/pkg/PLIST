@@ -56,10 +56,7 @@ include/ntfs-3g/xattrs.h
 lib/libntfs-3g.la
 @lib lib/libntfs-3g.so.${LIBntfs-3g_VERSION}
 lib/pkgconfig/libntfs-3g.pc
-@man man/man8/mkfs.ntfs.8
 @man man/man8/mkntfs.8
-@man man/man8/mount.lowntfs-3g.8
-@man man/man8/mount.ntfs-3g.8
 @man man/man8/ntfs-3g.8
 @man man/man8/ntfs-3g.probe.8
 @man man/man8/ntfscat.8
@@ -81,7 +78,6 @@ lib/pkgconfig/libntfs-3g.pc
 @man man/man8/ntfsundelete.8
 @man man/man8/ntfsusermap.8
 @man man/man8/ntfswipe.8
-sbin/mkfs.ntfs
 @bin sbin/mkntfs
 @bin sbin/ntfsclone
 @bin sbin/ntfscp

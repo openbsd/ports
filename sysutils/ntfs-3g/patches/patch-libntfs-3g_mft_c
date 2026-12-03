@@ -14,7 +14,7 @@ Index: libntfs-3g/mft.c
  #ifdef HAVE_STDLIB_H
  #include <stdlib.h>
  #endif
-@@ -522,9 +525,28 @@ static int ntfs_is_mft(ntfs_inode *ni)
+@@ -530,9 +533,28 @@ static int ntfs_is_mft(ntfs_inode *ni)
  	return 0;
  }
  
@@ -45,15 +45,15 @@ Index: libntfs-3g/mft.c
  
  #define RESERVED_MFT_RECORDS   64
  
-@@ -550,6 +572,7 @@ static int ntfs_mft_bitmap_find_free_rec(ntfs_volume *
- 	s64 pass_end, ll, data_pos, pass_start, ofs, bit;
+@@ -560,6 +582,7 @@ static s64 ntfs_mft_bitmap_find_free_rec(ntfs_volume *
+ 	s64 ret = -1;
  	ntfs_attr *mftbmp_na;
  	u8 *buf, *byte;
 +	long page_size;
- 	unsigned int size;
  	u8 pass, b;
- 	int ret = -1;
-@@ -561,7 +584,8 @@ static int ntfs_mft_bitmap_find_free_rec(ntfs_volume *
+ 
+ 	ntfs_log_enter("Entering\n");
+@@ -569,7 +592,8 @@ static s64 ntfs_mft_bitmap_find_free_rec(ntfs_volume *
  	 * Set the end of the pass making sure we do not overflow the mft
  	 * bitmap.
  	 */
@@ -63,7 +63,7 @@ Index: libntfs-3g/mft.c
  	pass_end = vol->mft_na->allocated_size >> vol->mft_record_size_bits;
  	ll = mftbmp_na->initialized_size << 3;
  	if (pass_end > ll)
-@@ -587,7 +611,7 @@ static int ntfs_mft_bitmap_find_free_rec(ntfs_volume *
+@@ -595,7 +619,7 @@ static s64 ntfs_mft_bitmap_find_free_rec(ntfs_volume *
  		pass = 2;
  	}
  	pass_start = data_pos;
@@ -72,9 +72,9 @@ Index: libntfs-3g/mft.c
  	if (!buf)
  		goto leave;
  	
-@@ -600,7 +624,7 @@ static int ntfs_mft_bitmap_find_free_rec(ntfs_volume *
+@@ -608,7 +632,7 @@ static s64 ntfs_mft_bitmap_find_free_rec(ntfs_volume *
  	b = 0;
- #endif
+ 
  	/* Loop until a free mft record is found. */
 -	for (; pass <= 2; size = PAGE_SIZE) {
 +	for (; pass <= 2; size = page_size) {

@@ -1,7 +1,16 @@
 Index: libntfs-3g/Makefile.in
 --- libntfs-3g/Makefile.in.orig
 +++ libntfs-3g/Makefile.in
-@@ -1169,15 +1169,9 @@ uninstall-am: uninstall-libLTLIBRARIES uninstall-local
+@@ -433,7 +433,7 @@ MAINTAINERCLEANFILES = $(srcdir)/Makefile.in
+ @INSTALL_LIBRARY_FALSE@noinst_LTLIBRARIES = libntfs-3g.la
+ libntfs_3g_la_CFLAGS = $(AM_CFLAGS)
+ libntfs_3g_la_CPPFLAGS = $(AM_CPPFLAGS) $(LIBNTFS_CPPFLAGS) -I$(top_srcdir)/include/ntfs-3g
+-libntfs_3g_la_LIBADD = $(LIBNTFS_LIBS)
++libntfs_3g_la_LIBADD = $(LIBNTFS_LIBS) -lkvm
+ libntfs_3g_la_LDFLAGS = -version-info $(LIBNTFS_3G_VERSION) -no-undefined
+ libntfs_3g_la_SOURCES = acls.c attrib.c attrlist.c bitmap.c bootsect.c \
+ 	cache.c collate.c compat.c compress.c debug.c device.c dir.c \
+@@ -1172,15 +1172,9 @@ uninstall-am: uninstall-libLTLIBRARIES uninstall-local
  # We may need to move .so files to root
  # And create ldscript or symbolic link from /usr
  install-exec-hook: install-rootlibLTLIBRARIES

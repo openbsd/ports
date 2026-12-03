@@ -1,7 +1,7 @@
 Index: configure
 --- configure.orig
 +++ configure
-@@ -15281,7 +15281,7 @@ esac
+@@ -15880,7 +15880,7 @@ esac
  fi
  
  		;;

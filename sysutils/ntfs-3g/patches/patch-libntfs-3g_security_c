@@ -1,18 +1,20 @@
 Index: libntfs-3g/security.c
 --- libntfs-3g/security.c.orig
 +++ libntfs-3g/security.c
-@@ -44,6 +44,10 @@
+@@ -44,6 +44,12 @@
  #ifdef HAVE_SYS_STAT_H
  #include <sys/stat.h>
  #endif
 +#ifdef __OpenBSD__
 +#include <sys/sysctl.h>
 +#include <sys/types.h>
++#include <kvm.h>
++#include <limits.h>
 +#endif
  
  #include <unistd.h>
  #include <pwd.h>
-@@ -1225,6 +1229,68 @@ static BOOL groupmember(struct SECURITY_CONTEXT *scx, 
+@@ -1240,6 +1246,55 @@ static BOOL groupmember(struct SECURITY_CONTEXT *scx, 
  		close(fd);
  		}
  	}
@@ -21,63 +23,50 @@ Index: libntfs-3g/security.c
 +
 +#elif defined(__OpenBSD__)
 +
++/*
++ *		Check whether current thread owner is member of file group
++ *				OpenBSD version
++ *	Should not be called for user root, however the group may be root
++ *
++ * The group list is available from kvm_getprocs(3) and fuse
++ * supplies the TID as the caller pid, so search the threads.
++ *
++ */
++
 +static BOOL groupmember(struct SECURITY_CONTEXT *scx, uid_t uid, gid_t gid)
 +{
++	char errbuf[_POSIX2_LINE_MAX];
 +	struct kinfo_proc *kp;
-+	size_t size;
-+	int mib[6];
-+	int ip, ig;
-+	int pcnt;
-+	gid_t *g;
-+	pid_t tid;
++	kvm_t *kd;
++	int ip, ig, pcnt;
 +	BOOL ismember;
 +
 +	if (scx->vol->secure_flags & (1 << SECURITY_STATICGRPS))
-+		ismember = staticgroupmember(scx, uid, gid);
-+	else {
-+		ismember = FALSE; /* default return */
-+		tid = scx->tid;
-+		mib[0] = CTL_KERN;
-+		mib[1] = KERN_PROC;
-+		mib[2] = KERN_PROC_ALL | KERN_PROC_SHOW_THREADS;
-+		mib[3] = 0;
-+		mib[4] = sizeof(struct kinfo_proc);
-+		mib[5] = 0;
-+		if (sysctl(mib, 6, NULL, &size, NULL, 0) == -1)
-+			ntfs_log_error("Could not get size of process table: "
-+			    "%s\n", strerror(errno));
-+		else {
-+			mib[5] = size / sizeof(struct kinfo_proc);
-+			kp = malloc(size);
-+			if ((kp == NULL) ||
-+			    (sysctl(mib, 6, kp, &size, NULL, 0) == -1))
-+				ntfs_log_error("Could not get process table: "
-+				    "%s\n", strerror(errno));
-+			else {
-+				pcnt = size / sizeof(struct kinfo_proc);
-+				ip = 0;
-+				while ((kp[ip].p_tid != tid) && (ip < pcnt))
-+					ip++;
++		return (staticgroupmember(scx, uid, gid));
 +
-+				if (ip < pcnt) {
-+					if (kp[ip].p_gid == gid)
-+						ismember = TRUE;
-+					g = kp[ip].p_groups;
-+					ig = 0;
-+					while (!ismember
-+					    && (ig < kp[ip].p_ngroups)
-+					    && (*g != gid)) {
-+						ig++;
-+						g++;
-+					}
-+					if (ig < kp[ip].p_ngroups)
-+						ismember = TRUE;
-+				}
-+				free(kp);
-+			}
++	ismember = FALSE; /* default return */
++	kd = kvm_openfiles(NULL, NULL, NULL, KVM_NO_FILES, errbuf);
++	if (kd == NULL) {
++		ntfs_log_error("kvm_openfiles: %s\n", errbuf);
++		return (ismember);
++	}
++	kp = kvm_getprocs(kd, KERN_PROC_ALL | KERN_PROC_SHOW_THREADS, 0,
++	    sizeof(*kp), &pcnt);
++	if (kp == NULL)
++		ntfs_log_error("kvm_getprocs: %s\n", kvm_geterr(kd));
++	else {
++		for (ip = 0; ip < pcnt && kp[ip].p_tid != scx->tid; ip++)
++			;
++		if (ip < pcnt) {
++			if (kp[ip].p_gid == gid)
++				ismember = TRUE;
++			for (ig = 0; !ismember && ig < kp[ip].p_ngroups &&
++			    ig < KI_NGROUPS; ig++)
++				if (kp[ip].p_groups[ig] == gid)
++					ismember = TRUE;
 +		}
 +	}
-+
++	kvm_close(kd);
  	return (ismember);
  }
  
