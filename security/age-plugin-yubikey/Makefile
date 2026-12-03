@@ -2,11 +2,11 @@ COMMENT=		YubiKey plugin for age clients
 
 GH_ACCOUNT=		str4d
 GH_PROJECT=		age-plugin-yubikey
-GH_TAGNAME=		v0.5.1
+GH_TAGNAME=		v0.6.0
 
 CATEGORIES=		security
 
-MAINTAINER=		Volker Schlecht <openbsd-ports@schlecht.dev>
+MAINTAINER=		Volker Schlecht <volker@openbsd.org>
 
 # MIT or Apache 2.0
 PERMIT_PACKAGE=		Yes
