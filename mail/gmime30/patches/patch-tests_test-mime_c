@@ -3,7 +3,7 @@
 Index: tests/test-mime.c
 --- tests/test-mime.c.orig
 +++ tests/test-mime.c
-@@ -381,7 +381,7 @@ test_date_parser (void)
+@@ -416,7 +416,7 @@ test_date_parser (void)
  			tz_offset *= sign;
  			
  			if (time != dates[i].date)

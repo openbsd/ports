@@ -2,11 +2,10 @@ COMMENT=		MIME messages creation and parsing library
 
 GH_ACCOUNT=		jstedfast
 GH_PROJECT=		gmime
-GH_TAGNAME=		3.2.15
+GH_TAGNAME=		3.2.16
 PKGNAME=		gmime30-${GH_TAGNAME}
-REVISION=		0
 
-SHARED_LIBS +=  gmime-3.0            2.2      # 214.1
+SHARED_LIBS +=  gmime-3.0            3.0      # 216.0
 
 CATEGORIES=		mail devel
 
@@ -28,8 +27,8 @@ LIB_DEPENDS=		devel/glib2 \
 			devel/libidn2 \
 			security/gpgme
 
-AUTOCONF_VERSION=	2.71
-AUTOMAKE_VERSION=	1.16
+AUTOCONF_VERSION=	2.73
+AUTOMAKE_VERSION=	1.19
 AUTORECONF=		./autogen.sh
 BUILD_DEPENDS +=	textproc/gtk-doc
 
