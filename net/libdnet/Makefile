@@ -1,7 +1,7 @@
 COMMENT-main=	portable low-level networking library
 COMMENT-python=	python interface to libdnet
 
-MODPY_DISTV=	1.18.2
+MODPY_DISTV=	1.18.3
 GH_ACCOUNT=	ofalk
 GH_PROJECT=	libdnet
 GH_TAGNAME=	libdnet-${MODPY_DISTV}
