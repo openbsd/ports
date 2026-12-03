@@ -1,6 +1,6 @@
 COMMENT=	ncurses Telegram client
 
-MODPY_DISTV=	0.29.0
+MODPY_DISTV=	0.30.0
 DISTNAME=	tg-${MODPY_DISTV}
 
 CATEGORIES=	net

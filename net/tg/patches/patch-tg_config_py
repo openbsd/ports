@@ -9,4 +9,4 @@ Index: tg/config.py
 +NOTIFY_CMD = "terminal-notifier -title {title} -subtitle {subtitle} -message {msg} -appIcon {icon_path} 2>/dev/null"
  
  VIEW_TEXT_CMD = "less"
- FZF = "fzf"
+ FZF = "fzf --layout=reverse"
