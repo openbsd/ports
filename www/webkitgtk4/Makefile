@@ -5,8 +5,9 @@
 USE_WXNEEDED =		Yes
 USE_NOBTCFI =		Yes
 
-BROKEN-arm =		JavaScriptCore/runtime/MachineContext.h, various sigcontext-related
-BROKEN-i386 =		max datasize on i386 is too low
+# Only supports little endian (Skia).
+# 32-bit archs do not have enough memory to build.
+ONLY_FOR_ARCHS =	aarch64 amd64 riscv64
 
 PORTROACH =		limitw:1,even
 
@@ -16,6 +17,7 @@ V =			2.54.4
 DISTNAME =		webkitgtk-${V}
 PKGNAME =		webkitgtk${API:S/.//}-${V}
 FULLPKGNAME =		${PKGNAME}
+REVISION =		0
 
 EXTRACT_SUFX =		.tar.xz
 SUBST_VARS =		API
@@ -113,26 +115,22 @@ CPUARCH =		${ARCH}
 #XXXTODO CONFIGURE_ARGS +=	-DUSER_AGENT_BRANDING="Linux ${CPUARCH}; OpenBSD ${ARCH}"
 CONFIGURE_ARGS +=	-DUSER_AGENT_BRANDING="Linux ${CPUARCH}"
 
-# Needs GUdev
+# Needs libmanette
 CONFIGURE_ARGS +=	-DENABLE_GAMEPAD=OFF
 
-# sync with Source/JavaScriptCore/assembler/MacroAssembler.h:
-# riscv64 is deliberately left out until its JIT is usable, see
-# patches/patch-Source_cmake_WebKitFeatures_cmake.
-.if ${MACHINE_ARCH} != "aarch64" && ${MACHINE_ARCH} != "amd64" && \
-    ${MACHINE_ARCH} != "arm"
-# #error "The MacroAssembler is not supported on this platform."
+# sync with Source/JavaScriptCore/assembler/MacroAssembler.h;
+# riscv64 is deliberately left out until its JIT is usable:
+# "The MacroAssembler is not supported on this platform."
+# see: patches/patch-Source_cmake_WebKitFeatures_cmake.
+.if ${MACHINE_ARCH} == riscv64
 CONFIGURE_ARGS +=	-DENABLE_JIT=OFF
 CONFIGURE_ARGS +=	-DENABLE_C_LOOP=ON
-.endif
-
 # XXX when riscv64 supports JIT
-#.if ${MACHINE_ARCH} == riscv64
 ## WEBASSEMBLY and FTL_JIT need at least one of OMGJIT/BBQJIT
 ## Check patches/patch-Source_WTF_wtf_PlatformEnable_h
 #CONFIGURE_ARGS +=	-DENABLE_WEBASSEMBLY=OFF
 #CONFIGURE_ARGS +=	-DENABLE_FTL_JIT=OFF
-#.endif
+.endif
 
 # we don't want an allocation of 1GB, it's above the "default" class ulimit;
 # see Source/JavaScriptCore/jit/ExecutableAllocator.cpp for default values
@@ -160,14 +158,6 @@ CXXFLAGS +=		$$(pkg-config --cflags epoll-shim)
 .if !${PROPERTIES:Mlld}
 CONFIGURE_ARGS +=	-DUSE_THIN_ARCHIVES=FALSE
 DEBUG =			-g1
-.endif
-
-.if ${MACHINE_ARCH} == "powerpc"
-# Don't make LLVM run out of memory
-DPB_PROPERTIES =	lonesome
-LDFLAGS +=		-Wl,--no-keep-memory
-.elif ${MACHINE_ARCH} == "i386"
-DPB_PROPERTIES =	parallel parallel2 lonesome
 .endif
 
 FLAVORS =		webkitgtk60
