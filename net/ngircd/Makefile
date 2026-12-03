@@ -1,6 +1,6 @@
 COMMENT =	lightweight irc server
 
-DISTNAME =	ngircd-27
+DISTNAME =	ngircd-29
 
 CATEGORIES =	net
 
