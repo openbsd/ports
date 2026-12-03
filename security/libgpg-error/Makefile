@@ -1,10 +1,10 @@
 COMMENT=		error codes for GnuPG related software
 
-DISTNAME=		libgpg-error-1.61
+DISTNAME=		libgpg-error-1.62
 CATEGORIES=		security devel
 EXTRACT_SUFX=		.tar.bz2
 
-SHARED_LIBS +=  gpg-error            3.32     # 42.1
+SHARED_LIBS +=  gpg-error            3.32     # 43.0
 
 HOMEPAGE=		https://www.gnupg.org/software/libgpg-error/index.html
 
