@@ -27,7 +27,7 @@ Index: meson.build
  config_host_data.set('CONFIG_CAPSTONE', capstone.found())
  config_host_data.set('CONFIG_COCOA', cocoa.found())
  config_host_data.set('CONFIG_DARWIN', host_os == 'darwin')
-@@ -2755,6 +2756,12 @@ config_host_data.set('HAVE_STRUCT_STAT_ST_ATIM',
+@@ -2757,6 +2758,12 @@ config_host_data.set('HAVE_STRUCT_STAT_ST_ATIM',
  config_host_data.set('HAVE_BLK_ZONE_REP_CAPACITY',
                       cc.has_member('struct blk_zone', 'capacity',
                                     prefix: '#include <linux/blkzoned.h>'))
@@ -40,7 +40,7 @@ Index: meson.build
  
  # has_type
  config_host_data.set('CONFIG_IOVEC',
-@@ -3030,6 +3037,14 @@ config_host_data.set('CONFIG_ELF_AUX_INFO', cc.links(o
+@@ -3032,6 +3039,14 @@ config_host_data.set('CONFIG_ELF_AUX_INFO', cc.links(o
      return hwcap;
    }'''))
  
@@ -55,7 +55,7 @@ Index: meson.build
  config_host_data.set('CONFIG_USBFS', have_linux_user and cc.compiles('''
    #include <linux/usbdevice_fs.h>
  
-@@ -3794,7 +3809,9 @@ util_ss = util_ss.apply({})
+@@ -3796,7 +3811,9 @@ util_ss = util_ss.apply({})
  libqemuutil = static_library('qemuutil',
                               build_by_default: false,
                               sources: util_ss.sources() + stub_ss.sources() + genh,
@@ -66,7 +66,7 @@ Index: meson.build
  qemuutil = declare_dependency(link_with: libqemuutil,
                                sources: genh + version_res,
                                dependencies: [event_loop_base])
-@@ -4753,9 +4770,6 @@ if have_rust
+@@ -4755,9 +4772,6 @@ if have_rust
    summary_info += {'bindgen version': bindgen.version()}
  endif
  option_cflags = (get_option('debug') ? ['-g'] : [])
