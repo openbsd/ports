@@ -3,10 +3,10 @@ MODGO_MODULES =	\
 	cloud.google.com/go									 v0.123.0 \
 	cloud.google.com/go/aiplatform								 v1.127.1 \
 	cloud.google.com/go/appengine								 v1.17.1 \
-	cloud.google.com/go/auth								 v0.24.4 \
+	cloud.google.com/go/auth								 v0.24.5 \
 	cloud.google.com/go/auth/oauth2adapt							 v0.3.1 \
-	cloud.google.com/go/bigquery								 v1.86.3 \
-	cloud.google.com/go/cloudsqlconn							 v1.27.1 \
+	cloud.google.com/go/bigquery								 v1.86.4 \
+	cloud.google.com/go/cloudsqlconn							 v1.27.2 \
 	cloud.google.com/go/cloudtasks								 v1.21.1 \
 	cloud.google.com/go/compute								 v1.14.0 \
 	cloud.google.com/go/compute/metadata							 v0.10.0 \
@@ -52,21 +52,21 @@ MODGO_MODULES =	\
 	github.com/alecthomas/kingpin/v2							 v2.4.0 \
 	github.com/alecthomas/template								 v0.0.0-20190718012654-fb15b899a751 \
 	github.com/alecthomas/units								 v0.0.0-20240927000941-0f3dac36c52b \
-	github.com/aws/aws-sdk-go-v2								 v1.48.0 \
-	github.com/aws/aws-sdk-go-v2/config							 v1.33.21 \
-	github.com/aws/aws-sdk-go-v2/credentials						 v1.21.3 \
-	github.com/aws/aws-sdk-go-v2/feature/ec2/imds						 v1.20.9 \
-	github.com/aws/aws-sdk-go-v2/internal/configsources					 v1.5.12 \
-	github.com/aws/aws-sdk-go-v2/internal/endpoints/v2					 v2.8.12 \
+	github.com/aws/aws-sdk-go-v2								 v1.49.0 \
+	github.com/aws/aws-sdk-go-v2/config							 v1.33.26 \
+	github.com/aws/aws-sdk-go-v2/credentials						 v1.21.7 \
+	github.com/aws/aws-sdk-go-v2/feature/ec2/imds						 v1.20.12 \
+	github.com/aws/aws-sdk-go-v2/internal/configsources					 v1.5.15 \
+	github.com/aws/aws-sdk-go-v2/internal/endpoints/v2					 v2.8.15 \
 	github.com/aws/aws-sdk-go-v2/internal/ini						 v1.3.30 \
-	github.com/aws/aws-sdk-go-v2/internal/v4a						 v1.5.12 \
-	github.com/aws/aws-sdk-go-v2/service/internal/accept-encoding				 v1.13.25 \
-	github.com/aws/aws-sdk-go-v2/service/internal/presigned-url				 v1.14.12 \
-	github.com/aws/aws-sdk-go-v2/service/signin						 v1.14.0 \
-	github.com/aws/aws-sdk-go-v2/service/sso						 v1.39.5 \
-	github.com/aws/aws-sdk-go-v2/service/ssooidc						 v1.44.5 \
-	github.com/aws/aws-sdk-go-v2/service/sts						 v1.53.0 \
-	github.com/aws/smithy-go								 v1.28.9 \
+	github.com/aws/aws-sdk-go-v2/internal/v4a						 v1.5.15 \
+	github.com/aws/aws-sdk-go-v2/service/internal/accept-encoding				 v1.13.27 \
+	github.com/aws/aws-sdk-go-v2/service/internal/presigned-url				 v1.14.15 \
+	github.com/aws/aws-sdk-go-v2/service/signin						 v1.14.3 \
+	github.com/aws/aws-sdk-go-v2/service/sso						 v1.39.8 \
+	github.com/aws/aws-sdk-go-v2/service/ssooidc						 v1.44.8 \
+	github.com/aws/aws-sdk-go-v2/service/sts						 v1.54.0 \
+	github.com/aws/smithy-go								 v1.28.13 \
 	github.com/beorn7/perks									 v1.0.1 \
 	github.com/census-instrumentation/opencensus-proto					 v0.4.1 \
 	github.com/cespare/xxhash/v2								 v2.3.0 \
@@ -76,7 +76,7 @@ MODGO_MODULES =	\
 	github.com/client9/misspell								 v0.3.4 \
 	github.com/cncf/udpa/go									 v0.0.0-20191209042840-269d4d468f6f \
 	github.com/cncf/xds/go									 v0.0.0-20260202195803-dba9d589def2 \
-	github.com/coreos/go-systemd/v22							 v22.7.0 \
+	github.com/coreos/go-systemd/v22							 v22.8.0 \
 	github.com/cpuguy83/go-md2man/v2							 v2.0.7 \
 	github.com/davecgh/go-spew								 v1.1.1 \
 	github.com/envoyproxy/go-control-plane							 v0.14.0 \
@@ -97,7 +97,7 @@ MODGO_MODULES =	\
 	github.com/go-logfmt/logfmt								 v0.5.1 \
 	github.com/go-logr/logr									 v1.4.4 \
 	github.com/go-logr/stdr									 v1.2.2 \
-	github.com/go-sql-driver/mysql								 v1.10.2 \
+	github.com/go-sql-driver/mysql								 v1.11.0 \
 	github.com/go-stack/stack								 v1.8.0 \
 	github.com/go-viper/mapstructure/v2							 v2.5.0 \
 	github.com/godbus/dbus/v5								 v5.1.0 \
@@ -119,8 +119,8 @@ MODGO_MODULES =	\
 	github.com/google/renameio								 v0.1.0 \
 	github.com/google/s2a-go								 v0.1.11 \
 	github.com/google/uuid									 v1.6.0 \
-	github.com/googleapis/enterprise-certificate-proxy					 v0.3.25 \
-	github.com/googleapis/gax-go/v2								 v2.27.0 \
+	github.com/googleapis/enterprise-certificate-proxy					 v0.3.26 \
+	github.com/googleapis/gax-go/v2								 v2.27.1 \
 	github.com/grpc-ecosystem/grpc-gateway/v2						 v2.11.3 \
 	github.com/hanwen/go-fuse/v2								 v2.11.0 \
 	github.com/hashicorp/golang-lru								 v0.5.1 \
@@ -169,7 +169,7 @@ MODGO_MODULES =	\
 	github.com/shopspring/decimal								 v1.6.0 \
 	github.com/sirupsen/logrus								 v1.6.0 \
 	github.com/sourcegraph/conc								 v0.3.1-0.20240121214520-5f936abd7ae8 \
-	github.com/spf13/afero									 v1.15.0 \
+	github.com/spf13/afero									 v1.16.1 \
 	github.com/spf13/cast									 v1.10.0 \
 	github.com/spf13/cobra									 v1.10.2 \
 	github.com/spf13/pflag									 v1.1.0 \
@@ -212,12 +212,12 @@ MODGO_MODULES =	\
 	golang.org/x/tools									 v0.52.0 \
 	golang.org/x/xerrors									 v0.0.0-20200804184101-5ec99f83aff1 \
 	gonum.org/v1/gonum									 v0.17.0 \
-	google.golang.org/api									 v0.316.0 \
+	google.golang.org/api									 v0.317.0 \
 	google.golang.org/appengine								 v1.6.8 \
-	google.golang.org/genproto								 v0.0.0-20261123191846-1e707ab9fbc2 \
-	google.golang.org/genproto/googleapis/api						 v0.0.0-20261123191846-1e707ab9fbc2 \
-	google.golang.org/genproto/googleapis/bytestream					 v0.0.0-20261104224025-d1e00e9f33ab \
-	google.golang.org/genproto/googleapis/rpc						 v0.0.0-20261123191846-1e707ab9fbc2 \
+	google.golang.org/genproto								 v0.0.0-20261202194610-22e8acf14972 \
+	google.golang.org/genproto/googleapis/api						 v0.0.0-20261202194610-22e8acf14972 \
+	google.golang.org/genproto/googleapis/bytestream					 v0.0.0-20261118221215-c8830f628b3f \
+	google.golang.org/genproto/googleapis/rpc						 v0.0.0-20261202194610-22e8acf14972 \
 	google.golang.org/grpc									 v1.85.0 \
 	google.golang.org/protobuf								 v1.36.12 \
 	gopkg.in/alecthomas/kingpin.v2								 v2.2.6 \
@@ -296,12 +296,14 @@ MODGO_MODFILES =	\
 	github.com/aws/aws-sdk-go-v2/service/ssooidc						 v1.14.3 \
 	github.com/aws/aws-sdk-go-v2/service/sts						 v1.18.4 \
 	github.com/aws/smithy-go								 v1.13.5 \
+	github.com/aws/smithy-go								 v1.28.11 \
 	github.com/beorn7/perks									 v0.0.0-20180321164747-3a771d992973 \
 	github.com/beorn7/perks									 v1.0.0 \
 	github.com/census-instrumentation/opencensus-proto					 v0.2.1 \
 	github.com/census-instrumentation/opencensus-proto					 v0.3.0 \
 	github.com/cespare/xxhash/v2								 v2.1.1 \
 	github.com/cespare/xxhash/v2								 v2.1.2 \
+	github.com/coreos/go-systemd/v22							 v22.7.0 \
 	github.com/cpuguy83/go-md2man/v2							 v2.0.6 \
 	github.com/davecgh/go-spew								 v1.1.0 \
 	github.com/envoyproxy/go-control-plane							 v0.9.0 \
@@ -374,10 +376,12 @@ MODGO_MODFILES =	\
 	github.com/googleapis/enterprise-certificate-proxy					 v0.3.15 \
 	github.com/googleapis/enterprise-certificate-proxy					 v0.3.2 \
 	github.com/googleapis/enterprise-certificate-proxy					 v0.3.23 \
+	github.com/googleapis/enterprise-certificate-proxy					 v0.3.25 \
 	github.com/googleapis/gax-go/v2								 v2.0.4 \
 	github.com/googleapis/gax-go/v2								 v2.0.5 \
 	github.com/googleapis/gax-go/v2								 v2.12.3 \
 	github.com/googleapis/gax-go/v2								 v2.22.0 \
+	github.com/googleapis/gax-go/v2								 v2.27.0 \
 	github.com/googleapis/gax-go/v2								 v2.7.0 \
 	github.com/hashicorp/golang-lru								 v0.5.0 \
 	github.com/jackc/puddle/v2								 v2.2.3 \
@@ -386,6 +390,7 @@ MODGO_MODFILES =	\
 	github.com/json-iterator/go								 v1.1.6 \
 	github.com/jstemmer/go-junit-report							 v0.0.0-20190106144839-af01ea7f8024 \
 	github.com/julienschmidt/httprouter							 v1.2.0 \
+	github.com/klauspost/compress								 v1.19.2 \
 	github.com/konsorten/go-windows-terminal-sequences					 v1.0.1 \
 	github.com/kr/pretty									 v0.1.0 \
 	github.com/kr/pretty									 v0.3.0 \
@@ -434,6 +439,7 @@ MODGO_MODFILES =	\
 	github.com/shopspring/decimal								 v1.4.0 \
 	github.com/sirupsen/logrus								 v1.2.0 \
 	github.com/sirupsen/logrus								 v1.4.2 \
+	github.com/spf13/afero									 v1.15.0 \
 	github.com/spf13/pflag									 v1.0.10 \
 	github.com/spf13/pflag									 v1.0.9 \
 	github.com/stretchr/objx								 v0.1.0 \
@@ -764,19 +770,22 @@ MODGO_MODFILES =	\
 	google.golang.org/genproto								 v0.0.0-20230104163317-caabf589fcbf \
 	google.golang.org/genproto								 v0.0.0-20260519071638-aa98bba5eb94 \
 	google.golang.org/genproto								 v0.0.0-20261012220534-4341edf3f941 \
-	google.golang.org/genproto								 v0.0.0-20261118221215-c8830f628b3f \
+	google.golang.org/genproto								 v0.0.0-20261123191846-1e707ab9fbc2 \
+	google.golang.org/genproto								 v0.0.0-20261201194521-28d205f37f71 \
 	google.golang.org/genproto/googleapis/api						 v0.0.0-20240429193739-8cf5692501f6 \
 	google.golang.org/genproto/googleapis/api						 v0.0.0-20260519071638-aa98bba5eb94 \
 	google.golang.org/genproto/googleapis/api						 v0.0.0-20260817212433-ac3dfec99bb1 \
 	google.golang.org/genproto/googleapis/api						 v0.0.0-20261012220534-4341edf3f941 \
-	google.golang.org/genproto/googleapis/api						 v0.0.0-20261118221215-c8830f628b3f \
+	google.golang.org/genproto/googleapis/api						 v0.0.0-20261123191846-1e707ab9fbc2 \
+	google.golang.org/genproto/googleapis/api						 v0.0.0-20261201194521-28d205f37f71 \
 	google.golang.org/genproto/googleapis/rpc						 v0.0.0-20240429193739-8cf5692501f6 \
 	google.golang.org/genproto/googleapis/rpc						 v0.0.0-20260526163538-3dc84a4a5aaa \
 	google.golang.org/genproto/googleapis/rpc						 v0.0.0-20260817212433-ac3dfec99bb1 \
 	google.golang.org/genproto/googleapis/rpc						 v0.0.0-20260928230214-8a89bd6388cc \
 	google.golang.org/genproto/googleapis/rpc						 v0.0.0-20261012220534-4341edf3f941 \
-	google.golang.org/genproto/googleapis/rpc						 v0.0.0-20261104224025-d1e00e9f33ab \
 	google.golang.org/genproto/googleapis/rpc						 v0.0.0-20261118221215-c8830f628b3f \
+	google.golang.org/genproto/googleapis/rpc						 v0.0.0-20261123191846-1e707ab9fbc2 \
+	google.golang.org/genproto/googleapis/rpc						 v0.0.0-20261201194521-28d205f37f71 \
 	google.golang.org/grpc									 v1.19.0 \
 	google.golang.org/grpc									 v1.20.1 \
 	google.golang.org/grpc									 v1.21.1 \
