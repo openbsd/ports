@@ -1,7 +1,7 @@
 Index: src/multimedia/configure.cmake
 --- src/multimedia/configure.cmake.orig
 +++ src/multimedia/configure.cmake
-@@ -353,7 +353,7 @@ qt_configure_add_report_entry(
+@@ -363,7 +363,7 @@ qt_configure_add_report_entry(
  qt_configure_add_report_entry(
      TYPE WARNING
      MESSAGE "No media backend found"

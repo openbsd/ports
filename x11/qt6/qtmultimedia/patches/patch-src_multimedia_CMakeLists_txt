@@ -1,7 +1,7 @@
 Index: src/multimedia/CMakeLists.txt
 --- src/multimedia/CMakeLists.txt.orig
 +++ src/multimedia/CMakeLists.txt
-@@ -176,7 +176,7 @@ qt_internal_extend_target(Multimedia CONDITION QT_FEAT
+@@ -208,7 +208,7 @@ qt_internal_extend_target(Multimedia
  )
  
  qt_internal_extend_target(Multimedia

@@ -70,14 +70,9 @@ include/X11/qt6/QtVirtualKeyboard/qvirtualkeyboardobserver.h
 include/X11/qt6/QtVirtualKeyboard/qvirtualkeyboardselectionlistmodel.h
 include/X11/qt6/QtVirtualKeyboard/qvirtualkeyboardtrace.h
 include/X11/qt6/QtVirtualKeyboardQml/
-include/X11/qt6/QtVirtualKeyboardQml/${VERSION}/
-include/X11/qt6/QtVirtualKeyboardQml/${VERSION}/QtVirtualKeyboardQml/
-include/X11/qt6/QtVirtualKeyboardQml/${VERSION}/QtVirtualKeyboardQml/private/
-include/X11/qt6/QtVirtualKeyboardQml/${VERSION}/QtVirtualKeyboardQml/private/qtvirtualkeyboardqml-config_p.h
 include/X11/qt6/QtVirtualKeyboardQml/QtVirtualKeyboardQml
 include/X11/qt6/QtVirtualKeyboardQml/QtVirtualKeyboardQmlDepends
 include/X11/qt6/QtVirtualKeyboardQml/QtVirtualKeyboardQmlVersion
-include/X11/qt6/QtVirtualKeyboardQml/qtvirtualkeyboardqml-config.h
 include/X11/qt6/QtVirtualKeyboardQml/qtvirtualkeyboardqmlexports.h
 include/X11/qt6/QtVirtualKeyboardQml/qtvirtualkeyboardqmlversion.h
 include/X11/qt6/QtVirtualKeyboardSettings/

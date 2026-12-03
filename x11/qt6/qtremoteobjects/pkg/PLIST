@@ -35,7 +35,6 @@ include/X11/qt6/QtRemoteObjects/QRemoteObjectRegistry
 include/X11/qt6/QtRemoteObjects/QRemoteObjectRegistryHost
 include/X11/qt6/QtRemoteObjects/QRemoteObjectReplica
 include/X11/qt6/QtRemoteObjects/QRemoteObjectSettingsStore
-include/X11/qt6/QtRemoteObjects/QRemoteObjectSourceLocation
 include/X11/qt6/QtRemoteObjects/QRemoteObjectSourceLocationInfo
 include/X11/qt6/QtRemoteObjects/QRemoteObjectSourceLocations
 include/X11/qt6/QtRemoteObjects/QtROClientFactory

@@ -2,7 +2,7 @@ QT6NAME =	QtGraphs
 COMMENT =	Qt6 module to visualize data in 2D and 3D graphs
 PKGSPEC =	qt6-qtgraphs-${QT6_PKGSPEC}
 
-SHARED_LIBS +=  Qt6Graphs                 4.0 # 0.0
+SHARED_LIBS +=  Qt6Graphs                 5.0 # 0.0
 SHARED_LIBS +=	Qt6GraphsWidgets          1.2 # 0.0
 SHARED_LIBS +=	Qt6Graphs2DImpl           0.0 # 0.0
 

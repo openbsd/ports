@@ -13,6 +13,7 @@ include/X11/qt6/QtFFmpegMediaPluginImpl/${VERSION}/QtFFmpegMediaPluginImpl/priva
 include/X11/qt6/QtFFmpegMediaPluginImpl/${VERSION}/QtFFmpegMediaPluginImpl/private/qffmpegaudioinput_p.h
 include/X11/qt6/QtFFmpegMediaPluginImpl/${VERSION}/QtFFmpegMediaPluginImpl/private/qffmpegaudiorenderer_p.h
 include/X11/qt6/QtFFmpegMediaPluginImpl/${VERSION}/QtFFmpegMediaPluginImpl/private/qffmpegavaudioformat_p.h
+include/X11/qt6/QtFFmpegMediaPluginImpl/${VERSION}/QtFFmpegMediaPluginImpl/private/qffmpegcertificateutils_p.h
 include/X11/qt6/QtFFmpegMediaPluginImpl/${VERSION}/QtFFmpegMediaPluginImpl/private/qffmpegcodec_p.h
 include/X11/qt6/QtFFmpegMediaPluginImpl/${VERSION}/QtFFmpegMediaPluginImpl/private/qffmpegcodeccontext_p.h
 include/X11/qt6/QtFFmpegMediaPluginImpl/${VERSION}/QtFFmpegMediaPluginImpl/private/qffmpegcodecstorage_p.h
@@ -131,6 +132,7 @@ include/X11/qt6/QtMultimedia/${VERSION}/QtMultimedia/private/qcapturablewindow_p
 include/X11/qt6/QtMultimedia/${VERSION}/QtMultimedia/private/qdmabuftextureimporter_p.h
 include/X11/qt6/QtMultimedia/${VERSION}/QtMultimedia/private/qdmabufvideobuffer_p.h
 include/X11/qt6/QtMultimedia/${VERSION}/QtMultimedia/private/qdrawavaudiodecoder_p.h
+include/X11/qt6/QtMultimedia/${VERSION}/QtMultimedia/private/qeglimagefunctions_p.h
 include/X11/qt6/QtMultimedia/${VERSION}/QtMultimedia/private/qerrorinfo_p.h
 include/X11/qt6/QtMultimedia/${VERSION}/QtMultimedia/private/qhwvideobuffer_p.h
 include/X11/qt6/QtMultimedia/${VERSION}/QtMultimedia/private/qimagevideobuffer_p.h
@@ -146,8 +148,11 @@ include/X11/qt6/QtMultimedia/${VERSION}/QtMultimedia/private/qmemory_resource_tl
 include/X11/qt6/QtMultimedia/${VERSION}/QtMultimedia/private/qmemoryvideobuffer_p.h
 include/X11/qt6/QtMultimedia/${VERSION}/QtMultimedia/private/qmultimedia_drm_support_p.h
 include/X11/qt6/QtMultimedia/${VERSION}/QtMultimedia/private/qmultimedia_enum_to_string_converter_p.h
+include/X11/qt6/QtMultimedia/${VERSION}/QtMultimedia/private/qmultimedia_gl_support_p.h
 include/X11/qt6/QtMultimedia/${VERSION}/QtMultimedia/private/qmultimedia_ranges_p.h
 include/X11/qt6/QtMultimedia/${VERSION}/QtMultimedia/private/qmultimedia_source_resolver_p.h
+include/X11/qt6/QtMultimedia/${VERSION}/QtMultimedia/private/qmultimedia_va_support_p.h
+include/X11/qt6/QtMultimedia/${VERSION}/QtMultimedia/private/qmultimedia_vulkan_support_p.h
 include/X11/qt6/QtMultimedia/${VERSION}/QtMultimedia/private/qmultimediautils_p.h
 include/X11/qt6/QtMultimedia/${VERSION}/QtMultimedia/private/qpipewire_async_support_p.h
 include/X11/qt6/QtMultimedia/${VERSION}/QtMultimedia/private/qpipewire_audiocontextmanager_p.h
@@ -158,6 +163,7 @@ include/X11/qt6/QtMultimedia/${VERSION}/QtMultimedia/private/qpipewire_audiosink
 include/X11/qt6/QtMultimedia/${VERSION}/QtMultimedia/private/qpipewire_audiosource_p.h
 include/X11/qt6/QtMultimedia/${VERSION}/QtMultimedia/private/qpipewire_audiostream_p.h
 include/X11/qt6/QtMultimedia/${VERSION}/QtMultimedia/private/qpipewire_instance_p.h
+include/X11/qt6/QtMultimedia/${VERSION}/QtMultimedia/private/qpipewire_portal_p.h
 include/X11/qt6/QtMultimedia/${VERSION}/QtMultimedia/private/qpipewire_propertydict_p.h
 include/X11/qt6/QtMultimedia/${VERSION}/QtMultimedia/private/qpipewire_registry_support_p.h
 include/X11/qt6/QtMultimedia/${VERSION}/QtMultimedia/private/qpipewire_screencapture_p.h
@@ -198,6 +204,7 @@ include/X11/qt6/QtMultimedia/${VERSION}/QtMultimedia/private/qrhitextureformats_
 include/X11/qt6/QtMultimedia/${VERSION}/QtMultimedia/private/qrhivaluemapper_p.h
 include/X11/qt6/QtMultimedia/${VERSION}/QtMultimedia/private/qrtaudioengine_p.h
 include/X11/qt6/QtMultimedia/${VERSION}/QtMultimedia/private/qsamplecache_p.h
+include/X11/qt6/QtMultimedia/${VERSION}/QtMultimedia/private/qscreencapture_p.h
 include/X11/qt6/QtMultimedia/${VERSION}/QtMultimedia/private/qsharedhandle_p.h
 include/X11/qt6/QtMultimedia/${VERSION}/QtMultimedia/private/qsoundeffect_p.h
 include/X11/qt6/QtMultimedia/${VERSION}/QtMultimedia/private/qsoundeffectsynchronous_p.h
@@ -327,6 +334,7 @@ include/X11/qt6/QtMultimediaTestLib/${VERSION}/QtMultimediaTestLib/private/audio
 include/X11/qt6/QtMultimediaTestLib/${VERSION}/QtMultimediaTestLib/private/capturesessionfixture_p.h
 include/X11/qt6/QtMultimediaTestLib/${VERSION}/QtMultimediaTestLib/private/formatutils_p.h
 include/X11/qt6/QtMultimediaTestLib/${VERSION}/QtMultimediaTestLib/private/framegenerator_p.h
+include/X11/qt6/QtMultimediaTestLib/${VERSION}/QtMultimediaTestLib/private/framegrabber_p.h
 include/X11/qt6/QtMultimediaTestLib/${VERSION}/QtMultimediaTestLib/private/mediabackendutils_p.h
 include/X11/qt6/QtMultimediaTestLib/${VERSION}/QtMultimediaTestLib/private/mediafileselector_p.h
 include/X11/qt6/QtMultimediaTestLib/${VERSION}/QtMultimediaTestLib/private/mediainfo_p.h
@@ -341,6 +349,9 @@ include/X11/qt6/QtMultimediaTestLib/${VERSION}/QtMultimediaTestLib/private/qmock
 include/X11/qt6/QtMultimediaTestLib/${VERSION}/QtMultimediaTestLib/private/qscopedenvironmentvariable_p.h
 include/X11/qt6/QtMultimediaTestLib/${VERSION}/QtMultimediaTestLib/private/qsequentialfileadaptor_p.h
 include/X11/qt6/QtMultimediaTestLib/${VERSION}/QtMultimediaTestLib/private/qsinewavevalidator_p.h
+include/X11/qt6/QtMultimediaTestLib/${VERSION}/QtMultimediaTestLib/private/qvideoframetestutils_p.h
+include/X11/qt6/QtMultimediaTestLib/${VERSION}/QtMultimediaTestLib/private/rhi_support_p.h
+include/X11/qt6/QtMultimediaTestLib/${VERSION}/QtMultimediaTestLib/private/surfacecapturetestutils_p.h
 include/X11/qt6/QtMultimediaTestLib/${VERSION}/QtMultimediaTestLib/private/testvideosink_p.h
 include/X11/qt6/QtMultimediaTestLib/QtMultimediaTestLib
 include/X11/qt6/QtMultimediaTestLib/QtMultimediaTestLibDepends

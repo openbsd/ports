@@ -3,7 +3,7 @@
 Index: src/testlib/qtestcrashhandler_unix.cpp
 --- src/testlib/qtestcrashhandler_unix.cpp.orig
 +++ src/testlib/qtestcrashhandler_unix.cpp
-@@ -40,7 +40,7 @@
+@@ -41,7 +41,7 @@
  # elif __has_include(<ucontext.h>)
  #  include <ucontext.h>
  # else
@@ -12,7 +12,7 @@ Index: src/testlib/qtestcrashhandler_unix.cpp
  # endif
  
  #if defined(Q_OS_MACOS)
-@@ -368,7 +368,7 @@ void printTestRunTime()
+@@ -371,7 +371,7 @@ void printTestRunTime()
  static quintptr getProgramCounter(void *ucontext)
  {
      quintptr pc = 0;

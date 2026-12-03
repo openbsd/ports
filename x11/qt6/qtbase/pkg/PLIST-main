@@ -1061,6 +1061,7 @@ include/X11/qt6/QtGui/${VERSION}/QtGui/private/cache_adaptor_p.h
 include/X11/qt6/QtGui/${VERSION}/QtGui/private/dbusconnection_p.h
 include/X11/qt6/QtGui/${VERSION}/QtGui/private/deviceeventcontroller_adaptor_p.h
 include/X11/qt6/QtGui/${VERSION}/QtGui/private/properties_interface_p.h
+include/X11/qt6/QtGui/${VERSION}/QtGui/private/qa8image_p.h
 include/X11/qt6/QtGui/${VERSION}/QtGui/private/qabstractfileiconengine_p.h
 include/X11/qt6/QtGui/${VERSION}/QtGui/private/qabstractfileiconprovider_p.h
 include/X11/qt6/QtGui/${VERSION}/QtGui/private/qabstractlayoutstyleinfo_p.h
@@ -1667,6 +1668,7 @@ include/X11/qt6/QtGui/qvulkanfunctions.h
 include/X11/qt6/QtGui/qvulkaninstance.h
 include/X11/qt6/QtGui/qvulkanwindow.h
 include/X11/qt6/QtGui/qwindow.h
+include/X11/qt6/QtGui/qwindow_platform.h
 include/X11/qt6/QtGui/qwindowdefs.h
 include/X11/qt6/QtKmsSupport/
 include/X11/qt6/QtKmsSupport/${VERSION}/
@@ -2902,6 +2904,7 @@ lib/cmake/Qt6/Qt6ConfigExtras.cmake
 lib/cmake/Qt6/Qt6ConfigVersion.cmake
 lib/cmake/Qt6/Qt6ConfigVersionImpl.cmake
 lib/cmake/Qt6/Qt6Dependencies.cmake
+lib/cmake/Qt6/Qt6PublicHelpers.cmake
 lib/cmake/Qt6/Qt6Targets.cmake
 lib/cmake/Qt6/Qt6TargetsPrecheck.cmake
 lib/cmake/Qt6/Qt6VersionlessAliasTargets.cmake
