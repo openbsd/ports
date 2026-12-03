@@ -1,36 +1,36 @@
 COMMENT =	various text handling addons
 
-DISTNAME =	ktextaddons-2.2.0
+DISTNAME =	ktextaddons-2.3.0
 
-SHARED_LIBS +=  KF6TextAddonsWidgets      3.0 # 0.0
-SHARED_LIBS +=  KF6TextAutoCorrectionCore 0.1 # 0.0
+SHARED_LIBS +=  KF6TextAddonsWidgets      4.0 # 0.0
+SHARED_LIBS +=  KF6TextAutoCorrectionCore 0.2 # 0.0
 SHARED_LIBS +=  KF6TextAutoCorrectionWidgets 1.0 # 0.0
 SHARED_LIBS +=  KF6TextCustomEditor       0.2 # 0.0
 SHARED_LIBS +=  KF6TextEditTextToSpeech   1.1 # 0.0
-SHARED_LIBS +=  KF6TextEmoticonsCore      4.0 # 0.0
+SHARED_LIBS +=  KF6TextEmoticonsCore      5.0 # 0.0
 SHARED_LIBS +=  KF6TextEmoticonsWidgets   1.0 # 0.0
 SHARED_LIBS +=  KF6TextGrammarCheck       0.1 # 0.0
-SHARED_LIBS +=  KF6TextTranslator         1.1 # 0.0
-SHARED_LIBS +=  KF6TextUtils              0.2 # 0.0
-SHARED_LIBS +=	KF6TextAutoGenerateText   9.0 # 0.0
-SHARED_LIBS +=	KF6TextSpeechToText       0.1 # 0.0
-SHARED_LIBS +=	textautogenerateollama    4.1 # 0.0
-SHARED_LIBS +=	textautogenerategenericnetwork 5.0 # 0.0
+SHARED_LIBS +=  KF6TextTranslator         2.0 # 0.0
+SHARED_LIBS +=  KF6TextUtils              1.0 # 0.0
+SHARED_LIBS +=	KF6TextAutoGenerateText   10.0 # 0.0
+SHARED_LIBS +=	KF6TextSpeechToText       1.0 # 0.0
+SHARED_LIBS +=	textautogenerateollama    4.2 # 0.0
+SHARED_LIBS +=	textautogenerategenericnetwork 6.0 # 0.0
 SHARED_LIBS +=	textutils-cmark-rc-copy   0.0 # 0.0
-SHARED_LIBS +=	textautogenerateollamacloud 0.0 # 0.0
-SHARED_LIBS +=	textautogenerateollamacommon 2.0 # 0.0
-SHARED_LIBS +=	textautogenerateollamaonline 0.0 # 0.0
-SHARED_LIBS +=	KF6TextAutoGenerateTextMcpProtocolCore 2.0 # 0.0
-SHARED_LIBS +=	KF6TextAutoGenerateTextMcpProtocolWidgets 0.1 # 0.0
-SHARED_LIBS +=	mcpprotocolclientplugin   0.0 # 0.0
-SHARED_LIBS +=	mcpprotocolserverplugin   1.0 # 0.0
+SHARED_LIBS +=	textautogenerateollamacloud 1.0 # 0.0
+SHARED_LIBS +=	textautogenerateollamacommon 2.1 # 0.0
+SHARED_LIBS +=	textautogenerateollamaonline 1.0 # 0.0
+SHARED_LIBS +=	KF6TextAutoGenerateTextMcpProtocolCore 3.0 # 0.0
+SHARED_LIBS +=	KF6TextAutoGenerateTextMcpProtocolWidgets 1.0 # 0.0
+SHARED_LIBS +=	mcpprotocolclientplugin   1.0 # 0.0
+SHARED_LIBS +=	mcpprotocolserverplugin   1.1 # 0.0
 SHARED_LIBS +=	textautogeneratellamacpp  0.0 # 0.0
 SHARED_LIBS +=	textautogeneratelmstudio  1.0 # 0.0
-SHARED_LIBS +=	textautogenerateplugincommon 1.0 # 0.0
-SHARED_LIBS +=	kokoroinstalltexttospeech 0.0 # 0.0
+SHARED_LIBS +=	textautogenerateplugincommon 2.0 # 0.0
+SHARED_LIBS +=	kokoroinstalltexttospeech 0.1 # 0.0
 SHARED_LIBS +=	kokorotexttospeech        0.0 # 0.0
-SHARED_LIBS +=	speechtotextwhisper       0.0 # 0.0
-SHARED_LIBS +=	speechtotextwhisperinstall 0.0 # 0.0
+SHARED_LIBS +=	speechtotextwhisper       1.0 # 0.0
+SHARED_LIBS +=	speechtotextwhisperinstall 1.0 # 0.0
 
 CATEGORIES =	textproc devel
 
