@@ -59,9 +59,6 @@ SHA256 (cargo/bytemuck-1.25.2.tar.gz) = lYMuhJrfshGAzLaCapnaFOXSZq5cLmaOFgLPI08V
 SHA256 (cargo/bytemuck_derive-1.12.1.tar.gz) = ah+JZYe28sBpxz0vCRPi1ZDDmQKFzS8LaqAreGtMZ5w=
 SHA256 (cargo/byteorder-1.5.0.tar.gz) = H9DyWEFG9vLvSAhQUIhqzzU77/cwXr0a5pUA4nxn9ks=
 SHA256 (cargo/bytes-1.12.1.tar.gz) = /GUqSMNSrvPqOu0yCAUBzz727V2nhgKgIMmRd1sK/wQ=
-SHA256 (cargo/cached-2.0.2.tar.gz) = 3A33dI/i9gHjdpFqsZ57/Cx0RhuKvjvOLOIANq2N448=
-SHA256 (cargo/cached_proc_macro-2.0.0.tar.gz) = Zuc0xSUC5s9U3OK6BxCJBrBLj+V/T14+99WCZ7Sr8GA=
-SHA256 (cargo/cached_proc_macro_types-1.0.0.tar.gz) = Js9GVlH6atkCotMnumDDprxhxqL0rXDQkc8g39oAdO8=
 SHA256 (cargo/candle-core-0.9.2.tar.gz) = wVtnW4DZlLLq2yCku+Q06r60VOrD7l4rTPbxR+6b4JE=
 SHA256 (cargo/caseless-0.2.2.tar.gz) = i2/VB0VAhsjt/Xacpq2kORk82yCcdoFxLvYnXMy/5dg=
 SHA256 (cargo/cast-0.3.0.tar.gz) = N7KmcqLLEpouQcELEiS7No+fN6Kxa2ElmBOL79ezfrU=
@@ -530,7 +527,7 @@ SHA256 (cargo/tree-sitter-gitcommit-0.5.0.tar.gz) = OLBRIhYHz96U4tATKtme9QqfeKmQ
 SHA256 (cargo/tree-sitter-gleam-1.0.0.tar.gz) = 8BdcU3k72l1EQ2DdWt0lRj0Y1mr7f1IdZ5Hi/GG/L7M=
 SHA256 (cargo/tree-sitter-go-0.25.0.tar.gz) = yFYKTS+DXMDU0sLgPL0N3i9hFLQ7xJEWQjjTM+KLFuo=
 SHA256 (cargo/tree-sitter-groovy-0.1.2.tar.gz) = WiABYBfwhlupAspQNU+SQp3l3o35lOZKt/rgh6E8QO0=
-SHA256 (cargo/tree-sitter-haskell-0.23.1.tar.gz) = l3xR5QRUjLoT/CfLWi7ashJM9nFqGTSRXQermVI7BaQ=
+SHA256 (cargo/tree-sitter-haskell-0.24.1.tar.gz) = eB3jDg0eyObbTteZ02zhztr0aEN02tpF6+Ko6kTD+BQ=
 SHA256 (cargo/tree-sitter-html-0.23.2.tar.gz) = Jhtwjl2SBh7eMpurqqQnuBkymp1Ceh1xCrsPZ7vvY+4=
 SHA256 (cargo/tree-sitter-ink-lbz-0.0.5.tar.gz) = 1X5DBJNwfInSI8psl0OhKRWiDTuXxfj+oWBlwugjdH4=
 SHA256 (cargo/tree-sitter-java-0.23.5.tar.gz) = CqbLzcjGebIU5hb9MwDaZ9oOSS4GbfAbz1pZIacekNY=
@@ -670,7 +667,7 @@ SHA256 (cargo/zopfli-0.8.4.tar.gz) = qvf8XTDChIPZOAXEpeErBbu1JAf6Z8X4vVUjdM0B+xE
 SHA256 (cargo/zstd-0.14.2.tar.gz) = BXz9kQz6w2OgrahJWSYktMn/LhC+9QTDQzgQ147Zb5M=
 SHA256 (cargo/zstd-safe-8.1.0.tar.gz) = vdRManKE6R83F3VbJDFaMC7dkVOgH3U8PLo9dl6Or6w=
 SHA256 (cargo/zstd-sys-2.1.1+zstd.1.5.7.tar.gz) = ruyery3/u9CSAeI70P/LqjO7jpJmoQc0/X7ZCoXsoHg=
-SHA256 (harper-3.0.0.tar.gz) = zMePBPiGrLWzjxINjsDYpg23Wis0a8PBojuO3OWu1zI=
+SHA256 (harper-3.3.0.tar.gz) = 4+R0CwZiIkC/TwPH+0mRbMPpnQdDWKN0k6IfdInB4O0=
 SIZE (cargo/adler2-2.0.1.tar.gz) = 13366
 SIZE (cargo/ahash-0.8.12.tar.gz) = 43413
 SIZE (cargo/aho-corasick-1.1.5.tar.gz) = 184315
@@ -732,9 +729,6 @@ SIZE (cargo/bytemuck-1.25.2.tar.gz) = 54075
 SIZE (cargo/bytemuck_derive-1.12.1.tar.gz) = 26509
 SIZE (cargo/byteorder-1.5.0.tar.gz) = 23288
 SIZE (cargo/bytes-1.12.1.tar.gz) = 75667
-SIZE (cargo/cached-2.0.2.tar.gz) = 317175
-SIZE (cargo/cached_proc_macro-2.0.0.tar.gz) = 31405
-SIZE (cargo/cached_proc_macro_types-1.0.0.tar.gz) = 2087
 SIZE (cargo/candle-core-0.9.2.tar.gz) = 266516
 SIZE (cargo/caseless-0.2.2.tar.gz) = 29309
 SIZE (cargo/cast-0.3.0.tar.gz) = 11452
@@ -1203,7 +1197,7 @@ SIZE (cargo/tree-sitter-gitcommit-0.5.0.tar.gz) = 188185
 SIZE (cargo/tree-sitter-gleam-1.0.0.tar.gz) = 117231
 SIZE (cargo/tree-sitter-go-0.25.0.tar.gz) = 110415
 SIZE (cargo/tree-sitter-groovy-0.1.2.tar.gz) = 360254
-SIZE (cargo/tree-sitter-haskell-0.23.1.tar.gz) = 842034
+SIZE (cargo/tree-sitter-haskell-0.24.1.tar.gz) = 853842
 SIZE (cargo/tree-sitter-html-0.23.2.tar.gz) = 21295
 SIZE (cargo/tree-sitter-ink-lbz-0.0.5.tar.gz) = 65448
 SIZE (cargo/tree-sitter-java-0.23.5.tar.gz) = 159677
@@ -1343,4 +1337,4 @@ SIZE (cargo/zopfli-0.8.4.tar.gz) = 52551
 SIZE (cargo/zstd-0.14.2.tar.gz) = 50147
 SIZE (cargo/zstd-safe-8.1.0.tar.gz) = 34661
 SIZE (cargo/zstd-sys-2.1.1+zstd.1.5.7.tar.gz) = 785210
-SIZE (harper-3.0.0.tar.gz) = 21298254
+SIZE (harper-3.3.0.tar.gz) = 21780759
