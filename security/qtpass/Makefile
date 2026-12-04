@@ -2,7 +2,7 @@ COMMENT=	multi-platform GUI for password-store
 
 GH_ACCOUNT=	IJHack
 GH_PROJECT=	QtPass
-GH_TAGNAME=	v1.8.4
+GH_TAGNAME=	v1.8.5
 PKGNAME=	${DISTNAME:L}
 
 CATEGORIES=	security x11
