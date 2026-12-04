@@ -1,0 +1,11 @@
+Index: kcms/icons/iconsmodel.cpp
+--- kcms/icons/iconsmodel.cpp.orig
++++ kcms/icons/iconsmodel.cpp
+@@ -14,6 +14,7 @@
+ 
+ #include <QCollator>
+ #include <QFileIconProvider>
++#include <QFileInfo>
+ 
+ #include <KIconTheme>
+ #include <algorithm>
