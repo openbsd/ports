@@ -29,9 +29,6 @@ CONFIGURE_ENV=		ac_cv_path_GIT= \
 			ac_cv_path_JQ= \
 			ac_cv_path_DOCKER=
 
-# XXX lib/fy-walk.c:4621:31: error: use of undeclared identifier 'DBL_DECIMAL_DIG'
-CFLAGS +=		-DDBL_DECIMAL_DIG=__DBL_DECIMAL_DIG__
-
 pre-configure:
 	grep -rl "#include <alloca\\.h>" ${WRKSRC} | \
 		xargs sed -i "s|#include <alloca\\.h>|#include <stdlib.h>|"

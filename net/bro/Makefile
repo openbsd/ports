@@ -27,8 +27,6 @@ MODULES =		devel/cmake \
 
 # c++20
 COMPILER =		base-clang ports-gcc
-# XXX src/modp_numtoa.c:174:30: error: use of undeclared identifier 'DBL_DECIMAL_DIG'
-CFLAGS +=		-DDBL_DECIMAL_DIG=__DBL_DECIMAL_DIG__
 
 MODPY_ADJ_FILES =	auxil/package-manager/zkg \
 			auxil/zeek-client/zeek-client \

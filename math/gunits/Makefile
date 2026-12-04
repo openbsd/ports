@@ -23,9 +23,6 @@ CONFIGURE_STYLE=	gnu
 CONFIGURE_ARGS=		--program-prefix=g \
 			--sharedstatedir=${PREFIX}/share
 
-# XXX units.c:5845:43: error: use of undeclared identifier 'DBL_DECIMAL_DIG'
-CFLAGS +=		-DDBL_DECIMAL_DIG=__DBL_DECIMAL_DIG__
-
 # needs network connection
 TEST_IS_INTERACTIVE=	Yes
 
