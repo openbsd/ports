@@ -1,18 +1,14 @@
 Index: Makefile
 --- Makefile.orig
 +++ Makefile
-@@ -1,9 +1,9 @@
+@@ -1,6 +1,6 @@
  include config.mk
  
 -PROGNAME = tetris$(EXE)
 +PROGNAME = vitetris$(EXE)
  
  # Uncomment to change the default.  (Only used in Unix-like systems.)
--#HISCORE_FILENAME = /var/games/vitetris-hiscores
-+HISCORE_FILENAME = /var/games/vitetris-hiscores
- 
- INSTALL = install
- 
+ #HISCORE_FILENAME = /var/games/vitetris-hiscores
 @@ -18,7 +18,7 @@ build: src/src-conf.mk
  	cd src; $(MAKE) tetris
  	mv -f src/tetris$(EXE) $(PROGNAME)
