@@ -39,6 +39,7 @@ share/locale/ja/LC_MESSAGES/xfce4-screenshooter.mo
 share/locale/ka/LC_MESSAGES/xfce4-screenshooter.mo
 share/locale/kk/LC_MESSAGES/xfce4-screenshooter.mo
 share/locale/ko/LC_MESSAGES/xfce4-screenshooter.mo
+share/locale/lo/LC_MESSAGES/xfce4-screenshooter.mo
 share/locale/lt/LC_MESSAGES/xfce4-screenshooter.mo
 share/locale/lv/LC_MESSAGES/xfce4-screenshooter.mo
 share/locale/ms/LC_MESSAGES/xfce4-screenshooter.mo
@@ -68,6 +69,7 @@ share/locale/ur_PK/LC_MESSAGES/xfce4-screenshooter.mo
 share/locale/vi/LC_MESSAGES/xfce4-screenshooter.mo
 share/locale/zh_CN/LC_MESSAGES/xfce4-screenshooter.mo
 share/locale/zh_TW/LC_MESSAGES/xfce4-screenshooter.mo
+share/metainfo/
 share/metainfo/xfce4-screenshooter.appdata.xml
 share/xfce4/panel/plugins/screenshooter.desktop
 @tag gtk-update-icon-cache %D/share/icons/hicolor
