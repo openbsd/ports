@@ -1,6 +1,6 @@
 COMMENT =	advanced drawing and image manipulation
 
-VERSION =	6.0.5
+VERSION =	6.0.5.1
 DISTNAME =	krita-${VERSION}
 
 SHARED_LIBS +=  kritabasicflakes          5.0 # 16.0
@@ -59,7 +59,7 @@ WANTLIB += mypaint openjp2 png poppler poppler-qt6 quazip1-qt6
 WANTLIB += sharpyuv tiff turbojpeg unibreak wayland-client wayland-cursor
 WANTLIB += webp webpdemux webpmux xkbcommon z
 
-SITES =		${SITE_KDE:=stable/krita/${VERSION}/}
+SITES =		${SITE_KDE:=stable/krita/6.0.5/}
 EXTRACT_SUFX =	.tar.xz
 
 # needs c++ and python
