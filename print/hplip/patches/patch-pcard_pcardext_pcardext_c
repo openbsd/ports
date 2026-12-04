@@ -13,8 +13,8 @@ Index: pcard/pcardext/pcardext.c
  #define PY_SSIZE_T_CLEAN
  
  
-@@ -246,4 +248,4 @@ void initpcardext( void )
-       return;
+@@ -249,4 +251,4 @@ PyMODINIT_FUNC PyInit_pcardext( void )
+     return PyModule_Create( &pcardext_module );
  }
  
 -

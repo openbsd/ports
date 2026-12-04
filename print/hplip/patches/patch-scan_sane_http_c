@@ -10,9 +10,9 @@ Index: scan/sane/http.c
  #include <syslog.h>
 +#include <unistd.h> /* usleep */
  #include <ctype.h>
+ #include <unistd.h>
  #include "hpmud.h"
- #include "http.h"
-@@ -495,7 +496,6 @@ enum HTTP_RESULT __attribute__ ((visibility ("hidden")
+@@ -496,7 +497,6 @@ enum HTTP_RESULT __attribute__ ((visibility ("hidden")
           while(1)
           {
              ret = read_line (ps, line, sizeof(line), tmo, &len);

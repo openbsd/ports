@@ -1,6 +1,7 @@
---- logcapture.py.orig	Sun Jun  7 21:25:33 2015
-+++ logcapture.py	Thu Jun 11 08:11:35 2015
-@@ -37,8 +37,8 @@ from base.sixext import to_string_utf8
+Index: logcapture.py
+--- logcapture.py.orig
++++ logcapture.py
+@@ -39,8 +39,8 @@ from base.sixext import to_string_utf8
  from subprocess import Popen, PIPE
  from installer.core_install import *
  

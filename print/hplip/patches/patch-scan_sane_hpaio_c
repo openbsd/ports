@@ -1,35 +1,106 @@
-Fix build with llvm 22.
+Fix build with clang: a return statement with an expression is not allowed
+in a void function.  Keep the early-return semantics, the *_close() and
+*_cancel() helpers may free the handle that the following strcmp(3)
+would dereference.
 
-scan/sane/hpaio.c:555:8: error: void function 'sane_hpaio_cancel' should not return a value [-Wreturn-type]
-       return orblite_cancel(handle)
+scan/sane/hpaio.c:422:8: error: void function 'sane_hpaio_close' should not return a value [-Wreturn-type]
 
 Index: scan/sane/hpaio.c
 --- scan/sane/hpaio.c.orig
 +++ scan/sane/hpaio.c
-@@ -378,7 +378,7 @@ extern SANE_Status sane_hpaio_get_devices(const SANE_D
-    ResetDeviceList(&DeviceList);
-    DevDiscovery(localOnly);
-    *deviceList = (const SANE_Device **)DeviceList;
--   SANE_Device*** devList;
-+   const SANE_Device*** devList;
-    orblite_get_devices(devList, localOnly);
- 
-    return SANE_STATUS_GOOD;
-@@ -427,7 +427,7 @@ extern void sane_hpaio_close(SANE_Handle handle)
+@@ -415,19 +415,40 @@ extern SANE_Status sane_hpaio_open(SANE_String_Const d
+ extern void sane_hpaio_close(SANE_Handle handle)
+ {
+     if (strcmp(*((char **)handle), "MARVELL") == 0)
+-       return marvell_close(handle);
++    {
++       marvell_close(handle);
++       return;
++    }
+     if (strcmp(*((char **)handle), "SOAP") == 0)
+-       return soap_close(handle);
++    {
++       soap_close(handle);
++       return;
++    }
+     if (strcmp(*((char **)handle), "SOAPHT") == 0)
+-       return soapht_close(handle);
++    {
++       soapht_close(handle);
++       return;
++    }
+     if (strcmp(*((char **)handle), "LEDM") == 0)
+-       return ledm_close(handle);
++    {
++       ledm_close(handle);
++       return;
++    }
+     if (strcmp(*((char **)handle), "SCL-PML") == 0)
+-       return sclpml_close(handle);
++    {
++       sclpml_close(handle);
++       return;
++    }
      if (strcmp(*((char **)handle), "ESCL") == 0)
-        return escl_close(handle);
+-       return escl_close(handle);
++    {
++       escl_close(handle);
++       return;
++    }
      if (strcmp(*((char **)handle), "ORBLITE") == 0)
 -       return orblite_close(handle);
++    {
 +       orblite_close(handle);
++       return;
++    }
  }  /* sane_hpaio_close() */
  
  extern const SANE_Option_Descriptor * sane_hpaio_get_option_descriptor(SANE_Handle handle, SANE_Int option)
-@@ -560,7 +560,7 @@ extern void sane_hpaio_cancel( SANE_Handle handle )
+@@ -548,19 +569,40 @@ extern SANE_Status sane_hpaio_read(SANE_Handle handle,
+ extern void sane_hpaio_cancel( SANE_Handle handle )
+ {
+     if (strcmp(*((char **)handle), "MARVELL") == 0)
+-       return marvell_cancel(handle);
++    {
++       marvell_cancel(handle);
++       return;
++    }
+     if (strcmp(*((char **)handle), "SOAP") == 0)
+-       return soap_cancel(handle);
++    {
++       soap_cancel(handle);
++       return;
++    }
+     if (strcmp(*((char **)handle), "SOAPHT") == 0)
+-       return soapht_cancel(handle);
++    {
++       soapht_cancel(handle);
++       return;
++    }
+     if (strcmp(*((char **)handle), "LEDM") == 0)
+-       return ledm_cancel(handle);
++    {
++       ledm_cancel(handle);
++       return;
++    }
+     if (strcmp(*((char **)handle), "SCL-PML") == 0)
+-       return sclpml_cancel(handle);
++    {
++       sclpml_cancel(handle);
++       return;
++    }
      if (strcmp(*((char **)handle), "ESCL") == 0)
-        return escl_cancel(handle);
+-       return escl_cancel(handle);
++    {
++       escl_cancel(handle);
++       return;
++    }
      if (strcmp(*((char **)handle), "ORBLITE") == 0)
 -       return orblite_cancel(handle);
++    {
 +       orblite_cancel(handle);
++       return;
++    }
  }  /* sane_hpaio_cancel() */
  
  extern SANE_Status sane_hpaio_set_io_mode(SANE_Handle handle, SANE_Bool nonBlocking)

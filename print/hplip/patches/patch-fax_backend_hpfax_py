@@ -1,7 +1,7 @@
 Index: fax/backend/hpfax.py
 --- fax/backend/hpfax.py.orig
 +++ fax/backend/hpfax.py
-@@ -50,7 +50,7 @@ PIPE_BUF = 4096
+@@ -52,7 +52,7 @@ PIPE_BUF = 4096
  
  job_id = 0
  pid = os.getpid()
@@ -10,7 +10,7 @@ Index: fax/backend/hpfax.py
  home_dir = ''
  
  
-@@ -69,7 +69,7 @@ if os.path.exists(config_file):
+@@ -71,7 +71,7 @@ if os.path.exists(config_file):
          bug("Error setting home directory: home= under [dirs] not found.")
          sys.exit(1)
  else:

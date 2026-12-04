@@ -7,7 +7,7 @@ COMMENT-hpcups=		HP native CUPS driver
 COMMENT-hpijs=		HP ghostscript driver (spooler independent)
 COMMENT-gui=		HPLIP graphical tools
 
-V=			3.26.6
+V=			3.26.10
 DISTNAME=		hplip-${V}
 SUBST_VARS=		V
 
@@ -18,9 +18,6 @@ PKGNAME-hpcups=		hpcups-${V}
 PKGNAME-hpijs=		hpijs-${V}
 PKGNAME-gui=		hplip-gui-${V}
 
-REVISION-main=		0
-REVISION-hpaio=		0
-
 SHARED_LIBS +=  hpdiscovery          0.0      # 0.1
 SHARED_LIBS +=  hpmud                2.0      # 0.6
 SHARED_LIBS +=  hpipp                0.0      # 0.1
@@ -28,7 +25,7 @@ SHARED_LIBS +=  hpip                 2.0      # 0.1
 
 CATEGORIES=		print
 
-HOMEPAGE=		http://hplipopensource.com/
+HOMEPAGE=		https://developers.hp.com/hp-linux-imaging-and-printing
 
 MAINTAINER=		Antoine Jacoutot <ajacoutot@openbsd.org>
 
@@ -43,15 +40,12 @@ MODULES=		lang/python
 
 MODPY_RUNDEP=		No
 
-# createPPD.sh: make -f Makefile_dat2drv
 USE_GMAKE=		Yes
-SUBST_VARS +=		MAKE_PROGRAM
 
 COMPILER =		base-clang ports-gcc base-gcc
 
 # configure needs gawk
-BUILD_DEPENDS +=	lang/gawk \
-			devel/py-setuptools
+BUILD_DEPENDS +=	lang/gawk
 
 cWANTLIB += crypto m pthread
 
@@ -59,7 +53,6 @@ cWANTLIB += crypto m pthread
 WANTLIB-main += ${cWANTLIB} ${COMPILER_LIBCXX}
 WANTLIB-main += avahi-client avahi-common cups dbus-1 hpmud netsnmp
 WANTLIB-main += usb-1.0 z ssl hpdiscovery hpipp iconv intl avahi-core c
-WANTLIB-main += hpdiscovery hpipp iconv intl
 
 LIB_DEPENDS-main=	print/cups,-libs \
 			print/hplip,-common
@@ -103,7 +96,7 @@ RUN_DEPENDS-hpaio=	# empty
 ### -hpcups
 WANTLIB-hpcups += ${cWANTLIB} z netsnmp hpdiscovery iconv intl ssl
 WANTLIB-hpcups += c jpeg hpip cups cupsimage dbus-1 ${COMPILER_LIBCXX}
-WANTLIB-hpcups += z usb-1.0 avahi-client avahi-common hpmud avahi-core
+WANTLIB-hpcups += usb-1.0 avahi-client avahi-common hpmud avahi-core
 
 LIB_DEPENDS-hpcups=	graphics/jpeg \
 			print/hplip,-common \
@@ -161,9 +154,6 @@ CONFIGURE_ARGS=		--with-hpppddir=${PREFIX}/share/foomatic/db/source/PPD/HP \
 # not free
 CONFIGURE_ARGS +=	--disable-imageProcessor-build
 
-# XXX scan/sane/hpaio.c:422:8: error: void function 'sane_hpaio_close' should not return a value
-CFLAGS +=		-Wno-return-type
-
 DEBUG_PACKAGES=		-main -common -hpaio -hpcups -hpijs
 
 FIX_CRLF_FILES=		scan/sane/OrbliteScan/LinuxCommon.h \
@@ -185,7 +175,6 @@ pre-configure:
 		${WRKSRC}/prnt/hpijs/globals.cpp \
 		${WRKSRC}/doc/troubleshooting.html \
 		${WRKSRC}/check.py \
-		${WRKSRC}/ui4/devmgr5.py \
 		${WRKSRC}/fax/backend/hpfax.py \
 		${WRKSRC}/base/codes.py \
 		${WRKSRC}/base/device.py \
@@ -194,7 +183,6 @@ pre-configure:
 		${WRKSRC}/base/services.py \
 		${WRKSRC}/base/utils.py \
 		${WRKSRC}/common/utils.c \
-		${WRKSRC}/prnt/cups.py \
 		${WRKSRC}/installer/core_install.py \
 		${WRKSRC}/doc/upgrading.html \
 		${WRKSRC}/doc/uninstalling.html \
@@ -203,17 +191,11 @@ pre-configure:
 		${WRKSRC}/installer/dcheck.py \
 		${WRKSRC}/installer/pluginhandler.py \
 		${WRKSRC}/base/magic.py \
-		${WRKSRC}/base/utils.py \
 		${WRKSRC}/scan.py \
 		${WRKSRC}/setup.py \
-		${WRKSRC}/ui4/nodevicesdialog.py \
-		${WRKSRC}/ui4/printsettingstoolbox.py \
 		${WRKSRC}/ui5/printsettingstoolbox.py \
-		${WRKSRC}/ui/devmgr4.py \
-		${WRKSRC}/ui/nodevicesform.py \
-		${WRKSRC}/ui/scrollprint.py \
-		${WRKSRC}/logcapture.py \
-		${WRKSRC}/createPPD.sh
+		${WRKSRC}/ui5/scandialog.py \
+		${WRKSRC}/logcapture.py
 
 post-install:
 	${INSTALL_DATA_DIR} ${PREFIX}/share/examples/hplip/{db,sane.d/dll.d}

@@ -3,7 +3,7 @@ Backwards memcpy, triggered by changing default page size in hp-toolbox
 Index: prnt/cupsext/cupsext.c
 --- prnt/cupsext/cupsext.c.orig
 +++ prnt/cupsext/cupsext.c
-@@ -1226,7 +1226,7 @@ PyObject *removeOption(PyObject *self, PyObject *args)
+@@ -1299,7 +1299,7 @@ PyObject *removeOption(PyObject *self, PyObject *args)
  
              if (j < g_num_options)
              {

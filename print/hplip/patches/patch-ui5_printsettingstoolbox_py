@@ -1,7 +1,7 @@
 Index: ui5/printsettingstoolbox.py
 --- ui5/printsettingstoolbox.py.orig
 +++ ui5/printsettingstoolbox.py
-@@ -264,9 +264,9 @@ class PrintSettingsToolbox(QToolBox):
+@@ -296,9 +296,9 @@ class PrintSettingsToolbox(QToolBox):
  
              if utils.which('lpr'):
                  if alt_nup:

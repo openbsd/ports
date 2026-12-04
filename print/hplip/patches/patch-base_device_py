@@ -54,7 +54,7 @@ Index: base/device.py
              try:
                  if footer:
                      return opener.open_hp(url2, data, footer)
-@@ -2690,7 +2690,7 @@ Content-length: %d\r
+@@ -2710,7 +2710,7 @@ if not hasattr(urllib_request, 'URLopener'):
  
  
  # URLs: hp:/usb/HP_LaserJet_3050?serial=00XXXXXXXXXX&loc=/hp/device/info_device_status.xml
@@ -63,7 +63,7 @@ Index: base/device.py
      def open_hp(self, url, dev):
          log.debug("open_hp(%s)" % url)
  
-@@ -2720,7 +2720,7 @@ class LocalOpener(urllib_request.URLopener):
+@@ -2740,7 +2740,7 @@ class LocalOpener(urllib_request.URLopener):
              return response#.fp
  
  # URLs: hp:/usb/HP_OfficeJet_7500?serial=00XXXXXXXXXX&loc=/hp/device/info_device_status.xml
@@ -72,7 +72,7 @@ Index: base/device.py
      def open_hp(self, url, dev, foot=""):
          log.debug("open_hp(%s)" % url)
  
-@@ -2746,7 +2746,7 @@ class LocalOpenerEWS_LEDM(urllib_request.URLopener):
+@@ -2766,7 +2766,7 @@ class LocalOpenerEWS_LEDM(urllib_request.URLopener):
  
  
  # URLs: hp:/usb/HP_OfficeJet_7500?serial=00XXXXXXXXXX&loc=/hp/device/info_device_status.xml
@@ -81,7 +81,7 @@ Index: base/device.py
      def open_hp(self, url, dev, foot=""):
          log.debug("open_hp(%s)" % url)
  
-@@ -2773,7 +2773,7 @@ class LocalOpener_LEDM(urllib_request.URLopener):
+@@ -2793,7 +2793,7 @@ class LocalOpener_LEDM(urllib_request.URLopener):
  
  
  # URLs: hp:/usb/HP_OfficeJet_7500?serial=00XXXXXXXXXX&loc=/hp/device/info_device_status.xml

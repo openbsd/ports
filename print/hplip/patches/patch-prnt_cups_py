@@ -52,7 +52,7 @@ Index: prnt/cups.py
  
  
  for p in list(models.TECH_CLASS_PDLS.values()):
-@@ -709,7 +709,7 @@ def getFaxPPDFile(mq, model):
+@@ -711,7 +711,7 @@ def getFaxPPDFile(mq, model):
  
  
  def getErrorLogLevel():
