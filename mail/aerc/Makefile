@@ -4,11 +4,10 @@ ONLY_FOR_ARCHS = aarch64 arm amd64 i386
 COMMENT =	terminal email client
 
 MODGO_MODNAME =	git.sr.ht/~rjarry/aerc
-MODGO_VERSION =	v0.0.0-20260728163848-c2f86b7abde3
+MODGO_VERSION =	v0.0.0-20261202104420-4d019fac5ade
 
-V =		0.22.0
+V =		0.22.1
 DISTNAME =	aerc-$V
-REVISION =	0
 
 CATEGORIES =	mail
 
@@ -60,6 +59,19 @@ FAKE_FLAGS =	DESTDIR=${WRKINST} \
 
 WRKDIST =	${WRKSRC}
 
+# pkg.go.dev zip archive does not include symlinks
+post-extract:
+	cd ${WRKSRC}/filters && ln -sf html html-unsafe
+	cd ${WRKSRC}/filters/vectors && \
+		ln -sf wrap-asciiart.in wrap-asciiart.expected
+
+# GNUMakefile expects the contrib module to be in the root
+post-configure:
+	unzip -q ${WRKDIR}/go_modules/git.sr.ht/~rjarry/aerc/contrib/@v/${MODGO_VERSION}.zip \
+		-d ${WRKDIR}/_c
+	mv ${WRKDIR}/_c/*/*/*/contrib@${MODGO_VERSION} ${WRKSRC}/contrib
+	rm -rf ${WRKDIR}/_c
+
 do-build:
 	cd ${WRKSRC} && ${SETENV} ${MAKE_ENV} ${MAKE_PROGRAM} ${MAKE_FLAGS}
 
@@ -69,16 +81,15 @@ do-install:
 
 post-install:
 	chmod +x ${PREFIX}/libexec/aerc/filters/*
-	cd ${PREFIX}/libexec/aerc/filters && ln -s html html-unsafe
 
 # needs network
 do-test:
-	# One test fails due to filters/vectors/wrap-asciiart.expected being
-	# missing as it is not included in the source tarball.
 	chmod +x ${WRKSRC}/filters/{test.sh,calendar}
 	cd ${WRKSRC} && ${SETENV} ${MAKE_ENV} ${MAKE_PROGRAM} \
 		${MAKE_FLAGS} tests LANG=C.UTF-8
 
 .include "modules.inc"
+
+MODGO_MODULES +=	git.sr.ht/~rjarry/aerc/contrib ${MODGO_VERSION}
 
 .include <bsd.port.mk>

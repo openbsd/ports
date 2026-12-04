@@ -19,6 +19,7 @@ libexec/aerc/filters/show-ics-details.py
 @man man/man5/aerc-imap.5
 @man man/man5/aerc-jmap.5
 @man man/man5/aerc-maildir.5
+@man man/man5/aerc-mbox.5
 @man man/man5/aerc-notmuch.5
 @man man/man5/aerc-sendmail.5
 @man man/man5/aerc-smtp.5
@@ -47,5 +48,5 @@ share/aerc/templates/quoted_reply
 share/applications/aerc.desktop
 share/doc/pkg-readmes/${PKGSTEM}
 @tag update-desktop-database
-share/icons/hicolor/scalable/apps/aerc.svg
 @tag gtk-update-icon-cache %D/share/icons/hicolor
+share/icons/hicolor/scalable/apps/aerc.svg

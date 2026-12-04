@@ -1,13 +1,12 @@
 MODGO_MODULES =	\
 	cloud.google.com/go/compute/metadata	 v0.3.0 \
-	git.sr.ht/~rjarry/go-opt/v2		 v2.2.0 \
+	git.sr.ht/~rjarry/go-opt/v2		 v2.2.1 \
 	git.sr.ht/~rockorager/go-jmap		 v0.5.3 \
-	github.com/!proton!mail/go-crypto	 v1.4.1 \
-	github.com/arran4/golang-ical		 v0.3.5 \
-	github.com/bwesterb/go-ristretto	 v1.2.3 \
+	github.com/!proton!mail/go-crypto	 v1.5.2 \
+	github.com/arran4/golang-ical		 v0.3.8 \
+	github.com/bwesterb/go-ristretto	 v1.2.4 \
 	github.com/clipperhouse/uax29/v2	 v2.7.0 \
-	github.com/cloudflare/circl		 v1.6.4 \
-	github.com/creack/pty			 v1.1.9 \
+	github.com/cloudflare/circl		 v1.6.5 \
 	github.com/danwakefield/fnmatch		 v0.0.0-20160403171240-cbb64ac3d964 \
 	github.com/davecgh/go-spew		 v1.1.1 \
 	github.com/emersion/go-imap		 v1.2.1 \
@@ -19,64 +18,60 @@ MODGO_MODULES =	\
 	github.com/emersion/go-msgauth		 v0.7.0 \
 	github.com/emersion/go-pgpmail		 v0.2.2 \
 	github.com/emersion/go-sasl		 v0.0.0-20241020182733-b788ff22d5a6 \
-	github.com/emersion/go-smtp		 v0.24.0 \
+	github.com/emersion/go-smtp		 v0.26.0 \
 	github.com/emersion/go-textwrapper	 v0.0.0-20200911093747-65d896831594 \
 	github.com/fsnotify/fsevents		 v0.2.0 \
 	github.com/fsnotify/fsnotify		 v1.10.1 \
-	github.com/go-ini/ini			 v1.67.0 \
 	github.com/golang/protobuf		 v1.5.2 \
 	github.com/golang/snappy		 v1.0.0 \
 	github.com/google/go-cmp		 v0.6.0 \
 	github.com/hpcloud/tail			 v1.0.0 \
-	github.com/kr/pretty			 v0.3.0 \
-	github.com/kr/pty			 v1.1.1 \
 	github.com/kr/text			 v0.2.0 \
 	github.com/lithammer/fuzzysearch	 v1.1.8 \
 	github.com/martinlindhe/base36		 v1.0.0 \
-	github.com/mattn/go-isatty		 v0.0.23 \
-	github.com/mattn/go-runewidth		 v0.0.24 \
+	github.com/mattn/go-isatty		 v0.0.24 \
+	github.com/mattn/go-runewidth		 v0.0.31 \
 	github.com/niemeyer/pretty		 v0.0.0-20200227124842-a10e7caefd8e \
 	github.com/onsi/ginkgo			 v1.7.0 \
 	github.com/onsi/ginkgo/v2		 v2.1.4 \
 	github.com/onsi/gomega			 v1.20.0 \
-	github.com/pkg/diff			 v0.0.0-20210226163009-20ebb0f2a09e \
 	github.com/pkg/errors			 v0.9.1 \
 	github.com/pmezard/go-difflib		 v1.0.0 \
 	github.com/riywo/loginshell		 v0.0.0-20200815045211-7d26008be1ab \
-	github.com/rockorager/go-uucode		 v1.2.0 \
-	github.com/rogpeppe/go-internal		 v1.8.1 \
-	github.com/stretchr/objx		 v0.5.2 \
-	github.com/stretchr/testify		 v1.11.1 \
+	github.com/rockorager/go-uucode		 v1.2.2 \
+	github.com/stretchr/objx		 v0.5.3 \
+	github.com/stretchr/testify		 v1.12.1 \
 	github.com/syndtr/goleveldb		 v1.0.0 \
 	github.com/yuin/goldmark		 v1.4.13 \
-	go.rockorager.dev/vaxis			 v0.17.1 \
-	golang.org/x/crypto			 v0.54.0 \
-	golang.org/x/image			 v0.44.0 \
-	golang.org/x/mod			 v0.38.0 \
-	golang.org/x/net			 v0.57.0 \
-	golang.org/x/oauth2			 v0.36.0 \
-	golang.org/x/sync			 v0.22.0 \
-	golang.org/x/sys			 v0.47.0 \
-	golang.org/x/telemetry			 v0.0.0-20260708182218-49f421fb7959 \
-	golang.org/x/term			 v0.45.0 \
-	golang.org/x/text			 v0.40.0 \
-	golang.org/x/tools			 v0.48.0 \
+	go.rockorager.dev/vaxis			 v0.18.0 \
+	go.yaml.in/yaml/v3			 v3.0.6 \
+	golang.org/x/crypto			 v0.59.0 \
+	golang.org/x/image			 v0.48.0 \
+	golang.org/x/mod			 v0.42.0 \
+	golang.org/x/net			 v0.63.0 \
+	golang.org/x/oauth2			 v0.38.0 \
+	golang.org/x/sync			 v0.25.0 \
+	golang.org/x/sys			 v0.50.0 \
+	golang.org/x/term			 v0.48.0 \
+	golang.org/x/text			 v0.44.0 \
+	golang.org/x/tools			 v0.52.0 \
 	golang.org/x/xerrors			 v0.0.0-20190717185122-a985d3407aa7 \
 	google.golang.org/appengine		 v1.6.7 \
 	google.golang.org/protobuf		 v1.28.0 \
-	gopkg.in/check.v1			 v1.0.0-20201130134442-10cb98267c6c \
-	gopkg.in/errgo.v2			 v2.1.0 \
+	gopkg.in/check.v1			 v1.0.0-20200227125254-8fa46927fb4f \
 	gopkg.in/fsnotify.v1			 v1.4.7 \
+	gopkg.in/ini.v1				 v1.68.0 \
 	gopkg.in/tomb.v1			 v1.0.0-20141024135613-dd632973f1e7 \
 	gopkg.in/yaml.v2			 v2.2.1 \
 	gopkg.in/yaml.v3			 v3.0.1
 
 MODGO_MODFILES =	\
 	github.com/!proton!mail/go-crypto	 v0.0.0-20230923063757-afb1ddc0824c \
+	github.com/bwesterb/go-ristretto	 v1.2.3 \
 	github.com/clipperhouse/uax29/v2	 v2.2.0 \
 	github.com/cloudflare/circl		 v1.3.3 \
 	github.com/cloudflare/circl		 v1.3.7 \
-	github.com/cloudflare/circl		 v1.6.2 \
+	github.com/cloudflare/circl		 v1.6.3 \
 	github.com/davecgh/go-spew		 v1.1.0 \
 	github.com/emersion/go-imap		 v1.0.5 \
 	github.com/emersion/go-message		 v0.11.1 \
@@ -90,26 +85,27 @@ MODGO_MODFILES =	\
 	github.com/golang/protobuf		 v1.2.0 \
 	github.com/golang/snappy		 v0.0.0-20180518054509-2e65f85255db \
 	github.com/google/go-cmp		 v0.5.8 \
-	github.com/kr/pretty			 v0.1.0 \
-	github.com/kr/pretty			 v0.2.1 \
-	github.com/kr/text			 v0.1.0 \
 	github.com/onsi/ginkgo			 v1.6.0 \
 	github.com/onsi/gomega			 v1.4.3 \
-	github.com/rogpeppe/go-internal		 v1.6.1 \
 	github.com/stretchr/objx		 v0.1.0 \
+	github.com/stretchr/objx		 v0.4.0 \
+	github.com/stretchr/objx		 v0.5.0 \
+	github.com/stretchr/objx		 v0.5.2 \
+	github.com/stretchr/testify		 v1.11.1 \
 	github.com/stretchr/testify		 v1.3.0 \
 	github.com/stretchr/testify		 v1.7.0 \
+	github.com/stretchr/testify		 v1.7.1 \
 	github.com/stretchr/testify		 v1.8.0 \
 	github.com/stretchr/testify		 v1.8.4 \
+	go.yaml.in/yaml/v3			 v3.0.5 \
 	golang.org/x/crypto			 v0.0.0-20190308221718-c2843e01d9a2 \
 	golang.org/x/crypto			 v0.0.0-20210921155107-089bfa567519 \
 	golang.org/x/crypto			 v0.17.0 \
 	golang.org/x/crypto			 v0.3.1-0.20221117191849-2c476679df9a \
 	golang.org/x/crypto			 v0.31.0 \
 	golang.org/x/crypto			 v0.41.0 \
-	golang.org/x/crypto			 v0.45.0 \
+	golang.org/x/crypto			 v0.54.0 \
 	golang.org/x/crypto			 v0.7.0 \
-	golang.org/x/mod			 v0.37.0 \
 	golang.org/x/mod			 v0.6.0-dev.0.20220419223038-86c51ed26bb4 \
 	golang.org/x/mod			 v0.8.0 \
 	golang.org/x/net			 v0.0.0-20180906233101-161cd47e91fd \
@@ -120,8 +116,8 @@ MODGO_MODFILES =	\
 	golang.org/x/net			 v0.10.0 \
 	golang.org/x/net			 v0.2.0 \
 	golang.org/x/net			 v0.5.0 \
-	golang.org/x/net			 v0.56.0 \
 	golang.org/x/net			 v0.6.0 \
+	golang.org/x/net			 v0.62.0 \
 	golang.org/x/net			 v0.8.0 \
 	golang.org/x/oauth2			 v0.4.0 \
 	golang.org/x/sync			 v0.0.0-20180314180146-1d60e4601c6f \
@@ -142,7 +138,7 @@ MODGO_MODFILES =	\
 	golang.org/x/sys			 v0.28.0 \
 	golang.org/x/sys			 v0.3.0 \
 	golang.org/x/sys			 v0.35.0 \
-	golang.org/x/sys			 v0.38.0 \
+	golang.org/x/sys			 v0.47.0 \
 	golang.org/x/sys			 v0.5.0 \
 	golang.org/x/sys			 v0.6.0 \
 	golang.org/x/sys			 v0.8.0 \
@@ -168,9 +164,7 @@ MODGO_MODFILES =	\
 	golang.org/x/tools			 v0.0.0-20180917221912-90fa682c2a6e \
 	golang.org/x/tools			 v0.0.0-20191119224855-298f0cb1881e \
 	golang.org/x/tools			 v0.1.12 \
-	golang.org/x/tools			 v0.47.0 \
 	golang.org/x/tools			 v0.6.0 \
 	gopkg.in/check.v1			 v0.0.0-20161208181325-20d25e280405 \
-	gopkg.in/check.v1			 v1.0.0-20180628173108-788fd7840127 \
-	gopkg.in/check.v1			 v1.0.0-20200227125254-8fa46927fb4f
+	gopkg.in/yaml.v3			 v3.0.0-20200313102051-9f266ea9e77c
 
