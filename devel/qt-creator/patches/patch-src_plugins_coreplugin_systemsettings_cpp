@@ -1,0 +1,12 @@
+Index: src/plugins/coreplugin/systemsettings.cpp
+--- src/plugins/coreplugin/systemsettings.cpp.orig
++++ src/plugins/coreplugin/systemsettings.cpp
+@@ -305,7 +305,7 @@ SystemSettings::SystemSettings()
+         crashButton = new QPushButton("CRASH!!!");
+         QObject::connect(crashButton, &QPushButton::clicked, [] {
+             // do a real crash
+-            volatile int *a = reinterpret_cast<volatile int *>(NULL);
++            volatile int *a = NULL;
+             *a = 1;
+         });
+     }

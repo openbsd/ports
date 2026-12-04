@@ -2,7 +2,7 @@
 bin/qtcreator.sh
 @lib lib/libAcpLib.so.${LIBAcpLib_VERSION}
 @lib lib/libAdvancedDockingSystem.so.${LIBAdvancedDockingSystem_VERSION}
-@lib lib/libAggregation.so.${LIBAggregation_VERSION}
+lib/libAggregation.so.4.1
 @lib lib/libCPlusPlus.so.${LIBCPlusPlus_VERSION}
 @lib lib/libCmdBridgeClient.so.${LIBCmdBridgeClient_VERSION}
 @lib lib/libDevContainer.so.${LIBDevContainer_VERSION}
@@ -22,16 +22,17 @@ bin/qtcreator.sh
 @lib lib/libQtTaskTree.so.${LIBQtTaskTree_VERSION}
 @lib lib/libSqlite.so.${LIBSqlite_VERSION}
 @lib lib/libTerminalLib.so.${LIBTerminalLib_VERSION}
-@lib lib/libTracing.so.${LIBTracing_VERSION}
+lib/libTracing.so.5.0
 @lib lib/libUtils.so.${LIBUtils_VERSION}
 @lib lib/libqlitehtml.so.${LIBqlitehtml_VERSION}
 @lib lib/libqtkeychain.so.${LIBqtkeychain_VERSION}
 lib/qtcreator/
 @lib lib/qtcreator/libAcpLib.so.${LIBAcpLib_VERSION}
 @lib lib/qtcreator/libAdvancedDockingSystem.so.${LIBAdvancedDockingSystem_VERSION}
-@lib lib/qtcreator/libAggregation.so.${LIBAggregation_VERSION}
+@lib lib/qtcreator/libCMakeLang.so.${LIBCMakeLang_VERSION}
 @lib lib/qtcreator/libCPlusPlus.so.${LIBCPlusPlus_VERSION}
 @lib lib/qtcreator/libCmdBridgeClient.so.${LIBCmdBridgeClient_VERSION}
+@lib lib/qtcreator/libCommonTraceFormat.so.${LIBCommonTraceFormat_VERSION}
 @lib lib/qtcreator/libDevContainer.so.${LIBDevContainer_VERSION}
 @lib lib/qtcreator/libExtensionSystem.so.${LIBExtensionSystem_VERSION}
 @lib lib/qtcreator/libGLSL.so.${LIBGLSL_VERSION}
@@ -41,15 +42,16 @@ lib/qtcreator/
 @lib lib/qtcreator/libMcpServerLib.so.${LIBMcpServerLib_VERSION}
 @lib lib/qtcreator/libModeling.so.${LIBModeling_VERSION}
 @lib lib/qtcreator/libNanotrace.so.${LIBNanotrace_VERSION}
+@lib lib/qtcreator/libParsing.so.${LIBParsing_VERSION}
 @lib lib/qtcreator/libProParser.so.${LIBProParser_VERSION}
 @lib lib/qtcreator/libQmlDebug.so.${LIBQmlDebug_VERSION}
 @lib lib/qtcreator/libQmlDesignerCore.so.${LIBQmlDesignerCore_VERSION}
 @lib lib/qtcreator/libQmlEditorWidgets.so.${LIBQmlEditorWidgets_VERSION}
 @lib lib/qtcreator/libQmlJS.so.${LIBQmlJS_VERSION}
 @lib lib/qtcreator/libQtTaskTree.so.${LIBQtTaskTree_VERSION}
+@lib lib/qtcreator/libRstLang.so.${LIBRstLang_VERSION}
 @lib lib/qtcreator/libSqlite.so.${LIBSqlite_VERSION}
 @lib lib/qtcreator/libTerminalLib.so.${LIBTerminalLib_VERSION}
-@lib lib/qtcreator/libTracing.so.${LIBTracing_VERSION}
 @lib lib/qtcreator/libUtils.so.${LIBUtils_VERSION}
 @lib lib/qtcreator/libqlitehtml.so.${LIBqlitehtml_VERSION}
 @lib lib/qtcreator/libqtkeychain.so.${LIBqtkeychain_VERSION}
@@ -82,7 +84,6 @@ lib/qtcreator/plugins/
 @so lib/qtcreator/plugins/libCore.so
 @so lib/qtcreator/plugins/libCppEditor.so
 @so lib/qtcreator/plugins/libCppcheck.so
-@so lib/qtcreator/plugins/libCtfVisualizer.so
 @so lib/qtcreator/plugins/libDebugger.so
 @so lib/qtcreator/plugins/libDesigner.so
 @so lib/qtcreator/plugins/libDevContainerPlugin.so
@@ -100,6 +101,7 @@ lib/qtcreator/plugins/
 @so lib/qtcreator/plugins/libGit.so
 @so lib/qtcreator/plugins/libGitLab.so
 @so lib/qtcreator/plugins/libGradle.so
+@so lib/qtcreator/plugins/libHarmonyOS.so
 @so lib/qtcreator/plugins/libHelloWorld.so
 @so lib/qtcreator/plugins/libHelp.so
 @so lib/qtcreator/plugins/libImageViewer.so
@@ -110,28 +112,28 @@ lib/qtcreator/plugins/
 @so lib/qtcreator/plugins/libLua.so
 @so lib/qtcreator/plugins/libLuaLanguageClient.so
 @so lib/qtcreator/plugins/libMacros.so
+@so lib/qtcreator/plugins/libMcpServer.so
 @so lib/qtcreator/plugins/libMcuSupport.so
 @so lib/qtcreator/plugins/libMercurial.so
 @so lib/qtcreator/plugins/libMesonProjectManager.so
 @so lib/qtcreator/plugins/libModelEditor.so
 @so lib/qtcreator/plugins/libMultiPropertyEditor.so
 @so lib/qtcreator/plugins/libNim.so
-@so lib/qtcreator/plugins/libPerfProfiler.so
 @so lib/qtcreator/plugins/libPerforce.so
 @so lib/qtcreator/plugins/libProjectExplorer.so
 @so lib/qtcreator/plugins/libPython.so
+@so lib/qtcreator/plugins/libQDoc.so
 @so lib/qtcreator/plugins/libQbsProjectManager.so
 @so lib/qtcreator/plugins/libQmakeProjectManager.so
 @so lib/qtcreator/plugins/libQmlDesigner.so
 @so lib/qtcreator/plugins/libQmlJSEditor.so
 @so lib/qtcreator/plugins/libQmlJSTools.so
 @so lib/qtcreator/plugins/libQmlPreview.so
-@so lib/qtcreator/plugins/libQmlProfiler.so
 @so lib/qtcreator/plugins/libQmlProjectManager.so
 @so lib/qtcreator/plugins/libQnx.so
 @so lib/qtcreator/plugins/libQtApplicationManagerIntegration.so
 @so lib/qtcreator/plugins/libQtSupport.so
-@so lib/qtcreator/plugins/libRemoteLinux.so
+@so lib/qtcreator/plugins/libRemote.so
 @so lib/qtcreator/plugins/libResourceEditor.so
 @so lib/qtcreator/plugins/libSafeRenderer.so
 @so lib/qtcreator/plugins/libScreenRecorder.so
@@ -151,7 +153,7 @@ lib/qtcreator/plugins/
 @so lib/qtcreator/plugins/libWebAssembly.so
 @so lib/qtcreator/plugins/libWelcome.so
 @so lib/qtcreator/plugins/libZenMode.so
-@so lib/qtcreator/plugins/libmcpserver.so
+@so lib/qtcreator/plugins/libZephyr.so
 lib/qtcreator/plugins/qmldesigner/
 @so lib/qtcreator/plugins/qmldesigner/libcomponentsplugin.so
 @so lib/qtcreator/plugins/qmldesigner/libqmlpreviewplugin.so
@@ -160,8 +162,7 @@ libexec/qtcreator/
 @bin libexec/qtcreator/buildoutputparser
 @bin libexec/qtcreator/cpaster
 @bin libexec/qtcreator/dlwrapper
-@bin libexec/qtcreator/qmlpuppet-20.0.2
-@bin libexec/qtcreator/qmltraceviewer
+@bin libexec/qtcreator/qmlpuppet-21.0.0
 @bin libexec/qtcreator/qtc-askpass
 @bin libexec/qtcreator/qtcreator_process_stub
 @bin libexec/qtcreator/qtpromaker
@@ -236,6 +237,7 @@ share/qtcreator/changelog/changes-2.8.1
 share/qtcreator/changelog/changes-20.0.0.md
 share/qtcreator/changelog/changes-20.0.1.md
 share/qtcreator/changelog/changes-20.0.2.md
+share/qtcreator/changelog/changes-21.0.0.md
 share/qtcreator/changelog/changes-3.0.0
 share/qtcreator/changelog/changes-3.0.1
 share/qtcreator/changelog/changes-3.1.0
@@ -338,24 +340,6 @@ share/qtcreator/cplusplus/wrappedQtHeaders/
 share/qtcreator/cplusplus/wrappedQtHeaders/QtCore/
 share/qtcreator/cplusplus/wrappedQtHeaders/QtCore/qobjectdefs.h
 share/qtcreator/debugger/
-share/qtcreator/debugger-with-python2/
-share/qtcreator/debugger-with-python2/README.txt
-share/qtcreator/debugger-with-python2/android_stdtypes.py
-share/qtcreator/debugger-with-python2/boosttypes.py
-share/qtcreator/debugger-with-python2/cdbbridge.py
-share/qtcreator/debugger-with-python2/creatortypes.py
-share/qtcreator/debugger-with-python2/dumper.py
-share/qtcreator/debugger-with-python2/gdbbridge.py
-share/qtcreator/debugger-with-python2/gdbtracepoint.py
-share/qtcreator/debugger-with-python2/libcpp_stdtypes.py
-share/qtcreator/debugger-with-python2/lldbbridge.py
-share/qtcreator/debugger-with-python2/misctypes.py
-share/qtcreator/debugger-with-python2/opencvtypes.py
-share/qtcreator/debugger-with-python2/pdbbridge.py
-share/qtcreator/debugger-with-python2/personaltypes.py
-share/qtcreator/debugger-with-python2/qttypes.py
-share/qtcreator/debugger-with-python2/stdtypes.py
-share/qtcreator/debugger-with-python2/utils.py
 share/qtcreator/debugger/.pylintrc
 share/qtcreator/debugger/LICENSE.GPL3-EXCEPT
 share/qtcreator/debugger/README.txt
@@ -364,6 +348,8 @@ share/qtcreator/debugger/${MODPY_PYCACHE}android_stdtypes.${MODPY_PYC_MAGIC_TAG}
 share/qtcreator/debugger/${MODPY_PYCACHE}android_stdtypes.${MODPY_PYC_MAGIC_TAG}pyc
 share/qtcreator/debugger/${MODPY_PYCACHE}boosttypes.${MODPY_PYC_MAGIC_TAG}${MODPY_PYOEXTENSION}
 share/qtcreator/debugger/${MODPY_PYCACHE}boosttypes.${MODPY_PYC_MAGIC_TAG}pyc
+share/qtcreator/debugger/${MODPY_PYCACHE}bridge.${MODPY_PYC_MAGIC_TAG}${MODPY_PYOEXTENSION}
+share/qtcreator/debugger/${MODPY_PYCACHE}bridge.${MODPY_PYC_MAGIC_TAG}pyc
 share/qtcreator/debugger/${MODPY_PYCACHE}cdbbridge.${MODPY_PYC_MAGIC_TAG}${MODPY_PYOEXTENSION}
 share/qtcreator/debugger/${MODPY_PYCACHE}cdbbridge.${MODPY_PYC_MAGIC_TAG}pyc
 share/qtcreator/debugger/${MODPY_PYCACHE}creatortypes.${MODPY_PYC_MAGIC_TAG}${MODPY_PYOEXTENSION}
@@ -396,6 +382,7 @@ share/qtcreator/debugger/${MODPY_PYCACHE}visualize.${MODPY_PYC_MAGIC_TAG}${MODPY
 share/qtcreator/debugger/${MODPY_PYCACHE}visualize.${MODPY_PYC_MAGIC_TAG}pyc
 share/qtcreator/debugger/android_stdtypes.py
 share/qtcreator/debugger/boosttypes.py
+share/qtcreator/debugger/bridge.py
 share/qtcreator/debugger/cdbbridge.py
 share/qtcreator/debugger/cdbext.pyi
 share/qtcreator/debugger/creatortypes.py
@@ -476,6 +463,7 @@ share/qtcreator/generic-highlighter/syntax/perl.xml
 share/qtcreator/generic-highlighter/syntax/powershell.xml
 share/qtcreator/generic-highlighter/syntax/qdocconf.xml
 share/qtcreator/generic-highlighter/syntax/qface.xml
+share/qtcreator/generic-highlighter/syntax/qt-tracepoints.xml
 share/qtcreator/generic-highlighter/syntax/ruby.xml
 share/qtcreator/generic-highlighter/syntax/spdx-comments.xml
 share/qtcreator/generic-highlighter/syntax/toml.xml
@@ -497,6 +485,14 @@ share/qtcreator/glsl/glsl_es_100.frag
 share/qtcreator/glsl/glsl_es_100.vert
 share/qtcreator/glsl/glsl_es_100_common.glsl
 share/qtcreator/glsl/glsl_vulkan.glsl
+share/qtcreator/harmonyos/
+share/qtcreator/harmonyos/qtcdebug.json
+share/qtcreator/harmonyos/qtcdebugplugin.cpp
+share/qtcreator/harmonyos/qtchost.cpp
+share/qtcreator/harmonyos/qtcload.cpp
+share/qtcreator/harmonyos/qtcload.h
+share/qtcreator/harmonyos/qtcrunner.cpp
+share/qtcreator/harmonyos/qtcwait.cpp
 share/qtcreator/indexer_preincludes/
 share/qtcreator/indexer_preincludes/QtCore/
 share/qtcreator/indexer_preincludes/QtCore/qconfig.h
@@ -505,6 +501,7 @@ share/qtcreator/indexer_preincludes/qglobal.h
 share/qtcreator/indexer_preincludes/windows.h
 share/qtcreator/jsonschemas/
 share/qtcreator/jsonschemas/project.json
+share/qtcreator/jsonschemas/qtcwizard.json
 share/qtcreator/lua-lupdate/
 share/qtcreator/lua-lupdate/README.md
 share/qtcreator/lua-lupdate/lupdate.lua
@@ -611,18 +608,6 @@ share/qtcreator/qmldesigner/contentLibraryQmlSource/DownloadPane.qml
 share/qtcreator/qmldesigner/contentLibraryQmlSource/TextureProgressBar.qml
 share/qtcreator/qmldesigner/contentLibraryQmlSource/UnimportBundleItemDialog.qml
 share/qtcreator/qmldesigner/designericons.json
-share/qtcreator/qmldesigner/designsystem/
-share/qtcreator/qmldesigner/designsystem/Main.qml
-share/qtcreator/qmldesigner/designsystem/imports/
-share/qtcreator/qmldesigner/designsystem/imports/DesignSystemControls/
-share/qtcreator/qmldesigner/designsystem/imports/DesignSystemControls/BindingIndicator.qml
-share/qtcreator/qmldesigner/designsystem/imports/DesignSystemControls/MenuItem.qml
-share/qtcreator/qmldesigner/designsystem/imports/DesignSystemControls/SpinBox.qml
-share/qtcreator/qmldesigner/designsystem/imports/DesignSystemControls/SpinBoxIndicator.qml
-share/qtcreator/qmldesigner/designsystem/imports/DesignSystemControls/SpinBoxInput.qml
-share/qtcreator/qmldesigner/designsystem/imports/DesignSystemControls/Switch.qml
-share/qtcreator/qmldesigner/designsystem/imports/DesignSystemControls/TextField.qml
-share/qtcreator/qmldesigner/designsystem/imports/DesignSystemControls/qmldir
 share/qtcreator/qmldesigner/edit3dQmlSource/
 share/qtcreator/qmldesigner/edit3dQmlSource/BakeLightsProgressDialog.qml
 share/qtcreator/qmldesigner/edit3dQmlSource/BakeLightsSetupDialog.qml
@@ -666,12 +651,6 @@ share/qtcreator/qmldesigner/effectComposerQmlSources/images/preview1.png
 share/qtcreator/qmldesigner/effectComposerQmlSources/images/preview2.png
 share/qtcreator/qmldesigner/effectComposerQmlSources/images/preview3.png
 share/qtcreator/qmldesigner/effectComposerQmlSources/images/preview4.png
-share/qtcreator/qmldesigner/feedback/
-share/qtcreator/qmldesigner/feedback/FeedbackPopup.qml
-share/qtcreator/qmldesigner/feedback/star_empty.png
-share/qtcreator/qmldesigner/feedback/star_empty@2x.png
-share/qtcreator/qmldesigner/feedback/star_filled.png
-share/qtcreator/qmldesigner/feedback/star_filled@2x.png
 share/qtcreator/qmldesigner/formatconfiguration.json
 share/qtcreator/qmldesigner/itemLibrary/
 share/qtcreator/qmldesigner/itemLibrary/images/
@@ -1410,46 +1389,6 @@ share/qtcreator/qmldesigner/materialBrowserQmlSource/TextureBrowserContextMenu.q
 share/qtcreator/qmldesigner/materialBrowserQmlSource/TextureItem.qml
 share/qtcreator/qmldesigner/misc/
 share/qtcreator/qmldesigner/misc/BusyIndicator.qml
-share/qtcreator/qmldesigner/newprojectdialog/
-share/qtcreator/qmldesigner/newprojectdialog/NewProjectDialog.qml
-share/qtcreator/qmldesigner/newprojectdialog/image/
-share/qtcreator/qmldesigner/newprojectdialog/image/logo.png
-share/qtcreator/qmldesigner/newprojectdialog/image/logo@2x.png
-share/qtcreator/qmldesigner/newprojectdialog/image/style-basic.png
-share/qtcreator/qmldesigner/newprojectdialog/image/style-basic@2x.png
-share/qtcreator/qmldesigner/newprojectdialog/image/style-default.png
-share/qtcreator/qmldesigner/newprojectdialog/image/style-default@2x.png
-share/qtcreator/qmldesigner/newprojectdialog/image/style-error.png
-share/qtcreator/qmldesigner/newprojectdialog/image/style-error@2x.png
-share/qtcreator/qmldesigner/newprojectdialog/image/style-fusion.png
-share/qtcreator/qmldesigner/newprojectdialog/image/style-fusion@2x.png
-share/qtcreator/qmldesigner/newprojectdialog/image/style-imagine.png
-share/qtcreator/qmldesigner/newprojectdialog/image/style-imagine@2x.png
-share/qtcreator/qmldesigner/newprojectdialog/image/style-macos.png
-share/qtcreator/qmldesigner/newprojectdialog/image/style-macos@2x.png
-share/qtcreator/qmldesigner/newprojectdialog/image/style-material_dark.png
-share/qtcreator/qmldesigner/newprojectdialog/image/style-material_dark@2x.png
-share/qtcreator/qmldesigner/newprojectdialog/image/style-material_light.png
-share/qtcreator/qmldesigner/newprojectdialog/image/style-material_light@2x.png
-share/qtcreator/qmldesigner/newprojectdialog/image/style-universal_dark.png
-share/qtcreator/qmldesigner/newprojectdialog/image/style-universal_dark@2x.png
-share/qtcreator/qmldesigner/newprojectdialog/image/style-universal_light.png
-share/qtcreator/qmldesigner/newprojectdialog/image/style-universal_light@2x.png
-share/qtcreator/qmldesigner/newprojectdialog/image/style-universal_system.png
-share/qtcreator/qmldesigner/newprojectdialog/image/style-universal_system@2x.png
-share/qtcreator/qmldesigner/newprojectdialog/imports/
-share/qtcreator/qmldesigner/newprojectdialog/imports/NewProjectDialog/
-share/qtcreator/qmldesigner/newprojectdialog/imports/NewProjectDialog/Details.qml
-share/qtcreator/qmldesigner/newprojectdialog/imports/NewProjectDialog/DialogValues.qml
-share/qtcreator/qmldesigner/newprojectdialog/imports/NewProjectDialog/PopupDialog.qml
-share/qtcreator/qmldesigner/newprojectdialog/imports/NewProjectDialog/PopupDialogButton.qml
-share/qtcreator/qmldesigner/newprojectdialog/imports/NewProjectDialog/PopupDialogButtonBox.qml
-share/qtcreator/qmldesigner/newprojectdialog/imports/NewProjectDialog/PresetView.qml
-share/qtcreator/qmldesigner/newprojectdialog/imports/NewProjectDialog/Styles.qml
-share/qtcreator/qmldesigner/newprojectdialog/imports/NewProjectDialog/qmldir
-share/qtcreator/qmldesigner/newprojectdialog/imports/ProjectType/
-share/qtcreator/qmldesigner/newprojectdialog/imports/ProjectType/DefaultProject.qml
-share/qtcreator/qmldesigner/newprojectdialog/imports/ProjectType/qmldir
 share/qtcreator/qmldesigner/projectstorage/
 share/qtcreator/qmldesigner/projectstorage/fake.qmltypes
 share/qtcreator/qmldesigner/propertyEditorQmlSources/
@@ -2185,188 +2124,10 @@ share/qtcreator/qmldesigner/stateseditor/imports/
 share/qtcreator/qmldesigner/stateseditor/imports/StatesEditor/
 share/qtcreator/qmldesigner/stateseditor/imports/StatesEditor/Constants.qml
 share/qtcreator/qmldesigner/stateseditor/imports/StatesEditor/qmldir
-share/qtcreator/qmldesigner/statusbar/
-share/qtcreator/qmldesigner/statusbar/IssuesOutputPanel.qml
-share/qtcreator/qmldesigner/statusbar/IssuesPanel.qml
-share/qtcreator/qmldesigner/statusbar/Main.qml
-share/qtcreator/qmldesigner/statusbar/NotificationButton.qml
-share/qtcreator/qmldesigner/statusbar/OutputPanel.qml
-share/qtcreator/qmldesigner/statusbar/TabBarButton.qml
 share/qtcreator/qmldesigner/studio_templates/
-share/qtcreator/qmldesigner/studio_templates/files/
-share/qtcreator/qmldesigner/studio_templates/files/custombutton/
-share/qtcreator/qmldesigner/studio_templates/files/custombutton/custom_button.png
-share/qtcreator/qmldesigner/studio_templates/files/custombutton/custom_button@2.png
-share/qtcreator/qmldesigner/studio_templates/files/custombutton/file.qml.tpl
-share/qtcreator/qmldesigner/studio_templates/files/custombutton/wizard.json
-share/qtcreator/qmldesigner/studio_templates/files/customcheckbox/
-share/qtcreator/qmldesigner/studio_templates/files/customcheckbox/custom_checkbox.png
-share/qtcreator/qmldesigner/studio_templates/files/customcheckbox/custom_checkbox@2.png
-share/qtcreator/qmldesigner/studio_templates/files/customcheckbox/file.qml.tpl
-share/qtcreator/qmldesigner/studio_templates/files/customcheckbox/wizard.json
-share/qtcreator/qmldesigner/studio_templates/files/customdial/
-share/qtcreator/qmldesigner/studio_templates/files/customdial/custom_dial.png
-share/qtcreator/qmldesigner/studio_templates/files/customdial/custom_dial@2.png
-share/qtcreator/qmldesigner/studio_templates/files/customdial/file.qml.tpl
-share/qtcreator/qmldesigner/studio_templates/files/customdial/wizard.json
-share/qtcreator/qmldesigner/studio_templates/files/customslider/
-share/qtcreator/qmldesigner/studio_templates/files/customslider/custom_slider.png
-share/qtcreator/qmldesigner/studio_templates/files/customslider/custom_slider@2.png
-share/qtcreator/qmldesigner/studio_templates/files/customslider/file.qml.tpl
-share/qtcreator/qmldesigner/studio_templates/files/customslider/wizard.json
-share/qtcreator/qmldesigner/studio_templates/files/customspinbox/
-share/qtcreator/qmldesigner/studio_templates/files/customspinbox/custom_spinbox.png
-share/qtcreator/qmldesigner/studio_templates/files/customspinbox/custom_spinbox@2.png
-share/qtcreator/qmldesigner/studio_templates/files/customspinbox/file.qml.tpl
-share/qtcreator/qmldesigner/studio_templates/files/customspinbox/wizard.json
-share/qtcreator/qmldesigner/studio_templates/files/customswitch/
-share/qtcreator/qmldesigner/studio_templates/files/customswitch/custom_switch.png
-share/qtcreator/qmldesigner/studio_templates/files/customswitch/custom_switch@2.png
-share/qtcreator/qmldesigner/studio_templates/files/customswitch/file.qml.tpl
-share/qtcreator/qmldesigner/studio_templates/files/customswitch/wizard.json
-share/qtcreator/qmldesigner/studio_templates/files/javascript/
-share/qtcreator/qmldesigner/studio_templates/files/javascript/file.js.tpl
-share/qtcreator/qmldesigner/studio_templates/files/javascript/file_javascript.png
-share/qtcreator/qmldesigner/studio_templates/files/javascript/file_javascript@2.png
-share/qtcreator/qmldesigner/studio_templates/files/javascript/wizard.json
-share/qtcreator/qmldesigner/studio_templates/files/listmodel/
-share/qtcreator/qmldesigner/studio_templates/files/listmodel/data_listmodel.png
-share/qtcreator/qmldesigner/studio_templates/files/listmodel/data_listmodel@2.png
-share/qtcreator/qmldesigner/studio_templates/files/listmodel/file.qml.tpl
-share/qtcreator/qmldesigner/studio_templates/files/listmodel/wizard.json
-share/qtcreator/qmldesigner/studio_templates/files/pane/
-share/qtcreator/qmldesigner/studio_templates/files/pane/custom_panes.png
-share/qtcreator/qmldesigner/studio_templates/files/pane/custom_panes@2.png
-share/qtcreator/qmldesigner/studio_templates/files/pane/file.qml.tpl
-share/qtcreator/qmldesigner/studio_templates/files/pane/wizard.json
-share/qtcreator/qmldesigner/studio_templates/files/qmlmodule/
-share/qtcreator/qmldesigner/studio_templates/files/qmlmodule/file.qml.tpl
-share/qtcreator/qmldesigner/studio_templates/files/qmlmodule/file_qml.png
-share/qtcreator/qmldesigner/studio_templates/files/qmlmodule/file_qml@2.png
-share/qtcreator/qmldesigner/studio_templates/files/qmlmodule/qmldir.tpl
-share/qtcreator/qmldesigner/studio_templates/files/qmlmodule/qmlproject.tpl
-share/qtcreator/qmldesigner/studio_templates/files/qmlmodule/wizard.json
-share/qtcreator/qmldesigner/studio_templates/files/qtquickfile/
-share/qtcreator/qmldesigner/studio_templates/files/qtquickfile/file.qml.tpl
-share/qtcreator/qmldesigner/studio_templates/files/qtquickfile/file_qml.png
-share/qtcreator/qmldesigner/studio_templates/files/qtquickfile/file_qml@2.png
-share/qtcreator/qmldesigner/studio_templates/files/qtquickfile/wizard.json
-share/qtcreator/qmldesigner/studio_templates/files/qtquickviews/
-share/qtcreator/qmldesigner/studio_templates/files/qtquickviews/DataModel.qml.tpl
-share/qtcreator/qmldesigner/studio_templates/files/qtquickviews/GridDelegate.ui.qml.tpl
-share/qtcreator/qmldesigner/studio_templates/files/qtquickviews/GridView.ui.qml.tpl
-share/qtcreator/qmldesigner/studio_templates/files/qtquickviews/ListDelegate.ui.qml.tpl
-share/qtcreator/qmldesigner/studio_templates/files/qtquickviews/ListView.ui.qml.tpl
-share/qtcreator/qmldesigner/studio_templates/files/qtquickviews/data_gridmodel.png
-share/qtcreator/qmldesigner/studio_templates/files/qtquickviews/data_gridmodel@2.png
-share/qtcreator/qmldesigner/studio_templates/files/qtquickviews/wizard.json
-share/qtcreator/qmldesigner/studio_templates/files/qtuiquickfile/
-share/qtcreator/qmldesigner/studio_templates/files/qtuiquickfile/file.qml.tpl
-share/qtcreator/qmldesigner/studio_templates/files/qtuiquickfile/file_ui.png
-share/qtcreator/qmldesigner/studio_templates/files/qtuiquickfile/file_ui@2.png
-share/qtcreator/qmldesigner/studio_templates/files/qtuiquickfile/wizard.json
-share/qtcreator/qmldesigner/studio_templates/files/qtuiquickform/
-share/qtcreator/qmldesigner/studio_templates/files/qtuiquickform/file.qml.tpl
-share/qtcreator/qmldesigner/studio_templates/files/qtuiquickform/fileForm.ui.qml.tpl
-share/qtcreator/qmldesigner/studio_templates/files/qtuiquickform/file_ui.png
-share/qtcreator/qmldesigner/studio_templates/files/qtuiquickform/file_ui@2.png
-share/qtcreator/qmldesigner/studio_templates/files/qtuiquickform/wizard.json
-share/qtcreator/qmldesigner/studio_templates/files/scxml/
-share/qtcreator/qmldesigner/studio_templates/files/scxml/file.scxml
-share/qtcreator/qmldesigner/studio_templates/files/scxml/wizard.json
-share/qtcreator/qmldesigner/studio_templates/files/stackedlayout/
-share/qtcreator/qmldesigner/studio_templates/files/stackedlayout/custom_stacked_view.png
-share/qtcreator/qmldesigner/studio_templates/files/stackedlayout/custom_stacked_view@2.png
-share/qtcreator/qmldesigner/studio_templates/files/stackedlayout/file.qml.tpl
-share/qtcreator/qmldesigner/studio_templates/files/stackedlayout/wizard.json
-share/qtcreator/qmldesigner/studio_templates/files/swipeview/
-share/qtcreator/qmldesigner/studio_templates/files/swipeview/custom_swipe_view.png
-share/qtcreator/qmldesigner/studio_templates/files/swipeview/custom_swipe_view@2.png
-share/qtcreator/qmldesigner/studio_templates/files/swipeview/file.qml.tpl
-share/qtcreator/qmldesigner/studio_templates/files/swipeview/wizard.json
 share/qtcreator/qmldesigner/studio_templates/projects/
 share/qtcreator/qmldesigner/studio_templates/projects/application/
-share/qtcreator/qmldesigner/studio_templates/projects/application-3d/
-share/qtcreator/qmldesigner/studio_templates/projects/application-3d/Screen01.ui.qml.tpl
-share/qtcreator/qmldesigner/studio_templates/projects/application-3d/contentmodule.main.qml.tpl
-share/qtcreator/qmldesigner/studio_templates/projects/application-3d/desktop_blank.png
-share/qtcreator/qmldesigner/studio_templates/projects/application-3d/desktop_blank@2.png
-share/qtcreator/qmldesigner/studio_templates/projects/application-3d/detailsPage.qml
-share/qtcreator/qmldesigner/studio_templates/projects/application-3d/wizard.json
-share/qtcreator/qmldesigner/studio_templates/projects/application-extended-3d/
-share/qtcreator/qmldesigner/studio_templates/projects/application-extended-3d/Screen01.ui.qml.tpl
-share/qtcreator/qmldesigner/studio_templates/projects/application-extended-3d/contentmodule.main.qml.tpl
-share/qtcreator/qmldesigner/studio_templates/projects/application-extended-3d/desktop_blank.png
-share/qtcreator/qmldesigner/studio_templates/projects/application-extended-3d/desktop_blank@2.png
-share/qtcreator/qmldesigner/studio_templates/projects/application-extended-3d/detailsPage.qml
-share/qtcreator/qmldesigner/studio_templates/projects/application-extended-3d/wizard.json
-share/qtcreator/qmldesigner/studio_templates/projects/application-mcu/
-share/qtcreator/qmldesigner/studio_templates/projects/application-mcu/CMakeLists.txt
-share/qtcreator/qmldesigner/studio_templates/projects/application-mcu/Constants.qml.tpl
-share/qtcreator/qmldesigner/studio_templates/projects/application-mcu/MCUDefaultStyle/
-share/qtcreator/qmldesigner/studio_templates/projects/application-mcu/MCUDefaultStyle/Button.qml
-share/qtcreator/qmldesigner/studio_templates/projects/application-mcu/MCUDefaultStyle/CheckBox.qml
-share/qtcreator/qmldesigner/studio_templates/projects/application-mcu/MCUDefaultStyle/DefaultStyle.qml
-share/qtcreator/qmldesigner/studio_templates/projects/application-mcu/MCUDefaultStyle/Dial.qml
-share/qtcreator/qmldesigner/studio_templates/projects/application-mcu/MCUDefaultStyle/ProgressBar.qml
-share/qtcreator/qmldesigner/studio_templates/projects/application-mcu/MCUDefaultStyle/RadioButton.qml
-share/qtcreator/qmldesigner/studio_templates/projects/application-mcu/MCUDefaultStyle/Slider.qml
-share/qtcreator/qmldesigner/studio_templates/projects/application-mcu/MCUDefaultStyle/SwipeView.qml
-share/qtcreator/qmldesigner/studio_templates/projects/application-mcu/MCUDefaultStyle/Switch.qml
-share/qtcreator/qmldesigner/studio_templates/projects/application-mcu/MCUDefaultStyle/images/
-share/qtcreator/qmldesigner/studio_templates/projects/application-mcu/MCUDefaultStyle/images/button-disabled.png
-share/qtcreator/qmldesigner/studio_templates/projects/application-mcu/MCUDefaultStyle/images/button-pressed.png
-share/qtcreator/qmldesigner/studio_templates/projects/application-mcu/MCUDefaultStyle/images/button.png
-share/qtcreator/qmldesigner/studio_templates/projects/application-mcu/MCUDefaultStyle/images/checkbox-checked-pressed.png
-share/qtcreator/qmldesigner/studio_templates/projects/application-mcu/MCUDefaultStyle/images/checkbox-checked.png
-share/qtcreator/qmldesigner/studio_templates/projects/application-mcu/MCUDefaultStyle/images/checkbox-disabled.png
-share/qtcreator/qmldesigner/studio_templates/projects/application-mcu/MCUDefaultStyle/images/checkbox-partially-checked-pressed.png
-share/qtcreator/qmldesigner/studio_templates/projects/application-mcu/MCUDefaultStyle/images/checkbox-partially-checked.png
-share/qtcreator/qmldesigner/studio_templates/projects/application-mcu/MCUDefaultStyle/images/checkbox-pressed.png
-share/qtcreator/qmldesigner/studio_templates/projects/application-mcu/MCUDefaultStyle/images/checkbox.png
-share/qtcreator/qmldesigner/studio_templates/projects/application-mcu/MCUDefaultStyle/images/dial-background-disabled.png
-share/qtcreator/qmldesigner/studio_templates/projects/application-mcu/MCUDefaultStyle/images/dial-background.png
-share/qtcreator/qmldesigner/studio_templates/projects/application-mcu/MCUDefaultStyle/images/dial-progress.png
-share/qtcreator/qmldesigner/studio_templates/projects/application-mcu/MCUDefaultStyle/images/progressbar-background.png
-share/qtcreator/qmldesigner/studio_templates/projects/application-mcu/MCUDefaultStyle/images/progressbar-progress.png
-share/qtcreator/qmldesigner/studio_templates/projects/application-mcu/MCUDefaultStyle/images/radiobutton-checked-pressed.png
-share/qtcreator/qmldesigner/studio_templates/projects/application-mcu/MCUDefaultStyle/images/radiobutton-checked.png
-share/qtcreator/qmldesigner/studio_templates/projects/application-mcu/MCUDefaultStyle/images/radiobutton-disabled.png
-share/qtcreator/qmldesigner/studio_templates/projects/application-mcu/MCUDefaultStyle/images/radiobutton-pressed.png
-share/qtcreator/qmldesigner/studio_templates/projects/application-mcu/MCUDefaultStyle/images/radiobutton.png
-share/qtcreator/qmldesigner/studio_templates/projects/application-mcu/MCUDefaultStyle/images/slider-background-disabled-vertical.png
-share/qtcreator/qmldesigner/studio_templates/projects/application-mcu/MCUDefaultStyle/images/slider-background-disabled.png
-share/qtcreator/qmldesigner/studio_templates/projects/application-mcu/MCUDefaultStyle/images/slider-background-vertical.png
-share/qtcreator/qmldesigner/studio_templates/projects/application-mcu/MCUDefaultStyle/images/slider-background.png
-share/qtcreator/qmldesigner/studio_templates/projects/application-mcu/MCUDefaultStyle/images/slider-handle-disabled-pressed.png
-share/qtcreator/qmldesigner/studio_templates/projects/application-mcu/MCUDefaultStyle/images/slider-handle-disabled.png
-share/qtcreator/qmldesigner/studio_templates/projects/application-mcu/MCUDefaultStyle/images/slider-handle-pressed.png
-share/qtcreator/qmldesigner/studio_templates/projects/application-mcu/MCUDefaultStyle/images/slider-handle.png
-share/qtcreator/qmldesigner/studio_templates/projects/application-mcu/MCUDefaultStyle/images/slider-progress-vertical.png
-share/qtcreator/qmldesigner/studio_templates/projects/application-mcu/MCUDefaultStyle/images/slider-progress.png
-share/qtcreator/qmldesigner/studio_templates/projects/application-mcu/MCUDefaultStyle/images/switch-bg.png
-share/qtcreator/qmldesigner/studio_templates/projects/application-mcu/MCUDefaultStyle/images/switch-handle.png
-share/qtcreator/qmldesigner/studio_templates/projects/application-mcu/MCUDefaultStyle/images/switch-i.png
-share/qtcreator/qmldesigner/studio_templates/projects/application-mcu/MCUDefaultStyle/images/switch-o.png
-share/qtcreator/qmldesigner/studio_templates/projects/application-mcu/MCUDefaultStyle/qmldir
-share/qtcreator/qmldesigner/studio_templates/projects/application-mcu/Screen01.ui.qml.tpl
-share/qtcreator/qmldesigner/studio_templates/projects/application-mcu/app_mcu.qmlproject.tpl
-share/qtcreator/qmldesigner/studio_templates/projects/application-mcu/assets.txt
-share/qtcreator/qmldesigner/studio_templates/projects/application-mcu/constants_module.qmlproject.tpl
-share/qtcreator/qmldesigner/studio_templates/projects/application-mcu/desktop_blank.png
-share/qtcreator/qmldesigner/studio_templates/projects/application-mcu/desktop_blank@2.png
-share/qtcreator/qmldesigner/studio_templates/projects/application-mcu/detailsPage.qml
-share/qtcreator/qmldesigner/studio_templates/projects/application-mcu/images.txt
-share/qtcreator/qmldesigner/studio_templates/projects/application-mcu/main.qml.tpl
-share/qtcreator/qmldesigner/studio_templates/projects/application-mcu/mcuqtquickcontrols2.conf
-share/qtcreator/qmldesigner/studio_templates/projects/application-mcu/qmldir.tpl
-share/qtcreator/qmldesigner/studio_templates/projects/application-mcu/wizard.json
 share/qtcreator/qmldesigner/studio_templates/projects/application/Screen01.ui.qml.tpl
-share/qtcreator/qmldesigner/studio_templates/projects/application/desktop_blank.png
-share/qtcreator/qmldesigner/studio_templates/projects/application/desktop_blank@2.png
-share/qtcreator/qmldesigner/studio_templates/projects/application/detailsPage.qml
-share/qtcreator/qmldesigner/studio_templates/projects/application/place_holder.png
-share/qtcreator/qmldesigner/studio_templates/projects/application/wizard.json
 share/qtcreator/qmldesigner/studio_templates/projects/common/
 share/qtcreator/qmldesigner/studio_templates/projects/common/App.qml.tpl
 share/qtcreator/qmldesigner/studio_templates/projects/common/app.qmlproject.tpl
@@ -2374,148 +2135,14 @@ share/qtcreator/qmldesigner/studio_templates/projects/common/asset_imports.txt
 share/qtcreator/qmldesigner/studio_templates/projects/common/fonts.txt
 share/qtcreator/qmldesigner/studio_templates/projects/common/images.txt
 share/qtcreator/qmldesigner/studio_templates/projects/common/qtquickcontrols2.conf.tpl
-share/qtcreator/qmldesigner/studio_templates/projects/defaults/
-share/qtcreator/qmldesigner/studio_templates/projects/defaults/qmlapplication-project-page.json
-share/qtcreator/qmldesigner/studio_templates/projects/desktop-launcher/
-share/qtcreator/qmldesigner/studio_templates/projects/desktop-launcher/Screen01.ui.qml.tpl
-share/qtcreator/qmldesigner/studio_templates/projects/desktop-launcher/desktop_launcher.png
-share/qtcreator/qmldesigner/studio_templates/projects/desktop-launcher/desktop_launcher@2.png
-share/qtcreator/qmldesigner/studio_templates/projects/desktop-launcher/detailsPage.qml
-share/qtcreator/qmldesigner/studio_templates/projects/desktop-launcher/wizard.json
-share/qtcreator/qmldesigner/studio_templates/projects/fonts.txt
-share/qtcreator/qmldesigner/studio_templates/projects/mobile-scroll/
-share/qtcreator/qmldesigner/studio_templates/projects/mobile-scroll/Screen01.ui.qml.tpl
-share/qtcreator/qmldesigner/studio_templates/projects/mobile-scroll/detailsPage.qml
-share/qtcreator/qmldesigner/studio_templates/projects/mobile-scroll/mobile_scroll.png
-share/qtcreator/qmldesigner/studio_templates/projects/mobile-scroll/mobile_scroll@2.png
-share/qtcreator/qmldesigner/studio_templates/projects/mobile-scroll/wizard.json
-share/qtcreator/qmldesigner/studio_templates/projects/mobile-stack/
-share/qtcreator/qmldesigner/studio_templates/projects/mobile-stack/App.qml.tpl
-share/qtcreator/qmldesigner/studio_templates/projects/mobile-stack/CMakeLists.content.txt.tpl
-share/qtcreator/qmldesigner/studio_templates/projects/mobile-stack/Screen01.ui.qml.tpl
-share/qtcreator/qmldesigner/studio_templates/projects/mobile-stack/Screen02.ui.qml.tpl
-share/qtcreator/qmldesigner/studio_templates/projects/mobile-stack/detailsPage.qml
-share/qtcreator/qmldesigner/studio_templates/projects/mobile-stack/mobile_stack.png
-share/qtcreator/qmldesigner/studio_templates/projects/mobile-stack/mobile_stack@2.png
-share/qtcreator/qmldesigner/studio_templates/projects/mobile-stack/wizard.json
-share/qtcreator/qmldesigner/studio_templates/projects/mobile-swipe/
-share/qtcreator/qmldesigner/studio_templates/projects/mobile-swipe/App.qml.tpl
-share/qtcreator/qmldesigner/studio_templates/projects/mobile-swipe/CMakeLists.content.txt.tpl
-share/qtcreator/qmldesigner/studio_templates/projects/mobile-swipe/Screen01.ui.qml.tpl
-share/qtcreator/qmldesigner/studio_templates/projects/mobile-swipe/Screen02.ui.qml.tpl
-share/qtcreator/qmldesigner/studio_templates/projects/mobile-swipe/detailsPage.qml
-share/qtcreator/qmldesigner/studio_templates/projects/mobile-swipe/mobile_swipe.png
-share/qtcreator/qmldesigner/studio_templates/projects/mobile-swipe/mobile_swipe@2.png
-share/qtcreator/qmldesigner/studio_templates/projects/mobile-swipe/wizard.json
 share/qtcreator/qmldesigner/studio_templates/projects/shared-plugin/
 share/qtcreator/qmldesigner/studio_templates/projects/shared-plugin/name/
-share/qtcreator/qmldesigner/studio_templates/projects/shared-plugin/name/CMakeLists.importmodule.txt.tpl
 share/qtcreator/qmldesigner/studio_templates/projects/shared-plugin/name/Constants.qml.tpl
 share/qtcreator/qmldesigner/studio_templates/projects/shared-plugin/name/EventListModel.qml.tpl
 share/qtcreator/qmldesigner/studio_templates/projects/shared-plugin/name/EventListSimulator.qml.tpl
-share/qtcreator/qmldesigner/studio_templates/projects/shared-plugin/name/JsonData.qml.tpl
-share/qtcreator/qmldesigner/studio_templates/projects/shared-plugin/name/data.json.tpl
 share/qtcreator/qmldesigner/studio_templates/projects/shared-plugin/name/designer/
 share/qtcreator/qmldesigner/studio_templates/projects/shared-plugin/name/designer/plugin.metainfo
 share/qtcreator/qmldesigner/studio_templates/projects/shared-plugin/name/importmodule.qmldir.tpl
-share/qtcreator/qmldesigner/toolbar/
-share/qtcreator/qmldesigner/toolbar/CrumbleBar.qml
-share/qtcreator/qmldesigner/toolbar/CrumbleBread.qml
-share/qtcreator/qmldesigner/toolbar/Main.qml
-share/qtcreator/qmldesigner/toolbar/MenuItemDelegate.qml
-share/qtcreator/qmldesigner/toolbar/ShareNotification.qml
-share/qtcreator/qmldesigner/toolbar/ToolbarButton.qml
-share/qtcreator/qmldesigner/translationhelper/
-share/qtcreator/qmldesigner/translationhelper/itemlibrary.qml
-share/qtcreator/qmldesigner/welcomepage/
-share/qtcreator/qmldesigner/welcomepage/BrandBar.qml
-share/qtcreator/qmldesigner/welcomepage/CheckButton.ui.qml
-share/qtcreator/qmldesigner/welcomepage/CustomDialog.qml
-share/qtcreator/qmldesigner/welcomepage/CustomDialogButtonBox.qml
-share/qtcreator/qmldesigner/welcomepage/CustomGrid.qml
-share/qtcreator/qmldesigner/welcomepage/CustomScrollBar.qml
-share/qtcreator/qmldesigner/welcomepage/CustomScrollView.qml
-share/qtcreator/qmldesigner/welcomepage/DialogButton.qml
-share/qtcreator/qmldesigner/welcomepage/DownloadButton.qml
-share/qtcreator/qmldesigner/welcomepage/DownloadPanel.qml
-share/qtcreator/qmldesigner/welcomepage/DownloadProgressBar.qml
-share/qtcreator/qmldesigner/welcomepage/FigmaButton.qml
-share/qtcreator/qmldesigner/welcomepage/MainGridStack.qml
-share/qtcreator/qmldesigner/welcomepage/MainScreen.qml
-share/qtcreator/qmldesigner/welcomepage/PushButton.ui.qml
-share/qtcreator/qmldesigner/welcomepage/RangeMapper.qml
-share/qtcreator/qmldesigner/welcomepage/SocialButton.qml
-share/qtcreator/qmldesigner/welcomepage/StringMapper.qml
-share/qtcreator/qmldesigner/welcomepage/Tag.qml
-share/qtcreator/qmldesigner/welcomepage/TagArea.qml
-share/qtcreator/qmldesigner/welcomepage/TestControlPanel.qml
-share/qtcreator/qmldesigner/welcomepage/ThumbnailDelegate.qml
-share/qtcreator/qmldesigner/welcomepage/TourDialogButton.qml
-share/qtcreator/qmldesigner/welcomepage/TourModel.qml
-share/qtcreator/qmldesigner/welcomepage/TourProgressBar.qml
-share/qtcreator/qmldesigner/welcomepage/TourRestartButton.qml
-share/qtcreator/qmldesigner/welcomepage/TourThumbnailDelegate.qml
-share/qtcreator/qmldesigner/welcomepage/TwirlButton.qml
-share/qtcreator/qmldesigner/welcomepage/WelcomePage.qml
-share/qtcreator/qmldesigner/welcomepage/WelcomeScreen.qmlproject
-share/qtcreator/qmldesigner/welcomepage/YoutubeButton.qml
-share/qtcreator/qmldesigner/welcomepage/fonts/
-share/qtcreator/qmldesigner/welcomepage/fonts/fonts.txt
-share/qtcreator/qmldesigner/welcomepage/images/
-share/qtcreator/qmldesigner/welcomepage/images/adding-assets.png
-share/qtcreator/qmldesigner/welcomepage/images/animation-2d.png
-share/qtcreator/qmldesigner/welcomepage/images/border-arc.png
-share/qtcreator/qmldesigner/welcomepage/images/complex-shapes.png
-share/qtcreator/qmldesigner/welcomepage/images/congratulations.png
-share/qtcreator/qmldesigner/welcomepage/images/connecting-components.png
-share/qtcreator/qmldesigner/welcomepage/images/ds.png
-share/qtcreator/qmldesigner/welcomepage/images/ellipse-pie.png
-share/qtcreator/qmldesigner/welcomepage/images/figmaDarkNormal.png
-share/qtcreator/qmldesigner/welcomepage/images/figmaHover.png
-share/qtcreator/qmldesigner/welcomepage/images/figmaLightNormal.png
-share/qtcreator/qmldesigner/welcomepage/images/newThumbnail.png
-share/qtcreator/qmldesigner/welcomepage/images/noPreview.png
-share/qtcreator/qmldesigner/welcomepage/images/place_holder.png
-share/qtcreator/qmldesigner/welcomepage/images/sorting-components.png
-share/qtcreator/qmldesigner/welcomepage/images/states.png
-share/qtcreator/qmldesigner/welcomepage/images/thumbnailImage.png
-share/qtcreator/qmldesigner/welcomepage/images/thumbnail_test.png
-share/qtcreator/qmldesigner/welcomepage/images/top-toolbar.png
-share/qtcreator/qmldesigner/welcomepage/images/welcome-page.png
-share/qtcreator/qmldesigner/welcomepage/images/workspaces.png
-share/qtcreator/qmldesigner/welcomepage/images/youtubeDarkHover.png
-share/qtcreator/qmldesigner/welcomepage/images/youtubeDarkNormal.png
-share/qtcreator/qmldesigner/welcomepage/images/youtubeLightHover.png
-share/qtcreator/qmldesigner/welcomepage/images/youtubeLightNormal.png
-share/qtcreator/qmldesigner/welcomepage/imports/
-share/qtcreator/qmldesigner/welcomepage/imports/UiTour/
-share/qtcreator/qmldesigner/welcomepage/imports/UiTour/Highlight.ui.qml
-share/qtcreator/qmldesigner/welcomepage/imports/UiTour/Slide.qml
-share/qtcreator/qmldesigner/welcomepage/imports/UiTour/SlideNavButton.qml
-share/qtcreator/qmldesigner/welcomepage/imports/UiTour/SlidePlayer.qml
-share/qtcreator/qmldesigner/welcomepage/imports/UiTour/SlideShow.qml
-share/qtcreator/qmldesigner/welcomepage/imports/UiTour/StrongHighlight.ui.qml
-share/qtcreator/qmldesigner/welcomepage/imports/UiTour/gradientRect.webp
-share/qtcreator/qmldesigner/welcomepage/imports/UiTour/qmldir
-share/qtcreator/qmldesigner/welcomepage/imports/WelcomeScreen/
-share/qtcreator/qmldesigner/welcomepage/imports/WelcomeScreen/Constants.qml
-share/qtcreator/qmldesigner/welcomepage/imports/WelcomeScreen/designer/
-share/qtcreator/qmldesigner/welcomepage/imports/WelcomeScreen/designer/plugin.metainfo
-share/qtcreator/qmldesigner/welcomepage/imports/WelcomeScreen/qmldir
-share/qtcreator/qmldesigner/welcomepage/main.qml
-share/qtcreator/qmldesigner/welcomepage/main.qml.qml
-share/qtcreator/qmldesigner/welcomepage/mockData/
-share/qtcreator/qmldesigner/welcomepage/mockData/ExampleCheckout/
-share/qtcreator/qmldesigner/welcomepage/mockData/ExampleCheckout/FileDownloader.qml
-share/qtcreator/qmldesigner/welcomepage/mockData/ExampleCheckout/FileExtractor.qml
-share/qtcreator/qmldesigner/welcomepage/mockData/ExampleCheckout/qmldir
-share/qtcreator/qmldesigner/welcomepage/mockData/projectmodel/
-share/qtcreator/qmldesigner/welcomepage/mockData/projectmodel/ProjectModel.qml
-share/qtcreator/qmldesigner/welcomepage/mockData/projectmodel/qmldir
-share/qtcreator/qmldesigner/welcomepage/mockData/usagestatistics/
-share/qtcreator/qmldesigner/welcomepage/mockData/usagestatistics/UsageStatisticModel.qml
-share/qtcreator/qmldesigner/welcomepage/mockData/usagestatistics/qmldir
-share/qtcreator/qmldesigner/welcomepage/qtquickcontrols2.conf
 share/qtcreator/qmldesigner/workspacePresets/
 share/qtcreator/qmldesigner/workspacePresets/Advanced-2D.wrk
 share/qtcreator/qmldesigner/workspacePresets/Advanced-3D.wrk
@@ -2723,6 +2350,10 @@ share/qtcreator/templates/wizards/files/qrc/wizard.json
 share/qtcreator/templates/wizards/files/qtquick2/
 share/qtcreator/templates/wizards/files/qtquick2/file.qml.tpl
 share/qtcreator/templates/wizards/files/qtquick2/wizard.json
+share/qtcreator/templates/wizards/files/qttracing/
+share/qtcreator/templates/wizards/files/qttracing/provider.tracepoints
+share/qtcreator/templates/wizards/files/qttracing/tracing.h
+share/qtcreator/templates/wizards/files/qttracing/wizard.json
 share/qtcreator/templates/wizards/files/scratch/
 share/qtcreator/templates/wizards/files/scratch/file.txt
 share/qtcreator/templates/wizards/files/scratch/wizard.json

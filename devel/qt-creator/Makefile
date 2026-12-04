@@ -3,36 +3,36 @@ DPB_PROPERTIES =	parallel
 
 COMMENT =		cross-platform IDE for use with Qt
 
-V =			20.0.2
+V =			21.0.0
 DISTNAME =		qt-creator-opensource-src-${V}
 PKGNAME =		qt-creator-${V}
 
 SHARED_LIBS +=  Aggregation               4.1 # 0.0
-SHARED_LIBS +=  CPlusPlus                 14.0 # 0.0
+SHARED_LIBS +=  CPlusPlus                 14.2 # 0.0
 SHARED_LIBS +=  ExtensionSystem           14.0 # 0.0
 SHARED_LIBS +=  GLSL                      6.0 # 0.0
 SHARED_LIBS +=  LanguageUtils             4.0 # 0.0
-SHARED_LIBS +=  QmlDebug                  8.2 # 0.0
+SHARED_LIBS +=  QmlDebug                  8.4 # 0.0
 SHARED_LIBS +=  QmlEditorWidgets          4.0 # 0.0
 SHARED_LIBS +=  QmlJS                     19.0 # 0.0
-SHARED_LIBS +=  Utils                     20.0 # 0.0
+SHARED_LIBS +=  Utils                     22.0 # 0.0
 SHARED_LIBS +=  Sqlite                    15.0 # 1.0
 SHARED_LIBS +=  Modeling                  11.0 # 1.0
 SHARED_LIBS +=  Tracing                   5.0 # 4.7
 SHARED_LIBS +=  LanguageServerProtocol    11.2 # 4.8
-SHARED_LIBS +=  AdvancedDockingSystem     7.0 # 4.12
-SHARED_LIBS +=  qlitehtml                 7.0 # 4.15
-SHARED_LIBS +=  ProParser                 8.0 # 4.15
+SHARED_LIBS +=  AdvancedDockingSystem     9.0 # 4.12
+SHARED_LIBS +=  qlitehtml                 9.0 # 4.15
+SHARED_LIBS +=  ProParser                 10.0 # 4.15
 SHARED_LIBS +=  KSyntaxHighlighting       3.0 # 0.0
-SHARED_LIBS +=  TerminalLib               1.7 # 0.0
+SHARED_LIBS +=  TerminalLib               3.0 # 0.0
 SHARED_LIBS +=  Nanotrace                 3.0 # 0.0
 SHARED_LIBS +=  qtkeychain                0.0 # 0.0
-SHARED_LIBS +=  CmdBridgeClient           4.0 # 0.0
-SHARED_LIBS +=  QmlDesignerCore           5.0 # 0.0
+SHARED_LIBS +=  CmdBridgeClient           6.0 # 0.0
+SHARED_LIBS +=  QmlDesignerCore           7.0 # 0.0
 SHARED_LIBS +=  DevContainer              2.0 # 0.0
 SHARED_LIBS +=  QtTaskTree                0.0 # 0.0
-SHARED_LIBS +=  AcpLib                    0.0 # 0.0
-SHARED_LIBS +=  McpServerLib              0.0 # 0.0
+SHARED_LIBS +=  AcpLib                    2.0 # 0.0
+SHARED_LIBS +=  McpServerLib              0.2 # 0.0
 
 CATEGORIES =	devel editors
 
@@ -122,4 +122,10 @@ post-install:
 .endfor
 	${MODPY_COMPILEALL} ${PREFIX}/share/qtcreator/debugger/
 
+SHARED_LIBS +=	CMakeLang                 0.0 # 0.0
+SHARED_LIBS +=	CommonTraceFormat         0.0 # 0.0
+SHARED_LIBS +=	Parsing                   0.0 # 0.0
+SHARED_LIBS +=	RstLang                   0.0 # 0.0
+Warning: LIBAggregation_VERSION unused ? (check SHARED_LIBS)
+Warning: LIBTracing_VERSION unused ? (check SHARED_LIBS)
 .include <bsd.port.mk>

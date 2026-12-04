@@ -1,7 +1,7 @@
 Index: src/libs/nanotrace/nanotracehr.cpp
 --- src/libs/nanotrace/nanotracehr.cpp.orig
 +++ src/libs/nanotrace/nanotracehr.cpp
-@@ -17,6 +17,9 @@
+@@ -15,6 +15,9 @@
  #ifdef Q_OS_UNIX
  #  include <pthread.h>
  #endif
@@ -11,7 +11,7 @@ Index: src/libs/nanotrace/nanotracehr.cpp
  
  namespace NanotraceHR {
  
-@@ -100,11 +103,13 @@ std::string getThreadName()
+@@ -98,11 +101,13 @@ std::string getThreadName()
  {
      std::array<char, 200> buffer;
      buffer[0] = 0;
