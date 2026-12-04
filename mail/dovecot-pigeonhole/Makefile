@@ -6,6 +6,7 @@ V_DOVECOT=	2.3
 DISTNAME=	dovecot-${V_DOVECOT}-pigeonhole-${V_SIEVE}
 PKGNAME=	dovecot-pigeonhole-${V_SIEVE}
 EPOCH=		1
+REVISION=	0
 CATEGORIES=	mail
 SITES=		${HOMEPAGE}releases/${V_DOVECOT}/
 DPB_PROPERTIES=	parallel
