@@ -1,6 +1,7 @@
 COMMENT=	GNU awk
 
 V=		5.4.1
+REVISION=	0
 DISTNAME=	gawk-$V
 EXTRACT_SUFX=	.tar.xz
 CATEGORIES=	lang
@@ -34,8 +35,6 @@ CONFIGURE_ENV+=	ac_cv_path_XGETTEXT=:
 TEST_ENV=	PAGER=cat
 
 post-install:
-	${INSTALL_MAN_DIR} ${PREFIX}/man/man3am
-	mv ${PREFIX}/man/man3/*.3am ${PREFIX}/man/man3am
 	rm -rf ${WRKINST}/etc/profile.d
 
 .include <bsd.port.mk>

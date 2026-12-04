@@ -34,19 +34,18 @@ libexec/awk/
 @man man/man1/gawk.1
 @man man/man1/gawkbug.1
 @man man/man1/pm-gawk.1
-man/man3am/
-@man man/man3am/filefuncs.3am
-@man man/man3am/fnmatch.3am
-@man man/man3am/fork.3am
-@man man/man3am/inplace.3am
-@man man/man3am/intdiv.3am
-@man man/man3am/ordchr.3am
-@man man/man3am/readdir.3am
-@man man/man3am/readfile.3am
-@man man/man3am/revoutput.3am
-@man man/man3am/revtwoway.3am
-@man man/man3am/rwarray.3am
-@man man/man3am/time.3am
+man/man3/filefuncs.3am
+man/man3/fnmatch.3am
+man/man3/fork.3am
+man/man3/inplace.3am
+man/man3/intdiv.3am
+man/man3/ordchr.3am
+man/man3/readdir.3am
+man/man3/readfile.3am
+man/man3/revoutput.3am
+man/man3/revtwoway.3am
+man/man3/rwarray.3am
+man/man3/time.3am
 share/awk/
 share/awk/assert.awk
 share/awk/bits2str.awk
