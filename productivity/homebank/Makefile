@@ -1,7 +1,6 @@
 COMMENT =	personal accounting application
 
-DISTNAME =	homebank-5.10.3
-REVISION =	0
+DISTNAME =	homebank-5.10.4
 
 CATEGORIES =	productivity x11
 
