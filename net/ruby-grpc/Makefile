@@ -1,6 +1,6 @@
 COMMENT =	RPCs from Ruby using gRPC
 
-VERSION =	1.84.1
+VERSION =	1.86.0
 DISTNAME =	grpc-${VERSION}
 CATEGORIES =	net devel
 
