@@ -1,0 +1,14 @@
+arpadate.c:153:6: warning: assigning to 'char *' from 'const char *' discards qualifiers
+
+Index: sendmail/arpadate.c
+--- sendmail/arpadate.c.orig
++++ sendmail/arpadate.c
+@@ -62,7 +62,7 @@ arpadate(register char *ud)
+ 	register struct tm *lt;
+ 	time_t t;
+ 	struct tm gmt;
+-	char *tz;
++	const char *tz;
+ 	static char b[43 + TZNAME_MAX];
+ 
+ 	/*

@@ -1,15 +1,12 @@
 COMMENT-main =		mother of Mail Transfer Agents
 COMMENT-libmilter =	mail filter support library for sendmail
 
-V=			8.19.0.2
+V=			8.19.0.13
 DISTNAME =		sendmail.${V}
 PKGNAME-main =		sendmail-${V}
 PKGNAME-libmilter =	libmilter-${V}
 FULLPKGNAME-libmilter =	libmilter-${V}
 FULLPKGPATH-libmilter =	mail/sendmail,-libmilter
-
-REVISION-main =		2
-REVISION-libmilter =	1
 
 SHARED_LIBS =		milter	4.0
 

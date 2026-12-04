@@ -1,0 +1,15 @@
+Index: sendmail/tls.c
+--- sendmail/tls.c.orig
++++ sendmail/tls.c
+@@ -414,7 +414,11 @@ init_tls_library(bool fipsmode)
+ /* from openssl/ include/internal/conf.h (added O_ to avoid conflict) */
+ #define O_DEFAULT_CONF_MFLAGS \
+     (CONF_MFLAGS_DEFAULT_SECTION | CONF_MFLAGS_IGNORE_MISSING_FILE | CONF_MFLAGS_IGNORE_RETURN_CODES)
++# ifdef LIBRESSL_VERSION_NUMBER
++	if (issetugid() && (cnffile = getenv("OPENSSL_CONF")) != NULL)
++# else
+ 	if (OPENSSL_issetugid() && (cnffile = getenv("OPENSSL_CONF")) != NULL)
++# endif
+ 		CONF_modules_load_file(cnffile, NULL, O_DEFAULT_CONF_MFLAGS);
+ 
+ # if _FFR_FIPSMODE
