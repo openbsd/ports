@@ -3,7 +3,7 @@ COMMENT-qt5=	Qt5 interface to PDF rendering library
 COMMENT-qt6=	Qt6 interface to PDF rendering library
 COMMENT-utils=	PDF conversion tools and utilities
 
-V=		26.11.0
+V=		26.12.0
 DISTNAME=	poppler-$V
 CATEGORIES=	print
 PKGNAME-main=	poppler-$V
@@ -11,14 +11,12 @@ PKGNAME-utils=	poppler-utils-$V
 PKGNAME-qt5=	poppler-qt5-$V
 PKGNAME-qt6=	poppler-qt6-$V
 
-REVISION-main=	0
-
 EXTRACT_SUFX=	.tar.xz
 
-SHARED_LIBS +=	poppler              107.0    # 166.0
+SHARED_LIBS +=	poppler              108.0    # 167.0
 SHARED_LIBS +=	poppler-glib         19.19    # 8.31
-SHARED_LIBS +=	poppler-qt5          9.4      # 1.41
-SHARED_LIBS +=	poppler-qt6          4.0      # 3.14
+SHARED_LIBS +=	poppler-qt5          9.5      # 1.42
+SHARED_LIBS +=	poppler-qt6          4.1      # 3.15
 SHARED_LIBS +=	poppler-cpp          20.0     # 3.1
 
 HOMEPAGE=	https://poppler.freedesktop.org/

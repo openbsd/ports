@@ -3,7 +3,7 @@
 Index: cpp/CMakeLists.txt
 --- cpp/CMakeLists.txt.orig
 +++ cpp/CMakeLists.txt
-@@ -25,7 +25,6 @@ set(poppler_cpp_SRCS
+@@ -32,7 +32,6 @@ set(poppler_cpp_SRCS
  
  add_library(poppler-cpp ${poppler_cpp_SRCS})
  generate_export_header(poppler-cpp BASE_NAME poppler-cpp EXPORT_FILE_NAME "${CMAKE_CURRENT_BINARY_DIR}/poppler_cpp_export.h")

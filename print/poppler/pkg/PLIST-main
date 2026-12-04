@@ -107,7 +107,6 @@ include/poppler/glib/poppler-structure-element.h
 include/poppler/glib/poppler.h
 include/poppler/goo/
 include/poppler/goo/GooCheckedOps.h
-include/poppler/goo/GooLikely.h
 include/poppler/goo/GooString.h
 include/poppler/goo/GooTimer.h
 include/poppler/goo/ImgWriter.h
