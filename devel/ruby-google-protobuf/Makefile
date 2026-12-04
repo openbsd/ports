@@ -1,6 +1,6 @@
 COMMENT =	protocol buffer classes in Ruby
 CATEGORIES =	net devel
-DISTNAME =	google-protobuf-4.33.5
+DISTNAME =	google-protobuf-4.36.2
 
 HOMEPAGE =	https://protobuf.dev
 

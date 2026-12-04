@@ -78,6 +78,8 @@ ${GEM_LIB}/gems/${DISTNAME}/lib/google/protobuf/ffi/service_descriptor.rb
 ${GEM_LIB}/gems/${DISTNAME}/lib/google/protobuf/field_mask_pb.rb
 ${GEM_LIB}/gems/${DISTNAME}/lib/google/protobuf/internal/
 ${GEM_LIB}/gems/${DISTNAME}/lib/google/protobuf/internal/object_cache.rb
+${GEM_LIB}/gems/${DISTNAME}/lib/google/protobuf/json_enumvalue_options_pb.rb
+${GEM_LIB}/gems/${DISTNAME}/lib/google/protobuf/json_options_pb.rb
 ${GEM_LIB}/gems/${DISTNAME}/lib/google/protobuf/message_exts.rb
 ${GEM_LIB}/gems/${DISTNAME}/lib/google/protobuf/plugin_pb.rb
 ${GEM_LIB}/gems/${DISTNAME}/lib/google/protobuf/repeated_field.rb
