@@ -2,7 +2,6 @@
 @conflict kde-i18n-*
 @pkgpath x11/kde4/kstars
 @bin bin/kstars
-@static-lib lib/libhtmesh.a
 share/applications/org.kde.kstars.desktop
 share/config.kcfg/kstars.kcfg
 share/dbus-1/services/org.kde.kstars.service
@@ -33,6 +32,7 @@ share/kstars/cameradata/Nikon_DSLR_DSC_D700_(PTP_mode).xml
 share/kstars/cameradata/Orion_StarShoot_G16_Color.xml
 share/kstars/cameradata/Player_One_Poseidon-C_Pro.xml
 share/kstars/cameradata/Player_One_Saturn-C_SQR.xml
+share/kstars/cameradata/Player_One_Uranus-C.xml
 share/kstars/cameradata/QHY_CCD_163C.xml
 share/kstars/cameradata/QHY_CCD_163M.xml
 share/kstars/cameradata/QHY_CCD_268C.xml
@@ -47,6 +47,8 @@ share/kstars/cameradata/SX_Trius_694.xml
 share/kstars/cameradata/SX_Trius_814.xml
 share/kstars/cameradata/SX_Trius_825.xml
 share/kstars/cameradata/SX_Trius_834.xml
+share/kstars/cameradata/Sony_a_5000.xml
+share/kstars/cameradata/Sony_a_7.xml
 share/kstars/cameradata/ZWO_CCD_ASI071MC_Pro.xml
 share/kstars/cameradata/ZWO_CCD_ASI120MC.xml
 share/kstars/cameradata/ZWO_CCD_ASI1600MM.xml
@@ -59,6 +61,8 @@ share/kstars/cameradata/ZWO_CCD_ASI2600MM_Pro.xml
 share/kstars/cameradata/ZWO_CCD_ASI290MM_Mini.xml
 share/kstars/cameradata/ZWO_CCD_ASI294MC_Pro.xml
 share/kstars/cameradata/ZWO_CCD_ASI294MM_Pro.xml
+share/kstars/cameradata/ZWO_CCD_ASI462MC.xml
+share/kstars/cameradata/ZWO_CCD_ASI482MC.xml
 share/kstars/cameradata/ZWO_CCD_ASI533MC_Pro.xml
 share/kstars/cameradata/ZWO_CCD_ASI533MM_Pro.xml
 share/kstars/cameradata/ZWO_CCD_ASI6200MC_Pro.xml

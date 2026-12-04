@@ -1,6 +1,6 @@
 COMMENT =	planetarium simulator for KDE
 
-V =		3.8.5
+V =		3.8.6
 DISTNAME =	kstars-${V}
 EPOCH =		0
 
