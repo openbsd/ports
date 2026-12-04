@@ -2,6 +2,8 @@ COMMENT =	KDE-based library for accessing various Google services
 DISTNAME =	libkgapi-${VERSION}
 CATEGORIES =	www devel
 
+REVISION =	0
+
 SHARED_LIBS +=	KPim6GAPIBlogger          0.0 # 0.0
 SHARED_LIBS +=	KPim6GAPICalendar         0.0 # 0.0
 SHARED_LIBS +=	KPim6GAPICore             0.1 # 0.0
@@ -26,5 +28,12 @@ RUN_DEPENDS =	devel/kf6/kcoreaddons \
 LIB_DEPENDS =	devel/kf6/kcalendarcore \
 		devel/kf6/kcontacts \
 		devel/kf6/kwallet
+
+# cyrus-sasl only loads plugins through their libtool .la file; without it
+# the XOAUTH2 mechanism is never offered and KIMAP/KSMTP logins to Google fail.
+post-install:
+	printf "dlname='libkdexoauth2.so.%s'\nlibrary_names='libkdexoauth2.so.%s'\nold_library=''\ninstalled=yes\nlibdir='%s'\n" \
+	    ${LIBkdexoauth2_VERSION} ${LIBkdexoauth2_VERSION} ${TRUEPREFIX}/lib/sasl2 \
+	    > ${PREFIX}/lib/sasl2/libkdexoauth2.la
 
 .include <bsd.port.mk>

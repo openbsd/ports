@@ -391,6 +391,7 @@ lib/cmake/KPim6GAPI/KPim6GAPITargets.cmake
 @lib lib/libKPim6GAPIMaps.so.${LIBKPim6GAPIMaps_VERSION}
 @lib lib/libKPim6GAPIPeople.so.${LIBKPim6GAPIPeople_VERSION}
 @lib lib/libKPim6GAPITasks.so.${LIBKPim6GAPITasks_VERSION}
+lib/sasl2/libkdexoauth2.la
 @lib lib/sasl2/libkdexoauth2.so.${LIBkdexoauth2_VERSION}
 share/locale/ar/LC_MESSAGES/libkgapi6_qt.qm
 share/locale/ast/LC_MESSAGES/libkgapi6_qt.qm
