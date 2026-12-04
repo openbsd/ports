@@ -1,6 +1,6 @@
 COMMENT=	create, alter and inspect Matroska files
 
-DISTNAME=	mkvtoolnix-103.0
+DISTNAME=	mkvtoolnix-104.0
 
 CATEGORIES=	multimedia x11
 
