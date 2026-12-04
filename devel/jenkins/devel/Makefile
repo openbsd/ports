@@ -1,4 +1,4 @@
-VERSION =	2.575
+VERSION =	2.593
 SITES =		https://get.jenkins.io/war/${VERSION}/
 DIST_SUBDIR =	jenkins-devel
 
