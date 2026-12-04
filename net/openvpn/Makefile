@@ -1,6 +1,6 @@
 COMMENT=	easy-to-use, robust, and highly configurable VPN
 
-DISTNAME=	openvpn-2.7.9
+DISTNAME=	openvpn-2.7.10
 
 CATEGORIES=	net security
 
@@ -11,7 +11,7 @@ MAINTAINER=	Jeremie Courreges-Anglas <jca@wxcvbn.org>
 # GPLv2 only
 PERMIT_PACKAGE=	Yes
 
-WANTLIB += c lz4 lzo2
+WANTLIB += c lz4 lzo2 pthread
 
 SITES=		https://swupdate.openvpn.org/community/releases/ \
 		https://build.openvpn.net/downloads/releases/

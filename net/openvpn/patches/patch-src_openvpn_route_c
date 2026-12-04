@@ -3,7 +3,7 @@
 Index: src/openvpn/route.c
 --- src/openvpn/route.c.orig
 +++ src/openvpn/route.c
-@@ -1468,7 +1468,7 @@ local_route(in_addr_t network, in_addr_t netmask, in_a
+@@ -1469,7 +1469,7 @@ local_route(in_addr_t network, in_addr_t netmask, in_a
  
  /* Return true if the "on-link" form of the route should be used.  This is when the gateway for
   * a route is specified as an interface rather than an address. */
@@ -12,7 +12,7 @@ Index: src/openvpn/route.c
  static inline bool
  is_on_link(const int is_local_route, const unsigned int flags, const struct route_gateway_info *rgi)
  {
-@@ -1713,9 +1713,15 @@ add_route(struct route_ipv4 *r, const struct tuntap *t
+@@ -1714,9 +1714,15 @@ add_route(struct route_ipv4 *r, const struct tuntap *t
      }
  #endif
  
