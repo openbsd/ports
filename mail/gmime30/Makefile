@@ -20,7 +20,8 @@ WANTLIB += unistring z
 
 USE_GMAKE=		Yes
 
-BUILD_DEPENDS=		devel/gobject-introspection \
+BUILD_DEPENDS=		devel/gettext,-tools \
+			devel/gobject-introspection \
 			lang/vala
 
 LIB_DEPENDS=		devel/glib2 \
@@ -29,7 +30,6 @@ LIB_DEPENDS=		devel/glib2 \
 
 AUTOCONF_VERSION=	2.73
 AUTOMAKE_VERSION=	1.19
-AUTORECONF=		./autogen.sh
 BUILD_DEPENDS +=	textproc/gtk-doc
 
 CONFIGURE_STYLE=	autoreconf
@@ -38,5 +38,9 @@ CONFIGURE_ENV=		CPPFLAGS="-I${LOCALBASE}/include" \
 			LDFLAGS="-L${LOCALBASE}/lib"
 
 DEBUG_PACKAGES=		${BUILD_PACKAGES}
+
+post-extract:
+# see autogen.sh
+	touch ${WRKSRC}/ChangeLog
 
 .include <bsd.port.mk>
