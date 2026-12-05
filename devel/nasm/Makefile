@@ -1,6 +1,6 @@
 COMMENT=	general-purpose multi-platform x86 assembler
 
-VERSION=	3.01
+VERSION=	3.02
 DISTNAME=	nasm-${VERSION}
 CATEGORIES=	devel lang
 SITES=		${HOMEPAGE}/pub/nasm/releasebuilds/${VERSION}/
