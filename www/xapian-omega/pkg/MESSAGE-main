@@ -1,0 +1,14 @@
+To index your entire DocumentRoot, run the following command as root:
+    ${PREFIX}/bin/omindex --db /var/omega/data/default --url / /var/www/htdocs/
+
+omindex has built-in support for many content types (some requiring
+access to certain tools, see https://xapian.org/docs/omega/overview.html)
+but other modules are packaged separately and can be added with pkg_add:
+    xapian-omega-gmime (email/news), xapian-omega-poppler (pdf/ps),
+    xapian-omega-epub, xapian-omega-tesseract (ocr from image files)
+
+If you're running a chroot'ed web server, you need to put all libraries
+required by /var/www/cgi-bin/omega in the chroot.
+
+Then fire up your browser and go to the following url to do a search:
+    http://<hostname>/cgi-bin/omega

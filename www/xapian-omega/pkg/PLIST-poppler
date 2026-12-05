@@ -1,0 +1,2 @@
+@bin libexec/xapian-omega/omindex_poppler
+@bin libexec/xapian-omega/omindex_spectrepoppler
