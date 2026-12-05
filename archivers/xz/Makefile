@@ -1,8 +1,8 @@
 COMMENT=	library and tools for XZ and LZMA compressed files
 
-VERSION=	5.8.4
+VERSION=	5.8.5
 DISTNAME=	xz-${VERSION}
-SHARED_LIBS=	lzma                 2.4      # 13.4
+SHARED_LIBS=	lzma                 2.4      # 13.5
 CATEGORIES=	archivers
 DPB_PROPERTIES=	parallel
 
