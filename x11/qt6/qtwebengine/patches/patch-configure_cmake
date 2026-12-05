@@ -18,7 +18,7 @@ Index: configure.cmake
     qt_webengine_configure_check_for_ulimit()
  endif()
  
-@@ -235,29 +234,7 @@ int main() {
+@@ -235,29 +234,6 @@ int main() {
  }"
  )
  
@@ -34,7 +34,7 @@ Index: configure.cmake
 -    return 0;
 -}"
 -)
- 
+-
 -qt_config_compile_test(khr
 -    LABEL "khr"
 -    CODE
@@ -48,7 +48,7 @@ Index: configure.cmake
  # "Unmodified ffmpeg >= 5.0 is not supported."
  qt_config_compile_test(libavformat
      LABEL "libavformat"
-@@ -310,16 +287,16 @@ unset(targets_to_check)
+@@ -310,12 +286,12 @@ unset(targets_to_check)
  
  qt_webengine_configure_check("supported-platform"
      MODULES QtWebEngine
@@ -58,17 +58,12 @@ Index: configure.cmake
  )
  qt_webengine_configure_check("supported-platform"
      MODULES QtPdf
--    CONDITION LINUX OR WIN32 OR MACOS OR IOS OR ANDROID
-+    CONDITION UNIX OR WIN32 OR MACOS OR IOS OR ANDROID
-     MESSAGE "Build can be done only on Linux, Windows, macO, iOS and Android."
+-    CONDITION LINUX OR WIN32 OR MACOS OR IOS OR ANDROID OR OHOS
++    CONDITION UNIX OR WIN32 OR MACOS OR IOS OR ANDROID OR OHOS
+     MESSAGE "Build can be done only on Linux, Windows, macO, iOS, Android and OHOS."
  )
  
--if(LINUX AND CMAKE_CROSSCOMPILING)
-+if(UNIX AND CMAKE_CROSSCOMPILING)
-     set(supported_targets "arm" "arm64" "armv7-a" "x86_64")
-     qt_webengine_configure_check("supported-arch"
-         MODULES QtWebEngine QtPdf
-@@ -389,51 +366,37 @@ qt_webengine_configure_check("flex"
+@@ -389,42 +365,28 @@ qt_webengine_configure_check("flex"
  )
  qt_webengine_configure_check("pkg-config"
      MODULES QtWebEngine QtPdf
@@ -76,8 +71,7 @@ Index: configure.cmake
 +    CONDITION NOT UNIX OR PkgConfig_FOUND
      MESSAGE "A pkg-config support is required."
      DOCUMENTATION "A pkg-config binary."
--    TAGS LINUX_PLATFORM
-+    TAGS UNIX_PLATFORM
+     TAGS LINUX_PLATFORM
  )
 -qt_webengine_configure_check("glibc"
 -    MODULES QtWebEngine
@@ -99,8 +93,7 @@ Index: configure.cmake
 +    CONDITION NOT UNIX OR FONTCONFIG_FOUND
      MESSAGE "Build requires fontconfig."
      DOCUMENTATION "Fontconfig"
--    TAGS LINUX_PKG_CONFIG
-+    TAGS UNIX_PKG_CONFIG
+     TAGS LINUX_PKG_CONFIG
  )
  qt_webengine_configure_check("nss"
      MODULES QtWebEngine
@@ -108,8 +101,7 @@ Index: configure.cmake
 +    CONDITION NOT UNIX OR NSS_FOUND
      MESSAGE "Build requires nss >= ${QT_CONFIGURE_CHECK_nss_version}."
      DOCUMENTATION "Nss library is at least ${QT_CONFIGURE_CHECK_nss_version} version."
--    TAGS LINUX_PLATFORM
-+    TAGS UNIX_PLATFORM
+     TAGS LINUX_PLATFORM
  )
  qt_webengine_configure_check("dbus"
      MODULES QtWebEngine
@@ -117,9 +109,8 @@ Index: configure.cmake
 +    CONDITION NOT UNIX OR DBUS_FOUND
      MESSAGE "Build requires dbus."
      DOCUMENTATION "Dbus"
--    TAGS LINUX_PKG_CONFIG
-+    TAGS UNIX_PKG_CONFIG
- )
+     TAGS LINUX_PKG_CONFIG
+@@ -432,8 +394,8 @@ qt_webengine_configure_check("dbus"
  qt_webengine_configure_check("compiler"
      MODULES QtWebEngine
      CONDITION MSVC OR
@@ -130,7 +121,7 @@ Index: configure.cmake
          (MACOS AND CMAKE_CXX_COMPILER_ID STREQUAL "AppleClang")
      MESSAGE
          "${CMAKE_CXX_COMPILER_ID} compiler is not supported."
-@@ -441,8 +404,8 @@ qt_webengine_configure_check("compiler"
+@@ -441,8 +403,8 @@ qt_webengine_configure_check("compiler"
  qt_webengine_configure_check("compiler"
      MODULES QtPdf
      CONDITION MSVC OR
@@ -141,7 +132,7 @@ Index: configure.cmake
          (APPLE AND CMAKE_CXX_COMPILER_ID STREQUAL "AppleClang") OR
          (ANDROID AND CMAKE_CXX_COMPILER_ID STREQUAL "Clang") OR
          (MINGW AND CMAKE_CXX_COMPILER_ID STREQUAL "GNU") OR
-@@ -474,29 +437,29 @@ qt_webengine_configure_check("msvc-2022"
+@@ -475,7 +437,7 @@ qt_webengine_configure_check("msvc-2022"
  
  qt_webengine_configure_check("gcc"
      MODULES QtWebEngine
@@ -150,9 +141,7 @@ Index: configure.cmake
                NOT CMAKE_CXX_COMPILER_VERSION VERSION_LESS ${QT_CONFIGURE_CHECK_gcc_version}
      MESSAGE "Gcc version must be at least ${QT_CONFIGURE_CHECK_gcc_version}"
      DOCUMENTATION "Gcc version must be at least ${QT_CONFIGURE_CHECK_gcc_version} to compile QtWebEngine."
--    TAGS LINUX_PLATFORM
-+    TAGS UNIX_PLATFORM
- )
+@@ -484,7 +446,7 @@ qt_webengine_configure_check("gcc"
  
  qt_webengine_configure_check("clang"
      MODULES QtWebEngine
@@ -161,9 +150,7 @@ Index: configure.cmake
                NOT CMAKE_CXX_COMPILER_VERSION VERSION_LESS ${QT_CONFIGURE_CHECK_calng_version}
      MESSAGE "Clang version must be at least ${QT_CONFIGURE_CHECK_clang_version}"
      DOCUMENTATION "Clang version must be at least ${QT_CONFIGURE_CHECK_clang_version} to compile QtWebEngine."
--    TAGS LINUX_PLATFORM
-+    TAGS UNIX_PLATFORM
- )
+@@ -493,7 +455,7 @@ qt_webengine_configure_check("clang"
  
  qt_webengine_configure_check("gcc_for_pdf"
      MODULES QtPdf
@@ -172,12 +159,7 @@ Index: configure.cmake
                NOT CMAKE_CXX_COMPILER_VERSION VERSION_LESS ${QT_CONFIGURE_CHECK_gcc_for_pdf_version}
      MESSAGE "GCC version must be at least ${QT_CONFIGURE_CHECK_gcc_for_pdf_version}"
      DOCUMENTATION "Gcc version must be at least ${QT_CONFIGURE_CHECK_gcc_for_pdf_version}"
--    TAGS LINUX_PLATFORM
-+    TAGS UNIX_PLATFORM
- )
- 
- qt_webengine_configure_check("android-ndk"
-@@ -554,10 +517,10 @@ foreach(x_lib ${x_libs})
+@@ -555,7 +517,7 @@ foreach(x_lib ${x_libs})
      string(TOLOWER ${x_lib} lib)
      qt_webengine_configure_check("${lib}"
          MODULES QtWebEngine
@@ -185,12 +167,8 @@ Index: configure.cmake
 +        CONDITION NOT TARGET Qt6::Gui OR NOT UNIX OR NOT QT_FEATURE_xcb OR ${x_lib}_FOUND
          MESSAGE "Could not find ${lib} library for qpa-xcb support."
          DOCUMENTATION "${lib}"
--        TAGS LINUX_XCB
-+        TAGS UNIX_XCB
-         OPTIONAL
-     )
-     if(qpa_xcb_support_check AND NOT QT_CONFIGURE_CHECK_${lib})
-@@ -792,7 +755,7 @@ qt_feature("webengine-rust-build" PRIVATE
+         TAGS LINUX_XCB
+@@ -792,7 +754,7 @@ qt_feature("webengine-rust-build" PRIVATE
  
  qt_feature("webengine-ozone-x11" PRIVATE
      LABEL "Support X11 on qpa-xcb"
@@ -199,3 +177,12 @@ Index: configure.cmake
          AND TARGET Qt::Gui
          AND QT_FEATURE_xcb
          AND qpa_xcb_support_check
+@@ -800,7 +762,7 @@ qt_feature("webengine-ozone-x11" PRIVATE
+ 
+ qt_feature("webengine-precompiled-headers" PRIVATE
+     LABEL "Use precompiled headers for 3rdparty"
+-    CONDITION BUILD_WITH_PCH AND NOT LINUX
++    CONDITION BUILD_WITH_PCH AND NOT UNIX
+ )
+ 
+ #FIXME: fix version numbers when qt_feature_with_configure_check megred as

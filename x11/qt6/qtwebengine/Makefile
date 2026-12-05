@@ -9,15 +9,19 @@ DPB_PROPERTIES =	parallel parallel2
 
 QT6NAME =	QtWebEngine
 COMMENT =	Qt chromium based web engine
-VERSION =	6.11.3
-PKGSPEC =	qt6-qtwebengine-${QT6_PKGSPEC}
-REVISION =	0
 
-SHARED_LIBS +=  Qt6Pdf                        2.1 # 0.0
+VERSION =	6.140.0
+QT6_PKGSPEC = # empty
+PKGNAME =	qt6-qtwebengine-${VERSION}
+DISTFILE =	qtwebengine-everywhere-src
+
+SITES = 	https://download.qt.io/official_releases/qtwebengine/6.140/${VERSION}/src/
+
+SHARED_LIBS +=  Qt6Pdf                        2.2 # 0.0
 SHARED_LIBS +=  Qt6PdfQuick                   1.0 # 0.0
-SHARED_LIBS +=  Qt6PdfWidgets                 1.0 # 0.0
-SHARED_LIBS +=  Qt6WebEngineCore              2.1 # 0.0
-SHARED_LIBS +=  Qt6WebEngineQuick             3.0 # 0.0
+SHARED_LIBS +=  Qt6PdfWidgets                 1.1 # 0.0
+SHARED_LIBS +=  Qt6WebEngineCore              3.0 # 0.0
+SHARED_LIBS +=  Qt6WebEngineQuick             4.0 # 0.0
 SHARED_LIBS +=  Qt6WebEngineQuickDelegatesQml 1.0 # 0.0
 SHARED_LIBS +=  Qt6WebEngineWidgets           1.1 # 0.0
 
@@ -166,7 +170,7 @@ pre-configure:
 		${MODPY_BIN} scripts/build_ffmpeg.py openbsd ${FFMPEG_TARGET} --config-only --branding=${FFMPEG_BRAND}
 	@cd ${FFMPEG_BDIR} && ${GMAKE} ffversion.h
 	@${INSTALL_DATA_DIR} ${FFMPEG_CDIR}
-.for _e in config.h config.asm config_components.h libavcodec libavformat libavutil
+.for _e in config.h config.asm config_components.h config_components.asm libavcodec libavformat libavutil
 	@-cp -pR ${FFMPEG_BDIR}/${_e} ${FFMPEG_CDIR}
 .endfor
 	cd ${CHROMESRC} && env -i ${MAKE_ENV} ${MODPY_BIN} build/linux/unbundle/replace_gn_files.py \

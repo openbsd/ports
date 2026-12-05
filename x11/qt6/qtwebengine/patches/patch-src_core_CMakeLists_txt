@@ -10,7 +10,7 @@ Index: src/core/CMakeLists.txt
      setup_toolchains()
  endif()
  
-@@ -216,7 +216,7 @@ foreach(arch ${archs})
+@@ -215,7 +215,7 @@ foreach(arch ${archs})
                  accessibility_activation_observer.cpp accessibility_activation_observer.h
          )
  
@@ -19,13 +19,14 @@ Index: src/core/CMakeLists.txt
              SOURCES
                  ozone/gl_ozone_qt.cpp ozone/gl_ozone_qt.h
                  ozone/ozone_util_qt.cpp ozone/ozone_util_qt.h
-@@ -224,17 +224,17 @@ foreach(arch ${archs})
+@@ -223,18 +223,18 @@ foreach(arch ${archs})
                  ozone/surface_factory_qt.cpp ozone/surface_factory_qt.h
          )
  
 -        extend_gn_target(${buildGn} CONDITION LINUX AND QT_FEATURE_opengl
 +        extend_gn_target(${buildGn} CONDITION UNIX AND QT_FEATURE_opengl
              SOURCES
+                 ozone/gbm_buffer_factory.cpp ozone/gbm_buffer_factory.h
                  ozone/gl_helper.cpp ozone/gl_helper.h
          )
  
@@ -49,27 +50,24 @@ Index: src/core/CMakeLists.txt
              list(APPEND gnArgArg
                  use_gtk=false # GTK toolkit bindings
                  use_qt5=false # Qt5 toolkit bindings
-@@ -528,6 +528,10 @@ foreach(arch ${archs})
-                 CONDITION QT_FEATURE_webengine_system_gbm
+@@ -524,6 +524,10 @@ foreach(arch ${archs})
+                 CONDITION QT_FEATURE_webengine_system_pulseaudio
              )
              extend_gn_list(gnArgArg
 +                ARGS use_system_sndio
 +                CONDITION QT_FEATURE_webengine_system_sndio
 +            )
 +            extend_gn_list(gnArgArg
-                 ARGS rtc_system_openh264
-                 CONDITION QT_FEATURE_webengine_webrtc_system_openh264
+                 ARGS use_system_minigbm
+                 CONDITION QT_FEATURE_webengine_system_gbm
              )
-@@ -655,9 +659,9 @@ add_gn_build_artifacts_to_target(
+@@ -655,9 +659,6 @@ add_gn_build_artifacts_to_target(
      ${dataStampOption}
  )
  add_dependencies(WebEngineCore run_core_NinjaDone)
 -if(COIN_BUG_699)
 -   set_property(TARGET WebEngineCore PROPERTY CXX_LINKER_LAUNCHER ${PROJECT_BINARY_DIR}/linker_ulimit.sh)
 -endif()
-+#if(COIN_BUG_699)
-+#   set_property(TARGET WebEngineCore PROPERTY CXX_LINKER_LAUNCHER ${PROJECT_BINARY_DIR}/linker_ulimit.sh)
-+#endif()
  
  ##
  #  SANDBOX

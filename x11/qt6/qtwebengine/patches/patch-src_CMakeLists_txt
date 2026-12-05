@@ -1,7 +1,7 @@
 Index: src/CMakeLists.txt
 --- src/CMakeLists.txt.orig
 +++ src/CMakeLists.txt
-@@ -146,7 +146,7 @@ if(CMAKE_CROSSCOMPILING AND NOT IOS AND NOT MACOS AND 
+@@ -148,7 +148,7 @@ if(CMAKE_CROSSCOMPILING AND NOT IOS AND NOT MACOS AND 
  endif()
  
  # install gn for cross build
