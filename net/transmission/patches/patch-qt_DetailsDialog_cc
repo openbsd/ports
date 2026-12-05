@@ -1,0 +1,12 @@
+Unbreak Qt6 6.12.1
+Index: qt/DetailsDialog.cc
+--- qt/DetailsDialog.cc.orig
++++ qt/DetailsDialog.cc
+@@ -14,6 +14,7 @@
+ #include <QDesktopServices>
+ #include <QEvent>
+ #include <QFont>
++#include <QFile>
+ #include <QFontMetrics>
+ #include <QHeaderView>
+ #include <QHostAddress>
