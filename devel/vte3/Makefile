@@ -2,13 +2,14 @@ COMMENT-main=		GTK3 terminal emulation library
 COMMENT-gtk4=		GTK4 terminal emulation library
 COMMENT-common=		shared files for vte3
 
-DIST_TUPLE=		gnome GNOME vte 0.84.2 .
+GNOME_PROJECT=		vte
+GNOME_VERSION=		0.84.3
 
 PKGNAME-main=		vte3-${GNOME_VERSION}
 PKGNAME-gtk4=		vte3-gtk4-${GNOME_VERSION}
 PKGNAME-common=		vte3-common-${GNOME_VERSION}
 
-SHARED_LIBS += vte-2.91                  2.13 # 0.8400.1
+SHARED_LIBS += vte-2.91                  2.13 # 0.8400.3
 SHARED_LIBS += vte-2.91-gtk4             0.5 # 0
 
 CATEGORIES=		devel
