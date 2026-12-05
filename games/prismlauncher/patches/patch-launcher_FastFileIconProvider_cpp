@@ -1,0 +1,13 @@
+Need to include QFileInfo
+
+Index: launcher/FastFileIconProvider.cpp
+--- launcher/FastFileIconProvider.cpp.orig
++++ launcher/FastFileIconProvider.cpp
+@@ -20,6 +20,7 @@
+ 
+ #include <QApplication>
+ #include <QStyle>
++#include <QFileInfo>
+ 
+ QIcon FastFileIconProvider::icon(const QFileInfo& info) const
+ {
