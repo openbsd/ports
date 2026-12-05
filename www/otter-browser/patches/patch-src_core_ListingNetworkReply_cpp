@@ -1,0 +1,12 @@
+Unbreak with Qt6 6.12.1
+Index: src/core/ListingNetworkReply.cpp
+--- src/core/ListingNetworkReply.cpp.orig
++++ src/core/ListingNetworkReply.cpp
+@@ -24,6 +24,7 @@
+ #include "Utils.h"
+ 
+ #include <QtCore/QBuffer>
++#include <QtCore/QFile>
+ #include <QtCore/QRegularExpression>
+ #include <QtCore/QtMath>
+ #include <QtWidgets/QFileIconProvider>
