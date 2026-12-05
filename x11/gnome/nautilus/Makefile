@@ -30,6 +30,9 @@ BUILD_DEPENDS=		devel/appstream \
 			x11/blueprint-compiler \
 			devel/gsettings-desktop-schemas
 
+# meson.build builds config.h with vcs_tag
+BUILD_DEPENDS +=	devel/git
+
 RUN_DEPENDS=		x11/gnome/gvfs \
 			devel/gsettings-desktop-schemas
 
