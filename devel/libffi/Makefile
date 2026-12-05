@@ -1,9 +1,9 @@
 COMMENT=		Foreign Function Interface
 
-V=			3.8.2
+V=			3.8.3
 DISTNAME=		libffi-$V
 
-SHARED_LIBS +=  ffi                  2.7      # 13.2
+SHARED_LIBS +=  ffi                  2.7      # 13.3
 
 CATEGORIES=		devel
 

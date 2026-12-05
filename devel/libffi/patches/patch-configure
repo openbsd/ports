@@ -13,7 +13,7 @@ Index: configure
  
  
  
-@@ -21202,6 +21202,12 @@ if test "x$sys_symbol_underscore" = xyes; then
+@@ -21208,6 +21208,12 @@ if test "x$sys_symbol_underscore" = xyes; then
  printf "%s\n" "#define SYMBOL_UNDERSCORE 1" >>confdefs.h
  
  fi

@@ -6,15 +6,15 @@ already an improvement (RWX memory is unavailable by default).
 Index: src/closures.c
 --- src/closures.c.orig
 +++ src/closures.c
-@@ -938,6 +938,7 @@ dlmmap (void *start, size_t length, int prot,
-       return ptr;
+@@ -1225,6 +1225,7 @@ dlmmap (void *start, size_t length, int prot,
+ 	}
      }
  
 +#if 0
    /* -1 != execfd hints that we already decided to use dlmmap_locked
       last time.  */
    if (execfd == -1 && is_mprotect_enabled ())
-@@ -966,6 +967,7 @@ dlmmap (void *start, size_t length, int prot,
+@@ -1253,6 +1254,7 @@ dlmmap (void *start, size_t length, int prot,
  	 with ((prot & ~PROT_WRITE) | PROT_EXEC) and mremap with
  	 MREMAP_DUP and prot at this point.  */
      }
