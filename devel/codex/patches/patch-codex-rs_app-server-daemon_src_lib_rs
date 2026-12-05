@@ -10,7 +10,7 @@ Index: codex-rs/app-server-daemon/src/lib.rs
          // Old CLIs must not mistake a daemon-owned installation for their backend.
          let (pid_file, update_pid_file) =
              if managed_codex_bin.starts_with(codex_home.as_path().join("packages/standalone")) {
-@@ -1078,6 +1078,12 @@ impl Daemon {
+@@ -1094,6 +1094,12 @@ impl Daemon {
          ))
      }
  
