@@ -1,0 +1,12 @@
+Unbreak with Qt6 6.12.1
+Index: Pdf4QtLibWidgets/sources/pdfitemmodels.cpp
+--- Pdf4QtLibWidgets/sources/pdfitemmodels.cpp.orig
++++ Pdf4QtLibWidgets/sources/pdfitemmodels.cpp
+@@ -28,6 +28,7 @@
+ 
+ #include <QFont>
+ #include <QStyle>
++#include <QFileInfo>
+ #include <QApplication>
+ #include <QMimeDatabase>
+ #include <QFileIconProvider>
