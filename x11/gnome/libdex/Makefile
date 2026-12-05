@@ -3,7 +3,7 @@ ONLY_FOR_ARCHS=		amd64
 COMMENT=		future-based programming for GLib-based applications
 
 GNOME_PROJECT=		libdex
-GNOME_VERSION=		1.2.0
+GNOME_VERSION=		1.2.1
 
 SHARED_LIBS += dex-1                     0.3 # 1.0.0
 
