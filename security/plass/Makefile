@@ -1,5 +1,5 @@
 COMMENT =	manage passwords
-DISTNAME =	plass-1.0
+DISTNAME =	plass-1.1
 CATEGORIES =	security
 HOMEPAGE =	https://projects.omarpolo.com/plass.html
 MAINTAINER =	Omar Polo <op@openbsd.org>
