@@ -1,6 +1,6 @@
 COMMENT=	HTTP request/response parser
 
-V=		9.4.4
+V=		9.5.0
 GH_ACCOUNT=	nodejs
 GH_PROJECT=	llhttp
 GH_TAGNAME=	release/v$V
