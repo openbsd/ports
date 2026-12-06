@@ -1,6 +1,7 @@
 COMMENT =	menu files for LXQt panel
 
 NAME =		lxqt-menu-data
+REVISION =	0
 
 # doesn't work
 CONFIGURE_ARGS=-DLXQT_ETC_XDG_DIR:PATH=${PREFIX}/share/examples/${NAME}
