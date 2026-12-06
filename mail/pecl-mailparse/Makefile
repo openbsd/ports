@@ -1,6 +1,6 @@
 COMMENT=	PHP extension for parsing and working with plain/MIME email
 
-DISTNAME=	mailparse-3.2.1
+DISTNAME=	mailparse-3.2.2
 CATEGORIES=	mail
 
 # PHP
