@@ -3,12 +3,15 @@
 @rcscript ${RCDIR}/blackbox_exporter
 @bin bin/blackbox_exporter
 share/doc/blackbox_exporter/
+share/doc/blackbox_exporter/AGENTS.md
 share/doc/blackbox_exporter/CHANGELOG.md
 share/doc/blackbox_exporter/CODE_OF_CONDUCT.md
 share/doc/blackbox_exporter/CONFIGURATION.md
+share/doc/blackbox_exporter/CONTRIBUTING.md
 share/doc/blackbox_exporter/LICENSE
 share/doc/blackbox_exporter/MAINTAINERS.md
 share/doc/blackbox_exporter/README.md
+share/doc/blackbox_exporter/RELEASE.md
 share/doc/blackbox_exporter/SECURITY.md
 share/doc/pkg-readmes/${PKGSTEM}
 share/examples/blackbox_exporter/
