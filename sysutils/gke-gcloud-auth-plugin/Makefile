@@ -1,6 +1,6 @@
 COMMENT=		kubectl authentication plugin for GKE
 
-V=			37.3.0
+V=			37.3.1
 DISTNAME=		gke-gcloud-auth-plugin-${V}
 DISTFILES=		${DISTNAME}{v${V}}.tar.gz
 WRKDIST=		${WRKDIR}/cloud-provider-gcp-gke-gcloud-auth-plugin-v${V}
