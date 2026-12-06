@@ -1,6 +1,6 @@
 COMMENT =	RSS/Atom feed reader for text terminals
 
-V =		2.45
+V =		2.45.1
 DISTNAME =	newsboat-$V
 
 CATEGORIES =	www
