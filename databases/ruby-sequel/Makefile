@@ -1,6 +1,6 @@
 COMMENT =		lightweight database library and ORM for Ruby
 
-DISTNAME =		sequel-5.108.0
+DISTNAME =		sequel-5.111.1
 CATEGORIES =		databases
 
 HOMEPAGE =		http://sequel.jeremyevans.net/

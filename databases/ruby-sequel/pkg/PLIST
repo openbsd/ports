@@ -203,6 +203,7 @@ ${GEM_LIB}/gems/${DISTNAME}/lib/sequel/extensions/temporarily_release_connection
 ${GEM_LIB}/gems/${DISTNAME}/lib/sequel/extensions/thread_local_timezones.rb
 ${GEM_LIB}/gems/${DISTNAME}/lib/sequel/extensions/to_dot.rb
 ${GEM_LIB}/gems/${DISTNAME}/lib/sequel/extensions/transaction_connection_validator.rb
+${GEM_LIB}/gems/${DISTNAME}/lib/sequel/extensions/virtual_row_core_refinements.rb
 ${GEM_LIB}/gems/${DISTNAME}/lib/sequel/extensions/virtual_row_method_block.rb
 ${GEM_LIB}/gems/${DISTNAME}/lib/sequel/model/
 ${GEM_LIB}/gems/${DISTNAME}/lib/sequel/model.rb
@@ -287,6 +288,7 @@ ${GEM_LIB}/gems/${DISTNAME}/lib/sequel/plugins/prepared_statements_safe.rb
 ${GEM_LIB}/gems/${DISTNAME}/lib/sequel/plugins/primary_key_lookup_check_values.rb
 ${GEM_LIB}/gems/${DISTNAME}/lib/sequel/plugins/rcte_tree.rb
 ${GEM_LIB}/gems/${DISTNAME}/lib/sequel/plugins/require_valid_schema.rb
+${GEM_LIB}/gems/${DISTNAME}/lib/sequel/plugins/select_on_skipped_update.rb
 ${GEM_LIB}/gems/${DISTNAME}/lib/sequel/plugins/serialization.rb
 ${GEM_LIB}/gems/${DISTNAME}/lib/sequel/plugins/serialization_modification_detection.rb
 ${GEM_LIB}/gems/${DISTNAME}/lib/sequel/plugins/sharding.rb
@@ -317,6 +319,7 @@ ${GEM_LIB}/gems/${DISTNAME}/lib/sequel/plugins/update_primary_key.rb
 ${GEM_LIB}/gems/${DISTNAME}/lib/sequel/plugins/update_refresh.rb
 ${GEM_LIB}/gems/${DISTNAME}/lib/sequel/plugins/uuid.rb
 ${GEM_LIB}/gems/${DISTNAME}/lib/sequel/plugins/validate_associated.rb
+${GEM_LIB}/gems/${DISTNAME}/lib/sequel/plugins/validate_associated_context.rb
 ${GEM_LIB}/gems/${DISTNAME}/lib/sequel/plugins/validation_class_methods.rb
 ${GEM_LIB}/gems/${DISTNAME}/lib/sequel/plugins/validation_contexts.rb
 ${GEM_LIB}/gems/${DISTNAME}/lib/sequel/plugins/validation_helpers.rb
