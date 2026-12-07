@@ -17,6 +17,7 @@ libexec/xapian-omega/vcard2text
 @man man/man1/omindex-list.1
 @man man/man1/omindex.1
 @man man/man1/scriptindex.1
+share/doc/pkg-readmes/${PKGSTEM}
 share/doc/xapian-omega/
 share/doc/xapian-omega/cgiparams.html
 share/doc/xapian-omega/encodings.html
