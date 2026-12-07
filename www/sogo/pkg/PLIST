@@ -771,6 +771,7 @@ lib/GNUstep/Libraries/Resources/NGCards/TimeZones/UTC.ics
 lib/GNUstep/Libraries/Resources/NGCards/TimeZones/Universal.ics
 lib/GNUstep/Libraries/Resources/NGCards/TimeZones/W-SU.ics
 lib/GNUstep/Libraries/Resources/NGCards/TimeZones/WET.ics
+lib/GNUstep/Libraries/Resources/NGCards/TimeZones/WindowsZones.plist
 lib/GNUstep/Libraries/Resources/NGCards/TimeZones/Zulu.ics
 lib/GNUstep/Libraries/Resources/NGCards/TimeZones/zones.h
 lib/GNUstep/Libraries/Resources/NGCards/TimeZones/zones.tab
@@ -1571,6 +1572,12 @@ lib/GNUstep/SOGo/Mailer.SOGo/Resources/SOGoMailGermanForward.wo/SOGoMailGermanFo
 lib/GNUstep/SOGo/Mailer.SOGo/Resources/SOGoMailGermanReply.wo/
 lib/GNUstep/SOGo/Mailer.SOGo/Resources/SOGoMailGermanReply.wo/SOGoMailGermanReply.html
 lib/GNUstep/SOGo/Mailer.SOGo/Resources/SOGoMailGermanReply.wo/SOGoMailGermanReply.wod
+lib/GNUstep/SOGo/Mailer.SOGo/Resources/SOGoMailGreekForward.wo/
+lib/GNUstep/SOGo/Mailer.SOGo/Resources/SOGoMailGreekForward.wo/SOGoMailGreekForward.html
+lib/GNUstep/SOGo/Mailer.SOGo/Resources/SOGoMailGreekForward.wo/SOGoMailGreekForward.wod
+lib/GNUstep/SOGo/Mailer.SOGo/Resources/SOGoMailGreekReply.wo/
+lib/GNUstep/SOGo/Mailer.SOGo/Resources/SOGoMailGreekReply.wo/SOGoMailGreekReply.html
+lib/GNUstep/SOGo/Mailer.SOGo/Resources/SOGoMailGreekReply.wo/SOGoMailGreekReply.wod
 lib/GNUstep/SOGo/Mailer.SOGo/Resources/SOGoMailHebrewForward.wo/
 lib/GNUstep/SOGo/Mailer.SOGo/Resources/SOGoMailHebrewForward.wo/SOGoMailHebrewForward.html
 lib/GNUstep/SOGo/Mailer.SOGo/Resources/SOGoMailHebrewForward.wo/SOGoMailHebrewForward.wod

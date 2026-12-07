@@ -8,5 +8,5 @@ Index: UI/Scheduler/UIxCalFolderActions.m
 -  results = [[self clientObject] loadWebCalendar];
 +  results = (NSMutableDictionary*)[[self clientObject] loadWebCalendar];
  
-   
-   if ([results objectForKey: @"status"])
+   // Don't reveal how the remote host answered (connection error, HTTP error
+   // or non-calendar content): all failures except a required authentication

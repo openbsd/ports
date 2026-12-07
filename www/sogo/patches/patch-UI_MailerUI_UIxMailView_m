@@ -1,7 +1,7 @@
 Index: UI/MailerUI/UIxMailView.m
 --- UI/MailerUI/UIxMailView.m.orig
 +++ UI/MailerUI/UIxMailView.m
-@@ -339,7 +339,7 @@ static NSString *mailETag = nil;
+@@ -345,7 +345,7 @@ static NSString *mailETag = nil;
    
    if (![self message]) // TODO: redirect to proper error
      {

@@ -1,13 +1,13 @@
 COMMENT = 	web based groupware server
 
-VERSION =	5.12.13
+VERSION =	5.12.14
 DISTNAME =	SOGo-${VERSION}
 PKGNAME =	sogo-${VERSION}
 
 SHARED_LIBS +=	GDLContentStore 3.1
 SHARED_LIBS +=	NGCards		3.1
-SHARED_LIBS +=	SOGo		5.3
-SHARED_LIBS +=	SOGoUI		2.2
+SHARED_LIBS +=	SOGo		5.4
+SHARED_LIBS +=	SOGoUI		2.3
 
 CATEGORIES =	www
 HOMEPAGE =	https://sogo.nu/

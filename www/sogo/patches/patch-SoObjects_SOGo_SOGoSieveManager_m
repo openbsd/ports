@@ -1,7 +1,7 @@
 Index: SoObjects/SOGo/SOGoSieveManager.m
 --- SoObjects/SOGo/SOGoSieveManager.m.orig
 +++ SoObjects/SOGo/SOGoSieveManager.m
-@@ -667,7 +667,7 @@ static NSString *sieveScriptName = @"sogo";
+@@ -677,7 +677,7 @@ static NSString *sieveScriptName = @"sogo";
            if ([[currentScript objectForKey: @"active"] boolValue])
              {
                sieveText = [self _convertScriptToSieve: currentScript
@@ -10,7 +10,7 @@ Index: SoObjects/SOGo/SOGoSieveManager.m
                                              delimiter: delimiter];
                [sieveScript appendString: sieveText];
              }
-@@ -1309,7 +1309,7 @@ static NSString *sieveScriptName = @"sogo";
+@@ -1326,7 +1326,7 @@ static NSString *sieveScriptName = @"sogo";
  
    if ([req count])
      {

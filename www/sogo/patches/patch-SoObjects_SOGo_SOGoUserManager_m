@@ -1,7 +1,7 @@
 Index: SoObjects/SOGo/SOGoUserManager.m
 --- SoObjects/SOGo/SOGoUserManager.m.orig
 +++ SoObjects/SOGo/SOGoUserManager.m
-@@ -1401,7 +1401,7 @@ static const NSString *kObfuscatedSecondaryEmailKey = 
+@@ -1477,7 +1477,7 @@ static const NSString *kObfuscatedSecondaryEmailKey = 
    NSDictionary *info, *data;
    SOGoSystemDefaults *sd;
    NSString *uid, *suffix;
