@@ -4,12 +4,17 @@ COMMENT-main =		C++ general-purpose toolkit
 COMMENT-global =	global Qt6 documentation internals
 COMMENT-mysql =		MySQL plugin for Qt6
 COMMENT-psql =		PostgresSQL plugin for Qt6
+COMMENT-gtk =		GTK platform theme plugin for Qt6
 
 PKGSPEC-main =		qt6-qtbase-${QT6_PKGSPEC}
 
 PKGNAME-mysql =		qt6-mysql-${VERSION}
 PKGNAME-global =	qt6-global-${VERSION}
 PKGNAME-psql =		qt6-postgresql-${VERSION}
+PKGNAME-gtk =		qt6-gtk-${VERSION}
+
+REVISION-main =		0
+REVISION-mysql =	0
 
 PKG_ARCH-global =	*
 
@@ -34,23 +39,26 @@ SHARED_LIBS +=  Qt6OpenGLWidgets             1.0 # 6.7
 SHARED_LIBS +=  Qt6WaylandClient             11.0 # 6.7
 SHARED_LIBS +=  Qt6WlShellIntegration        5.0 # 6.7
 
-WANTLIB-main += ${COMPILER_LIBCXX} EGL GL ICE SM X11 X11-xcb atk-1.0
-WANTLIB-main += b2 brotlidec c cairo cairo-gobject crypto cups dbus-1
-WANTLIB-main += double-conversion drm execinfo fontconfig freetype
-WANTLIB-main += gbm gdk-3 gdk_pixbuf-2.0 gio-2.0 glib-2.0 gobject-2.0
-WANTLIB-main += gthread-2.0 gtk-3 harfbuzz icudata icui18n icuuc intl
-WANTLIB-main += iodbc jpeg m pango-1.0 pangocairo-1.0 pcre2-16 png
-WANTLIB-main += proxy sqlite3 ssl wayland-client wayland-cursor wayland-egl
-WANTLIB-main += xcb xcb-cursor xcb-glx xcb-icccm xcb-image xcb-keysyms
-WANTLIB-main += xcb-randr xcb-render xcb-render-util xcb-shape xcb-shm
-WANTLIB-main += xcb-sync xcb-util xcb-xfixes xcb-xinput xcb-xkb xkbcommon
-WANTLIB-main += xkbcommon-x11 z zstd
+WANTLIB-main += ${COMPILER_LIBCXX} EGL GL ICE SM X11 X11-xcb b2 brotlicommon
+WANTLIB-main += brotlidec c crypto cups dbus-1 double-conversion drm
+WANTLIB-main += execinfo fontconfig freetype gbm gio-2.0 glib-2.0 gobject-2.0
+WANTLIB-main += gthread-2.0 harfbuzz icudata icui18n icuuc iodbc jpeg
+WANTLIB-main += m pcre2-16 png proxy sqlite3 ssl wayland-client wayland-cursor
+WANTLIB-main += wayland-egl xcb xcb-cursor xcb-glx xcb-icccm xcb-image
+WANTLIB-main += xcb-keysyms xcb-randr xcb-render xcb-render-util xcb-shape
+WANTLIB-main += xcb-shm xcb-sync xcb-util xcb-xfixes xcb-xinput xcb-xkb
+WANTLIB-main += xkbcommon xkbcommon-x11 z zstd
 
 WANTLIB-mysql += ${COMPILER_LIBCXX} Qt6Core Qt6Sql execinfo m mariadb
 
 WANTLIB-psql += ${COMPILER_LIBCXX} Qt6Core Qt6Sql execinfo m pq
 
-MULTI_PACKAGES =	-main -global -mysql -psql
+WANTLIB-gtk += ${COMPILER_LIBCXX} GL Qt6Core Qt6DBus Qt6Gui X11 atk-1.0
+WANTLIB-gtk += cairo cairo-gobject execinfo gdk-3 gdk_pixbuf-2.0 gio-2.0
+WANTLIB-gtk += glib-2.0 gobject-2.0 gtk-3 harfbuzz intl m pango-1.0
+WANTLIB-gtk += pangocairo-1.0 xkbcommon
+
+MULTI_PACKAGES =	-main -global -mysql -psql -gtk
 
 MODULES =		lang/python
 CONFIGURE_STYLE =	cmake
@@ -61,10 +69,8 @@ LIB_DEPENDS-main =	archivers/brotli \
 			databases/iodbc \
 			databases/sqlite3 \
 			devel/harfbuzz \
-			devel/pango \
 			devel/pcre2 \
-			graphics/cairo \
-			graphics/gdk-pixbuf2 \
+			graphics/jpeg \
 			math/double-conversion \
 			net/libproxy \
 			print/cups,-libs \
@@ -72,34 +78,29 @@ LIB_DEPENDS-main =	archivers/brotli \
 			textproc/icu4c \
 			wayland/wayland \
 			x11/dbus \
-			x11/gnome/at-spi2-core \
-			x11/gtk+3 \
-			x11/xkbcommon
+			x11/xkbcommon \
+			${LIB_DEPENDS}
 
 LIB_DEPENDS-global =
 
-LIB_DEPENDS-main +=	devel/gettext,-runtime
-
 LIB_DEPENDS-mysql =	${BASE_PKGPATH},-main \
-			databases/mariadb
-
-LIB_DEPENDS-mysql +=	${MODGCC_CPPLIBDEP}
+			databases/mariadb \
+			${LIB_DEPENDS}
 
 LIB_DEPENDS-psql =	${BASE_PKGPATH},-main \
-			databases/postgresql
+			databases/postgresql \
+			${LIB_DEPENDS}
 
-LIB_DEPENDS-psql +=	${MODGCC_CPPLIBDEP}
+LIB_DEPENDS-gtk =	${BASE_PKGPATH},-main \
+			devel/pango \
+			graphics/cairo \
+			graphics/gdk-pixbuf2 \
+			x11/gnome/at-spi2-core \
+			x11/gtk+3 \
+			${LIB_DEPENDS}
 
 BUILD_DEPENDS =		graphics/vulkan-headers \
-			wayland/wayland-protocols \
-			x11/gnome/at-spi2-core
-
-RUN_DEPENDS-main =	${RUN_DEPENDS} \
-			x11/gnome/at-spi2-core
-
-RUN_DEPENDS-global =
-RUN_DEPENDS-mysql =
-RUN_DEPENDS-psql =
+			wayland/wayland-protocols
 
 .include <bsd.port.arch.mk>
 .if ${PROPERTIES:Mclang}

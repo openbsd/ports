@@ -1,0 +1,6 @@
+GTK3 platform theme plugin for Qt6.
+
+Lets Qt applications use the GTK3 file dialogs, color and font dialogs,
+and pick up fonts and colors from the GTK3 settings.
+
+Enable it with: QT_QPA_PLATFORMTHEME=gtk3

@@ -3302,13 +3302,6 @@ lib/cmake/Qt6Gui/Qt6QGifPluginConfigVersionImpl.cmake
 lib/cmake/Qt6Gui/Qt6QGifPluginTargets${MODCMAKE_BUILD_SUFFIX}
 lib/cmake/Qt6Gui/Qt6QGifPluginTargets.cmake
 lib/cmake/Qt6Gui/Qt6QGifPluginTargetsPrecheck.cmake
-lib/cmake/Qt6Gui/Qt6QGtk3ThemePluginAdditionalTargetInfo.cmake
-lib/cmake/Qt6Gui/Qt6QGtk3ThemePluginConfig.cmake
-lib/cmake/Qt6Gui/Qt6QGtk3ThemePluginConfigVersion.cmake
-lib/cmake/Qt6Gui/Qt6QGtk3ThemePluginConfigVersionImpl.cmake
-lib/cmake/Qt6Gui/Qt6QGtk3ThemePluginTargets${MODCMAKE_BUILD_SUFFIX}
-lib/cmake/Qt6Gui/Qt6QGtk3ThemePluginTargets.cmake
-lib/cmake/Qt6Gui/Qt6QGtk3ThemePluginTargetsPrecheck.cmake
 lib/cmake/Qt6Gui/Qt6QICOPluginAdditionalTargetInfo.cmake
 lib/cmake/Qt6Gui/Qt6QICOPluginConfig.cmake
 lib/cmake/Qt6Gui/Qt6QICOPluginConfigVersion.cmake
@@ -4592,7 +4585,6 @@ lib/qt6/plugins/platforms/
 @so lib/qt6/plugins/platforms/libqwayland.so
 @so lib/qt6/plugins/platforms/libqxcb.so
 lib/qt6/plugins/platformthemes/
-@so lib/qt6/plugins/platformthemes/libqgtk3.so
 @so lib/qt6/plugins/platformthemes/libqxdgdesktopportal.so
 lib/qt6/plugins/printsupport/
 @so lib/qt6/plugins/printsupport/libcupsprintersupport.so
