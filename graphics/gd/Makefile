@@ -1,21 +1,27 @@
 COMMENT=	library for dynamic creation of images
 
-V=		2.3.3
-DISTNAME=	libgd-$V
-PKGNAME=	gd-$V
-REVISION=	0
+#V=		2.3.3
+#DISTNAME=	libgd-$V
+#PKGNAME=	gd-$V
+GH_ACCOUNT=	libgd
+GH_PROJECT=	libgd
+GH_COMMIT=	3e04b12b67e91bd60528421bbff490eb4b181247
+DISTNAME=	libgd-2.4.0pre20261007
+PKGNAME=	${DISTNAME:S-lib--}
 
-SHARED_LIBS +=	gd                   23.0     # 3.0
+MAINTAINER=	Stuart Henderson <stu.ports@spacehopper.org>
+
+SHARED_LIBS +=	gd                   23.1     # 3.0
 
 CATEGORIES=	graphics
 
 HOMEPAGE=	https://libgd.github.io/
-SITES=		https://github.com/libgd/libgd/releases/download/${PKGNAME}/
+#SITES=		https://github.com/libgd/libgd/releases/download/${PKGNAME}/
 
 PERMIT_PACKAGE=	Yes
 
-WANTLIB += ${COMPILER_LIBCXX}
-WANTLIB += c fontconfig freetype iconv jpeg m png tiff webp z
+WANTLIB += ${COMPILER_LIBCXX} c fontconfig freetype iconv jpeg
+WANTLIB += m png tiff webp webpdemux webpmux z
 
 COMPILER=	base-clang ports-gcc
 DEBUG_PACKAGES=	${BUILD_PACKAGES}

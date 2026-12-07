@@ -14,6 +14,7 @@ include/gd.h
 include/gd_color_map.h
 include/gd_errors.h
 include/gd_io.h
+include/gd_vector2d.h
 include/gdcache.h
 include/gdfontg.h
 include/gdfontl.h
@@ -36,6 +37,15 @@ share/doc/gd/copyrotated.c
 share/doc/gd/crop.c
 share/doc/gd/flip.c
 share/doc/gd/gif.c
+share/doc/gd/gif_frames.c
+share/doc/gd/gif_rewrite.c
+share/doc/gd/jxl_create_anim.c
+share/doc/gd/jxl_create_anim_vector.c
+share/doc/gd/jxl_frames.c
+share/doc/gd/metadata/
+share/doc/gd/metadata/README.md
+share/doc/gd/metadata/usfws_fire.jpg
+share/doc/gd/metadata_libexif.c
 share/doc/gd/nnquant.c
 share/doc/gd/noIcon.pic
 share/doc/gd/noIcon.sgi
@@ -43,5 +53,7 @@ share/doc/gd/noIcon.tga
 share/doc/gd/noIconAlpha.tga
 share/doc/gd/test_crop_threshold.png
 share/doc/gd/tgaread.c
+share/doc/gd/tiff_write_pages.c
 share/doc/gd/tiffread.c
+share/doc/gd/uhdr.c
 share/doc/gd/windows.c
