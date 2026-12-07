@@ -1,4 +1,4 @@
-$OpenBSD: user.list,v 1.501 2026/11/23 18:03:19 danj Exp $
+$OpenBSD: user.list,v 1.502 2026/12/07 19:31:52 sebastia Exp $
 
 This file lists all users and groups that are created by ports. All
 ports' users/groups have to start with an underscore and have to use
@@ -414,3 +414,4 @@ id  user		group		port
 903 _iaxmodem		_iaxmodem	telephony/iaxmodem
 904 _neighbot		_neighbot	net/neighbot
 905 _pgweb		_pgweb		www/pgweb
+906 _oauth2-proxy	_oauth2-proxy	www/oauth2-proxy
