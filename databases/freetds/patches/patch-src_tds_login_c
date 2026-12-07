@@ -1,0 +1,19 @@
+Index: src/tds/login.c
+--- src/tds/login.c.orig
++++ src/tds/login.c
+@@ -842,14 +842,8 @@ tds_get_spn(TDSSOCKET *tds)
+ 		hints.ai_family = AF_UNSPEC;
+ 		hints.ai_socktype = SOCK_STREAM;
+ 		/* do not use AI_FQDN, Windows does not allow it with AI_CANONNAME */
+-		hints.ai_flags = AI_V4MAPPED | AI_ADDRCONFIG | AI_CANONNAME;
++		hints.ai_flags = AI_ADDRCONFIG | AI_CANONNAME;
+ 		res = getaddrinfo(server_name, NULL, &hints, &addrs);
+-		if (res) {
+-			/* some versions of Windows do not support V4MAPPED and ADDRCONFIG, try without them */
+-			addrs = NULL;
+-			hints.ai_flags = AI_CANONNAME;
+-			res = getaddrinfo(server_name, NULL, &hints, &addrs);
+-		}
+ 		if (res)
+ 			addrs = NULL;
+ 		else if (addrs->ai_canonname && strchr(addrs->ai_canonname, '.') != NULL)
