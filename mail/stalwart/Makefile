@@ -10,7 +10,7 @@ GH_PROJECT =		stalwart
 CATEGORIES =		mail
 # AGPLv3
 PERMIT_PACKAGE =	Yes
-GH_TAGNAME =		v1.0.3
+GH_TAGNAME =		v1.2.3
 PKGNAME =		stalwart-mail-${GH_TAGNAME:S/v//}
 
 HOMEPAGE =	https://stalw.art/
@@ -28,6 +28,7 @@ DPB_PROPERTIES =	parallel
 # stalwart forks, hash taken from Cargo.lock in source url for the given crates
 DIST_TUPLE += github stalwartlabs rust-rocksdb f6169ca36d74c15637f8c6396c34e82aa73d0d47 ../rust-rocksdb
 DIST_TUPLE += github stalwartlabs hickory-dns f8b92b17fa6c7d09a6959672592106ca1410937b ../hickory-dns
+DIST_TUPLE += github stalwartlabs rxing 5199da7b82b4c7d58b5ff809184369e2e858fbc4 ../rxing
 # librocksdb-sys submodules, taken from https://github.com/stalwartlabs/rust-rocksdb/commit/f6169ca36d74c15637f8c6396c34e82aa73d0d47
 DIST_TUPLE += github stalwartlabs rocksdb d2ea7067099d57c5c85bd076f2cc1ca8fb4c5d04 ../rust-rocksdb/librocksdb-sys/rocksdb
 DIST_TUPLE += github google snappy 23b3286820105438c5dbb9bc22f1bb85c5812c8a ../rust-rocksdb/librocksdb-sys/snappy

@@ -1,7 +1,7 @@
 Index: Cargo.toml
 --- Cargo.toml.orig
 +++ Cargo.toml
-@@ -134,7 +134,7 @@ overflow-checks = false
+@@ -139,8 +139,8 @@ overflow-checks = false
  rpath = false
  
  [patch.crates-io]
@@ -9,7 +9,9 @@ Index: Cargo.toml
 -hickory-net = { git = "https://github.com/stalwartlabs/hickory-dns", branch = "stalwart/0.26" }
 -hickory-resolver = { git = "https://github.com/stalwartlabs/hickory-dns", branch = "stalwart/0.26" }
 -librocksdb-sys = { git = "https://github.com/stalwartlabs/rust-rocksdb", branch = "stalwart/0.25" }
+-rxing = { git = "https://github.com/stalwartlabs/rxing", branch = "finder-candidate-cap-0.9.4" }
 +hickory-proto = { path = "../hickory-dns/crates/proto" }
 +hickory-net = { path = "../hickory-dns/crates/net" }
 +hickory-resolver = { path = "../hickory-dns/crates/resolver" }
 +librocksdb-sys = { path = "../rust-rocksdb/librocksdb-sys" }
++rxing = { path = "../rxing" }

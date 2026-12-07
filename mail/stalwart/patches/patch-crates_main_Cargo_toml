@@ -1,7 +1,7 @@
 Index: crates/main/Cargo.toml
 --- crates/main/Cargo.toml.orig
 +++ crates/main/Cargo.toml
-@@ -43,7 +43,7 @@ rustls = { version = "0.23.46", default-features = fal
+@@ -42,7 +42,7 @@ rustls = { version = "0.23.46", default-features = fal
  [target.'cfg(all(target_arch = "x86_64", any(target_os = "linux", target_os = "freebsd")))'.dependencies]
  libc = "0.2.191"
  
