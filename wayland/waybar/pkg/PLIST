@@ -17,6 +17,11 @@
 @man man/man5/waybar-idle-inhibitor.5
 @man man/man5/waybar-image.5
 @man man/man5/waybar-inhibitor.5
+@man man/man5/waybar-mango-keymode.5
+@man man/man5/waybar-mango-language.5
+@man man/man5/waybar-mango-layout.5
+@man man/man5/waybar-mango-window.5
+@man man/man5/waybar-mango-workspaces.5
 @man man/man5/waybar-memory.5
 @man man/man5/waybar-menu.5
 @man man/man5/waybar-mpd.5
@@ -37,7 +42,13 @@
 @man man/man5/waybar-sway-workspaces.5
 @man man/man5/waybar-temperature.5
 @man man/man5/waybar-tray.5
+@man man/man5/waybar-umbriel-layout.5
+@man man/man5/waybar-umbriel-window.5
+@man man/man5/waybar-umbriel-workspaces.5
 @man man/man5/waybar-upower.5
+@man man/man5/waybar-user.5
+@man man/man5/waybar-wayfire-window.5
+@man man/man5/waybar-wayfire-workspaces.5
 @man man/man5/waybar-wlr-taskbar.5
 @man man/man5/waybar.5
 share/examples/waybar/

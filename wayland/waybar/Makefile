@@ -1,29 +1,28 @@
 COMMENT =	Customizable Wayland bar for wlroots based compositors
 
-V =		0.15.0
+V =		0.16.0
 
 DIST_TUPLE=	github  Alexays Waybar ${V} .
 PKGNAME=	waybar-${V}
-REVISION=	2
 
 CATEGORIES =	wayland
 
 # MIT
 PERMIT_PACKAGE =	Yes
 
+WANTLIB += ${COMPILER_LIBCXX} atkmm-1.6 c cairo cairomm-1.0 dbusmenu-glib
+WANTLIB += dbusmenu-gtk3 epoll-shim fmt gdk-3 gdkmm-3.0 gio-2.0
+WANTLIB += giomm-2.4 glib-2.0 glibmm-2.4 gobject-2.0 gtk-3 gtk-layer-shell
+WANTLIB += gtkmm-3.0 jsoncpp m mpdclient pango-1.0 pangomm-1.4
+WANTLIB += sigc-2.0 sndio spdlog udev upower-glib wayland-client
+WANTLIB += xkbregistry
+WANTLIB += lib/inotify/inotify
+
 EXTRACT_SUFX =	.tar.xz
 
 COMPILER =	base-clang ports-gcc
 
 MODULES =	devel/meson
-
-WANTLIB =	cairomm-1.0 dbusmenu-gtk3 epoll-shim fmt gdk-3 gdkmm-3.0 \
-		gio-2.0 giomm-2.4 glib-2.0 glibmm-2.4 gobject-2.0 \
-		gtk-3 gtk-layer-shell gtkmm-3.0 \
-		jsoncpp mpdclient sigc-2.0 spdlog udev \
-		upower-glib wayland-client xkbregistry \
-		lib/inotify/inotify \
-		${COMPILER_LIBCXX} c m sndio
 
 BUILD_DEPENDS = devel/catch2 \
 		textproc/scdoc \
@@ -59,7 +58,8 @@ CONFIGURE_ARGS = 	-Dcava=disabled \
 			-Dpulseaudio=disabled \
 			-Dsndio=enabled \
 			-Dsystemd=disabled \
-			-Dwireplumber=disabled
+			-Dwireplumber=disabled \
+			-Dwwan=disabled
 
 DEBUG_PACKAGES = ${BUILD_PACKAGES}
 

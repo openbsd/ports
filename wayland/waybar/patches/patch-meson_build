@@ -1,0 +1,15 @@
+Index: meson.build
+--- meson.build.orig
++++ meson.build
+@@ -36,9 +36,9 @@ elif compiler.has_link_argument('-lstdc++fs')
+     cpp_link_args += ['-lstdc++fs']
+ endif
+ 
+-git = find_program('git', native: true, required: false)
++# git = find_program('git', native: true, required: false)
+ 
+-if not git.found()
++if true
+     add_project_arguments('-DVERSION="@0@"'.format(meson.project_version()), language: 'cpp')
+ else
+     git_path = run_command(git, 'rev-parse', '--show-toplevel', check: false).stdout().strip()

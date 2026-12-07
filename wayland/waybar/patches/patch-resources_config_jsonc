@@ -3,10 +3,11 @@ Tweak configuration for OpenBSD
 Index: resources/config.jsonc
 --- resources/config.jsonc.orig
 +++ resources/config.jsonc
-@@ -7,30 +7,28 @@
+@@ -7,30 +7,30 @@
      "spacing": 4, // Gaps between modules (4px)
      // Choose the order of the modules
      "modules-left": [
++        "mango/workspaces",
 +        "niri/workspaces",
          "sway/workspaces",
          "sway/mode",
@@ -14,6 +15,7 @@ Index: resources/config.jsonc
 -        "custom/media"
      ],
      "modules-center": [
++        "mango/window",
 +        "niri/window",
          "sway/window"
      ],
@@ -42,10 +44,10 @@ Index: resources/config.jsonc
          "custom/power"
      ],
      // Modules configuration
-@@ -50,15 +48,6 @@
-     //         "default": ""
-     //     }
-     // },
+@@ -71,15 +71,6 @@
+             "default": ""
+         }
+     },
 -    "keyboard-state": {
 -        "numlock": true,
 -        "capslock": true,
@@ -58,7 +60,7 @@ Index: resources/config.jsonc
      "sway/mode": {
          "format": "<span style=\"italic\">{}</span>"
      },
-@@ -112,7 +101,7 @@
+@@ -133,7 +124,7 @@
      },
      "clock": {
          // "timezone": "America/New_York",
@@ -67,7 +69,7 @@ Index: resources/config.jsonc
          "format-alt": "{:%Y-%m-%d}"
      },
      "cpu": {
-@@ -122,98 +111,32 @@
+@@ -143,99 +134,33 @@
      "memory": {
          "format": "{}% "
      },
@@ -77,12 +79,13 @@ Index: resources/config.jsonc
 -        "critical-threshold": 80,
 -        // "format-critical": "{temperatureC}°C {icon}",
 -        "format": "{temperatureC}°C {icon}",
--        "format-icons": ["", "", ""]
+-        "format-icons": ["󰉬", "", "󰉪"]
 -    },
      "backlight": {
          // "device": "acpi_video1",
          "format": "{percent}% {icon}",
-         "format-icons": ["", "", "", "", "", "", "", "", ""]
+         "format-icons": ["", "", "", "", "", "", "", "", ""],
+         "min-brightness": 1
      },
 -    "battery": {
 -        "states": {
@@ -92,19 +95,19 @@ Index: resources/config.jsonc
 -        },
 -        "format": "{capacity}% {icon}",
 -        "format-full": "{capacity}% {icon}",
--        "format-charging": "{capacity}% ",
+-        "format-charging": "{capacity}% 󰃨",
 -        "format-plugged": "{capacity}% ",
 -        "format-alt": "{time} {icon}",
 -        // "format-good": "", // An empty format will hide the module
 -        // "format-full": "",
 -        "format-icons": ["", "", "", "", ""]
 +    "custom/sndio": {
-+         "format": "   {}% ",
-+         "interval": 10,
-+         "exec": "if [ $(sndioctl -n output.mute) -eq 1 ]; then echo \"--\"; else sndioctl -n output.level | awk '{printf \"%.0f\\n\", $1 * 100}'; fi",
-+         "on-click": "sndioctl output.mute=! > /dev/null",
-+         "on-scroll-down": "sndioctl output.level=-0.01 > /dev/null",
-+         "on-scroll-up": "sndioctl output.level=+0.01 > /dev/null"
++        "format": "   {}% ",
++        "interval": 10,
++        "exec": "if [ $(sndioctl -n output.mute) -eq 1 ]; then echo \"--\"; else sndioctl -n output.level | awk '{printf \"%.0f\\n\", $1 * 100}'; fi",
++        "on-click": "sndioctl output.mute=! > /dev/null",
++        "on-scroll-down": "sndioctl output.level=-0.01 > /dev/null",
++        "on-scroll-up": "sndioctl output.level=+0.01 > /dev/null"
      },
 -    "battery#bat2": {
 -        "bat": "BAT2"
@@ -115,7 +118,7 @@ Index: resources/config.jsonc
      },
 -    "power-profiles-daemon": {
 -      "format": "{icon}",
--      "tooltip-format": "Power profile: {profile}\nDriver: {driver}",
+-      "tooltip-format": "Power profile: {profile}\nCPU driver: {cpu_driver}\nPlatform driver: {platform_driver}",
 -      "tooltip": true,
 -      "format-icons": {
 -        "default": "",
@@ -131,9 +134,9 @@ Index: resources/config.jsonc
 -    "network": {
 -        // "interface": "wlp2*", // (Optional) To force the use of this interface
 -        "format-wifi": "{essid} ({signalStrength}%) ",
--        "format-ethernet": "{ipaddr}/{cidr} ",
--        "tooltip-format": "{ifname} via {gwaddr} ",
--        "format-linked": "{ifname} (No IP) ",
+-        "format-ethernet": "{ipaddr}/{cidr} 󰊗",
+-        "tooltip-format": "{ifname} via {gwaddr} 󰊗",
+-        "format-linked": "{ifname} (No IP) 󰊗",
 -        "format-disconnected": "Disconnected ⚠",
 -        "format-alt": "{ifname}: {ipaddr}/{cidr}"
 -    },
@@ -141,14 +144,14 @@ Index: resources/config.jsonc
 -        // "scroll-step": 1, // %, can be a float
 -        "format": "{volume}% {icon} {format_source}",
 -        "format-bluetooth": "{volume}% {icon} {format_source}",
--        "format-bluetooth-muted": " {icon} {format_source}",
--        "format-muted": " {format_source}",
+-        "format-bluetooth-muted": "󰅶 {icon} {format_source}",
+-        "format-muted": "󰅶 {format_source}",
 -        "format-source": "{volume}% ",
 -        "format-source-muted": "",
 -        "format-icons": {
 -            "headphone": "",
--            "hands-free": "",
--            "headset": "",
+-            "hands-free": "󰂑",
+-            "headset": "󰂑",
 -            "phone": "",
 -            "portable": "",
 -            "car": "",
@@ -169,7 +172,7 @@ Index: resources/config.jsonc
 -        // "exec": "$HOME/.config/waybar/mediaplayer.py --player spotify 2> /dev/null" // Filter player based on name
 -    },
      "custom/power": {
--        "format" : "⏻ ",
+         "format" : "⏻ ",
 -		"tooltip": false,
 -		"menu": "on-click",
 -		"menu-file": "$HOME/.config/waybar/power_menu.xml", // Menu file in resources folder
@@ -179,7 +182,6 @@ Index: resources/config.jsonc
 -			"suspend": "systemctl suspend",
 -			"hibernate": "systemctl hibernate"
 -		}
-+        "format" : "⏻",
 +        "tooltip": "Sleep",
 +        "on-click": "zzz"
      }
