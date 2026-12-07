@@ -8,6 +8,8 @@ PKGNAME-tools=	libcamera-tools-${V}
 PKGNAME-qcam=	libcamera-qcam-${V}
 WRKDIST=	${WRKDIR}/libcamera-v${V}-df8e348d64b4932a0676256ed24f0da3ee9438bc
 
+REVISION-qcam=	0
+
 SHARED_LIBS += camera-base               0.0 # 0.7.2
 SHARED_LIBS += camera                    1.0 # 0.7.2
 
@@ -53,6 +55,7 @@ LIB_DEPENDS-tools=	${BASE_PKGPATH},-main \
 			graphics/tiff
 
 LIB_DEPENDS-qcam=	${BASE_PKGPATH},-main \
+			graphics/tiff \
 			x11/qt6/qtbase
 
 CONFIGURE_ENV=	CPPFLAGS="-I${X11BASE}/include -I${LOCALBASE}/include" \
