@@ -1,0 +1,13 @@
+@newgroup _oauth2-proxy:906
+@newuser _oauth2-proxy:906:_oauth2-proxy::OAuth2 Proxy user:/nonexistent:/sbin/nologin
+@rcscript ${RCDIR}/oauth2_proxy
+@bin bin/oauth2-proxy
+share/examples/oauth2-proxy/
+share/examples/oauth2-proxy/oauth2-proxy.cfg
+@sample ${SYSCONFDIR}/oauth2-proxy/
+@mode 0640
+@group _oauth2-proxy
+@sample ${SYSCONFDIR}/oauth2-proxy/oauth2-proxy.cfg
+@mode
+@owner _oauth2-proxy
+@sample /var/log/oauth2-proxy/

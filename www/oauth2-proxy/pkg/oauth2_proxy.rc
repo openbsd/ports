@@ -1,0 +1,12 @@
+#!/bin/ksh
+
+daemon="${PREFIX}/bin/oauth2-proxy"
+daemon_user="_oauth2-proxy"
+daemon_flags="--config=${SYSCONFDIR}/oauth2-proxy/oauth2-proxy.cfg --logging-filename=/var/log/oauth2-proxy/oauth2-proxy.log"
+
+. /etc/rc.d/rc.subr
+
+rc_bg=YES
+rc_reload=NO
+
+rc_cmd $1
