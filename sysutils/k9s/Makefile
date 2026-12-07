@@ -3,7 +3,7 @@ NOT_FOR_ARCHS = arm i386
 
 COMMENT =	tui to manage kubernetes cluster
 
-V =		0.51.0
+V =		0.60.0
 DISTNAME =	k9s-${V}
 
 CATEGORIES =	sysutils
