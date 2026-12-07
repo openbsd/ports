@@ -5,6 +5,7 @@ GH_PROJECT=	ImageMagick6
 GH_TAGNAME=	6.9.13-61
 # move to ${GH_TAGNAME:S/-/pl/} with 6.9.14+?
 PKGNAME=	ImageMagick-${GH_TAGNAME:S/-/./}
+REVISION=	0
 
 SHARED_LIBS +=	MagickCore-6.Q16     8.5      # 7.1
 SHARED_LIBS +=	MagickWand-6.Q16     4.2      # 7.1
@@ -21,7 +22,7 @@ PERMIT_PACKAGE=	Yes
 
 WANTLIB += ${COMPILER_LIBCXX} ICE Lerc SM X11 Xau Xdmcp Xext Xt aom
 WANTLIB += bz2 c de265 djvulibre expat fontconfig sharpyuv freetype
-WANTLIB += heif iconv jasper jbig jpeg lcms2 lzma m openh264 openjp2
+WANTLIB += heif iconv jbig jpeg lcms2 lzma m openh264 openjp2
 WANTLIB += perl png raw_r tiff webp webpdemux webpmux x264 x265 xcb
 WANTLIB += xml2 z zstd
 

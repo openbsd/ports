@@ -8,7 +8,7 @@ V =			1.5.5
 DISTNAME =		synfigstudio-$V
 API_V =			0.0
 
-REVISION =		0
+REVISION =		1
 
 SHARED_LIBS +=  synfigapp                 4.0 # 0.0
 
@@ -56,6 +56,7 @@ RUN_DEPENDS =		devel/desktop-file-utils \
 LIB_DEPENDS =		audio/jack \
 			databases/db/v4 \
 			graphics/libraw \
+			graphics/jasper \
 			multimedia/synfig>=${V} \
 			x11/gtk3mm
 

@@ -4,7 +4,7 @@ V=			0.4.72
 DISTNAME=		gegl-${V}
 PKGNAME=		gegl04-${V}
 EXTRACT_SUFX=		.tar.xz
-REVISION=		1
+REVISION=		2
 
 SHARED_LIBS += gegl-0.4                  0.5 # 0.471.1
 
@@ -43,6 +43,7 @@ LIB_DEPENDS=		devel/json-glib \
 			graphics/lcms2 \
 			graphics/libraw \
 			graphics/libwebp \
+			graphics/jasper \
 			graphics/openexr \
 			math/suitesparse \
 			print/poppler \

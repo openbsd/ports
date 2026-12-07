@@ -1,11 +1,11 @@
 COMMENT =		library for reading RAW files
 
-DISTNAME =		LibRaw-0.21.5
+DISTNAME =		LibRaw-0.22.3
 PKGNAME =		${DISTNAME:L}
 CATEGORIES =		graphics
 
-SHARED_LIBS +=  raw                  5.0 # 23.0
-SHARED_LIBS +=  raw_r                5.0 # 23.0
+SHARED_LIBS +=  raw                  6.0 # 23.0
+SHARED_LIBS +=  raw_r                6.0 # 23.0
 
 HOMEPAGE =		https://www.libraw.org/
 
@@ -14,14 +14,13 @@ MAINTAINER =		Rafael Sadowski <rsadowski@openbsd.org>
 # LGPL v2.1 OR CDDL v1.0
 PERMIT_PACKAGE =	Yes
 
-WANTLIB += ${COMPILER_LIBCXX} c jasper jpeg lcms2 m z
+WANTLIB += ${COMPILER_LIBCXX} c jpeg lcms2 m z
 
 SITES =			https://www.libraw.org/data/
 
 COMPILER =		base-clang ports-gcc base-gcc
 
-LIB_DEPENDS =		graphics/jasper \
-			graphics/jpeg \
+LIB_DEPENDS =		graphics/jpeg \
 			graphics/lcms2
 
 SEPARATE_BUILD =	Yes
