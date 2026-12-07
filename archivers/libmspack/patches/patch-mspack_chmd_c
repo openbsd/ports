@@ -1,0 +1,101 @@
+Harden the CHM directory parser against crafted files that exhaust memory
+or make directory lookups run for a very long time.
+
+From 30bdb3014d85e09ab0a9e22da3e36895e21ae258 Mon Sep 17 00:00:00 2001
+From: Stuart Caie <kyzer@cabextract.org.uk>
+Date: Fri, 4 Dec 2026 20:49:11 +0000
+Subject: [PATCH] chmd_read_headers(): more validation
+
+From 37cee20ca3bff701fed6168e4bd3e5b2083e9aa9 Mon Sep 17 00:00:00 2001
+From: Stuart Caie <kyzer@cabextract.org.uk>
+Date: Sat, 5 Dec 2026 01:12:44 +0000
+Subject: [PATCH] read_encint(): fix logic for both 32-bit and 64-bit off_t
+
+Index: mspack/chmd.c
+--- mspack/chmd.c.orig
++++ mspack/chmd.c
+@@ -381,9 +381,10 @@ static int chmd_read_headers(struct mspack_system *sys
+   /* The chunk_cache data structure is not great; large values for num_chunks
+    * or num_chunks*chunk_size can exhaust all memory. Until a better chunk
+    * cache is implemented, put arbitrary limits on num_chunks and chunk size.
++   * Largest num_chunks seen in the wild is 160 (php_enhanced_en.chm)
+    */
+-  if (chm->num_chunks > 100000) {
+-    D(("more than 100,000 chunks"))
++  if (chm->num_chunks > 1000) {
++    D(("more than 1000 chunks"))
+     return MSPACK_ERR_DATAFORMAT;
+   }
+   if (chm->chunk_size > 8192) {
+@@ -399,9 +400,20 @@ static int chmd_read_headers(struct mspack_system *sys
+   if (chm->chunk_size != 4096) {
+     sys->message(fh, "WARNING; chunk size is not 4096");
+   }
++  if (chm->density != 2) {
++    sys->message(fh, "WARNING; density is not 2");
++  }
++  if (chm->density > 10) {
++    D(("chunk density over 10"))
++    return MSPACK_ERR_DATAFORMAT;
++  }
+   if (chm->first_pmgl != 0) {
+     sys->message(fh, "WARNING; first PMGL chunk is not zero");
+   }
++  if (chm->first_pmgl >= chm->num_chunks || chm->last_pmgl >= chm->num_chunks) {
++    D(("first or last PMGL chunk outside valid range"))
++    return MSPACK_ERR_DATAFORMAT;
++  }
+   if (chm->first_pmgl > chm->last_pmgl) {
+     D(("first pmgl chunk is after last pmgl chunk"))
+     return MSPACK_ERR_DATAFORMAT;
+@@ -1429,13 +1441,11 @@ static int read_off64(off_t *var, unsigned char *mem,
+ }
+ 
+ #if SIZEOF_OFF_T >= 8
+-  /* 63 bits allowed: 9 * 7 bits/byte, last byte must be 0x00-0x7F */
++  /* 63 bits allowed: 9 * 7 bits/byte */
+ # define ENCINT_MAX_BYTES 9
+-# define ENCINT_BAD_LAST_BYTE 0x80
+ #else
+-  /* 31 bits allowed: 5 * 7 bits/byte, last byte must be 0x00-0x07 */
++  /* 31 bits allowed: 5 * 7 bits/byte (but not top 4 bits of 1st byte) */
+ # define ENCINT_MAX_BYTES 5
+-# define ENCINT_BAD_LAST_BYTE 0xF1
+ #endif
+ 
+ /***************************************
+@@ -1448,19 +1458,23 @@ static off_t read_encint(const unsigned char **p, cons
+                          int *err)
+ {
+     off_t result = 0;
+-    unsigned char c = 0x80;
+-    int i = 0;
+-    while ((c & 0x80) && (i++ < ENCINT_MAX_BYTES)) {
+-        if (*p >= end) {
+-            *err = 1;
+-            return 0;
+-        }
++    unsigned char c;
++    int i;
++    for (i = 0; i < ENCINT_MAX_BYTES; i++) {
++        if (*p >= end) goto error;
+         c = *(*p)++;
++#if SIZEOF_OFF_T < 8
++        /* on last byte of 32-bit off_t, 0x1000000 << 7 == 0x80000000 */
++        if (i == 4 && result >= 0x1000000) goto error;
++#endif
+         result = (result << 7) | (c & 0x7F);
++        if (!(c & 0x80)) return result;
+     }
+-    if (i == ENCINT_MAX_BYTES && (c & ENCINT_BAD_LAST_BYTE)) {
+-        *err = 1;
+-        return 0;
+-    }
++    /* continuation bit set on the last byte is an error */
++    if (c & 0x80) goto error;
++
+     return result;
++error:
++    *err = 1;
++    return 0;
+ }
