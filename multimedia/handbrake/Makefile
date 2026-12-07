@@ -4,7 +4,7 @@ COMMENT =	open source video transcoder
 USE_NOBTCFI-amd64 = Yes
 
 V =		1.10.2
-REVISION =	2
+REVISION =	3
 DISTNAME =	HandBrake-${V}-source
 PKGNAME =	handbrake-${V}
 EXTRACT_SUFX =	.tar.bz2

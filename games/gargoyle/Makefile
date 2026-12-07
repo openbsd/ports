@@ -3,6 +3,7 @@ COMMENT =	cross-platform interactive fiction player
 GH_ACCOUNT =	garglk
 GH_PROJECT =	garglk
 GH_TAGNAME =	2026.1.1
+REVISION =	0
 EPOCH =		0
 
 CATEGORIES =	games x11
