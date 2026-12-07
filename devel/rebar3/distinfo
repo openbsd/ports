@@ -1,4 +1,4 @@
 SHA256 (hex_modules/meck-0.8.13.tar) = 008BPBVttRrVfMVWiRuXIOahwd9f4uFa+ZnITWzr6xo=
-SHA256 (rebar3-3.28.0.tar.gz) = SovdH8hFdCgzmI23MBKyMqPp/QSAERia6eDOz3C9t6I=
+SHA256 (rebar3-3.28.1.tar.gz) = byIA13DahN3Z/uFQnVoFMBeeadKG4qwrX6Ifv4jsa6c=
 SIZE (hex_modules/meck-0.8.13.tar) = 34304
-SIZE (rebar3-3.28.0.tar.gz) = 742513
+SIZE (rebar3-3.28.1.tar.gz) = 771596

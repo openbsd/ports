@@ -2,7 +2,7 @@ COMMENT = 		Erlang build tool
 
 GH_ACCOUNT =		erlang
 GH_PROJECT =		rebar3
-GH_TAGNAME =		3.28.0
+GH_TAGNAME =		3.28.1
 
 CATEGORIES =		devel
 
