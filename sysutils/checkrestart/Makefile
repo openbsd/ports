@@ -2,7 +2,7 @@ COMMENT =	help to find programs that need restarting after upgrade
 
 V =		1.0
 DISTNAME =	checkrestart-${V}
-REVISION =	1
+REVISION =	2
 
 CATEGORIES =	sysutils
 HOMEPAGE =	https://github.com/semarie/checkrestart
