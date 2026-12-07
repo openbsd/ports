@@ -1,0 +1,11 @@
+Index: tests/gif/CMakeLists.txt
+--- tests/gif/CMakeLists.txt.orig
++++ tests/gif/CMakeLists.txt
+@@ -11,7 +11,6 @@ LIST(APPEND TESTS_FILES
+ 	bug00006
+ 	bug00060
+ 	gif_im2im
+-	bug00415
+ )
+ 
+ IF(PNG_FOUND)

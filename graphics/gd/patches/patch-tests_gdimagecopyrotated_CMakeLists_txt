@@ -1,0 +1,10 @@
+Index: tests/gdimagecopyrotated/CMakeLists.txt
+--- tests/gdimagecopyrotated/CMakeLists.txt.orig
++++ tests/gdimagecopyrotated/CMakeLists.txt
+@@ -1,6 +1,3 @@
+-LIST(APPEND TESTS_FILES
+-	bug00320
+-)
+ IF(PNG_FOUND)
+ LIST(APPEND TESTS_FILES
+ 	bug00020

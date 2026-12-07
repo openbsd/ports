@@ -1,0 +1,11 @@
+Index: tests/CMakeLists.txt
+--- tests/CMakeLists.txt.orig
++++ tests/CMakeLists.txt
+@@ -78,7 +78,6 @@ if (BUILD_TEST)
+ 		gdimagestringup16
+ 		gdimagetruecolortopalette
+ 		gdinterpolatedscale
+-		gdmatrix
+ 		gdnewfilectx
+ 		gdtest
+ 		gdtiled

@@ -28,8 +28,8 @@ LIB_DEPENDS=	converters/libiconv \
 		graphics/png \
 		graphics/tiff
 
-CONFIGURE_ARGS+= \
-		-DBUILD_STATIC_LIBS=ON \
+CONFIGURE_ARGS=	-DBUILD_STATIC_LIBS=ON \
+		-DBUILD_TEST=ON \
 		-DENABLE_FONTCONFIG=1 \
 		-DENABLE_FREETYPE=1 \
 		-DENABLE_GD_FORMATS=1 \
@@ -41,7 +41,7 @@ CONFIGURE_ARGS+= \
 
 # Could be enabled if needed:
 # graphics/libavif, multimedia/libheif, graphics/libimagequant
-CONFIGURE_ARGS+= \
+CONFIGURE_ARGS += \
 		-DENABLE_AVIF=0 \
 		-DENABLE_HEIF=0 \
 		-DENABLE_LIQ=0
