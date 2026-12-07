@@ -5,9 +5,8 @@ COMMENT=	common certificate authority certs for the jdks
 
 # whenever /usr/src/lib/libcrypto/cert.pem changes, copy it
 # to files dir and bump VER
-VER=		1.0
+VER=		1.1
 PKGNAME=	jdk-ca-certs-${VER}
-REVISION=	0
 
 GH_ACCOUNT=	botovq
 GH_PROJECT=	jdk-ca-certs
