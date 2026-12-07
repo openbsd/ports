@@ -1,0 +1,42 @@
+Fix CVE-2026-9672: use of uninitialised memory in the GIF LZW decoder
+(table[1][] not cleared, LZW_STATIC_DATA not initialised, and the end
+code was decoded as data instead of ending the image).
+
+Not fixed in libgd upstream yet:
+
+https://github.com/libgd/libgd/issues/1026
+https://github.com/libgd/libgd/issues/1028
+https://github.com/libgd/libgd/pull/1045
+
+Fix from php-src commit fcd691b377d02285740744bee17c0f298be227d5
+
+Index: src/gd_gif_in.c
+--- src/gd_gif_in.c.orig
++++ src/gd_gif_in.c
+@@ -530,7 +530,7 @@ LWZReadByte_(gdIOCtx *fd, LZW_STATIC_DATA *sd, char fl
+ 		}
+ 
+ 		for(; i < (1 << MAX_LWZ_BITS); ++i) {
+-			sd->table[0][i] = sd->table[1][0] = 0;
++			sd->table[0][i] = sd->table[1][i] = 0;
+ 		}
+ 
+ 		sd->sp = sd->stack;
+@@ -584,6 +584,8 @@ LWZReadByte_(gdIOCtx *fd, LZW_STATIC_DATA *sd, char fl
+ 			if(count != 0) {
+ 				return -2;
+ 			}
++
++			return -2;
+ 		}
+ 
+ 		incode = code;
+@@ -664,7 +666,7 @@ ReadImage(gdImagePtr im, gdIOCtx *fd, int len, int hei
+ 	unsigned char c;
+ 	int xpos = 0, ypos = 0, pass = 0;
+ 	int v, i;
+-	LZW_STATIC_DATA sd;
++	LZW_STATIC_DATA sd = {0};
+ 
+ 	/* Initialize the Compression routines */
+ 	if(!ReadOK(fd, &c, 1)) {
