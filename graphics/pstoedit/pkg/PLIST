@@ -23,13 +23,10 @@ lib/pstoedit/
 @comment lib/pstoedit/libp2edrvstd.la
 @so lib/pstoedit/libp2edrvstd.so
 @man man/man1/pstoedit.1
-share/aclocal/
-share/aclocal/pstoedit.m4
 share/doc/pstoedit/
 share/doc/pstoedit/changelog.htm
 share/doc/pstoedit/pstoedit.htm
 share/doc/pstoedit/pstoedit.pdf
-share/doc/pstoedit/readme.txt
 share/pstoedit/
 share/pstoedit/drvhpgl.pencolors
 share/pstoedit/examplefigmap.fmp
@@ -37,8 +34,6 @@ share/pstoedit/latex2e.fmp
 share/pstoedit/mpost.fmp
 share/pstoedit/safer.ps
 share/pstoedit/svg.fmp
-share/pstoedit/swffonts/
-share/pstoedit/swffonts/default.fdb
 share/pstoedit/unix.fmp
 share/pstoedit/wemf.fmp
 share/pstoedit/windows.fmp
