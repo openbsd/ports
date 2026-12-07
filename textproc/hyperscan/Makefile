@@ -5,6 +5,7 @@ COMMENT=	high-performance regular expression matching library
 GH_ACCOUNT=	intel
 GH_PROJECT=	hyperscan
 GH_TAGNAME=	v5.4.2.1
+REVISION=	0
 
 # https://github.com/intel/hyperscan/pull/476
 SITES.patch=	https://spacehopper.org/mirrors/
@@ -23,7 +24,7 @@ MAINTAINER=	Stuart Henderson <stu.ports@spacehopper.org>
 # BSD
 PERMIT_PACKAGE=	Yes
 
-WANTLIB += ${COMPILER_LIBCXX} c m pcap sqlite3
+WANTLIB += ${COMPILER_LIBCXX} c crypto m pcap sqlite3
 
 COMPILER=	base-clang ports-gcc
 DEBUG_PACKAGES=	${BUILD_PACKAGES}
