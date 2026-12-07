@@ -1602,6 +1602,8 @@ lib/python${MODPY_VERSION}/site-packages/yt_dlp/extractor/${MODPY_PYCACHE}street
 lib/python${MODPY_VERSION}/site-packages/yt_dlp/extractor/${MODPY_PYCACHE}streetvoice.${MODPY_PYC_MAGIC_TAG}pyc
 lib/python${MODPY_VERSION}/site-packages/yt_dlp/extractor/${MODPY_PYCACHE}stripchat.${MODPY_PYC_MAGIC_TAG}${MODPY_PYOEXTENSION}
 lib/python${MODPY_VERSION}/site-packages/yt_dlp/extractor/${MODPY_PYCACHE}stripchat.${MODPY_PYC_MAGIC_TAG}pyc
+lib/python${MODPY_VERSION}/site-packages/yt_dlp/extractor/${MODPY_PYCACHE}studyflix.${MODPY_PYC_MAGIC_TAG}${MODPY_PYOEXTENSION}
+lib/python${MODPY_VERSION}/site-packages/yt_dlp/extractor/${MODPY_PYCACHE}studyflix.${MODPY_PYC_MAGIC_TAG}pyc
 lib/python${MODPY_VERSION}/site-packages/yt_dlp/extractor/${MODPY_PYCACHE}stv.${MODPY_PYC_MAGIC_TAG}${MODPY_PYOEXTENSION}
 lib/python${MODPY_VERSION}/site-packages/yt_dlp/extractor/${MODPY_PYCACHE}stv.${MODPY_PYC_MAGIC_TAG}pyc
 lib/python${MODPY_VERSION}/site-packages/yt_dlp/extractor/${MODPY_PYCACHE}subsplash.${MODPY_PYC_MAGIC_TAG}${MODPY_PYOEXTENSION}
@@ -2748,6 +2750,7 @@ lib/python${MODPY_VERSION}/site-packages/yt_dlp/extractor/streamable.py
 lib/python${MODPY_VERSION}/site-packages/yt_dlp/extractor/streamcz.py
 lib/python${MODPY_VERSION}/site-packages/yt_dlp/extractor/streetvoice.py
 lib/python${MODPY_VERSION}/site-packages/yt_dlp/extractor/stripchat.py
+lib/python${MODPY_VERSION}/site-packages/yt_dlp/extractor/studyflix.py
 lib/python${MODPY_VERSION}/site-packages/yt_dlp/extractor/stv.py
 lib/python${MODPY_VERSION}/site-packages/yt_dlp/extractor/subsplash.py
 lib/python${MODPY_VERSION}/site-packages/yt_dlp/extractor/substack.py
