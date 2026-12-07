@@ -125,6 +125,7 @@
      SUBDIR += nginx,openssl
      SUBDIR += nostromo
      SUBDIR += nostt
+     SUBDIR += oauth2-proxy
      SUBDIR += odoo
      SUBDIR += openradtool
      SUBDIR += opensearch-dashboards
