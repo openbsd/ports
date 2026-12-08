@@ -1,11 +1,10 @@
 COMMENT=	search mailboxes for a particular email
 
-DISTNAME=	grepmail-5.3111
+DISTNAME=	grepmail-5.3201
 PKGNAME=	${DISTNAME}
 CATEGORIES=	mail perl5
-REVISION=	1
 
-# GPL
+# GPLv2 only
 PERMIT_PACKAGE=	Yes
 
 MODULES=	cpan
@@ -17,7 +16,7 @@ RUN_DEPENDS=	devel/p5-File-HomeDir \
 		mail/p5-Mail-Mbox-MessageParser
 BUILD_DEPENDS=	${RUN_DEPENDS} \
 		devel/p5-Benchmark-Timer
-		
+
 CONFIGURE_STYLE=perl
 PKG_ARCH=	*
 
