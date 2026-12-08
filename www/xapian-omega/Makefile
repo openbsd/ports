@@ -4,8 +4,7 @@ COMMENT-poppler=xapian-omega indexer: poppler/spectre
 COMMENT-epub=	xapian-omega indexer: epub
 COMMENT-tesseract=xapian-omega indexer: tesseract OCR
 
-V=		2.2.0
-REVISION-main=	1
+V=		2.2.1
 PORTROACH=	limitw:1,even
 DISTNAME=	xapian-omega-${V}
 EXTRACT_SUFX=	.tar.xz
