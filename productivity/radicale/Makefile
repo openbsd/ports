@@ -1,6 +1,6 @@
 COMMENT=	simple CalDAV calendar server
 
-MODPY_DISTV=	3.9.2
+MODPY_DISTV=	3.9.3
 GH_ACCOUNT=	Kozea
 GH_PROJECT=	Radicale
 GH_TAGNAME=	v${MODPY_DISTV}

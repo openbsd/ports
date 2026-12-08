@@ -25,16 +25,16 @@ Index: radicale/config.py
              "help": "set private key file",
              "aliases": ("-k", "--key",),
              "type": filepath}),
-@@ -373,7 +373,7 @@ DEFAULT_CONFIG_SCHEMA: types.CONFIG_SCHEMA = OrderedDi
-             "help": "expiration time for caching failed logins in seconds",
-             "type": int}),
+@@ -401,7 +401,7 @@ DEFAULT_CONFIG_SCHEMA: types.CONFIG_SCHEMA = OrderedDi
+             "help": "maximum that a request is allowed to stay blocked while waiting to enter backend authentication",
+             "type": float}),
          ("htpasswd_filename", {
 -            "value": "/etc/radicale/users",
 +            "value": "${SYSCONFDIR}/radicale/users",
              "help": "htpasswd filename",
              "type": filepath}),
          ("htpasswd_encryption", {
-@@ -390,7 +390,7 @@ DEFAULT_CONFIG_SCHEMA: types.CONFIG_SCHEMA = OrderedDi
+@@ -418,7 +418,7 @@ DEFAULT_CONFIG_SCHEMA: types.CONFIG_SCHEMA = OrderedDi
              "type": str_or_callable,
              "internal": auth.AUTH_SOCKET_FAMILY}),
          ("dovecot_socket", {
@@ -43,7 +43,7 @@ Index: radicale/config.py
              "help": "dovecot auth AF_UNIX socket",
              "type": str}),
          ("dovecot_host", {
-@@ -556,7 +556,7 @@ DEFAULT_CONFIG_SCHEMA: types.CONFIG_SCHEMA = OrderedDi
+@@ -596,7 +596,7 @@ DEFAULT_CONFIG_SCHEMA: types.CONFIG_SCHEMA = OrderedDi
              "help": "permit overwrite of a collection",
              "type": bool}),
          ("file", {
@@ -52,7 +52,7 @@ Index: radicale/config.py
              "help": "file for rights management from_file",
              "type": filepath})])),
      ("storage", OrderedDict([
-@@ -566,7 +566,7 @@ DEFAULT_CONFIG_SCHEMA: types.CONFIG_SCHEMA = OrderedDi
+@@ -606,7 +606,7 @@ DEFAULT_CONFIG_SCHEMA: types.CONFIG_SCHEMA = OrderedDi
              "type": str_or_callable,
              "internal": storage.INTERNAL_TYPES}),
          ("filesystem_folder", {
