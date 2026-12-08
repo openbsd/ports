@@ -3174,6 +3174,8 @@ lib/python${MODPY_VERSION}/site-packages/salt/wheel/pillar_roots.py
 @man man/man1/spm.1
 share/examples/login.conf.d/salt_master
 @sample ${SYSCONFDIR}/login.conf.d/salt_master
+share/examples/login.conf.d/salt_minion
+@sample ${SYSCONFDIR}/login.conf.d/salt_minion
 share/examples/salt/
 @sample ${SYSCONFDIR}/salt/
 @owner _salt
