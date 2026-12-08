@@ -1,6 +1,6 @@
 COMMENT=	search engine library
 
-V=		2.2.0
+V=		2.2.1
 PORTROACH=	limitw:1,even
 DISTNAME=	xapian-core-${V}
 # the other xapian ports should be kept in-sync:
