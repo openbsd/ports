@@ -1,23 +1,26 @@
 COMMENT =	utility to optimize jpeg files
 
-GH_ACCOUNT =	tjko
-GH_PROJECT =	jpegoptim
-GH_TAGNAME =	v1.5.6
+V =		1.5.7
+DISTNAME =	jpegoptim-$V
+
+HOMEPAGE =	https://github.com/tjko/jpegoptim
+SITES =		https://github.com/tjko/jpegoptim/releases/download/v$V/
 
 CATEGORIES =	graphics
 
 # GPLv2+
-PERMIT_PACKAGE =	Yes
+PERMIT_PACKAGE = Yes
 
-WANTLIB =		c jpeg m
+WANTLIB =	c jpeg m
 
-LIB_DEPENDS =		graphics/jpeg
+LIB_DEPENDS =	graphics/jpeg
 
-CONFIGURE_STYLE =	gnu
-CONFIGURE_ARGS =	--with-libjpeg=${LOCALBASE}
+CONFIGURE_STYLE = gnu
+CONFIGURE_ARGS = --with-libjpeg=${LOCALBASE}
 
-USE_GMAKE =		Yes
+USE_GMAKE =	Yes
 
-NO_TEST =		Yes
+TEST_DEPENDS =	lang/python/3
+TEST_TARGET =	test
 
 .include <bsd.port.mk>
