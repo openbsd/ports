@@ -3,7 +3,7 @@ COMMENT =		tools for handling data matrix barcodes
 GH_ACCOUNT =		dmtx
 GH_PROJECT =		dmtx-utils
 GH_TAGNAME =		v0.7.6
-REVISION =		3
+REVISION =		4
 
 CATEGORIES =		graphics
 
@@ -14,9 +14,9 @@ PERMIT_PACKAGE =		Yes
 
 WANTLIB += ICE MagickCore-6.Q16 MagickWand-6.Q16 SM X11 Xext Xt
 WANTLIB += bz2 c djvulibre dmtx expat fontconfig
-WANTLIB += freetype heif iconv jasper jbig jpeg lcms2 lzma m openjp2
+WANTLIB += freetype heif iconv jbig jpeg lcms2 lzma m openjp2
 WANTLIB += png pthread raw_r tiff webp webpdemux webpmux
-WANTLIB += xcb xml2 z sharpyuv
+WANTLIB += xcb xml2 z
 
 LIB_DEPENDS +=		converters/libiconv \
 			graphics/ImageMagick \
