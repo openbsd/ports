@@ -1,7 +1,7 @@
 COMMENT-main=		implementation of the iCalendar protocols and data units
 COMMENT-glib=		GObject wrapper for libical library
 
-V=			4.0.8
+V=			4.0.9
 DISTNAME=		libical-${V}
 
 PKGNAME-main=		${PKGNAME}
