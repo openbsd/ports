@@ -27,6 +27,11 @@ Service, and Teleport Agent services.
 
 The rc.d(8) script provided with the teleport package assumes the
 configuration file location: /etc/teleport/teleport.yaml
+A configuration template can be found at
+${PREFIX}/share/examples/teleport/teleport.yaml
+
+The recommended data directory to use on OpenBSD is /var/db/teleport,
+rather than /var/lib/teleport which is the upstream default.
 
 Some Teleport features require files from the Teleport CDN, which are
 distributed under the Teleport Community license:
@@ -43,7 +48,7 @@ teleport:\
 
 By default, the Teleport server is run with the _teleport user account.
 The Teleport server might print a message which claims that it requires
-root access because Teleport uses "/var/lib/teleport", which is false.
+root access because Teleport uses "/var/db/teleport", which is false.
 Another message might suggest to run "sudo teleport start". which is
 wrong.  Use "rcctl enable teleport && rcctl start teleport" instead.
 

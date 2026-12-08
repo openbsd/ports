@@ -1,0 +1,30 @@
+version: v3
+teleport:
+  nodename: teleport.example.com
+  data_dir: /var/db/teleport
+  join_params:
+    token_name: ""
+    method: token
+  log:
+    output: stderr
+    severity: INFO
+    format:
+      output: text
+  ca_pin: ""
+  diag_addr: ""
+auth_service:
+  enabled: "yes"
+  listen_addr: 0.0.0.0:3025
+  cluster_name: teleport.example.com
+  proxy_listener_mode: multiplex
+ssh_service:
+  enabled: "yes"
+proxy_service:
+  enabled: "yes"
+  web_listen_addr: "0.0.0.0:4443"
+  public_addr: teleport.example.com
+  https_keypairs:
+  - key_file: /etc/teleport/teleport.example.com.key
+    cert_file: /etc/teleport/teleport.example.com.fullchain.pem
+  https_keypairs_reload_interval: 0s
+  acme: {}

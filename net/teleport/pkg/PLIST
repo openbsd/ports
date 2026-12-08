@@ -5,7 +5,7 @@
 @mode 750
 @owner _teleport
 @group _teleport
-@sample /var/lib/teleport/
+@sample /var/db/teleport/
 @mode
 @owner
 @group
@@ -14,3 +14,5 @@
 @bin bin/tsh
 @bin sbin/teleport
 share/doc/pkg-readmes/${PKGSTEM}
+share/examples/teleport/
+share/examples/teleport/teleport.yaml

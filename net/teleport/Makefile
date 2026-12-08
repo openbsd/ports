@@ -8,7 +8,7 @@ ONLY_FOR_ARCHS = aarch64 amd64
 USE_NOEXECONLY =	Yes
 
 V = 18.11.1
-REVISION = 3
+REVISION = 4
 
 DISTNAME = teleport-${V}
 DISTFILES = teleport-vendored-${V}.tar.gz \
@@ -85,6 +85,9 @@ do-install:
 		${PREFIX}/bin
 	${INSTALL_PROGRAM} ${MODGO_WORKSPACE}/src/${ALL_TARGET}/build/teleport \
 		${PREFIX}/sbin
+	${INSTALL_DATA_DIR} ${PREFIX}/share/examples/teleport/
+	${INSTALL_DATA} ${FILESDIR}/teleport.yaml \
+		${PREFIX}/share/examples/teleport/
 	
 .include "crates.inc"
 .include <bsd.port.mk>
