@@ -1,6 +1,6 @@
 COMMENT=	IDNA internationalized domain names for Python
 
-MODPY_DISTV=	3.20
+MODPY_DISTV=	3.21
 DISTNAME=	idna-${MODPY_DISTV}
 PKGNAME=	py-${DISTNAME}
 CATEGORIES=	net
