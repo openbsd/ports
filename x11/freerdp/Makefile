@@ -1,6 +1,6 @@
 COMMENT =	client for Microsoft RDP (remote desktop protocol)
 
-DISTNAME =	freerdp-3.34.1
+DISTNAME =	freerdp-3.34.2
 
 CATEGORIES =	x11 net
 
