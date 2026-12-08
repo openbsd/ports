@@ -1,0 +1,14 @@
+# Fix tkremind start for OpenBSD
+
+Index: scripts/tkremind.in
+--- scripts/tkremind.in.orig
++++ scripts/tkremind.in
+@@ -27,7 +27,7 @@ export XMODIFIERS
+ 
+ # Gross line below lets us run tkremind.in directly. :)
+ # the next line restarts using tclsh \
+-if echo '@TCLSH@' | grep @ > /dev/null 2>&1; then exec tclsh "$0" "$@"; else exec @TCLSH@ "$0" "$@"; fi
++exec @TCLSH@ "$0" "$@"
+ 
+ set i 0
+ while {$i < $argc} {
