@@ -1929,7 +1929,6 @@
      SUBDIR += ruby-get_process_mem
      SUBDIR += ruby-gettext
      SUBDIR += ruby-gettext-setup
-     SUBDIR += ruby-google-protobuf,ruby34
      SUBDIR += ruby-google-protobuf,ruby40
      SUBDIR += ruby-highline
      SUBDIR += ruby-hitimes
