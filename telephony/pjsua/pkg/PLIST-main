@@ -68,6 +68,7 @@ include/pj/compat/time.h
 include/pj/config.h
 include/pj/config_site.h
 include/pj/config_site_sample.h
+include/pj/config_site_stress.h
 include/pj/config_site_test.h
 include/pj/ctype.h
 include/pj/doxygen.h
@@ -143,6 +144,7 @@ include/pjmedia-audiodev/audiodev_imp.h
 include/pjmedia-audiodev/audiotest.h
 include/pjmedia-audiodev/config.h
 include/pjmedia-audiodev/errno.h
+include/pjmedia-audiodev/wasapi.h
 include/pjmedia-codec/
 include/pjmedia-codec.h
 include/pjmedia-codec/amr_helper.h
@@ -233,6 +235,7 @@ include/pjmedia/stereo.h
 include/pjmedia/stream.h
 include/pjmedia/stream_common.h
 include/pjmedia/symbian_sound_aps.h
+include/pjmedia/tone_detector.h
 include/pjmedia/tonegen.h
 include/pjmedia/transport.h
 include/pjmedia/transport_adapter_sample.h
