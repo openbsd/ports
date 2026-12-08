@@ -3,6 +3,7 @@ COMMENT=	resource monitor
 GH_ACCOUNT=	aristocratos
 GH_PROJECT=	btop
 GH_TAGNAME=	v1.4.8
+REVISION=	0
 
 CATEGORIES=	sysutils
 
