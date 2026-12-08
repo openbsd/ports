@@ -3,7 +3,7 @@ CATEGORIES =	x11
 
 GH_ACCOUNT =	jgmenu
 GH_PROJECT =	jgmenu
-GH_TAGNAME =	v4.6.0
+GH_TAGNAME =	v4.7.1
 
 # GPLv2 only
 PERMIT_PACKAGE = Yes
