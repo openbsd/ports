@@ -35,7 +35,6 @@ LIB_DEPENDS=	converters/libiconv \
 		graphics/tiff
 
 CONFIGURE_ARGS=	-DBUILD_STATIC_LIBS=ON \
-		-DBUILD_TEST=ON \
 		-DENABLE_FONTCONFIG=1 \
 		-DENABLE_FREETYPE=1 \
 		-DENABLE_GD_FORMATS=1 \
@@ -51,6 +50,12 @@ CONFIGURE_ARGS += \
 		-DENABLE_AVIF=0 \
 		-DENABLE_HEIF=0 \
 		-DENABLE_LIQ=0
+
+# to build tests, don't be confused by the BUILD_TESTS=1 in CMakeLists.txt,
+# you need this:
+#CONFIGURE_ARGS += -DBUILD_TEST=ON
+# but tests build seems to pick up various optional things and some of the
+# branches of that are broken (typos etc)
 
 post-install:
 	mv ${PREFIX}/share/doc/gd-* ${PREFIX}/share/doc/gd
