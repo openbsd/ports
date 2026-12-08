@@ -3,7 +3,7 @@ COMMENT=	creates DVD file structures
 DISTNAME=	dvdauthor-0.7.2
 CATEGORIES=	multimedia
 SITES=		${SITE_SOURCEFORGE:=dvdauthor/}
-REVISION=	4
+REVISION=	5
 
 HOMEPAGE=	https://dvdauthor.sourceforge.net/
 
@@ -11,10 +11,9 @@ HOMEPAGE=	https://dvdauthor.sourceforge.net/
 PERMIT_PACKAGE=	Yes
 
 WANTLIB += ICE MagickCore-6.Q16 SM X11 Xext Xt bz2 c djvulibre
-WANTLIB += dvdread expat fontconfig freetype fribidi iconv
-WANTLIB += jbig jpeg lcms2 lzma m openjp2 png pthread
-WANTLIB += tiff webp xcb xml2 z
-WANTLIB += aom dav1d de265 heif jasper raw_r webpdemux webpmux x265 zstd
+WANTLIB += dvdcss dvdread expat fontconfig freetype fribidi heif
+WANTLIB += iconv jbig jpeg lcms2 lzma m openjp2 png pthread raw_r
+WANTLIB += tiff webp webpdemux webpmux xcb xml2 z
 
 LIB_DEPENDS=	devel/fribidi \
 		devel/libdvdread \
@@ -27,7 +26,6 @@ USE_GMAKE=	Yes
 CONFIGURE_STYLE= gnu
 CONFIGURE_ENV=	CPPFLAGS="-I${LOCALBASE}/include" \
 		LDFLAGS="-L${LOCALBASE}/lib"
-
 
 WRKDIST=	${WRKDIR}/dvdauthor
 
