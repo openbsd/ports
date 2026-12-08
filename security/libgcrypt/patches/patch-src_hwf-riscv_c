@@ -44,7 +44,7 @@ Index: src/hwf-riscv.c
  #endif /* HAS_SYS_AT_HWCAP */
  
  
-@@ -390,6 +423,10 @@ _gcry_hwf_detect_riscv (void)
+@@ -398,6 +431,10 @@ _gcry_hwf_detect_riscv (void)
  
  #if defined (HAS_SYS_HWPROBE)
    features |= detect_riscv_hwprobe ();

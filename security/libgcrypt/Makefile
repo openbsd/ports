@@ -5,12 +5,11 @@ USE_NOEXECONLY=		Yes
 
 COMMENT=		crypto library based on code used in GnuPG
 
-DISTNAME=		libgcrypt-1.12.4
-REVISION=		0
+DISTNAME=		libgcrypt-1.12.5
 
 CATEGORIES=		security
 
-SHARED_LIBS +=  gcrypt               22.1     # 28.9
+SHARED_LIBS +=  gcrypt               22.1     # 29.0
 
 HOMEPAGE=		https://www.gnupg.org/software/libgcrypt/index.html
 
