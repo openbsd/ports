@@ -2,7 +2,7 @@ COMMENT=	scripting language for reminders, with a Tk front end
 
 DISTNAME=	remind-06.03.09
 PKGNAME=	remind-6.3.9
-REVISION=	0	
+REVISION=	0
 
 CATEGORIES=	misc
 
