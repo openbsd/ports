@@ -124,20 +124,20 @@ MODGO_MODULES =	\
 	go.yaml.in/yaml/v3				 v3.0.6 \
 	golang.design/x/clipboard			 v0.11.0 \
 	golang.design/x/x11				 v0.2.0 \
-	golang.org/x/crypto				 v0.58.0 \
+	golang.org/x/crypto				 v0.59.0 \
 	golang.org/x/exp				 v0.0.0-20260410095643-746e56fc9e2f \
 	golang.org/x/exp/shiny				 v0.0.0-20260908205506-85c1c2202aba \
 	golang.org/x/image				 v0.46.0 \
 	golang.org/x/mobile				 v0.0.0-20260908204917-8b95e45f8d3e \
 	golang.org/x/mod				 v0.43.0 \
-	golang.org/x/net				 v0.62.0 \
+	golang.org/x/net				 v0.63.0 \
 	golang.org/x/oauth2				 v0.38.0 \
-	golang.org/x/sync				 v0.24.0 \
+	golang.org/x/sync				 v0.25.0 \
 	golang.org/x/sys				 v0.50.0 \
-	golang.org/x/telemetry				 v0.0.0-20261009151841-97e8ea77aa2a \
+	golang.org/x/telemetry				 v0.0.0-20261116191925-e77a43154acb \
 	golang.org/x/term				 v0.48.0 \
-	golang.org/x/text				 v0.43.0 \
-	golang.org/x/tools				 v0.52.0 \
+	golang.org/x/text				 v0.44.0 \
+	golang.org/x/tools				 v0.53.0 \
 	golang.org/x/tools/go/expect			 v0.1.1-deprecated \
 	golang.org/x/tools/go/packages/packagestest	 v0.1.1-deprecated \
 	golang.org/x/xerrors				 v0.0.0-20240903120638-7835f813f4da \
@@ -229,8 +229,7 @@ MODGO_MODFILES =	\
 	golang.org/x/net			 v0.56.0 \
 	golang.org/x/net			 v0.57.0 \
 	golang.org/x/net			 v0.6.0 \
-	golang.org/x/net			 v0.60.0 \
-	golang.org/x/net			 v0.61.0 \
+	golang.org/x/net			 v0.62.0 \
 	golang.org/x/sync			 v0.0.0-20190423024810-112230192c58 \
 	golang.org/x/sync			 v0.0.0-20220722155255-886fb9371eb4 \
 	golang.org/x/sync			 v0.1.0 \
@@ -270,7 +269,6 @@ MODGO_MODFILES =	\
 	golang.org/x/sys			 v0.46.0 \
 	golang.org/x/sys			 v0.47.0 \
 	golang.org/x/sys			 v0.48.0 \
-	golang.org/x/sys			 v0.49.0 \
 	golang.org/x/sys			 v0.5.0 \
 	golang.org/x/term			 v0.0.0-20201126162022-7de9c90e9dd1 \
 	golang.org/x/term			 v0.0.0-20210220032956-6a3ed077a48d \
@@ -280,7 +278,6 @@ MODGO_MODFILES =	\
 	golang.org/x/term			 v0.41.0 \
 	golang.org/x/term			 v0.45.0 \
 	golang.org/x/term			 v0.46.0 \
-	golang.org/x/term			 v0.47.0 \
 	golang.org/x/term			 v0.5.0 \
 	golang.org/x/text			 v0.12.0 \
 	golang.org/x/text			 v0.14.0 \
@@ -304,7 +301,7 @@ MODGO_MODFILES =	\
 	golang.org/x/tools			 v0.11.0 \
 	golang.org/x/tools			 v0.49.0 \
 	golang.org/x/tools			 v0.50.0 \
-	golang.org/x/tools			 v0.51.0 \
+	golang.org/x/tools			 v0.52.0 \
 	golang.org/x/tools			 v0.6.0 \
 	golang.org/x/xerrors			 v0.0.0-20190717185122-a985d3407aa7 \
 	golang.org/x/xerrors			 v0.0.0-20191204190536-9bdfabe68543 \

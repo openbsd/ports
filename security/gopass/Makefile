@@ -1,7 +1,7 @@
 COMMENT =	pass compatible password manager written in go
 
 MODGO_MODNAME =	github.com/gopasspw/gopass
-MODGO_VERSION =	v1.17.5
+MODGO_VERSION =	v1.17.7
 
 DISTNAME =	gopass-${MODGO_VERSION}
 
