@@ -1,6 +1,6 @@
 COMMENT = 	X.509 library
 
-DISTNAME = 	libksba-1.9.1
+DISTNAME = 	libksba-1.9.2
 
 CATEGORIES = 	security
 
