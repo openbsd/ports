@@ -1,7 +1,7 @@
 Index: configure.ac
 --- configure.ac.orig
 +++ configure.ac
-@@ -600,13 +600,6 @@ dnl enchant is used for spell checking
+@@ -598,13 +598,6 @@ dnl enchant is used for spell checking
  AC_MSG_CHECKING([whether to use enchant])
  AC_MSG_RESULT($enable_enchant)
  if test $enable_enchant = yes; then
@@ -15,7 +15,7 @@ Index: configure.ac
  		PKG_CHECK_MODULES(ENCHANT, enchant-2 >= 2.0.0,
  		[
  			AC_DEFINE(USE_ENCHANT, 1, enchant-2)
-@@ -617,7 +610,6 @@ if test $enable_enchant = yes; then
+@@ -615,7 +608,6 @@ if test $enable_enchant = yes; then
  			echo "Building without enchant-notification"
  			enable_enchant=no
  		])

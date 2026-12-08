@@ -3,8 +3,7 @@ COMMENT-bogofilter=	bogofilter plugin
 COMMENT-spamassassin=	spamassassin plugin
 COMMENT-pdfviewer=	pdfviewer plugin
 
-V=			4.4.0
-REVISION=		2
+V=			4.4.1
 DISTNAME=		claws-mail-${V}
 
 CATEGORIES=		mail news
@@ -40,19 +39,17 @@ WANTLIB += wayland-egl xcb xcb-render xcb-shm xkbcommon z XRes
 WANTLIB-bogofilter = ${WANTLIB}
 
 WANTLIB-main = ${WANTLIB}
-WANTLIB-main += ICE SM X11-xcb archive aspell assuan b2 bz2 c canberra
-WANTLIB-main += canberra-gtk3 crypto curl dav1d enchant-2
-WANTLIB-main += etpan gmp gnutls gpg-error gpgme gthread-2.0 gumbo
-WANTLIB-main += hogweed ical icudata icui18n icuuc
-WANTLIB-main += idn2 ltdl lz4 lzma nettle nghttp2 nghttp3 ngtcp2
-WANTLIB-main += ngtcp2_crypto_libressl notify ogg p11-kit perl rsvg-2
-WANTLIB-main += sasl2 ssl startup-notification-1 tasn1 unistring
+WANTLIB-main += ICE SM X11-xcb archive assuan b2 bz2 c canberra canberra-gtk3
+WANTLIB-main += crypto curl dav1d enchant-2 etpan gmp gnutls gpg-error
+WANTLIB-main += gpgme gthread-2.0 gumbo hogweed ical icudata icui18n
+WANTLIB-main += icuuc idn2 json-c ltdl lz4 lzma nettle nghttp2 nghttp3
+WANTLIB-main += ngtcp2 ngtcp2_crypto_libressl notify ogg p11-kit perl
+WANTLIB-main += rsvg-2 sasl2 ssl startup-notification-1 tasn1 unistring
 WANTLIB-main += vorbis vorbisfile xcb-util xml2 zstd
 
 WANTLIB-pdfviewer = ${WANTLIB}
-WANTLIB-pdfviewer += Lerc lcms2 lzma openjp2 png poppler poppler-glib
-WANTLIB-pdfviewer += tiff zstd
-
+WANTLIB-pdfviewer += Lerc brotlicommon brotlidec harfbuzz-subset lcms2
+WANTLIB-pdfviewer += lzma openjp2 png poppler poppler-glib tiff zstd
 
 LIB_DEPENDS=		devel/glib2 \
 			x11/gtk+3
