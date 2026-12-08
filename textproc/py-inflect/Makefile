@@ -1,9 +1,8 @@
 COMMENT=	correctly generate plurals, singular nouns, ordinals, etc
 
-MODPY_DISTV=	7.5.0
+MODPY_DISTV=	7.6.0
 DISTNAME=	inflect-${MODPY_DISTV}
 PKGNAME=	py-${DISTNAME}
-REVISION=	0
 
 CATEGORIES=	textproc
 
@@ -17,6 +16,7 @@ MODULES=	lang/python
 
 MODPY_PI=	Yes
 MODPY_PYBUILD=	setuptools_scm
+BUILD_DEPENDS=	misc/py-coherent.licensed
 RUN_DEPENDS=	devel/py-more-itertools \
 		devel/py-typeguard
 
