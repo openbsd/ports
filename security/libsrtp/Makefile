@@ -2,7 +2,7 @@ COMMENT=	secure RTP library
 
 GH_ACCOUNT=	cisco
 GH_PROJECT=	libsrtp
-GH_TAGNAME=	v2.8.1
+GH_TAGNAME=	v2.8.3
 
 SHARED_LIBS=	srtp2	6.2
 
