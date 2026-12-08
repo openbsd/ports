@@ -1,6 +1,6 @@
 COMMENT=	HTML cleaner from the lxml project
 
-MODPY_DISTV=	0.4.6
+MODPY_DISTV=	0.4.7
 DISTNAME=	lxml_html_clean-${MODPY_DISTV}
 PKGNAME=	py-lxml-html-clean-${MODPY_DISTV}
 
