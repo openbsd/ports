@@ -1,7 +1,7 @@
 Index: tg/config.py
 --- tg/config.py.orig
 +++ tg/config.py
-@@ -43,7 +43,7 @@ TDLIB_VERBOSITY = 0
+@@ -44,7 +44,7 @@ TDLIB_VERBOSITY = 0
  MAX_DOWNLOAD_SIZE = "10MB"
  
  # TODO: check platform
