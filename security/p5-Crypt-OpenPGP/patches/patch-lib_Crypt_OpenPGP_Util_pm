@@ -3,7 +3,7 @@ Unix::OpenBSD::Random - interface to arc4random(3) on OpenBSD
 Index: lib/Crypt/OpenPGP/Util.pm
 --- lib/Crypt/OpenPGP/Util.pm.orig
 +++ lib/Crypt/OpenPGP/Util.pm
-@@ -6,6 +6,7 @@ our $VERSION = '1.21'; # VERSION
+@@ -6,6 +6,7 @@ our $VERSION = '1.23'; # VERSION
  
  # For some reason, FastCalc causes problems. Restrict to one of these 3 backends
  use Math::BigInt only => 'Pari,GMP,Calc';
@@ -11,7 +11,7 @@ Index: lib/Crypt/OpenPGP/Util.pm
  
  use Exporter qw( import );
  our @EXPORT_OK = qw( bitsize bin2bigint bin2mp bigint2bin mp2bin mod_exp mod_inverse
-@@ -102,35 +103,20 @@ sub _ensure_bigint {
+@@ -103,35 +104,20 @@ sub _ensure_bigint {
  
  sub get_random_bytes {
  	my $length = shift;

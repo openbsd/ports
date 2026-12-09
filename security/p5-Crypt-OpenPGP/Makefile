@@ -1,6 +1,6 @@
 COMMENT =	Pure-Perl OpenPGP implementation
 
-DISTNAME =	Crypt-OpenPGP-1.21
+DISTNAME =	Crypt-OpenPGP-1.23
 CPAN_AUTHOR =	TIMLEGGE
 
 CATEGORIES =	security
