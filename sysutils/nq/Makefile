@@ -3,10 +3,11 @@ COMMENT =	command line queue utility
 GH_ACCOUNT =	leahneukirchen
 GH_PROJECT =	nq
 GH_TAGNAME =	v0.5
+REVISION =	0
 
 CATEGORIES =	sysutils
 
-MAINTAINER =	Omar Polo <op@omarpolo.com>
+MAINTAINER =	Omar Polo <op@openbsd.org>
 
 # Public domain
 PERMIT_PACKAGE = Yes

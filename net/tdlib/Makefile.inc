@@ -9,12 +9,13 @@ GH_ACCOUNT =	tdlib
 GH_PROJECT =	td
 GH_COMMIT =	0e88653dcbf4e44c73cb655a05b58cd749a91169
 DISTNAME =	tdlib-1.8.69
+REVISION =	0
 
 CATEGORIES =	net
 
 HOMEPAGE =	https://core.telegram.org/tdlib
 
-MAINTAINER =	Omar Polo <op@omarpolo.com>, \
+MAINTAINER =	Omar Polo <op@openbsd.org>, \
 		Klemens Nanni <kn@openbsd.org>
 
 # Boost SL 1.0
