@@ -6,7 +6,7 @@ COMMENT-pdfviewer=	pdfviewer plugin
 V=			4.4.1
 DISTNAME=		claws-mail-${V}
 # ahead of 8.0-stable: WANTLIB differences
-REVISION-main=		0
+REVISION=		0
 
 CATEGORIES=		mail news
 
