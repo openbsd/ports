@@ -5,6 +5,8 @@ COMMENT-pdfviewer=	pdfviewer plugin
 
 V=			4.4.1
 DISTNAME=		claws-mail-${V}
+# ahead of 8.0-stable: WANTLIB differences
+REVISION-main=		0
 
 CATEGORIES=		mail news
 
@@ -93,9 +95,9 @@ CONFIGURE_ARGS+=	--disable-acpi_notifier-plugin \
 
 USE_GMAKE=		Yes
 LIBTOOL_FLAGS=		--tag=disable-static
-CONFIGURE_STYLE=	autoconf
 
-AUTOCONF_VERSION=	2.72
+CONFIGURE_STYLE=	autoconf
+AUTOCONF_VERSION=	2.73
 CONFIGURE_ENV+=		CPPFLAGS="-I${LOCALBASE}/include -I${X11BASE}/include" \
 			LDFLAGS="-L${LOCALBASE}/lib -L${X11BASE}/lib"
 
