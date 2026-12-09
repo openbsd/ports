@@ -1,7 +1,7 @@
 #! /usr/bin/perl
 
 # ex:ts=8 sw=4:
-# $OpenBSD: Quirks.pm,v 1.1875 2026/11/22 21:09:05 kn Exp $
+# $OpenBSD: Quirks.pm,v 1.1876 2026/12/09 17:42:37 sthen Exp $
 #
 # Copyright (c) 2009 Marc Espie <espie@openbsd.org>
 #
@@ -857,6 +857,12 @@ sub tweak_search
 sub may_add_stems
 {
 	my ($self, $object, $stem, $state) = @_;
+
+	# transparently update old debug names into new
+	my $dbg = $stem;
+	if ($dbg =~ s/^debug-(.*)/$1.dbg/) {
+		$object->add_stem($dbg);
+	}
 
 	my $extra = $stem_extensions->{$stem};
 	if (defined $extra) {

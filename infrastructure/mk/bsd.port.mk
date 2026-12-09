@@ -1,6 +1,6 @@
 #-*- mode: Makefile; tab-width: 4; -*-
 # ex:ts=4 sw=4 filetype=make:
-#	$OpenBSD: bsd.port.mk,v 1.1657 2026/12/09 17:12:45 sthen Exp $
+#	$OpenBSD: bsd.port.mk,v 1.1658 2026/12/09 17:42:37 sthen Exp $
 #
 #	bsd.port.mk - 940820 Jordan K. Hubbard.
 #	This file is in the public domain.
@@ -989,7 +989,7 @@ PKGFILES += ${PKGFILE${_s}}
 PKGPATHS += ${FULLPKGPATH${_s}}
 .  if ${DEBUG_PACKAGES:M${_s}}
 PKGFILES += ${_PKG_REPO}${_DBG_PKGFILE${_s}}
-PKGNAMES += debug-${FULLPKGNAME${_s}}
+PKGNAMES += ${FULLPKGNAME${_s}:C/(-[0-9])/.dbg\1/}
 #PKGPATHS += debug/${FULLPKGPATH${_s}} # XXX sqlports doesn't like it
 .  endif 
 .endfor
@@ -1004,7 +1004,7 @@ PKGFILE = ${_PKG_REPO}${_PKGFILE${SUBPACKAGE}}
 
 .for _S in ${MULTI_PACKAGES}
 _PKGFILE${_S} = ${FULLPKGNAME${_S}}.tgz
-_DBG_PKGFILE${_S} = debug-${_PKGFILE${_S}}
+_DBG_PKGFILE${_S} = ${_PKGFILE${_S}:C/(-[0-9])/.dbg\1/}
 .  if ${PKG_ARCH${_S}} == "*"
 _PKG_REPO${_S} = ${_PKG_REPO_NO_ARCH}
 .  else
