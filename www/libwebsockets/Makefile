@@ -2,10 +2,9 @@ COMMENT =		lightweight C library for fast bi-directional websockets
 
 GH_ACCOUNT =		warmcat
 GH_PROJECT =		libwebsockets
-GH_TAGNAME =		v4.3.2
-REVISION =		1
+GH_TAGNAME =		v5.1.0
 
-SHARED_LIBS =		websockets 10.0
+SHARED_LIBS =		websockets 11.0
 
 CATEGORIES =		www
 
@@ -14,20 +13,25 @@ HOMEPAGE =		https://libwebsockets.org
 # MIT
 PERMIT_PACKAGE =	Yes
 
-WANTLIB +=		crypto pthread ssl uv
+WANTLIB +=		crypto execinfo m pthread ssl uv
 
 LIB_DEPENDS =		devel/libuv
 
 MODULES =		devel/cmake
 
-# -Werror fails on base-gcc
 CONFIGURE_ARGS +=	-DDISABLE_WERROR=ON \
-			-DLWS_WITHOUT_TESTAPPS=ON \
-			-DLWS_WITHOUT_TEST_SERVER=ON \
 			-DLWS_WITH_LIBUV=ON
 
-MODCMAKE_POLICY_VERSION_OVERRIDE = Yes
+# while openssl/compatible are used by default, if HTTP/3 is enabled the
+# cmake config pushes towards using GnuTLS instead unless config is changed
+# to use mbedTLS, BearSSL, Boring, AWSLC, etc.
+CONFIGURE_ARGS +=	-DLWS_WITH_HTTP3=OFF \
+			-DLWS_ROLE_QUIC=ON
 
-NO_TEST =		Yes
+# from TESTAPPS/TEST_SERVER. we want them built for "make test" but
+# don't seem all that useful to install?
+post-install:
+	cd ${PREFIX}/bin; rm libwebsockets-test-* lws-crypto-susvalid
+	rm -r ${PREFIX}/share/libwebsockets-test-server
 
 .include <bsd.port.mk>
