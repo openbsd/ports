@@ -5,6 +5,7 @@ COMMENT-text=	network protocol analyzer
 
 DPB_PROPERTIES=	parallel
 V=		4.6.10
+REVISION-main=	0
 PORTROACH=	limitw:1,even
 DISTNAME=	wireshark-$V
 PKGNAME-main=	wireshark-$V
@@ -72,10 +73,11 @@ BUILD_DEPENDS=	devel/bison \
 		textproc/libxslt \
 		devel/xdg-utils \
 		textproc/asciidoctor
-RUN_DEPENDS=	devel/desktop-file-utils \
+RUN_DEPENDS-main= devel/desktop-file-utils \
 		devel/xdg-utils \
 		misc/shared-mime-info \
-		x11/gtk+4,-guic
+		x11/gtk+4,-guic \
+		x11/qt6/qtsvg
 RUN_DEPENDS-text= # empty
 
 LIB_DEPENDS-text= ${MODLUA_LIB_DEPENDS} \
@@ -106,8 +108,6 @@ LIB_DEPENDS-main= ${LIB_DEPENDS} \
 		archivers/minizip \
 		x11/qt6/qt5compat \
 		x11/qt6/qtmultimedia
-# required for displaying language icons at Preferences; see a5abaa81ad9
-RUN_DEPENDS-main= x11/qt6/qtsvg
 
 CFLAGS +=	-I${X11BASE}/include
 CXXFLAGS +=	-I${X11BASE}/include
