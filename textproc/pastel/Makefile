@@ -3,8 +3,9 @@ COMMENT =		command line tool to manipulate colors
 GH_ACCOUNT =		sharkdp
 GH_PROJECT =		pastel
 GH_TAGNAME =		v0.12.0
+REVISION =		0
 
-MAINTAINER =		Volker Schlecht <openbsd-ports@schlecht.dev>
+MAINTAINER =		Volker Schlecht <volker@openbsd.org>
 
 CATEGORIES =		textproc graphics
 

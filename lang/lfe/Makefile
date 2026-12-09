@@ -3,12 +3,13 @@ COMMENT =		Lisp Flavoured Erlang (LFE)
 GH_ACCOUNT =		lfe
 GH_PROJECT =		lfe
 GH_TAGNAME =		2.2.2
+REVISION = 		0
 
 CATEGORIES =		lang
 
 HOMEPAGE =		https://lfe.io/
 
-MAINTAINER =		Volker Schlecht <openbsd-ports@schlecht.dev>
+MAINTAINER =		Volker Schlecht <volker@openbsd.org>
 
 DISTFILES +=		${GH_DISTFILE}
 

@@ -5,10 +5,11 @@ MODGO_VERSION = v0.0.0-20241212092534-10f6dec9bb45
 
 V =		0.10.2
 DISTNAME =	piknik-${V}
+REVISION =	0
 
 CATEGORIES =	net sysutils
 
-MAINTAINER =	Volker Schlecht <openbsd-ports@schlecht.dev>
+MAINTAINER =	Volker Schlecht <volker@openbsd.org>
 # ISC
 PERMIT_PACKAGE =Yes
 
