@@ -1,13 +1,13 @@
 # "#error Unknown endianess!" in src/openrct2/common.h
 NOT_FOR_ARCHS =	${BE_ARCHS}
 
-V =		0.5.7
+V =		0.5.8
 TITLE_V =	0.5.6
-OBJECTS_V =	1.8.0
+OBJECTS_V =	1.8.1
 OPENSFX_V =	1.0.6
 OPENMSX_V =	1.6.1
-REPLAYS_V =	0.0.97
-SHA_HASH =	82b3097
+REPLAYS_V =	0.0.99
+SHA_HASH =	7a2f140
 COMMENT =	open source re-implementation of RollerCoaster Tycoon 2
 DISTFILES =	openrct2-${V}{v${V}}.tar.gz
 DISTFILES.a = 	title-sequences-${TITLE_V}{title-sequences}.zip

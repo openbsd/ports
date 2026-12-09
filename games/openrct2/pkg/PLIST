@@ -6,6 +6,7 @@
 share/applications/io.openrct2.openrct2.desktop
 share/applications/io.openrct2.savegame.desktop
 share/applications/io.openrct2.scenario.desktop
+share/applications/io.openrct2.trackdesign.desktop
 share/applications/io.openrct2.uri.desktop
 share/doc/openrct2/
 share/doc/openrct2/PRIVACY.md
@@ -44,6 +45,7 @@ share/openrct2/language/es-ES.txt
 share/openrct2/language/fi-FI.txt
 share/openrct2/language/fr-CA.txt
 share/openrct2/language/fr-FR.txt
+share/openrct2/language/ga-IE.txt
 share/openrct2/language/gl-ES.txt
 share/openrct2/language/hu-HU.txt
 share/openrct2/language/it-IT.txt
