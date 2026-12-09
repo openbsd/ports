@@ -1,0 +1,14 @@
+unbreak build with ExtUtils::ParseXS 3.63, from Fedora
+
+Index: xs/GtkEntryBuffer.xs
+--- xs/GtkEntryBuffer.xs.orig
++++ xs/GtkEntryBuffer.xs
+@@ -41,7 +41,7 @@ integrate with an application's concept of undo/redo.
+ =for arg initial_chars (string)
+ =cut
+ GtkEntryBuffer_noinc *
+-gtk_entry_buffer_new (class, const gchar_utf8_length *initial_chars=NULL, gint length(initial_chars))
++gtk_entry_buffer_new (class, const gchar_utf8_length *initial_chars, gint length(initial_chars))
+     CODE:
+         if (initial_chars == NULL) {
+                 RETVAL = gtk_entry_buffer_new (NULL, 0);

@@ -2,7 +2,7 @@ COMMENT=	set of modules to use Gtk+2 libraries from Perl
 
 DISTNAME=	Gtk2-1.24993
 CPAN_AUTHOR=	XAOC
-REVISION=	1
+REVISION=	2
 
 CATEGORIES=	x11
 
@@ -25,7 +25,7 @@ BUILD_DEPENDS=	devel/p5-ExtUtils-Depends \
 RUN_DEPENDS=	devel/p5-Glib2 \
 		devel/p5-Pango \
 		graphics/p5-Cairo
-		
+
 TEST_IS_INTERACTIVE= x11
 
 .include <bsd.port.mk>

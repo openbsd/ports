@@ -342,7 +342,7 @@ ${P5ARCH}/Gtk2/index.pod
 ${P5ARCH}/Gtk2/main.pod
 ${P5ARCH}/Gtk2/version.pod
 ${P5ARCH}/auto/Gtk2/
-${P5ARCH}/auto/Gtk2/Gtk2.so
+@so ${P5ARCH}/auto/Gtk2/Gtk2.so
 @man man/man3p/Gtk2.3p
 @man man/man3p/Gtk2::AboutDialog.3p
 @man man/man3p/Gtk2::AccelGroup.3p
