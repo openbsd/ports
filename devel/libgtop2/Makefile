@@ -1,10 +1,10 @@
 COMMENT=		portable library for obtaining system information
 
-GNOME_VERSION=		2.41.4
+GNOME_VERSION=		2.41.5
 GNOME_PROJECT=		libgtop
 PKGNAME=		libgtop2-${GNOME_VERSION}
 
-SHARED_LIBS +=  gtop-2.0             10.1     # 12.0
+SHARED_LIBS +=  gtop-2.0             10.1     # 12.2
 
 CATEGORIES=		devel
 
