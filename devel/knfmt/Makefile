@@ -1,6 +1,6 @@
 COMMENT =	kernel normal form formatter
 
-V =		5.3.1
+V =		5.3.2
 DISTNAME =	knfmt-${V}
 
 CATEGORIES =	devel
