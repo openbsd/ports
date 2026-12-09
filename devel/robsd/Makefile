@@ -1,6 +1,6 @@
 COMMENT =	build OpenBSD release
 
-V =		21.1.0
+V =		22.0.0
 DISTNAME =	robsd-${V}
 
 CATEGORIES =	devel
@@ -13,8 +13,9 @@ MAINTAINER =	Anton Lindqvist <anton@openbsd.org>
 PERMIT_PACKAGE =	Yes
 
 # uses pledge()
-WANTLIB +=	c
+WANTLIB +=	c lowdown m
 
+LIB_DEPENDS = 	textproc/lowdown
 TEST_DEPENDS =	textproc/libxml
 
 SITES =		https://github.com/mptre/robsd/releases/download/v${V}/
