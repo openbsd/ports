@@ -97,6 +97,7 @@ include/${PY_VERSION}/import.h
 include/${PY_VERSION}/internal/
 include/${PY_VERSION}/internal/mimalloc/
 include/${PY_VERSION}/internal/mimalloc/mimalloc/
+include/${PY_VERSION}/internal/mimalloc/mimalloc-stats.h
 include/${PY_VERSION}/internal/mimalloc/mimalloc.h
 include/${PY_VERSION}/internal/mimalloc/mimalloc/atomic.h
 include/${PY_VERSION}/internal/mimalloc/mimalloc/internal.h
@@ -1902,7 +1903,7 @@ lib/${PY_VERSION}/ensurepip/__pycache__/_uninstall.${PYC_MAGIC_TAG}.opt-1.pyc
 lib/${PY_VERSION}/ensurepip/__pycache__/_uninstall.${PYC_MAGIC_TAG}.opt-2.pyc
 lib/${PY_VERSION}/ensurepip/__pycache__/_uninstall.${PYC_MAGIC_TAG}.pyc
 lib/${PY_VERSION}/ensurepip/_bundled/
-lib/${PY_VERSION}/ensurepip/_bundled/pip-26.2.2-py3-none-any.whl
+lib/${PY_VERSION}/ensurepip/_bundled/pip-26.3-py3-none-any.whl
 lib/${PY_VERSION}/ensurepip/_uninstall.py
 lib/${PY_VERSION}/enum.py
 lib/${PY_VERSION}/filecmp.py

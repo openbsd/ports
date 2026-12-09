@@ -1402,6 +1402,7 @@ lib/${PY_VERSION}/test/certdata/capath/99d0fa06.0
 lib/${PY_VERSION}/test/certdata/capath/b1930218.0
 lib/${PY_VERSION}/test/certdata/capath/ceff1710.0
 lib/${PY_VERSION}/test/certdata/cert3.pem
+lib/${PY_VERSION}/test/certdata/distrusted.zip
 lib/${PY_VERSION}/test/certdata/ffdh3072.pem
 lib/${PY_VERSION}/test/certdata/idnsans.pem
 lib/${PY_VERSION}/test/certdata/keycert.passwd.pem
@@ -1759,6 +1760,9 @@ lib/${PY_VERSION}/test/libregrtest/__pycache__/setup.${PYC_MAGIC_TAG}.pyc
 lib/${PY_VERSION}/test/libregrtest/__pycache__/single.${PYC_MAGIC_TAG}.opt-1.pyc
 lib/${PY_VERSION}/test/libregrtest/__pycache__/single.${PYC_MAGIC_TAG}.opt-2.pyc
 lib/${PY_VERSION}/test/libregrtest/__pycache__/single.${PYC_MAGIC_TAG}.pyc
+lib/${PY_VERSION}/test/libregrtest/__pycache__/skipped.${PYC_MAGIC_TAG}.opt-1.pyc
+lib/${PY_VERSION}/test/libregrtest/__pycache__/skipped.${PYC_MAGIC_TAG}.opt-2.pyc
+lib/${PY_VERSION}/test/libregrtest/__pycache__/skipped.${PYC_MAGIC_TAG}.pyc
 lib/${PY_VERSION}/test/libregrtest/__pycache__/testresult.${PYC_MAGIC_TAG}.opt-1.pyc
 lib/${PY_VERSION}/test/libregrtest/__pycache__/testresult.${PYC_MAGIC_TAG}.opt-2.pyc
 lib/${PY_VERSION}/test/libregrtest/__pycache__/testresult.${PYC_MAGIC_TAG}.pyc
@@ -1790,6 +1794,7 @@ lib/${PY_VERSION}/test/libregrtest/runtests.py
 lib/${PY_VERSION}/test/libregrtest/save_env.py
 lib/${PY_VERSION}/test/libregrtest/setup.py
 lib/${PY_VERSION}/test/libregrtest/single.py
+lib/${PY_VERSION}/test/libregrtest/skipped.py
 lib/${PY_VERSION}/test/libregrtest/testresult.py
 lib/${PY_VERSION}/test/libregrtest/tsan.py
 lib/${PY_VERSION}/test/libregrtest/utils.py
@@ -3113,6 +3118,9 @@ lib/${PY_VERSION}/test/test_free_threading/__pycache__/test_os.${PYC_MAGIC_TAG}.
 lib/${PY_VERSION}/test/test_free_threading/__pycache__/test_pickle.${PYC_MAGIC_TAG}.opt-1.pyc
 lib/${PY_VERSION}/test/test_free_threading/__pycache__/test_pickle.${PYC_MAGIC_TAG}.opt-2.pyc
 lib/${PY_VERSION}/test/test_free_threading/__pycache__/test_pickle.${PYC_MAGIC_TAG}.pyc
+lib/${PY_VERSION}/test/test_free_threading/__pycache__/test_qsbr.${PYC_MAGIC_TAG}.opt-1.pyc
+lib/${PY_VERSION}/test/test_free_threading/__pycache__/test_qsbr.${PYC_MAGIC_TAG}.opt-2.pyc
+lib/${PY_VERSION}/test/test_free_threading/__pycache__/test_qsbr.${PYC_MAGIC_TAG}.pyc
 lib/${PY_VERSION}/test/test_free_threading/__pycache__/test_races.${PYC_MAGIC_TAG}.opt-1.pyc
 lib/${PY_VERSION}/test/test_free_threading/__pycache__/test_races.${PYC_MAGIC_TAG}.opt-2.pyc
 lib/${PY_VERSION}/test/test_free_threading/__pycache__/test_races.${PYC_MAGIC_TAG}.pyc
@@ -3193,6 +3201,7 @@ lib/${PY_VERSION}/test/test_free_threading/test_mmap.py
 lib/${PY_VERSION}/test/test_free_threading/test_monitoring.py
 lib/${PY_VERSION}/test/test_free_threading/test_os.py
 lib/${PY_VERSION}/test/test_free_threading/test_pickle.py
+lib/${PY_VERSION}/test/test_free_threading/test_qsbr.py
 lib/${PY_VERSION}/test/test_free_threading/test_races.py
 lib/${PY_VERSION}/test/test_free_threading/test_re.py
 lib/${PY_VERSION}/test/test_free_threading/test_resource.py
@@ -5273,7 +5282,7 @@ lib/${PY_VERSION}/test/typinganndata/partialexecution/__pycache__/b.${PYC_MAGIC_
 lib/${PY_VERSION}/test/typinganndata/partialexecution/a.py
 lib/${PY_VERSION}/test/typinganndata/partialexecution/b.py
 lib/${PY_VERSION}/test/wheeldata/
-lib/${PY_VERSION}/test/wheeldata/setuptools-79.0.1-py3-none-any.whl
+lib/${PY_VERSION}/test/wheeldata/setuptools-84.2.1-py3-none-any.whl
 lib/${PY_VERSION}/test/win_console_handler.py
 lib/${PY_VERSION}/test/xmltestdata/
 lib/${PY_VERSION}/test/xmltestdata/c14n-20/
