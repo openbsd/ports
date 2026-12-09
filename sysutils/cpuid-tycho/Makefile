@@ -6,10 +6,11 @@ GH_ACCOUNT=	tycho
 GH_PROJECT=	cpuid
 GH_TAGNAME=	1.8.3
 PKGNAME=	cpuid-tycho-${GH_TAGNAME}
+REVISION=	0
 
 CATEGORIES=	sysutils
 
-MAINTAINER=	Stuart Henderson <sthen@openbsd.org>
+MAINTAINER=	Stuart Henderson <stu.ports@spacehopper.org>
 
 # ISC
 PERMIT_PACKAGE=	Yes

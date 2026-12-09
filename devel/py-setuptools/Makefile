@@ -4,6 +4,7 @@ COMMENT=	simplified packaging system for Python modules
 MODPY_DISTV=	84.2.1
 DISTNAME=	setuptools-${MODPY_DISTV}
 PKGNAME=	py-${DISTNAME}
+REVISION=	0
 
 EPOCH=		0
 
@@ -12,7 +13,7 @@ CATEGORIES=	devel
 # https://github.com/pypa/setuptools
 HOMEPAGE=	https://setuptools.readthedocs.io/en/latest/
 
-MAINTAINER=	Stuart Henderson <stu.ports@openbsd.org>
+MAINTAINER=	Stuart Henderson <stu.ports@spacehopper.org>
 
 # MIT
 PERMIT_PACKAGE=	Yes
