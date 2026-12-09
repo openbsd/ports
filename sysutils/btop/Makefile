@@ -3,7 +3,7 @@ COMMENT=	resource monitor
 GH_ACCOUNT=	aristocratos
 GH_PROJECT=	btop
 GH_TAGNAME=	v1.4.8
-REVISION=	1
+REVISION=	2
 
 CATEGORIES=	sysutils
 
@@ -28,5 +28,8 @@ MAKE_FLAGS=	QUIET=true \
 		OPTFLAGS="${CXXFLAGS}"
 DEBUG_PACKAGES=	${BUILD_PACKAGES}
 FAKE_FLAGS=	DESTDIR=
+
+post-extract:
+	cd ${WRKSRC}/src/openbsd; rm internal.h sysctlbyname*
 
 .include <bsd.port.mk>
