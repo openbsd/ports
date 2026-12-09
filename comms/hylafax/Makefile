@@ -1,7 +1,7 @@
 COMMENT=		send/receive faxes and share modems
 
-DISTNAME=		hylafax-7.0.11
-REVISION=		1
+DISTNAME=		hylafax-7.0.12
+
 CATEGORIES=		comms
 
 HOMEPAGE=		https://hylafax.sourceforge.io/
@@ -10,6 +10,7 @@ SITES=			${SITE_SOURCEFORGE:=hylafax/}
 # License: BSD
 # https://sourceforge.net/p/hylafax/HylaFAX+/HEAD/tree/trunk/COPYRIGHT
 PERMIT_PACKAGE=		Yes
+DEBUG_PACKAGES=		${BUILD_PACKAGES}
 
 FLAVORS=		a4
 FLAVOR?=

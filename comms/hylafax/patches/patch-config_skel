@@ -1,6 +1,5 @@
-Index: config/skel
---- config/skel.orig
-+++ config/skel
+--- config/skel.orig	Sun Nov 19 02:04:56 2023
++++ config/skel	Tue Feb 24 10:00:15 2026
 @@ -39,10 +39,10 @@ FAXNumber:		+1.999.555.1212
  LocalIdentifier:	"NothingSetup"	# default is canonical FAXNumber
  ServerTracing:		1		# log server-related operations

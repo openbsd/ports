@@ -159,7 +159,7 @@ libdata/hylafax/etc/hosts.hfaxd
 libdata/hylafax/etc/lutRS18.pcf
 libdata/hylafax/etc/pagesizes
 libdata/hylafax/etc/typerules
-@comment libdata/hylafax/etc/xferfaxlog
+@extra libdata/hylafax/etc/xferfaxlog
 libdata/hylafax/info/
 libdata/hylafax/log/
 libdata/hylafax/pollq/

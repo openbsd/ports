@@ -1,23 +1,7 @@
 Index: configure
 --- configure.orig
 +++ configure
-@@ -339,6 +339,7 @@ Options: [defaults in brackets after descriptions]
-   --version               print the version of autoconf that created configure
-   --target=TARGET         configure for TARGET [TARGET=HOST]
-   --srcdir=DIR            find the sources in DIR [configure dir or ..]
-+  --disable-ssl           disable all SSL support
-   --disable-pam           disable all PAM support
-   --disable-jbig          disable all JBIG support
-   --disable-lcms          disable all Little CMS support
-@@ -397,6 +398,7 @@ do
-     -srcdir=*|--srcdir=*)	SRCDIR="$ac_optarg";;
-     -target|--target)		ac_prev=TARGET;;
-     -target=*|--target=*)	TARGET="$ac_optarg" ;;
-+    -disable-ssl|--disable-ssl) DISABLE_SSL="yes" ;;
-     -disable-pam|--disable-pam) DISABLE_PAM="yes" ;;
-     -disable-ldap|--disable-ldap) DISABLE_LDAP="yes" ;;
-     -disable-jbig|--disable-jbig) DISABLE_JBIG="yes" ;;
-@@ -479,7 +481,7 @@ fi
+@@ -479,7 +479,7 @@ fi
  $RM ./config.log
  exec 5>./config.log			# compiler messages and the like
  
@@ -26,7 +10,7 @@ Index: configure
  
  eval `cat $SRCDIR/VERSION | sed 's/\([0-9][0-9]*\)\.\([0-9][0-9]*\)\(.*\)/DIST_MAJOR=\1; DIST_MINOR=\2; DIST_TYPE=\3/'`
  DIST_ALPHA=`awk '{print $3}' $SRCDIR/dist/hylafax.alpha`
-@@ -1547,7 +1549,7 @@ int t(void) { $f(); return 0; }
+@@ -1547,7 +1547,7 @@ int t(void) { $f(); return 0; }
  int main(int argc, char *argv[]){ t(); return 0; }
  EOF
      capture cat t.c
@@ -35,7 +19,7 @@ Index: configure
  }
  
  #
-@@ -1577,7 +1579,7 @@ CheckForIncludeFile()
+@@ -1577,7 +1577,7 @@ CheckForIncludeFile()
  	echo "#include \"$i\""
       done)>t.c++
      capture cat t.c++
@@ -44,7 +28,7 @@ Index: configure
  }
  
  #
-@@ -3497,22 +3499,8 @@ fi
+@@ -3497,22 +3497,8 @@ fi
  HAVE_JBIGTIFF="/*#define HAVE_JBIGTIFF 1*/"
  if [ "$DISABLE_JBIG" != "yes" ]; then
      Note "Checking JBIG-in-TIFF conversion support."
