@@ -1,0 +1,15 @@
+m4 expanded the $1 in ac_exit_trap to nothing, so configure's exit
+trap ran a bare "exit" and OpenBSD's sh exited 0 after errors.
+
+Index: lib/autoconf/general.m4
+--- lib/autoconf/general.m4.orig
++++ lib/autoconf/general.m4
+@@ -1366,7 +1366,7 @@ ac_dump_debugging_info ()
+ # config.log.
+ ac_exit_trap ()
+ {
+-  exit_status=$1
++  exit_status=$[1]
+   # Sanitize IFS.
+   IFS=" ""	$as_nl"
+   # Save into config.log some information that might help in debugging.
