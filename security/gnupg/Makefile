@@ -1,8 +1,7 @@
 COMMENT =	GNU privacy guard - a free PGP replacement
 
-DISTNAME =	gnupg-2.5.24
+DISTNAME =	gnupg-2.5.25
 EPOCH =		0
-REVISION =	0
 
 CATEGORIES =	security
 
@@ -32,7 +31,7 @@ LIB_DEPENDS =		archivers/bzip2 \
 			security/gnutls \
 			security/libassuan>=3.0.0 \
 			security/libgcrypt>=1.12.0 \
-			security/libksba>=1.6.3
+			security/libksba>=1.8.0
 
 .if ${FLAVOR:Mldap}
 CONFIGURE_ARGS +=	--enable-ldap
