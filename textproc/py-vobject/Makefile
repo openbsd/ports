@@ -1,12 +1,12 @@
 COMMENT=	iCalendar library for Python
 
-MODPY_DISTV=	0.9.9
+MODPY_DISTV=	0.9.12
 DISTNAME=	vobject-${MODPY_DISTV}
 PKGNAME=	py-${DISTNAME}
-REVISION=	2
 
 CATEGORIES=	textproc devel
 
+# https://github.com/py-vobject/vobject/blob/master/CHANGELOG.md
 HOMEPAGE=	https://py-vobject.github.io/
 
 # Apache2
