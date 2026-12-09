@@ -3,6 +3,7 @@ COMMENT =	dead simple tool to sign files and verify digital signatures
 GH_ACCOUNT =	jedisct1
 GH_PROJECT =	minisign
 GH_TAGNAME =	2.0.0
+REVISION =	0
 
 CATEGORIES =	security sysutils
 
