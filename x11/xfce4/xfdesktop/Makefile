@@ -1,7 +1,7 @@
 COMMENT=	Xfce4 desktop manager
 
 XFCE_PROJECT=	xfdesktop
-XFCE_VERSION=	4.20.2
+XFCE_VERSION=	4.20.3
 
 # GPLv2
 PERMIT_PACKAGE=	Yes
@@ -26,7 +26,7 @@ LIB_DEPENDS=	x11/xfce4/libxfce4ui>=4.13.0 \
 		devel/libnotify \
 		devel/libwnck3
 
-WANTLIB += ICE SM X11 X11-xcb Xcomposite Xcursor Xdamage
+WANTLIB += ICE SM X11 X11-xcb XRes Xcomposite Xcursor Xdamage
 WANTLIB += Xext Xfixes Xi Xinerama Xrandr Xrender fribidi
 WANTLIB += atk-1.0 atspi c cairo dbus-1 exo-2 expat
 WANTLIB += ffi fontconfig freetype garcon-1 garcon-gtk3-1 gdk_pixbuf-2.0
