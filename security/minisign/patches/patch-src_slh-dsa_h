@@ -1,0 +1,17 @@
+Index: src/slh-dsa.h
+--- src/slh-dsa.h.orig
++++ src/slh-dsa.h
+@@ -101,6 +101,13 @@ int slhdsa_verify_detached_ctx(const uint8_t *sig,
+ 
+ #    include <string.h>
+ 
++#    include <sha2.h>
++#    define SLHDSA_SHA256_CUSTOM
++#    define slhdsa_sha256_state			SHA2_CTX
++#    define slhdsa_sha256_init(st)		SHA256Init(st)
++#    define slhdsa_sha256_update(st, in, inlen)	SHA256Update(st, in, inlen)
++#    define slhdsa_sha256_final(st, out)	SHA256Final(out, st)
++
+ /*
+  * To use your own SHA-256 implementation, define SLHDSA_SHA256_CUSTOM and, before including this
+  * file, Provide a `slhdsa_sha256_state` type and these functions. Copying a state with `=` must
