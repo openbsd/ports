@@ -1,6 +1,6 @@
 COMMENT=	style-preserving TOML library for Python
 
-MODPY_DISTV=	0.15.2
+MODPY_DISTV=	0.15.3
 DISTNAME=	tomlkit-${MODPY_DISTV}
 PKGNAME=	py-${DISTNAME}
 CATEGORIES=	textproc
