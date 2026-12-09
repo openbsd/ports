@@ -9,7 +9,7 @@ HOMEPAGE =	https://www.erlang.org/
 SITES =	https://github.com/erlang/otp/releases/download/OTP-${V}/
 MAJ_V =		${V:C/\.[0-9]+//g}
 
-MAINTAINER =	Volker Schlecht <openbsd-ports@schlecht.dev>
+MAINTAINER =	Volker Schlecht <volker@openbsd.org>
 
 DOCDISTNAME ?=  otp_doc_man_${V}
 DISTFILES ?=	${DISTNAME}.tar.gz \

@@ -7,7 +7,7 @@ USE_WXNEEDED=	Yes
 COMMENT-main=	${COMMENT}
 COMMENT-wx=	WxWidgets bindings for Erlang
 
-V=		29.1.3
+V=		29.2
 DISTNAME=	otp_src_${V}
 PORTROACH=	limit:^OTP-${MAJ_V}\.
 PKGNAME=	erlang-${V}
@@ -59,41 +59,41 @@ UPDATE_PLIST_ARGS = -i V
 
 # Use the target 'gen-versions' to update this list
 ERL_VERSIONS=	\
-ASN1_VSN        5.5.2 \
-COMMON_TEST_VSN 1.31.2 \
-COMPILER_VSN    10.0.8 \
-CRYPTO_VSN      5.10.1 \
+ASN1_VSN        5.5.3 \
+COMMON_TEST_VSN 1.32 \
+COMPILER_VSN    10.0.9 \
+CRYPTO_VSN      5.11 \
 DEBUGGER_VSN    7.0 \
-DIALYZER_VSN    6.0.4 \
-DIAMETER_VSN    2.7.2 \
+DIALYZER_VSN    6.1 \
+DIAMETER_VSN    2.7.3 \
 EDOC_VSN        1.5 \
-EI_VSN          5.8.2 \
-ELDAP_VSN       1.3.1 \
+EI_VSN          5.8.3 \
+ELDAP_VSN       1.4 \
 ET_VSN          1.8 \
 EUNIT_VSN       2.11 \
 FTP_VSN         1.2.6 \
-INETS_VSN       9.8.2 \
-KERNEL_VSN      11.0.4 \
+INETS_VSN       9.8.3 \
+KERNEL_VSN      11.0.5 \
 MEGACO_VSN      4.9.2 \
-MNESIA_VSN      4.27.2 \
+MNESIA_VSN      4.28 \
 OBSERVER_VSN    2.19 \
 ODBC_VSN	2.17.3 \
-OS_MON_VSN      2.12.1 \
+OS_MON_VSN      2.12.2 \
 PARSETOOLS_VSN  2.8 \
-PUBLIC_KEY_VSN  1.21.9 \
+PUBLIC_KEY_VSN  1.21.10 \
 RELTOOL_VSN     1.1 \
-RUNTIME_TOOLS_VSN       2.5 \
+RUNTIME_TOOLS_VSN       2.5.1 \
 SASL_VSN        4.4 \
 SNMP_VSN        5.20.7 \
-SSH_VSN         6.0.8 \
-SSL_VSN         11.7.9 \
-STDLIB_VSN      8.1.2 \
+SSH_VSN         6.1 \
+SSL_VSN         11.8 \
+STDLIB_VSN      8.1.3 \
 SYNTAX_TOOLS_VSN        4.1.1 \
-TFTP_VSN        1.3 \
+TFTP_VSN        1.4 \
 TOOLS_VSN       4.2.3 \
 WX_VSN          2.7.1 \
 XMERL_VSN       2.2.1 \
-ERTS_VSN        17.1.2
+ERTS_VSN        17.1.3
 
 .include <bsd.port.arch.mk>
 

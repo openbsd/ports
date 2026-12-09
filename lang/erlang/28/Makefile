@@ -7,7 +7,7 @@ USE_WXNEEDED=	Yes
 COMMENT-main=	${COMMENT}
 COMMENT-wx=	WxWidgets bindings for Erlang
 
-V=		28.5.0.9
+V=		28.5.0.10
 DISTNAME=	otp_src_${V}
 PORTROACH=	limit:^OTP-${MAJ_V}\.
 PKGNAME=	erlang-${V}
@@ -62,7 +62,7 @@ UPDATE_PLIST_ARGS = -i V
 ERL_VERSIONS=	\
 ASN1_VSN        5.4.3.1 \
 COMMON_TEST_VSN 1.30.0.1 \
-COMPILER_VSN    9.0.6.4 \
+COMPILER_VSN    9.0.6.5 \
 CRYPTO_VSN      5.8.3.4 \
 DEBUGGER_VSN    6.0.3 \
 DIALYZER_VSN    5.4.0.2 \
@@ -81,20 +81,20 @@ OBSERVER_VSN    2.18.2 \
 ODBC_VSN	2.16.1.2 \
 OS_MON_VSN      2.11.2.1 \
 PARSETOOLS_VSN  2.7.1 \
-PUBLIC_KEY_VSN  1.20.3.7 \
+PUBLIC_KEY_VSN  1.20.3.8 \
 RELTOOL_VSN     1.0.3 \
 RUNTIME_TOOLS_VSN       2.3.1 \
 SASL_VSN        4.3.2 \
 SNMP_VSN        5.20.2.4 \
-SSH_VSN         5.5.2.8 \
-SSL_VSN         11.6.0.8 \
+SSH_VSN         5.5.2.9 \
+SSL_VSN         11.6.0.9 \
 STDLIB_VSN      7.3.0.4 \
 SYNTAX_TOOLS_VSN        4.0.3 \
 TFTP_VSN        1.2.4 \
 TOOLS_VSN       4.1.4.1 \
 WX_VSN          2.5.4.2 \
 XMERL_VSN       2.1.9.1 \
-ERTS_VSN        16.4.0.8
+ERTS_VSN        16.4.0.9
 
 .include <bsd.port.arch.mk>
 
