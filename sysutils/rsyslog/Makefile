@@ -6,10 +6,10 @@ COMMENT-elasticsearch =	Elasticsearch plugin for rsyslog
 
 MULTI_PACKAGES =	-main -mysql -normalize -pgsql -elasticsearch
 
-V =			8.2610.0pl20261202
+V =			8.2612.1pl20261209
 GH_ACCOUNT =		rsyslog
 GH_PROJECT =		rsyslog
-GH_COMMIT =		ea4c37ecc0e31a8c38ab3a0c8df938c7ad830486
+GH_COMMIT =		eedcb56275cdf22b3c859834218f1177200fd520
 
 DISTNAME =		rsyslog-${V}
 
