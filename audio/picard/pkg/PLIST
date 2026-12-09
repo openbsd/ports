@@ -1219,6 +1219,8 @@ lib/python${MODPY_VERSION}/site-packages/picard/ui/itemviews/${MODPY_PYCACHE}col
 lib/python${MODPY_VERSION}/site-packages/picard/ui/itemviews/${MODPY_PYCACHE}columns.${MODPY_PYC_MAGIC_TAG}pyc
 lib/python${MODPY_VERSION}/site-packages/picard/ui/itemviews/${MODPY_PYCACHE}events.${MODPY_PYC_MAGIC_TAG}${MODPY_PYOEXTENSION}
 lib/python${MODPY_VERSION}/site-packages/picard/ui/itemviews/${MODPY_PYCACHE}events.${MODPY_PYC_MAGIC_TAG}pyc
+lib/python${MODPY_VERSION}/site-packages/picard/ui/itemviews/${MODPY_PYCACHE}fixed_row_height.${MODPY_PYC_MAGIC_TAG}${MODPY_PYOEXTENSION}
+lib/python${MODPY_VERSION}/site-packages/picard/ui/itemviews/${MODPY_PYCACHE}fixed_row_height.${MODPY_PYC_MAGIC_TAG}pyc
 lib/python${MODPY_VERSION}/site-packages/picard/ui/itemviews/${MODPY_PYCACHE}match_quality_column.${MODPY_PYC_MAGIC_TAG}${MODPY_PYOEXTENSION}
 lib/python${MODPY_VERSION}/site-packages/picard/ui/itemviews/${MODPY_PYCACHE}match_quality_column.${MODPY_PYC_MAGIC_TAG}pyc
 lib/python${MODPY_VERSION}/site-packages/picard/ui/itemviews/basetreeview.py
@@ -1289,6 +1291,7 @@ lib/python${MODPY_VERSION}/site-packages/picard/ui/itemviews/custom_columns/util
 lib/python${MODPY_VERSION}/site-packages/picard/ui/itemviews/custom_columns/validation.py
 lib/python${MODPY_VERSION}/site-packages/picard/ui/itemviews/custom_columns/view_selector.py
 lib/python${MODPY_VERSION}/site-packages/picard/ui/itemviews/events.py
+lib/python${MODPY_VERSION}/site-packages/picard/ui/itemviews/fixed_row_height.py
 lib/python${MODPY_VERSION}/site-packages/picard/ui/itemviews/match_quality_column.py
 lib/python${MODPY_VERSION}/site-packages/picard/ui/logview.py
 lib/python${MODPY_VERSION}/site-packages/picard/ui/logviewmodel.py
@@ -1299,7 +1302,10 @@ lib/python${MODPY_VERSION}/site-packages/picard/ui/mainwindow/${MODPY_PYCACHE}__
 lib/python${MODPY_VERSION}/site-packages/picard/ui/mainwindow/${MODPY_PYCACHE}__init__.${MODPY_PYC_MAGIC_TAG}pyc
 lib/python${MODPY_VERSION}/site-packages/picard/ui/mainwindow/${MODPY_PYCACHE}actions.${MODPY_PYC_MAGIC_TAG}${MODPY_PYOEXTENSION}
 lib/python${MODPY_VERSION}/site-packages/picard/ui/mainwindow/${MODPY_PYCACHE}actions.${MODPY_PYC_MAGIC_TAG}pyc
+lib/python${MODPY_VERSION}/site-packages/picard/ui/mainwindow/${MODPY_PYCACHE}test_itemviews_tree_item.${MODPY_PYC_MAGIC_TAG}${MODPY_PYOEXTENSION}
+lib/python${MODPY_VERSION}/site-packages/picard/ui/mainwindow/${MODPY_PYCACHE}test_itemviews_tree_item.${MODPY_PYC_MAGIC_TAG}pyc
 lib/python${MODPY_VERSION}/site-packages/picard/ui/mainwindow/actions.py
+lib/python${MODPY_VERSION}/site-packages/picard/ui/mainwindow/test_itemviews_tree_item.py
 lib/python${MODPY_VERSION}/site-packages/picard/ui/match_icons.py
 lib/python${MODPY_VERSION}/site-packages/picard/ui/metadatabox/
 lib/python${MODPY_VERSION}/site-packages/picard/ui/metadatabox/__init__.py
