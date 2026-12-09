@@ -1,6 +1,6 @@
 COMMENT =	PostScript and PDF interpreter
 
-VERSION =	10.08.0
+VERSION =	10.08.1
 DISTNAME =	ghostpdl-${VERSION}
 PKGNAME =	ghostscript-${VERSION}
 EXTRACT_SUFX =	.tar.xz
@@ -14,7 +14,7 @@ PORTROACH =	site:https://github.com/ArtifexSoftware/ghostpdl-downloads/releases/
 
 HOMEPAGE =	https://ghostscript.com/
 
-MAINTAINER =	Volker Schlecht <openbsd-ports@schlecht.dev>
+MAINTAINER =	Volker Schlecht <volker@openbsd.org>
 
 FLAVORS =	gtk
 FLAVOR?=
