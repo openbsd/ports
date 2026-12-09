@@ -1,6 +1,6 @@
 COMMENT=	search mailboxes for a particular email
 
-DISTNAME=	grepmail-5.3201
+DISTNAME=	grepmail-5.3300
 PKGNAME=	${DISTNAME}
 CATEGORIES=	mail perl5
 
