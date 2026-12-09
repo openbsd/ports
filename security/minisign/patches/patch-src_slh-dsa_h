@@ -1,9 +1,9 @@
 Index: src/slh-dsa.h
 --- src/slh-dsa.h.orig
 +++ src/slh-dsa.h
-@@ -101,6 +101,13 @@ int slhdsa_verify_detached_ctx(const uint8_t *sig,
- 
- #    include <string.h>
+@@ -154,6 +154,13 @@ slhdsa_load32_be(const uint8_t src[4])
+     return w;
+ }
  
 +#    include <sha2.h>
 +#    define SLHDSA_SHA256_CUSTOM
@@ -14,4 +14,4 @@ Index: src/slh-dsa.h
 +
  /*
   * To use your own SHA-256 implementation, define SLHDSA_SHA256_CUSTOM and, before including this
-  * file, Provide a `slhdsa_sha256_state` type and these functions. Copying a state with `=` must
+  * file, provide a `slhdsa_sha256_state` type and these functions. Copying a state with `=` must
