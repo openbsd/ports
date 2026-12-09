@@ -412,6 +412,8 @@ lib/python${MODPY_VERSION}/site-packages/borgmatic/hooks/data_source/${MODPY_PYC
 lib/python${MODPY_VERSION}/site-packages/borgmatic/hooks/data_source/${MODPY_PYCACHE}dump.${MODPY_PYC_MAGIC_TAG}pyc
 lib/python${MODPY_VERSION}/site-packages/borgmatic/hooks/data_source/${MODPY_PYCACHE}influxdb.${MODPY_PYC_MAGIC_TAG}${MODPY_PYOEXTENSION}
 lib/python${MODPY_VERSION}/site-packages/borgmatic/hooks/data_source/${MODPY_PYCACHE}influxdb.${MODPY_PYC_MAGIC_TAG}pyc
+lib/python${MODPY_VERSION}/site-packages/borgmatic/hooks/data_source/${MODPY_PYCACHE}limits.${MODPY_PYC_MAGIC_TAG}${MODPY_PYOEXTENSION}
+lib/python${MODPY_VERSION}/site-packages/borgmatic/hooks/data_source/${MODPY_PYCACHE}limits.${MODPY_PYC_MAGIC_TAG}pyc
 lib/python${MODPY_VERSION}/site-packages/borgmatic/hooks/data_source/${MODPY_PYCACHE}lvm.${MODPY_PYC_MAGIC_TAG}${MODPY_PYOEXTENSION}
 lib/python${MODPY_VERSION}/site-packages/borgmatic/hooks/data_source/${MODPY_PYCACHE}lvm.${MODPY_PYC_MAGIC_TAG}pyc
 lib/python${MODPY_VERSION}/site-packages/borgmatic/hooks/data_source/${MODPY_PYCACHE}mariadb.${MODPY_PYC_MAGIC_TAG}${MODPY_PYOEXTENSION}
@@ -437,6 +439,7 @@ lib/python${MODPY_VERSION}/site-packages/borgmatic/hooks/data_source/btrfs.py
 lib/python${MODPY_VERSION}/site-packages/borgmatic/hooks/data_source/config.py
 lib/python${MODPY_VERSION}/site-packages/borgmatic/hooks/data_source/dump.py
 lib/python${MODPY_VERSION}/site-packages/borgmatic/hooks/data_source/influxdb.py
+lib/python${MODPY_VERSION}/site-packages/borgmatic/hooks/data_source/limits.py
 lib/python${MODPY_VERSION}/site-packages/borgmatic/hooks/data_source/lvm.py
 lib/python${MODPY_VERSION}/site-packages/borgmatic/hooks/data_source/mariadb.py
 lib/python${MODPY_VERSION}/site-packages/borgmatic/hooks/data_source/mongodb.py
