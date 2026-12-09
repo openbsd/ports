@@ -1,5 +1,5 @@
 CATEGORIES =		databases
-V =			7.55
+V =			7.56
 DISTNAME =		sqlports-$V
 DISTFILES =
 COMMENT-main =		sqlite database of ports

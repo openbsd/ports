@@ -1,6 +1,6 @@
 #-*- mode: Makefile; tab-width: 4; -*-
 # ex:ts=4 sw=4 filetype=make:
-#	$OpenBSD: bsd.port.mk,v 1.1656 2026/11/03 17:39:42 jca Exp $
+#	$OpenBSD: bsd.port.mk,v 1.1657 2026/12/09 17:12:45 sthen Exp $
 #
 #	bsd.port.mk - 940820 Jordan K. Hubbard.
 #	This file is in the public domain.
@@ -1339,8 +1339,9 @@ _ALL_VARIABLES += ${_ALL_DISTFILES_VARIABLES} DIST_SUBDIR \
 _ALL_VARIABLES += NO_TEST TEST_IS_INTERACTIVE TEST_DEPENDS
 .endif
 .if ${DPB:L:Mall} || ${DPB:L:Mroach}
-_ALL_VARIABLES += DISTNAME HOMEPAGE PORTROACH PORTROACH_COMMENT MAINTAINER
+_ALL_VARIABLES += DISTNAME PORTROACH PORTROACH_COMMENT MAINTAINER
 _ALL_VARIABLES += ROACH_URL ROACH_SITES
+_ALL_VARIABLES_INDEXED += HOMEPAGE
 .endif
 .if ${DPB:L:Mall}
 _ALL_VARIABLES += BROKEN COMES_WITH \
