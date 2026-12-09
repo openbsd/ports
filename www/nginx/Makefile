@@ -19,11 +19,9 @@ COMMENT-securelink=	nginx HMAC secure link module
 COMMENT-stream=		nginx TCP/UDP proxy module
 COMMENT-xslt=		nginx XSLT filter module
 
-VERSION=	1.30.8
+VERSION=	1.30.9
 DISTNAME=	nginx-${VERSION}
 CATEGORIES=	www
-REVISION-ldap_auth=	0
-REVISION-stream=	0
 
 PKGNAME-main=		${DISTNAME}
 
