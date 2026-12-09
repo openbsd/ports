@@ -1,7 +1,6 @@
 COMMENT=	quickly ping N hosts w/o flooding the network
 
-DISTNAME=	fping-5.5
-REVISION=	0
+DISTNAME=	fping-5.6
 
 CATEGORIES=	net
 

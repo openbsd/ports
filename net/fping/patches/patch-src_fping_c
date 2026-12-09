@@ -1,17 +1,17 @@
 Index: src/fping.c
 --- src/fping.c.orig
 +++ src/fping.c
-@@ -39,6 +39,7 @@ extern "C" {
+@@ -40,6 +40,7 @@ extern "C" {
  #include "options.h"
  #include "optparse.h"
  
 +#include <sys/stat.h>
  #include <errno.h>
+ #include <float.h>
  #include <inttypes.h>
- #include <limits.h>
-@@ -50,6 +51,9 @@ extern "C" {
- 
- #include "seqmap.h"
+@@ -54,6 +55,9 @@ extern "C" {
+ #include "output.h"
+ #include "stats.h"
  
 +/* OpenBSD: set[ug]id binary MUST say so in this var */
 +mode_t _permit_setugid = S_ISUID;
@@ -19,7 +19,7 @@ Index: src/fping.c
  #ifdef HAVE_UNISTD_H
  #include <unistd.h>
  #endif /* HAVE_UNISTD_H */
-@@ -623,6 +627,10 @@ int main(int argc, char **argv)
+@@ -571,6 +575,10 @@ int fping_main(int argc, char **argv)
      }
  
      optparse_init(&optparse_state, argv);
@@ -28,24 +28,10 @@ Index: src/fping.c
 +        perror("pledge");
 +
      ident4 = ident6 = htons(getpid() & 0xFFFF);
-     verbose_flag = 1;
-     backoff_flag = 1;
-@@ -712,11 +720,13 @@ int main(int argc, char **argv)
-                 ping_data_size = ICMP_TIMESTAMP_DATA_SIZE;
-             } else if (strstr(optparse_state.optlongname, "print-tos") != NULL) {
-                 print_tos_flag = 1;
-+#if defined(IP_RECVTTOS)
-                 if (socket4 >= 0 && (socktype4 == SOCK_DGRAM)) {
-                     if (setsockopt(socket4, IPPROTO_IP, IP_RECVTOS, &sock_opt_on, sizeof(sock_opt_on))) {
-                         perror("setsockopt IP_RECVTOS");
-                     }
-                 }
-+#endif
- #if defined(IPV6) && defined(IPV6_RECVTCLASS)
-                 if (socket6 >= 0) {
-                     if (setsockopt(socket6, IPPROTO_IPV6, IPV6_RECVTCLASS, &sock_opt_on, sizeof(sock_opt_on))) {
-@@ -1060,6 +1070,11 @@ int main(int argc, char **argv)
-         exit(4);
+ 
+     /* get command line options */
+@@ -1031,6 +1039,11 @@ int fping_main(int argc, char **argv)
+         }
      }
  
 +    if (!filename) { /* drop rpath if not reading addrs from file */
@@ -56,7 +42,7 @@ Index: src/fping.c
      /* validate various option settings */
  
  #ifndef IPV6
-@@ -1402,6 +1417,10 @@ int main(int argc, char **argv)
+@@ -1451,6 +1464,10 @@ int fping_main(int argc, char **argv)
      if (!num_hosts) {
          exit(num_noaddress ? 2 : 1);
      }
