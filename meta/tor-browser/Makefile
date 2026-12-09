@@ -1,8 +1,9 @@
 COMMENT=	Tor Browser meta package
 
-MAINTAINER=	Caspar Schutijser <caspar@schutijser.com>
+MAINTAINER=	Caspar Schutijser <caspar@openbsd.org>
 
 PKGNAME=	tor-browser-16.0.4
+REVISION=	0
 ONLY_FOR_ARCHS =	aarch64 amd64
 
 RUN_DEPENDS=	www/tor-browser/browser>=16.0.4 \

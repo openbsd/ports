@@ -6,9 +6,9 @@ MODCABAL_EXECUTABLES =	shellcheck
 PKGNAME =		${DISTNAME:L}
 CATEGORIES =		devel
 HOMEPAGE =		https://www.shellcheck.net/
-REVISION =		0
+REVISION =		1
 
-MAINTAINER =		Caspar Schutijser <caspar@schutijser.com>
+MAINTAINER =		Caspar Schutijser <caspar@openbsd.org>
 
 # GPLv3
 PERMIT_PACKAGE =	Yes

@@ -2,7 +2,7 @@ COMMENT=		command-line podcast downloader
 
 DISTNAME=		castget-2.0.1
 CATEGORIES=		net
-REVISION=		4
+REVISION=		5
 
 HOMEPAGE=		https://castget.johndal.com/
 
@@ -10,7 +10,7 @@ SITES=			${SITE_SAVANNAH:=castget/}
 
 EXTRACT_SUFX=		.tar.bz2
 
-MAINTAINER=		Caspar Schutijser <caspar@schutijser.com>
+MAINTAINER=		Caspar Schutijser <caspar@openbsd.org>
 
 # GPLv2
 PERMIT_PACKAGE=	Yes

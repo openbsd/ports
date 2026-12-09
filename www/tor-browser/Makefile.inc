@@ -1,4 +1,4 @@
-MAINTAINER ?=		Caspar Schutijser <caspar@schutijser.com>
+MAINTAINER ?=		Caspar Schutijser <caspar@openbsd.org>
 HOMEPAGE ?=		https://www.torproject.org
 PERMIT_PACKAGE ?=	Yes
 CATEGORIES =		www

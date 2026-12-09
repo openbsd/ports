@@ -1,13 +1,13 @@
 COMMENT=	monitoring and managing daemons utility
 
 DISTNAME=	monit-5.35.2
-REVISION=	0
+REVISION=	1
 
 CATEGORIES=	sysutils
 
 HOMEPAGE=	https://www.mmonit.com/monit/
 
-MAINTAINER=	Caspar Schutijser <caspar@schutijser.com>
+MAINTAINER=	Caspar Schutijser <caspar@openbsd.org>
 
 # AGPLv3+
 PERMIT_PACKAGE=	Yes
