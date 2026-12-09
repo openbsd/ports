@@ -4,6 +4,7 @@ DISTNAME=	x264-20250909
 GH_ACCOUNT=	brad0
 GH_PROJECT=	x264
 GH_COMMIT=	0480cb05fa188d37ae87e8f4fd8f1aea3711f7ee
+REVISION=	0
 CATEGORIES=	multimedia
 
 SHARED_LIBS=	x264	26.0
@@ -49,6 +50,9 @@ CONFIGURE_ARGS+=--prefix=${PREFIX} \
 CONFIGURE_ARGS+=--disable-asm
 .endif
 
-NO_TEST=	Yes
+do-test:
+	cd ${WRKBUILD} && ${SETENV} ${MAKE_ENV} ${MAKE_PROGRAM} ${MAKE_FLAGS} \
+	    checkasm8 checkasm10
+	cd ${WRKBUILD} && ./checkasm8 && ./checkasm10
 
 .include <bsd.port.mk>

@@ -1,0 +1,49 @@
+Index: common/aarch64/dct-a.S
+--- common/aarch64/dct-a.S.orig
++++ common/aarch64/dct-a.S
+@@ -347,7 +347,7 @@ function add4x4_idct_neon, export=1
+     ret
+ endfunc
+ 
+-function add8x4_idct_neon, export=1
++function add8x4_idct_neon
+     ld1         {v0.8h,v1.8h}, [x1], #32
+     ld1         {v2.8h,v3.8h}, [x1], #32
+     transpose   v20.2d, v21.2d, v0.2d, v2.2d
+@@ -391,26 +391,26 @@ endfunc
+ function add8x8_idct_neon, export=1
+     mov             x2, #FDEC_STRIDE
+     mov             x5,  x30
+-    bl              X(add8x4_idct_neon)
++    bl              add8x4_idct_neon
+     mov             x30, x5
+-    b               X(add8x4_idct_neon)
++    b               add8x4_idct_neon
+ endfunc
+ 
+ function add16x16_idct_neon, export=1
+     mov             x2, #FDEC_STRIDE
+     mov             x5,  x30
+-    bl              X(add8x4_idct_neon)
+-    bl              X(add8x4_idct_neon)
++    bl              add8x4_idct_neon
++    bl              add8x4_idct_neon
+     sub             x0, x0, #8*FDEC_STRIDE-8
+-    bl              X(add8x4_idct_neon)
+-    bl              X(add8x4_idct_neon)
++    bl              add8x4_idct_neon
++    bl              add8x4_idct_neon
+     sub             x0, x0, #8
+-    bl              X(add8x4_idct_neon)
+-    bl              X(add8x4_idct_neon)
++    bl              add8x4_idct_neon
++    bl              add8x4_idct_neon
+     sub             x0, x0, #8*FDEC_STRIDE-8
+-    bl              X(add8x4_idct_neon)
++    bl              add8x4_idct_neon
+     mov             x30, x5
+-    b               X(add8x4_idct_neon)
++    b               add8x4_idct_neon
+ endfunc
+ 
+ .macro IDCT8_1D type

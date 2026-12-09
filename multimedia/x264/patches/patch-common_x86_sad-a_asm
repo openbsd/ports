@@ -1,0 +1,24 @@
+Index: common/x86/sad-a.asm
+--- common/x86/sad-a.asm.orig
++++ common/x86/sad-a.asm
+@@ -1889,6 +1889,8 @@ sad_w16_align%1_sse2:
+ %macro SAD16_CACHELINE_LOOP_SSSE3 1 ; alignment
+ ALIGN 16
+ sad_w16_align%1_ssse3:
++    ENDBR ; called indirectly
++%%loop:
+     movdqa  xmm1, [r2+16]
+     movdqa  xmm2, [r2+r3+16]
+     palignr xmm1, [r2], %1
+@@ -1900,8 +1902,10 @@ sad_w16_align%1_ssse3:
+     lea     r0,   [r0+2*r1]
+     lea     r2,   [r2+2*r3]
+     dec     r4
+-    jg sad_w16_align%1_ssse3
++    jg %%loop
+     ret
++    ; pad to exactly 64 bytes, this fails to assemble if the loop is larger
++    times 64-($-sad_w16_align%1_ssse3) nop
+ %endmacro
+ 
+ %macro SAD16_CACHELINE_FUNC 2 ; cpu, height

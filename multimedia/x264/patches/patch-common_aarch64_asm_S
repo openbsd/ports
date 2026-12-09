@@ -1,11 +1,61 @@
 Index: common/aarch64/asm.S
 --- common/aarch64/asm.S.orig
 +++ common/aarch64/asm.S
-@@ -123,6 +123,7 @@ FUNC    .endfunc
+@@ -66,6 +66,49 @@
+ #   define FUNC #
+ #endif
+ 
++/* Armv8.5-A Branch Target Identification (BTI) and Armv8.3-A Pointer
++ * Authentication (PAC), enabled when the compiler is targeting them (e.g.
++ * -mbranch-protection=standard). The HINT space encodings are used so they
++ * assemble regardless of the .arch level and are NOPs on CPUs without
++ * these features. */
++#if defined(__ARM_FEATURE_BTI_DEFAULT) && __ARM_FEATURE_BTI_DEFAULT == 1
++#   define GNU_PROPERTY_AARCH64_BTI (1 << 0)
++#   define AARCH64_VALID_CALL_TARGET hint #34 // bti c
++#else
++#   define GNU_PROPERTY_AARCH64_BTI 0
++#   define AARCH64_VALID_CALL_TARGET
++#endif
++
++/* Only needed in functions that save the link register to memory; such
++ * functions sign it on entry and authenticate it before returning. */
++#if defined(__ARM_FEATURE_PAC_DEFAULT) && (__ARM_FEATURE_PAC_DEFAULT & (1 << 0))
++#   define GNU_PROPERTY_AARCH64_PAC (1 << 1)
++#   define AARCH64_SIGN_LINK_REGISTER     hint #25 // paciasp
++#   define AARCH64_VALIDATE_LINK_REGISTER hint #29 // autiasp
++#elif defined(__ARM_FEATURE_PAC_DEFAULT) && (__ARM_FEATURE_PAC_DEFAULT & (1 << 1))
++#   define GNU_PROPERTY_AARCH64_PAC (1 << 1)
++#   define AARCH64_SIGN_LINK_REGISTER     hint #27 // pacibsp
++#   define AARCH64_VALIDATE_LINK_REGISTER hint #31 // autibsp
++#else
++#   define GNU_PROPERTY_AARCH64_PAC 0
++#   define AARCH64_SIGN_LINK_REGISTER
++#   define AARCH64_VALIDATE_LINK_REGISTER
++#endif
++
++#if defined(__ELF__) && (GNU_PROPERTY_AARCH64_BTI || GNU_PROPERTY_AARCH64_PAC)
++        .pushsection .note.gnu.property, "a"
++        .balign 8
++        .long 4                 // n_namesz
++        .long 16                // n_descsz
++        .long 5                 // n_type = NT_GNU_PROPERTY_TYPE_0
++        .asciz "GNU"            // n_name
++        .long 0xc0000000        // pr_type = GNU_PROPERTY_AARCH64_FEATURE_1_AND
++        .long 4                 // pr_datasz
++        .long (GNU_PROPERTY_AARCH64_BTI | GNU_PROPERTY_AARCH64_PAC)
++        .long 0                 // pr_padding
++        .popsection
++#endif
++
+         .arch AS_ARCH_LEVEL
+ #if HAVE_AS_ARCHEXT_DOTPROD_DIRECTIVE
+ #define ENABLE_DOTPROD  .arch_extension dotprod
+@@ -123,6 +166,7 @@ FUNC    .endfunc
  ELF     .type   EXTERN_ASM\name, %function
  FUNC    .func   EXTERN_ASM\name
  EXTERN_ASM\name:
-+        bti     c
++        AARCH64_VALID_CALL_TARGET
      .else
  ELF     .type   \name, %function
  FUNC    .func   \name

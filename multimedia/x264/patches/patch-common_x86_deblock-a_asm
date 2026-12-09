@@ -1,0 +1,39 @@
+Index: common/x86/deblock-a.asm
+--- common/x86/deblock-a.asm.orig
++++ common/x86/deblock-a.asm
+@@ -1820,7 +1820,7 @@ DEBLOCK_LUMA_INTRA v8
+ %endmacro
+ 
+ %macro DEBLOCK_CHROMA 0
+-cglobal deblock_inter_body
++cglobal_noendbr deblock_inter_body
+     LOAD_AB     m4, m5, r2d, r3d
+     LOAD_MASK   m0, m1, m2, m3, m4, m5, m7, m6, m4
+     pxor        m4, m4
+@@ -1870,7 +1870,7 @@ cglobal deblock_h_chroma, 5,7,8
+     RET
+ 
+ 
+-cglobal deblock_intra_body
++cglobal_noendbr deblock_intra_body
+     LOAD_AB     m4, m5, r2d, r3d
+     LOAD_MASK   m0, m1, m2, m3, m4, m5, m7, m6, m4
+     CHROMA_DEBLOCK_P0_Q0_INTRA m1, m2, m0, m3, m7, m5, m6
+@@ -2072,7 +2072,7 @@ DEBLOCK_CHROMA
+ %define t6 r6
+ 
+ %macro DEBLOCK_CHROMA 0
+-cglobal chroma_inter_body
++cglobal_noendbr chroma_inter_body
+     LOAD_MASK  r2d, r3d
+     movd       m6, [r4] ; tc0
+     punpcklbw  m6, m6
+@@ -2196,7 +2196,7 @@ DEBLOCK_H_CHROMA_422
+ %define t6 r5
+ 
+ %macro DEBLOCK_CHROMA_INTRA_BODY 0
+-cglobal chroma_intra_body
++cglobal_noendbr chroma_intra_body
+     LOAD_MASK r2d, r3d
+     mova   m5, m1
+     mova   m6, m2

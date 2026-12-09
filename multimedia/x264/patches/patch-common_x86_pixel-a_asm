@@ -1,0 +1,192 @@
+Index: common/x86/pixel-a.asm
+--- common/x86/pixel-a.asm.orig
++++ common/x86/pixel-a.asm
+@@ -1083,7 +1083,7 @@ VAR2_8x8_SSE2 16, 7
+ 
+ %if HIGH_BIT_DEPTH == 0
+ INIT_XMM ssse3
+-cglobal pixel_var2_internal
++cglobal_noendbr pixel_var2_internal
+     pxor        m0, m0 ; sum
+     pxor        m1, m1 ; sqr
+ .loop:
+@@ -1444,7 +1444,7 @@ cglobal pixel_var2_8x16, 2,3
+ ; int pixel_satd_16x16( uint8_t *, intptr_t, uint8_t *, intptr_t )
+ ;-----------------------------------------------------------------------------
+ INIT_MMX mmx2
+-cglobal pixel_satd_16x4_internal
++cglobal_noendbr pixel_satd_16x4_internal
+     SATD_4x4_MMX m2,  0, 0
+     SATD_4x4_MMX m1,  4, 0
+     paddw        m0, m2
+@@ -1455,7 +1455,7 @@ cglobal pixel_satd_16x4_internal
+     paddw        m0, m1
+     ret
+ 
+-cglobal pixel_satd_8x8_internal
++cglobal_noendbr pixel_satd_8x8_internal
+     SATD_4x4_MMX m2,  0, 0
+     SATD_4x4_MMX m1,  4, 1
+     paddw        m0, m2
+@@ -1740,7 +1740,7 @@ cglobal pixel_satd_4x16, 4, 6, 8
+     movd eax, m7
+     RET
+ 
+-cglobal pixel_satd_8x8_internal
++cglobal_noendbr pixel_satd_8x8_internal
+     LOAD_SUMSUB_8x4P 0, 1, 2, 3, 4, 5, 7, r0, r2, 1, 0
+     SATD_8x4_SSE vertical, 0, 1, 2, 3, 4, 5, 6
+ %%pixel_satd_8x4_internal:
+@@ -1751,7 +1751,7 @@ cglobal pixel_satd_8x8_internal
+ ; 16x8 regresses on phenom win64, 16x16 is almost the same (too many spilled registers)
+ ; These aren't any faster on AVX systems with fast movddup (Bulldozer, Sandy Bridge)
+ %if HIGH_BIT_DEPTH == 0 && UNIX64 && notcpuflag(avx)
+-cglobal pixel_satd_16x4_internal
++cglobal_noendbr pixel_satd_16x4_internal
+     LOAD_SUMSUB_16x4P 0, 1, 2, 3, 4, 8, 5, 9, 6, 7, r0, r2, 11
+     lea  r2, [r2+4*r3]
+     lea  r0, [r0+4*r1]
+@@ -1840,7 +1840,7 @@ cglobal pixel_satd_8x4, 4,6,8
+ ;-----------------------------------------------------------------------------
+ ; int pixel_sa8d_8x8( uint8_t *, intptr_t, uint8_t *, intptr_t )
+ ;-----------------------------------------------------------------------------
+-cglobal pixel_sa8d_8x8_internal
++cglobal_noendbr pixel_sa8d_8x8_internal
+     lea  r6, [r0+4*r1]
+     lea  r7, [r2+4*r3]
+     LOAD_SUMSUB_8x4P 0, 1, 2, 8, 5, 6, 7, r0, r2
+@@ -1909,7 +1909,7 @@ cglobal pixel_sa8d_16x16, 4,8,12
+ 
+ %else ; ARCH_X86_32
+ %if mmsize == 16
+-cglobal pixel_sa8d_8x8_internal
++cglobal_noendbr pixel_sa8d_8x8_internal
+     %define spill0 [esp+4]
+     %define spill1 [esp+20]
+     %define spill2 [esp+36]
+@@ -2108,7 +2108,7 @@ cglobal pixel_sa8d_16x16, 4,7
+ 
+ %macro SA8D_SATD 0
+ %define vertical ((notcpuflag(ssse3) || cpuflag(atom)) || HIGH_BIT_DEPTH)
+-cglobal pixel_sa8d_satd_8x8_internal
++cglobal_noendbr pixel_sa8d_satd_8x8_internal
+     SA8D_SATD_8x4 vertical, 0, 1, 2, 3
+     SA8D_SATD_8x4 vertical, 4, 5, 8, 9
+ 
+@@ -2327,7 +2327,7 @@ cglobal intra_sa8d_x3_8x8, 3,3,13
+ ; in: r0 = fenc
+ ; out: m0..m3 = hadamard coefs
+ INIT_MMX
+-cglobal hadamard_load
++cglobal_noendbr hadamard_load
+ ; not really a global, but otherwise cycles get attributed to the wrong function in profiling
+ %if HIGH_BIT_DEPTH
+     mova        m0, [r0+0*FENC_STRIDEB]
+@@ -3833,7 +3833,7 @@ ALIGN 16
+ ; in:  r0=pix, r1=stride, r2=stride*3, r3=tmp, m6=mask_ac4, m7=0
+ ; out: [tmp]=hadamard4, m0=satd
+ INIT_MMX mmx2
+-cglobal hadamard_ac_4x4
++cglobal_noendbr hadamard_ac_4x4
+ %if HIGH_BIT_DEPTH
+     mova      m0, [r0]
+     mova      m1, [r0+r1]
+@@ -3865,7 +3865,7 @@ cglobal hadamard_ac_4x4
+     SAVE_MM_PERMUTATION
+     ret
+ 
+-cglobal hadamard_ac_2x2max
++cglobal_noendbr hadamard_ac_2x2max
+     mova      m0, [r3+0x00]
+     mova      m1, [r3+0x20]
+     mova      m2, [r3+0x40]
+@@ -3903,7 +3903,7 @@ cglobal hadamard_ac_2x2max
+ %endif ; HIGH_BIT_DEPTH
+ %endmacro
+ 
+-cglobal hadamard_ac_8x8
++cglobal_noendbr hadamard_ac_8x8
+     mova      m6, [mask_ac4]
+ %if HIGH_BIT_DEPTH
+     mova      m7, [pw_1]
+@@ -4087,7 +4087,7 @@ HADAMARD_AC_WXH_MMX  8,  8
+ %macro HADAMARD_AC_SSE2 0
+ ; in:  r0=pix, r1=stride, r2=stride*3
+ ; out: [esp+16]=sa8d, [esp+32]=satd, r0+=stride*4
+-cglobal hadamard_ac_8x8
++cglobal_noendbr hadamard_ac_8x8
+ %if ARCH_X86_64
+     %define spill0 m8
+     %define spill1 m9
+@@ -4449,7 +4449,7 @@ SA8D_SATD
+ 
+ %define TRANS TRANS_SSE4
+ INIT_YMM avx2
+-cglobal pixel_satd_16x8_internal
++cglobal_noendbr pixel_satd_16x8_internal
+     LOAD_SUMSUB_16x4P_AVX2 0, 1, 2, 3, 4, 5, 7, r0, r2, 1
+     SATD_8x4_SSE 0, 0, 1, 2, 3, 4, 5, 6
+     LOAD_SUMSUB_16x4P_AVX2 0, 1, 2, 3, 4, 5, 7, r0, r2, 0
+@@ -4472,7 +4472,7 @@ cglobal pixel_satd_16x8, 4,6,8
+     SATD_START_AVX2 m6, m7
+     jmp pixel_satd_16x8_internal
+ 
+-cglobal pixel_satd_8x8_internal
++cglobal_noendbr pixel_satd_8x8_internal
+     LOAD_SUMSUB_8x8P_AVX2 0, 1, 2, 3, 4, 5, 7
+     SATD_8x4_SSE 0, 0, 1, 2, 3, 4, 5, 6
+     ret
+@@ -4498,7 +4498,7 @@ cglobal pixel_satd_8x8, 4,6,8
+     SATD_END_SSE2 xm0
+     RET
+ 
+-cglobal pixel_sa8d_8x8_internal
++cglobal_noendbr pixel_sa8d_8x8_internal
+     LOAD_SUMSUB_8x8P_AVX2 0, 1, 2, 3, 4, 5, 7
+     HADAMARD4_V 0, 1, 2, 3, 4
+     HADAMARD 8, sumsub, 0, 1, 4, 5
+@@ -4789,7 +4789,7 @@ cglobal intra_sad_x9_8x8, 5,7,8
+ %endmacro
+ 
+ INIT_ZMM avx512
+-cglobal pixel_satd_16x8_internal
++cglobal_noendbr pixel_satd_16x8_internal
+     vbroadcasti64x4 m6, [hmul_16p]
+     kxnorb           k2, k2, k2
+     mov             r4d, 0x55555555
+@@ -4825,7 +4825,7 @@ satd_16x8_avx512:
+     paddw            m2, m1, m3 ; m0
+     ret
+ 
+-cglobal pixel_satd_8x8_internal
++cglobal_noendbr pixel_satd_8x8_internal
+     vbroadcasti64x4 m4, [hmul_16p]
+     mov     r4d, 0x55555555
+     kmovd    k1, r4d   ; 01010101
+@@ -4866,7 +4866,7 @@ cglobal pixel_satd_8x16, 4,6
+     jmp satd_zmm_avx512_end
+ 
+ INIT_YMM avx512
+-cglobal pixel_satd_4x8_internal
++cglobal_noendbr pixel_satd_4x8_internal
+     vbroadcasti128 m4, [hmul_4p]
+     mov     r4d, 0x55550c
+     kmovd    k2, r4d   ; 00001100
+@@ -5773,7 +5773,7 @@ ADS_XMM
+ %endmacro
+ 
+ INIT_MMX mmx
+-cglobal pixel_ads_mvs, 0,7,0
++cglobal_noendbr pixel_ads_mvs, 0,7,0
+ ads_mvs_mmx:
+     ; mvs = r4
+     ; masks = r6
+@@ -5818,7 +5818,7 @@ ALIGN 16
+     RET
+ 
+ INIT_XMM ssse3
+-cglobal pixel_ads_mvs, 0,7,0
++cglobal_noendbr pixel_ads_mvs, 0,7,0
+ ads_mvs_ssse3:
+     mova      m3, [pw_8]
+     mova      m4, [pw_76543210]

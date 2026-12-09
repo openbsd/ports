@@ -1,0 +1,27 @@
+Index: common/aarch64/pixel-a.S
+--- common/aarch64/pixel-a.S.orig
++++ common/aarch64/pixel-a.S
+@@ -2903,8 +2903,10 @@ function pixel_ssim_end4_neon, export=1
+     // These values must be stored in float, since with 10 bit depth edge cases
+     // may overflow. The hexadecimal values are IEEE-754 representation of the
+     // floating point numbers.
+-    ldr         w3, =0x45d14e49                 // ssim_c1 = .01*.01*1023*1023*64
+-    ldr         w4, =0x4a67ca32                 // ssim_c2 = .03*.03*1023*1023*64*63
++    mov         w3, #0x4e49                     // ssim_c1 = .01*.01*1023*1023*64
++    mov         w4, #0xca32                     // ssim_c2 = .03*.03*1023*1023*64*63
++    movk        w3, #0x45d1, lsl #16
++    movk        w4, #0x4a67, lsl #16
+     add         v0.4s, v16.4s, v18.4s
+     add         v1.4s, v17.4s, v19.4s
+     add         v0.4s, v0.4s, v1.4s
+@@ -2939,8 +2941,8 @@ function pixel_ssim_end4_neon, export=1
+     fmla        v0.4s, v1.4s, v1.4s             // s1*s1 + s2*s2
+ 
+     // IEEE-754 hexadecimal representation of multipliers
+-    ldr         w3, =0x42800000                 // 64
+-    ldr         w4, =0x43000000                 // 128
++    mov         w3, #0x42800000                 // 64
++    mov         w4, #0x43000000                 // 128
+     dup         v28.4s, w3
+     dup         v29.4s, w4
+ 

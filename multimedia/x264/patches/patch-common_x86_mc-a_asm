@@ -1,0 +1,90 @@
+Index: common/x86/mc-a.asm
+--- common/x86/mc-a.asm.orig
++++ common/x86/mc-a.asm
+@@ -204,7 +204,7 @@ cextern deinterleave_shufd
+ ; int pixel_avg_weight_w16( pixel *dst, intptr_t, pixel *src1, intptr_t, pixel *src2, intptr_t, int i_weight )
+ ;-----------------------------------------------------------------------------
+ %macro AVG_WEIGHT 1-2 0
+-cglobal pixel_avg_weight_w%1
++cglobal_noendbr pixel_avg_weight_w%1
+     BIWEIGHT_START
+     AVG_START %2
+ %if HIGH_BIT_DEPTH
+@@ -258,7 +258,7 @@ AVG_WEIGHT 8,  7
+ AVG_WEIGHT 16, 7
+ 
+ INIT_YMM avx2
+-cglobal pixel_avg_weight_w16
++cglobal_noendbr pixel_avg_weight_w16
+     BIWEIGHT_START
+     AVG_START 5
+ .height_loop:
+@@ -277,7 +277,7 @@ cglobal pixel_avg_weight_w16
+     AVG_END
+ 
+ INIT_YMM avx512
+-cglobal pixel_avg_weight_w8
++cglobal_noendbr pixel_avg_weight_w8
+     BIWEIGHT_START
+     kxnorb         k1, k1, k1
+     kaddb          k1, k1, k1
+@@ -309,7 +309,7 @@ cglobal pixel_avg_weight_w8
+     AVG_END 4
+ 
+ INIT_ZMM avx512
+-cglobal pixel_avg_weight_w16
++cglobal_noendbr pixel_avg_weight_w16
+     BIWEIGHT_START
+     AVG_START 5
+ .height_loop:
+@@ -710,7 +710,7 @@ cglobal pixel_avg_%1x%2
+ ;-----------------------------------------------------------------------------
+ 
+ %macro AVG_FUNC 3
+-cglobal pixel_avg_w%1
++cglobal_noendbr pixel_avg_w%1
+     AVG_START
+ .height_loop:
+ %assign x 0
+@@ -1274,10 +1274,12 @@ INIT_XMM
+ AVG_CACHELINE_CHECK 16, 64, sse2
+ AVG_CACHELINE_CHECK 20, 64, sse2
+ 
+-; computed jump assumes this loop is exactly 48 bytes
++; computed jump assumes this loop is exactly 64 bytes
+ %macro AVG16_CACHELINE_LOOP_SSSE3 2 ; alignment
+ ALIGN 16
+ avg_w16_align%1_%2_ssse3:
++    ENDBR ; jumped to indirectly
++%%loop:
+ %if %1==0 && %2==0
+     movdqa  xmm1, [r2]
+     pavgb   xmm1, [r2+r4]
+@@ -1303,13 +1305,10 @@ avg_w16_align%1_%2_ssse3:
+     movdqa  [r0], xmm1
+     add    r0, r1
+     dec    r5d
+-    jg     avg_w16_align%1_%2_ssse3
++    jg     %%loop
+     ret
+-%if %1==0
+-    ; make sure the first ones don't end up short
+-    ALIGN 16
+-    times (48-($-avg_w16_align%1_%2_ssse3))>>4 nop
+-%endif
++    ; pad to exactly 64 bytes, this fails to assemble if the loop is larger
++    times 64-($-avg_w16_align%1_%2_ssse3) nop
+ %endmacro
+ 
+ cglobal pixel_avg2_w16_cache64_ssse3
+@@ -1327,9 +1326,8 @@ cglobal pixel_avg2_w16_cache64_ssse3
+     and    r4, ~0xf
+     and    r6, 0x1f
+     and    r2, ~0xf
+-    lea    r6, [r6*3]    ;(offset + align*2)*3
+     sub    r4, r2
+-    shl    r6, 4         ;jump = (offset + align*2)*48
++    shl    r6, 6         ;jump = (offset + align*2)*64
+ %define avg_w16_addr avg_w16_align1_1_ssse3-(avg_w16_align2_2_ssse3-avg_w16_align1_1_ssse3)
+ %if ARCH_X86_64
+     lea    r7, [avg_w16_addr]

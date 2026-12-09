@@ -1,0 +1,12 @@
+Index: common/x86/predict-a.asm
+--- common/x86/predict-a.asm.orig
++++ common/x86/predict-a.asm
+@@ -2102,7 +2102,7 @@ DECLARE_REG_TMP 3
+ 
+ INIT_XMM
+ ; Returns the sum of the left pixels in r1d+r2d
+-cglobal predict_16x16_dc_left_internal, 0,4
++cglobal_noendbr predict_16x16_dc_left_internal, 0,4
+     movzx r1d, pixel [r0-SIZEOF_PIXEL]
+     movzx r2d, pixel [r0+FDEC_STRIDEB-SIZEOF_PIXEL]
+ %assign i 2*FDEC_STRIDEB

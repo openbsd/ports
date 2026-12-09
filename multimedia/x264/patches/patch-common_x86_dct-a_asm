@@ -1,0 +1,12 @@
+Index: common/x86/dct-a.asm
+--- common/x86/dct-a.asm.orig
++++ common/x86/dct-a.asm
+@@ -659,7 +659,7 @@ cglobal sub4x4_dct
+     RET
+ 
+ INIT_ZMM avx512
+-cglobal dct4x4x4_internal
++cglobal_noendbr dct4x4x4_internal
+     punpcklbw  m0, m1, m4
+     punpcklbw  m2, m3, m4
+     punpckhbw  m1, m4
