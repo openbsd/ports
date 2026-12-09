@@ -10,31 +10,31 @@ Index: conserver/readcfg.c
 +char *ucomnames;
  
  /* 'task' handling (plus) */
- void
-@@ -2527,6 +2528,7 @@ CheckSubst(char *label, char *subst)
- void
- ConsoleEnd(void)
- {
+ void ProcessYesNo(char *id, FLAG *flag) {
+@@ -2348,6 +2349,7 @@ int CheckSubst(char *label, char *subst) {
+ }
+ 
+ void ConsoleEnd(void) {
 +    char *ucom;
      int invalid = 0;
  
      CONSENT *c = (CONSENT *)0;
-@@ -2577,6 +2579,14 @@ ConsoleEnd(void)
- 		    parserConsoleTemp->devicesubst = (char *)0;
- 		}
- 	    }
-+	    if (parserConsoleTemp->device && ucomnames &&
-+		strncasecmp(parserConsoleTemp->device, "usb", 3) == 0) {
-+		ucom = find_ucom(parserConsoleTemp->device, ucomnames);
-+		free(parserConsoleTemp->device);
-+		parserConsoleTemp->device = ucom;
-+	        if (parserConsoleTemp->device == (char *)0)
-+			invalid = 1;
-+	    }
- 	    break;
+@@ -2395,6 +2397,14 @@ void ConsoleEnd(void) {
+                 parserConsoleTemp->devicesubst = (char *)0;
+             }
+         }
++        if (parserConsoleTemp->device && ucomnames &&
++            strncasecmp(parserConsoleTemp->device, "usb", 3) == 0) {
++            ucom = find_ucom(parserConsoleTemp->device, ucomnames);
++            free(parserConsoleTemp->device);
++            parserConsoleTemp->device = ucom;
++            if (parserConsoleTemp->device == (char *)0)
++                    invalid = 1;
++        }
+         break;
  #if HAVE_FREEIPMI
- 	case IPMI:
-@@ -5153,7 +5163,10 @@ ReadCfg(char *filename, FILE *fp)
+     case IPMI:
+@@ -4740,7 +4750,10 @@ void ReadCfg(char *filename, FILE *fp) {
      InitSubstCallback();
  
      /* ready to read in the data */

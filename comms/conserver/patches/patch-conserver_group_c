@@ -1,12 +1,15 @@
 Index: conserver/group.c
 --- conserver/group.c.orig
 +++ conserver/group.c
-@@ -754,7 +754,7 @@ CheckPass(char *pcUser, char *pcWord, FLAG empty_check
+@@ -712,9 +712,9 @@ int CheckPass(char *pcUser, char *pcWord, FLAG empty_c
      struct spwd *spwd;
- # endif
+ #endif
  
 -    if ((pwd = getpwnam(pcUser)) == (struct passwd *)0) {
 +    if ((pwd = getpwnam_shadow(pcUser)) == (struct passwd *)0) {
- 	CONDDEBUG((1, "CheckPass(): getpwnam(%s): %s", pcUser,
- 		   strerror(errno)));
- 	retval = AUTH_NOUSER;
+         CONDDEBUG(
+-            (1, "CheckPass(): getpwnam(%s): %s", pcUser, strerror(errno)));
++            (1, "CheckPass(): getpwnam_shadow(%s): %s", pcUser, strerror(errno)));
+         retval = AUTH_NOUSER;
+         goto finished_pass;
+     }
