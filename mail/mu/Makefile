@@ -15,10 +15,11 @@ MAINTAINER =	Stefan Hagen <sh+ports@codevoid.de>
 # GPLv3+
 PERMIT_PACKAGE =	Yes
 
-WANTLIB += ${COMPILER_LIBCXX} c gio-2.0 glib-2.0 gmime-3.0 gobject-2.0
+WANTLIB += ${COMPILER_LIBCXX} c fmt gio-2.0 glib-2.0 gmime-3.0 gobject-2.0
 WANTLIB += m xapian
 
 DIST_TUPLE =	github djcb mu v1.12.15 .
+REVISION =	0
 
 EXTRACT_SUFX =	.tar.xz
 
@@ -28,6 +29,7 @@ BUILD_DEPENDS =	emacs->=26.3:editors/emacs \
 		print/texinfo
 
 LIB_DEPENDS =	databases/xapian-core \
+		devel/fmt \
 		devel/glib2 \
 		mail/gmime30
 
