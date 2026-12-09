@@ -1,6 +1,6 @@
 COMMENT=	Python library for recurrence of iCal events
 
-MODPY_DISTV=	3.8.2
+MODPY_DISTV=	3.10.0
 DISTNAME=	recurring_ical_events-${MODPY_DISTV}
 PKGNAME=	py-${DISTNAME:S/_/-/g}
 
