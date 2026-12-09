@@ -1,0 +1,12 @@
+Index: source/common/x86/pixel-32.asm
+--- source/common/x86/pixel-32.asm.orig
++++ source/common/x86/pixel-32.asm
+@@ -70,7 +70,7 @@ INIT_MMX mmx2
+ ;-----------------------------------------------------------------------------
+ ; int pixel_sa8d_8x8( uint8_t *, intptr_t, uint8_t *, intptr_t )
+ ;-----------------------------------------------------------------------------
+-cglobal pixel_sa8d_8x8_internal
++cglobal_noendbr pixel_sa8d_8x8_internal
+     push   r0
+     push   r2
+     sub    esp, 0x74

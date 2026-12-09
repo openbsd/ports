@@ -1,0 +1,115 @@
+Index: source/common/x86/h4-ipfilter16.asm
+--- source/common/x86/h4-ipfilter16.asm.orig
++++ source/common/x86/h4-ipfilter16.asm
+@@ -642,11 +642,11 @@ FILTER_CHROMA_H 4, 32, ps, 7, 6, 6
+     pextrd      [r2 + 8],   m3, 2
+ %endmacro
+ 
+-cglobal chroma_filter_pp_6x1_internal
++cglobal_noendbr chroma_filter_pp_6x1_internal
+     FILTER_W6_1 pp
+     ret
+ 
+-cglobal chroma_filter_ps_6x1_internal
++cglobal_noendbr chroma_filter_ps_6x1_internal
+     FILTER_W6_1 ps
+     ret
+ 
+@@ -682,11 +682,11 @@ cglobal chroma_filter_ps_6x1_internal
+     movhps      [r2 + 8],   m3
+ %endmacro
+ 
+-cglobal chroma_filter_pp_8x1_internal
++cglobal_noendbr chroma_filter_pp_8x1_internal
+     FILTER_W8_1 pp
+     ret
+ 
+-cglobal chroma_filter_ps_8x1_internal
++cglobal_noendbr chroma_filter_ps_8x1_internal
+     FILTER_W8_1 ps
+     ret
+ 
+@@ -741,11 +741,11 @@ cglobal chroma_filter_ps_8x1_internal
+     movh        [r2 + 16],  m3
+ %endmacro
+ 
+-cglobal chroma_filter_pp_12x1_internal
++cglobal_noendbr chroma_filter_pp_12x1_internal
+     FILTER_W12_1 pp
+     ret
+ 
+-cglobal chroma_filter_ps_12x1_internal
++cglobal_noendbr chroma_filter_ps_12x1_internal
+     FILTER_W12_1 ps
+     ret
+ 
+@@ -811,11 +811,11 @@ cglobal chroma_filter_ps_12x1_internal
+     movhps      [r2 + 24],  m3
+ %endmacro
+ 
+-cglobal chroma_filter_pp_16x1_internal
++cglobal_noendbr chroma_filter_pp_16x1_internal
+     FILTER_W16_1 pp
+     ret
+ 
+-cglobal chroma_filter_ps_16x1_internal
++cglobal_noendbr chroma_filter_ps_16x1_internal
+     FILTER_W16_1 ps
+     ret
+ 
+@@ -911,11 +911,11 @@ cglobal chroma_filter_ps_16x1_internal
+     movhps      [r2 + 40],  m3
+ %endmacro
+ 
+-cglobal chroma_filter_pp_24x1_internal
++cglobal_noendbr chroma_filter_pp_24x1_internal
+     FILTER_W24_1 pp
+     ret
+ 
+-cglobal chroma_filter_ps_24x1_internal
++cglobal_noendbr chroma_filter_ps_24x1_internal
+     FILTER_W24_1 ps
+     ret
+ 
+@@ -1041,11 +1041,11 @@ cglobal chroma_filter_ps_24x1_internal
+     movhps      [r2 + 56],  m3
+ %endmacro
+ 
+-cglobal chroma_filter_pp_32x1_internal
++cglobal_noendbr chroma_filter_pp_32x1_internal
+     FILTER_W32_1 pp
+     ret
+ 
+-cglobal chroma_filter_ps_32x1_internal
++cglobal_noendbr chroma_filter_ps_32x1_internal
+     FILTER_W32_1 ps
+     ret
+ 
+@@ -1090,11 +1090,11 @@ cglobal chroma_filter_ps_32x1_internal
+     FILTER_W8o_1 %1, 80
+ %endmacro
+ 
+-cglobal chroma_filter_pp_48x1_internal
++cglobal_noendbr chroma_filter_pp_48x1_internal
+     FILTER_W48_1 pp
+     ret
+ 
+-cglobal chroma_filter_ps_48x1_internal
++cglobal_noendbr chroma_filter_ps_48x1_internal
+     FILTER_W48_1 ps
+     ret
+ 
+@@ -1109,11 +1109,11 @@ cglobal chroma_filter_ps_48x1_internal
+     FILTER_W8o_1 %1, 112
+ %endmacro
+ 
+-cglobal chroma_filter_pp_64x1_internal
++cglobal_noendbr chroma_filter_pp_64x1_internal
+     FILTER_W64_1 pp
+     ret
+ 
+-cglobal chroma_filter_ps_64x1_internal
++cglobal_noendbr chroma_filter_ps_64x1_internal
+     FILTER_W64_1 ps
+     ret
+ ;-----------------------------------------------------------------------------

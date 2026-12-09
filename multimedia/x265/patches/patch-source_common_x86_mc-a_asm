@@ -1,0 +1,284 @@
+Index: source/common/x86/mc-a.asm
+--- source/common/x86/mc-a.asm.orig
++++ source/common/x86/mc-a.asm
+@@ -69,7 +69,6 @@ cextern pw_4096
+ cextern pw_00ff
+ cextern pw_pixel_max
+ cextern pd_32
+-cextern pd_64
+ cextern pq_1
+ 
+ ;====================================================================================================================
+@@ -4441,7 +4440,7 @@ ADDAVG_W64_H1 64
+ ; int pixel_avg_weight_w16( pixel *dst, intptr_t, pixel *src1, intptr_t, pixel *src2, intptr_t, int i_weight )
+ ;-----------------------------------------------------------------------------
+ %macro AVG_WEIGHT 1-2 0
+-cglobal pixel_avg_weight_w%1
++cglobal_noendbr pixel_avg_weight_w%1
+     BIWEIGHT_START
+     AVG_START %2
+ %if HIGH_BIT_DEPTH
+@@ -4519,7 +4518,7 @@ AVG_WEIGHT 24, 7
+ AVG_WEIGHT 48, 7
+ 
+ INIT_YMM avx512
+-cglobal pixel_avg_weight_w8
++cglobal_noendbr pixel_avg_weight_w8
+     BIWEIGHT_START
+     kxnorb         k1, k1, k1
+     kaddb          k1, k1, k1
+@@ -4551,7 +4550,7 @@ cglobal pixel_avg_weight_w8
+     AVG_END 4
+ 
+ INIT_YMM avx2
+-cglobal pixel_avg_weight_w16
++cglobal_noendbr pixel_avg_weight_w16
+     BIWEIGHT_START
+     AVG_START 5
+ .height_loop:
+@@ -4570,7 +4569,7 @@ cglobal pixel_avg_weight_w16
+     AVG_END
+ 
+ INIT_ZMM avx512
+- cglobal pixel_avg_weight_w16
++ cglobal_noendbr pixel_avg_weight_w16
+     BIWEIGHT_START
+     AVG_START 5
+ .height_loop:
+@@ -4598,7 +4597,7 @@ INIT_ZMM avx512
+     AVG_END 4
+ 
+ INIT_YMM avx2
+-cglobal pixel_avg_weight_w32
++cglobal_noendbr pixel_avg_weight_w32
+     BIWEIGHT_START
+     AVG_START 5
+ .height_loop:
+@@ -4614,7 +4613,7 @@ cglobal pixel_avg_weight_w32
+     AVG_END
+ 
+ INIT_YMM avx2
+-cglobal pixel_avg_weight_w64
++cglobal_noendbr pixel_avg_weight_w64
+     BIWEIGHT_START
+     AVG_START 5
+ .height_loop:
+@@ -5017,7 +5016,7 @@ cglobal pixel_avg_%1x%2
+ ;-----------------------------------------------------------------------------
+ 
+ %macro AVG_FUNC 3-4
+-cglobal pixel_avg_w%1
++cglobal_noendbr pixel_avg_w%1
+     AVG_START
+ .height_loop:
+ %assign x 0
+@@ -5068,7 +5067,7 @@ cglobal pixel_avg_w%1
+ %endmacro
+ 
+ INIT_XMM sse2
+-cglobal pixel_avg_w8_unaligned
++cglobal_noendbr pixel_avg_w8_unaligned
+     AVG_START
+ .height_loop:
+ %if HIGH_BIT_DEPTH
+@@ -5394,7 +5393,7 @@ cglobal pixel_avg_8x32
+ %endrep
+     ret
+ 
+-cglobal pixel_avg_16x64_8bit
++cglobal_noendbr pixel_avg_16x64_8bit
+ %rep 8
+     movu        m0, [r2]
+     movu        m2, [r2 + mmsize]
+@@ -7037,191 +7036,6 @@ cglobal pixel_avg2_w20, 6,7
+     RET
+ %endif
+ 
+-; Cacheline split code for processors with high latencies for loads
+-; split over cache lines.  See sad-a.asm for a more detailed explanation.
+-; This particular instance is complicated by the fact that src1 and src2
+-; can have different alignments.  For simplicity and code size, only the
+-; MMX cacheline workaround is used.  As a result, in the case of SSE2
+-; pixel_avg, the cacheline check functions calls the SSE2 version if there
+-; is no cacheline split, and the MMX workaround if there is.
+-
+-%macro INIT_SHIFT 2
+-    and    eax, 7
+-    shl    eax, 3
+-    movd   %1, [pd_64]
+-    movd   %2, eax
+-    psubw  %1, %2
+-%endmacro
+-
+-%macro AVG_CACHELINE_START 0
+-    %assign stack_offset 0
+-    INIT_SHIFT mm6, mm7
+-    mov    eax, r4m
+-    INIT_SHIFT mm4, mm5
+-    PROLOGUE 6,6
+-    and    r2, ~7
+-    and    r4, ~7
+-    sub    r4, r2
+-.height_loop:
+-%endmacro
+-
+-%macro AVG_CACHELINE_LOOP 2
+-    movq   mm1, [r2+%1]
+-    movq   mm0, [r2+8+%1]
+-    movq   mm3, [r2+r4+%1]
+-    movq   mm2, [r2+r4+8+%1]
+-    psrlq  mm1, mm7
+-    psllq  mm0, mm6
+-    psrlq  mm3, mm5
+-    psllq  mm2, mm4
+-    por    mm0, mm1
+-    por    mm2, mm3
+-    pavgb  mm2, mm0
+-    %2 [r0+%1], mm2
+-%endmacro
+-
+-%macro AVG_CACHELINE_FUNC 2
+-pixel_avg2_w%1_cache_mmx2:
+-    AVG_CACHELINE_START
+-    AVG_CACHELINE_LOOP 0, movq
+-%if %1>8
+-    AVG_CACHELINE_LOOP 8, movq
+-%if %1>16
+-    AVG_CACHELINE_LOOP 16, movd
+-%endif
+-%endif
+-    add    r2, r3
+-    add    r0, r1
+-    dec    r5d
+-    jg .height_loop
+-    RET
+-%endmacro
+-
+-%macro AVG_CACHELINE_CHECK 3 ; width, cacheline, instruction set
+-%if %1 == 12
+-;w12 isn't needed because w16 is just as fast if there's no cacheline split
+-%define cachesplit pixel_avg2_w16_cache_mmx2
+-%else
+-%define cachesplit pixel_avg2_w%1_cache_mmx2
+-%endif
+-cglobal pixel_avg2_w%1_cache%2_%3
+-    mov    eax, r2m
+-    and    eax, %2-1
+-    cmp    eax, (%2-%1-(%1 % 8))
+-%if %1==12||%1==20
+-    jbe pixel_avg2_w%1_%3
+-%else
+-    jb pixel_avg2_w%1_%3
+-%endif
+-%if 0 ; or %1==8 - but the extra branch seems too expensive
+-    ja cachesplit
+-%if ARCH_X86_64
+-    test      r4b, 1
+-%else
+-    test byte r4m, 1
+-%endif
+-    jz pixel_avg2_w%1_%3
+-%else
+-    or     eax, r4m
+-    and    eax, 7
+-    jz pixel_avg2_w%1_%3
+-    mov    eax, r2m
+-%endif
+-%if mmsize==16 || (%1==8 && %2==64)
+-    AVG_CACHELINE_FUNC %1, %2
+-%else
+-    jmp cachesplit
+-%endif
+-%endmacro
+-
+-INIT_MMX
+-AVG_CACHELINE_CHECK  8, 64, mmx2
+-AVG_CACHELINE_CHECK 12, 64, mmx2
+-%if ARCH_X86_64 == 0
+-AVG_CACHELINE_CHECK 16, 64, mmx2
+-AVG_CACHELINE_CHECK 20, 64, mmx2
+-AVG_CACHELINE_CHECK  8, 32, mmx2
+-AVG_CACHELINE_CHECK 12, 32, mmx2
+-AVG_CACHELINE_CHECK 16, 32, mmx2
+-AVG_CACHELINE_CHECK 20, 32, mmx2
+-%endif
+-INIT_XMM
+-AVG_CACHELINE_CHECK 16, 64, sse2
+-AVG_CACHELINE_CHECK 20, 64, sse2
+-
+-; computed jump assumes this loop is exactly 48 bytes
+-%macro AVG16_CACHELINE_LOOP_SSSE3 2 ; alignment
+-ALIGN 16
+-avg_w16_align%1_%2_ssse3:
+-%if %1==0 && %2==0
+-    movdqa  xmm1, [r2]
+-    pavgb   xmm1, [r2+r4]
+-    add    r2, r3
+-%elif %1==0
+-    movdqa  xmm1, [r2+r4+16]
+-    palignr xmm1, [r2+r4], %2
+-    pavgb   xmm1, [r2]
+-    add    r2, r3
+-%elif %2&15==0
+-    movdqa  xmm1, [r2+16]
+-    palignr xmm1, [r2], %1
+-    pavgb   xmm1, [r2+r4]
+-    add    r2, r3
+-%else
+-    movdqa  xmm1, [r2+16]
+-    movdqa  xmm2, [r2+r4+16]
+-    palignr xmm1, [r2], %1
+-    palignr xmm2, [r2+r4], %2&15
+-    add    r2, r3
+-    pavgb   xmm1, xmm2
+-%endif
+-    movdqa  [r0], xmm1
+-    add    r0, r1
+-    dec    r5d
+-    jg     avg_w16_align%1_%2_ssse3
+-    ret
+-%if %1==0
+-    ; make sure the first ones don't end up short
+-    ALIGN 16
+-    times (48-($-avg_w16_align%1_%2_ssse3))>>4 nop
+-%endif
+-%endmacro
+-
+-cglobal pixel_avg2_w16_cache64_ssse3
+-%if 0 ; seems both tests aren't worth it if src1%16==0 is optimized
+-    mov   eax, r2m
+-    and   eax, 0x3f
+-    cmp   eax, 0x30
+-    jb x265_pixel_avg2_w16_sse2
+-    or    eax, r4m
+-    and   eax, 7
+-    jz x265_pixel_avg2_w16_sse2
+-%endif
+-    PROLOGUE 6, 8
+-    lea    r6, [r4+r2]
+-    and    r4, ~0xf
+-    and    r6, 0x1f
+-    and    r2, ~0xf
+-    lea    r6, [r6*3]    ;(offset + align*2)*3
+-    sub    r4, r2
+-    shl    r6, 4         ;jump = (offset + align*2)*48
+-%define avg_w16_addr avg_w16_align1_1_ssse3-(avg_w16_align2_2_ssse3-avg_w16_align1_1_ssse3)
+-%ifdef PIC
+-    lea    r7, [avg_w16_addr]
+-    add    r6, r7
+-%else
+-    lea    r6, [avg_w16_addr + r6]
+-%endif
+-    TAIL_CALL r6, 1
+-
+-%assign j 0
+-%assign k 1
+-%rep 16
+-AVG16_CACHELINE_LOOP_SSSE3 j, j
+-AVG16_CACHELINE_LOOP_SSSE3 j, k
+-%assign j j+1
+-%assign k k+1
+-%endrep
+ %endif ; !HIGH_BIT_DEPTH
+ 
+ ;=============================================================================

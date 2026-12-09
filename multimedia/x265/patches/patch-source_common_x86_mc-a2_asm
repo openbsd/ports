@@ -1,0 +1,25 @@
+Index: source/common/x86/mc-a2.asm
+--- source/common/x86/mc-a2.asm.orig
++++ source/common/x86/mc-a2.asm
+@@ -975,10 +975,6 @@ cglobal frame_init_lowres_core, 6,7,(12-4*(BIT_DEPTH/9
+ 
+ INIT_MMX mmx2
+ FRAME_INIT_LOWRES
+-%if ARCH_X86_64 == 0
+-INIT_MMX cache32, mmx2
+-FRAME_INIT_LOWRES
+-%endif
+ INIT_XMM sse2
+ FRAME_INIT_LOWRES
+ INIT_XMM ssse3
+@@ -1231,10 +1227,6 @@ cglobal frame_subsample_luma, 6,7,(12-4*(BIT_DEPTH/9))
+ 
+ INIT_MMX mmx2
+ FRAME_SUBSAMPLE_LUMA
+-%if ARCH_X86_64 == 0
+-INIT_MMX cache32, mmx2
+-FRAME_SUBSAMPLE_LUMA
+-%endif
+ INIT_XMM sse2
+ FRAME_SUBSAMPLE_LUMA
+ INIT_XMM ssse3

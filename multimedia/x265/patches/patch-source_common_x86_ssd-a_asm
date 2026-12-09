@@ -1,0 +1,66 @@
+Index: source/common/x86/ssd-a.asm
+--- source/common/x86/ssd-a.asm.orig
++++ source/common/x86/ssd-a.asm
+@@ -144,7 +144,7 @@ cglobal pixel_ssd_ss_%1x%2, 4,7,8
+ %if ARCH_X86_64
+ ;This code is written for 64 bit architecture
+ INIT_XMM sse2
+-cglobal ssd_ss_32x16
++cglobal_noendbr ssd_ss_32x16
+     pxor        m8, m8
+     mov         r4d, 16
+ .loop:
+@@ -604,7 +604,7 @@ cglobal pixel_ssd_16x16, 4,7,3
+     ret
+ 
+ INIT_YMM avx2
+-cglobal pixel_ssd_32x2
++cglobal_noendbr pixel_ssd_32x2
+     pxor            m0, m0
+ 
+     movu            m1, [r0]
+@@ -705,7 +705,7 @@ cglobal pixel_ssd_64x64, 4,5,5
+     RET
+ 
+ INIT_ZMM avx512
+-cglobal pixel_ssd_32x2
++cglobal_noendbr pixel_ssd_32x2
+     pxor            m0, m0
+     movu            m1, [r0]
+     psubw           m1, [r2]
+@@ -2092,7 +2092,7 @@ cglobal pixel_ssd_24x32, 4, 5, 8, src1, stride1, src2,
+     paddd        m7,    m4
+ %endmacro
+ 
+-cglobal pixel_ssd_16x16_internal
++cglobal_noendbr pixel_ssd_16x16_internal
+     PIXEL_SSD_16x4
+     lea     r0,    [r0 + r6]
+     lea     r2,    [r2 + 2 * r3]
+@@ -2345,7 +2345,7 @@ cglobal pixel_ssd_64x64, 4, 7, 8, src1, stride1, src2,
+ ; int pixel_ssd_sp ( int16_t *, intptr_t, uint8_t *, intptr_t )
+ ;-----------------------------------------------------------------------------
+ 
+-cglobal pixel_ssd_sp_4x4_internal
++cglobal_noendbr pixel_ssd_sp_4x4_internal
+     movh          m0,    [r0]
+     movh          m1,    [r0 + r1]
+     punpcklqdq    m0,    m1
+@@ -2420,7 +2420,7 @@ cglobal pixel_ssd_sp_4x16, 4, 5, 8, src1, stride1, src
+     movd     eax,    m7
+     RET
+ 
+-cglobal pixel_ssd_sp_8x4_internal
++cglobal_noendbr pixel_ssd_sp_8x4_internal
+     movu         m0,    [r0]
+     movu         m1,    [r0 + r1]
+     movh         m2,    [r2]
+@@ -2717,7 +2717,7 @@ cglobal pixel_ssd_sp_16x16, 4, 6, 8, src1, stride1, sr
+     movd    eax,    m7
+     RET
+ 
+-cglobal pixel_ssd_sp_16x16_internal
++cglobal_noendbr pixel_ssd_sp_16x16_internal
+     PIXEL_SSD_SP_16x4
+     lea     r0,    [r0 + r4]
+     lea     r2,    [r2 + 2 * r3]

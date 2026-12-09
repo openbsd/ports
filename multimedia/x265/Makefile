@@ -3,6 +3,7 @@ COMMENT=	free H.265/HEVC encoder
 VER=		4.3
 DISTNAME=	x265_${VER}
 PKGNAME=	x265-${VER}
+REVISION=	0
 CATEGORIES=	multimedia
 SITES=		https://github.com/Multicorewareinc/x265/releases/download/${VER}/
 
@@ -18,6 +19,8 @@ PERMIT_PACKAGE=	Yes
 WANTLIB=	c m pthread ${COMPILER_LIBCXX}
 
 WRKSRC=		${WRKDIST}/source
+
+FIX_CRLF_FILES=	source/common/x86/h4-ipfilter16.asm
 
 MODULES=	devel/cmake
 

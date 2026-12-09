@@ -1,13 +1,72 @@
 Index: source/common/x86/x86inc.asm
 --- source/common/x86/x86inc.asm.orig
 +++ source/common/x86/x86inc.asm
-@@ -757,6 +757,9 @@ BRANCH_INSTR jz, je, jnz, jne, jl, jle, jnl, jnle, jg,
+@@ -731,12 +731,19 @@ BRANCH_INSTR jz, je, jnz, jne, jl, jle, jnl, jnle, jg,
+ ; The "" empty default parameter is a workaround for nasm, which fails if SUFFIX
+ ; is empty and we call cglobal_internal with just %1 %+ SUFFIX (without %2).
+ %macro cglobal 1-2+ "" ; name, [PROLOGUE args]
+-    cglobal_internal 1, %1 %+ SUFFIX, %2
++    cglobal_internal 1, 1, %1 %+ SUFFIX, %2
+ %endmacro
++; Like cglobal, but for functions that are only reached by a direct call or
++; jmp from other asm functions. These never get an endbr since they are
++; never the target of an indirect branch.
++%macro cglobal_noendbr 1-2+ "" ; name, [PROLOGUE args]
++    cglobal_internal 1, 0, %1 %+ SUFFIX, %2
++%endmacro
+ %macro cvisible 1-2+ "" ; name, [PROLOGUE args]
+-    cglobal_internal 0, %1 %+ SUFFIX, %2
++    cglobal_internal 0, 1, %1 %+ SUFFIX, %2
+ %endmacro
+-%macro cglobal_internal 2-3+
++; visibility, endbr, name, [PROLOGUE args]
++%macro cglobal_internal 3-4+
+     %if %1
+         %xdefine %%FUNCTION_PREFIX private_prefix
+         %xdefine %%VISIBILITY hidden
+@@ -744,34 +751,34 @@ BRANCH_INSTR jz, je, jnz, jne, jl, jle, jnl, jnle, jg,
+         %xdefine %%FUNCTION_PREFIX public_prefix
+         %xdefine %%VISIBILITY
+     %endif
+-    %ifndef cglobaled_%2
+-        %xdefine %2 mangle(%%FUNCTION_PREFIX %+ _ %+ %2)
+-        %xdefine %2.skip_prologue %2 %+ .skip_prologue
+-        CAT_XDEFINE cglobaled_, %2, 1
++    %ifndef cglobaled_%3
++        %xdefine %3 mangle(%%FUNCTION_PREFIX %+ _ %+ %3)
++        %xdefine %3.skip_prologue %3 %+ .skip_prologue
++        CAT_XDEFINE cglobaled_, %3, 1
+     %endif
+-    %xdefine current_function %2
++    %xdefine current_function %3
+     %if FORMAT_ELF
+-        global %2:function %%VISIBILITY
++        global %3:function %%VISIBILITY
+     %else
+-        global %2
++        global %3
      %endif
      align function_align
-     %2:
-+    %if ARCH_X86_64
-+        endbr64
-+    %endif
+-    %2:
++    %3:
      RESET_MM_PERMUTATION        ; needed for x86-64, also makes disassembly somewhat nicer
      %xdefine rstk rsp           ; copy of the original stack pointer, used when greater alignment than the known stack alignment is required
      %assign stack_offset 0      ; stack pointer offset relative to the return address
+     %assign stack_size 0        ; amount of stack space that can be freely used inside a function
+     %assign stack_size_padded 0 ; total amount of allocated stack space, including space for callee-saved xmm registers on WIN64 and alignment padding
+     %assign xmm_regs_used 0     ; number of XMM registers requested, used for dealing with callee-saved registers on WIN64 and vzeroupper
+-    %if ENABLE_CET
++    %if ENABLE_CET && %2
+       %if ARCH_X86_64
+         endbr64
+       %else
+         endbr32
+       %endif
+     %endif
+-    %ifnidn %3, ""
+-        PROLOGUE %3
++    %ifnidn %4, ""
++        PROLOGUE %4
+     %endif
+ %endmacro
+ 

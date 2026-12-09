@@ -1,11 +1,42 @@
 Index: source/common/aarch64/asm.S
 --- source/common/aarch64/asm.S.orig
 +++ source/common/aarch64/asm.S
-@@ -107,6 +107,7 @@ ELF     .hidden EXTERN_ASM\name
+@@ -67,6 +67,30 @@
+ #endif
+ #endif
+ 
++// Branch Target Identification: functions that can be called indirectly
++// start with a "bti c" landing pad.  OpenBSD always enforces BTI.
++#if (defined(__ARM_FEATURE_BTI_DEFAULT) && __ARM_FEATURE_BTI_DEFAULT == 1) || defined(__OpenBSD__)
++#define AARCH64_VALID_CALL_TARGET hint #34 // bti c
++#define GNU_PROPERTY_AARCH64_BTI (1 << 0)
++#else
++#define AARCH64_VALID_CALL_TARGET
++#define GNU_PROPERTY_AARCH64_BTI 0
++#endif
++
++#if defined(__ELF__) && GNU_PROPERTY_AARCH64_BTI != 0
++        .pushsection .note.gnu.property, "a"
++        .balign 8
++        .long 4
++        .long 0x10
++        .long 0x5
++        .asciz "GNU"
++        .long 0xc0000000 // GNU_PROPERTY_AARCH64_FEATURE_1_AND
++        .long 4
++        .long GNU_PROPERTY_AARCH64_BTI
++        .long 0
++        .popsection
++#endif
++
+ #define GLUE(a, b) a ## b
+ #define JOIN(a, b) GLUE(a, b)
+ 
+@@ -107,6 +131,7 @@ ELF     .hidden EXTERN_ASM\name
  ELF     .type   EXTERN_ASM\name, %function
  FUNC    .func   EXTERN_ASM\name
  EXTERN_ASM\name:
-+        bti     c
++        AARCH64_VALID_CALL_TARGET
  .else
  ELF     .hidden \name
  ELF     .type   \name, %function

@@ -1,0 +1,32 @@
+Index: source/CMakeLists.txt
+--- source/CMakeLists.txt.orig
++++ source/CMakeLists.txt
+@@ -148,7 +148,13 @@ else()
+ endif()
+ 
+ if(X64)
+-    option(ENABLE_CET "Enable Control-flow Enforcement" OFF)
++    # OpenBSD enforces IBT, so CET is required there
++    if(CMAKE_SYSTEM_NAME STREQUAL "OpenBSD")
++        set(ENABLE_CET_DEFAULT ON)
++    else()
++        set(ENABLE_CET_DEFAULT OFF)
++    endif()
++    option(ENABLE_CET "Enable Control-flow Enforcement" ${ENABLE_CET_DEFAULT})
+     if(ENABLE_CET)
+         add_definitions(-DENABLE_CET=1)
+         list(APPEND ASM_FLAGS "-DENABLE_CET=1")
+@@ -196,13 +202,6 @@ if(UNIX)
+     if(ENABLE_LIBVMAF)
+         add_definitions(-DENABLE_LIBVMAF)
+     endif()
+-    if(X64)
+-        option(ENABLE_CET "Enable Control-flow Enforcement" OFF)
+-        if(ENABLE_CET)
+-            add_definitions(-DENABLE_CET)
+-            list(APPEND ASM_FLAGS "-DENABLE_CET=1")
+-        endif()
+-    endif(X64)
+ endif(UNIX)
+ 
+ if((X64 AND NOT WIN32) OR ARM64 OR PPC64 OR RISCV64 OR LOONGARCH64)
