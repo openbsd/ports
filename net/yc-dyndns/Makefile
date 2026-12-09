@@ -1,8 +1,9 @@
 COMMENT =		Dynamic DNS client for Yandex Cloud
 DIST_TUPLE =		codeberg	kn	yc-dyndns	0.5.1	.
 CATEGORIES =		net
+REVISION =		0
 
-MAINTAINER =		Klemens Nanni <kn@opensd.org>
+MAINTAINER =		Klemens Nanni <kn@openbsd.org>
 
 # ISC
 PERMIT_PACKAGE =	Yes
