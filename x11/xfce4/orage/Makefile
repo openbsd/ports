@@ -1,8 +1,7 @@
 COMMENT=	Xfce4 calendar
 
 XFCE_GOODIE=	orage
-XFCE_VERSION=	4.20.3
-REVISION=	1
+XFCE_VERSION=	4.20.4
 
 # GPLv2
 PERMIT_PACKAGE=	Yes
@@ -15,9 +14,6 @@ RUN_DEPENDS=	misc/shared-mime-info
 LIB_DEPENDS =	x11/xfce4/libxfce4ui \
 		textproc/libical \
 		devel/libnotify
-
-AUTOCONF_VERSION=	2.72
-CONFIGURE_STYLE=	autoconf
 
 WANTLIB += ${COMPILER_LIBCXX} ICE SM X11 X11-xcb Xau Xcomposite
 WANTLIB += Xcursor Xdamage Xdmcp Xext Xfixes Xi Xinerama Xrandr

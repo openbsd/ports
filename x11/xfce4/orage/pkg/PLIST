@@ -66,6 +66,7 @@ share/locale/ur_PK/LC_MESSAGES/orage.mo
 share/locale/vi/LC_MESSAGES/orage.mo
 share/locale/zh_CN/LC_MESSAGES/orage.mo
 share/locale/zh_TW/LC_MESSAGES/orage.mo
+share/metainfo/
 share/metainfo/org.xfce.orage.appdata.xml
 share/orage/
 share/orage/sounds/
