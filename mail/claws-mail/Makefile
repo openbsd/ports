@@ -48,6 +48,7 @@ WANTLIB-main += icuuc idn2 json-c ltdl lz4 lzma nettle nghttp2 nghttp3
 WANTLIB-main += ngtcp2 ngtcp2_crypto_libressl notify ogg p11-kit perl
 WANTLIB-main += rsvg-2 sasl2 ssl startup-notification-1 tasn1 unistring
 WANTLIB-main += vorbis vorbisfile xcb-util xml2 zstd
+# beware if regen'ing on i386: librsvg/libcroco
 
 WANTLIB-pdfviewer = ${WANTLIB}
 WANTLIB-pdfviewer += Lerc brotlicommon brotlidec harfbuzz-subset lcms2
