@@ -1,4 +1,4 @@
-VERSION =		4.25.2
+VERSION =		4.25.3
 DISTNAME =		samba-${VERSION}
 EPOCH =			0
 
@@ -54,8 +54,6 @@ WANTLIB-docs =
 
 SITES =			https://download.samba.org/pub/samba/stable/ \
 			https://download.samba.org/pub/samba/old-versions/
-
-FIX_EXTRACT_PERMISSIONS =	Yes
 
 MULTI_PACKAGES =	-main -docs
 DEBUG_PACKAGES =	${BUILD_PACKAGES}
