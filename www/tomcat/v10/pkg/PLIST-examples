@@ -1116,6 +1116,7 @@ webapps/docs/api/org/apache/coyote/http11/Http11Processor.html
 webapps/docs/api/org/apache/coyote/http11/HttpOutputBuffer.html
 webapps/docs/api/org/apache/coyote/http11/InputFilter.html
 webapps/docs/api/org/apache/coyote/http11/OutputFilter.html
+webapps/docs/api/org/apache/coyote/http11/RequestTargetTooLongException.html
 webapps/docs/api/org/apache/coyote/http11/filters/
 webapps/docs/api/org/apache/coyote/http11/filters/BufferedInputFilter.html
 webapps/docs/api/org/apache/coyote/http11/filters/ChunkedInputFilter.html
@@ -1781,6 +1782,7 @@ webapps/docs/api/org/apache/tomcat/util/compat/Jre19Compat.html
 webapps/docs/api/org/apache/tomcat/util/compat/Jre20Compat.html
 webapps/docs/api/org/apache/tomcat/util/compat/Jre21Compat.html
 webapps/docs/api/org/apache/tomcat/util/compat/Jre22Compat.html
+webapps/docs/api/org/apache/tomcat/util/compat/Jre25Compat.html
 webapps/docs/api/org/apache/tomcat/util/compat/JreCompat.html
 webapps/docs/api/org/apache/tomcat/util/compat/JrePlatform.html
 webapps/docs/api/org/apache/tomcat/util/compat/JreVendor.html
