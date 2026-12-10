@@ -54,7 +54,7 @@ CONFIGURE_ARGS +=	--enable-gpgtar \
 			--enable-wks-tools
 
 post-install:
-	# needs osslsigncode
+	# needs osslsigncode and only appears useful for upstream
 	rm -f ${PREFIX}/bin/gpg-authcode-sign.sh
 
 .include <bsd.port.mk>
