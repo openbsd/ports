@@ -1,10 +1,9 @@
 COMMENT=	download data from remote data services (such as THREDDS)
 
-MODPY_DISTV=	0.10.0
+MODPY_DISTV=	0.11.0
 DISTNAME=	siphon-${MODPY_DISTV}
 PKGNAME=	py-${DISTNAME}
 CATEGORIES=	net
-REVISION=	2
 
 HOMEPAGE=	https://unidata.github.io/siphon/
 
@@ -28,5 +27,8 @@ TEST_DEPENDS=	devel/py-coveralls \
 		devel/py-test-cov \
 		math/py-netcdf4 \
 		www/py-vcrpy
+
+# needs network access (netCDF4 opens the OPeNDAP URL directly)
+MODPY_PYTEST_ARGS=	-k 'not test_oceandata_hyrax_dataset'
 
 .include <bsd.port.mk>

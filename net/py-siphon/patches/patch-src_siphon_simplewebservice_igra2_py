@@ -1,0 +1,12 @@
+Index: src/siphon/simplewebservice/igra2.py
+--- src/siphon/simplewebservice/igra2.py.orig
++++ src/siphon/simplewebservice/igra2.py
+@@ -395,7 +395,7 @@ class IGRAUpperAir(HTTPEndPoint):
+ 
+             df['dewpoint'] = df['temperature'] - df['dewpoint_depression']
+ 
+-            df.drop('dewpoint_depression', axis=1, inplace=True)
++            df = df.drop('dewpoint_depression', axis=1)
+ 
+             units = {'etime': 'second',
+                      'pressure': 'hPa',
