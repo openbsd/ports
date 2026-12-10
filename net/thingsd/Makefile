@@ -1,9 +1,8 @@
 COMMENT =	things proxy daemon for OpenBSD
+DISTNAME =	thingsd-5.1.2
 CATEGORIES =	net
 
-GH_ACCOUNT =	basepr1me
-GH_PROJECT =	thingsd
-GH_TAGNAME =	5.1.0
+HOMEPAGE =	https://tracey.spot/thingsd/
 
 MAINTAINER =	Tracey Emery <tracey@openbsd.org>
 
@@ -13,6 +12,8 @@ PERMIT_PACKAGE =	Yes
 # uses pledge()
 # uses unveil()
 WANTLIB += c crypto event ssl tls util
+
+SITES =		https://obsd.tracey.spot/releases/thingsd/
 
 MAKE_FLAGS =	CC="${CC}"
 
