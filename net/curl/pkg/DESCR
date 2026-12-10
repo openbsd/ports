@@ -3,5 +3,5 @@ supporting DICT, FILE, FTP, FTPS, GOPHER, GOPHERS, HTTP, HTTPS, IMAP,
 IMAPS, MQTT, POP3, POP3S, RTSP, SMTP, SMTPS, TELNET, TFTP, and WS.
 curl supports SSL certificates, HTTP POST, HTTP PUT, FTP uploading, HTTP
 form based upload, proxies, cookies, user+password authentication
-(Basic, Digest, NTLM, Negotiate, ...), file transfer resume, proxy
-tunneling and a busload of other useful tricks.
+(Basic, Digest, Negotiate, ...), file transfer resume, proxy tunneling
+and a busload of other useful tricks.
