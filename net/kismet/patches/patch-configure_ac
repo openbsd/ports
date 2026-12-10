@@ -1,7 +1,17 @@
 Index: configure.ac
 --- configure.ac.orig
 +++ configure.ac
-@@ -674,20 +674,28 @@ AC_CHECK_LIB([z], [deflate],
+@@ -264,9 +264,6 @@ AC_LANG_POP([C])
+ 
+ AC_SUBST(PLUGINLDFLAGS)
+ 
+-CXXFLAGS="$CXXFLAGS -O3"
+-CFLAGS="$CFLAGS -O3"
+-
+ AC_CONFIG_SRCDIR([kismet_server.cc])
+ AC_CONFIG_HEADERS([config.h])
+ 
+@@ -674,20 +671,28 @@ AC_CHECK_LIB([z], [deflate],
  LIBS="$LIBS -lz"
  
  # Do we need -latomic
