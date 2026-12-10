@@ -7,6 +7,7 @@ CATEGORIES =		mail
 PERMIT_PACKAGE =	Yes
 
 GH_TAGNAME =		v2.0.1
+REVISION =		0
 PKGNAME =		stalwart-cli-${GH_TAGNAME:S/v//}
 
 HOMEPAGE =	https://stalw.art/docs/management/cli/overview/
