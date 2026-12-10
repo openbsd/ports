@@ -153,6 +153,7 @@
      SUBDIR += opm
      SUBDIR += opmsg
      SUBDIR += ossec-hids
+     SUBDIR += osslsigncode
      SUBDIR += osv-scanner
      SUBDIR += otpcalc
      SUBDIR += outguess
