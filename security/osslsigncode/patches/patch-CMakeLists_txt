@@ -1,0 +1,13 @@
+Index: CMakeLists.txt
+--- CMakeLists.txt.orig
++++ CMakeLists.txt
+@@ -97,9 +97,6 @@ set_target_properties(osslsigncode PROPERTIES INSTALL_
+ # testing with CTest
+ include(CMakeTest)
+ 
+-# documentation with Pandoc
+-include(CMakeDoc)
+-
+ # installation rules for a project
+ include(GNUInstallDirs)
+ 

@@ -1,0 +1,7 @@
+@bin bin/osslsigncode
+share/bash-completion/
+share/bash-completion/completions/
+share/bash-completion/completions/osslsigncode.bash
+share/doc/osslsigncode/
+share/doc/osslsigncode/NEWS.md
+share/doc/osslsigncode/README.md

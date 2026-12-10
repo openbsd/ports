@@ -1,0 +1,4 @@
+osslsigncode is an Authenticode signing tool for PE binaries
+(Windows executables, DLLs, drivers...), CAB archives and MSI
+installation packages. It also supports timestamping using Authenticode
+and RFC 3161.
