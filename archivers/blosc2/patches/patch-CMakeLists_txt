@@ -1,7 +1,7 @@
 Index: CMakeLists.txt
 --- CMakeLists.txt.orig
 +++ CMakeLists.txt
-@@ -665,14 +665,7 @@ if(CMAKE_C_COMPILER_ID MATCHES GNU|Clang|Intel|IntelLL
+@@ -689,14 +689,7 @@ if(CMAKE_C_COMPILER_ID MATCHES GNU|Clang|Intel|IntelLL
      endif()
  endif()
  

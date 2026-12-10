@@ -1,6 +1,6 @@
 COMMENT =	fast, compressed, persistent binary data store library for C
 
-V =		3.9.0
+V =		3.9.2
 PKGNAME =	blosc2-${V}
 
 CATEGORIES =	archivers
