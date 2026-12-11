@@ -6,6 +6,7 @@ COMMENT=	library for dynamic creation of images
 GH_ACCOUNT=	libgd
 GH_PROJECT=	libgd
 GH_COMMIT=	3e04b12b67e91bd60528421bbff490eb4b181247
+REVISION=	0
 DISTNAME=	libgd-2.4.0pre20261007
 PKGNAME=	${DISTNAME:S-lib--}
 
@@ -35,6 +36,7 @@ LIB_DEPENDS=	converters/libiconv \
 		graphics/tiff
 
 CONFIGURE_ARGS=	-DBUILD_STATIC_LIBS=ON \
+		-DBUILD_EXAMPLES=0 \
 		-DENABLE_FONTCONFIG=1 \
 		-DENABLE_FREETYPE=1 \
 		-DENABLE_GD_FORMATS=1 \
