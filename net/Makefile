@@ -692,9 +692,7 @@
      SUBDIR += ruby-connection_pool
      SUBDIR += ruby-eventmachine,ruby34
      SUBDIR += ruby-eventmachine,ruby40
-     SUBDIR += ruby-googleapis-common-protos-types,ruby34
      SUBDIR += ruby-googleapis-common-protos-types,ruby40
-     SUBDIR += ruby-grpc,ruby34
      SUBDIR += ruby-grpc,ruby40
      SUBDIR += ruby-msgpack,ruby34
      SUBDIR += ruby-msgpack,ruby40
