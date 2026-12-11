@@ -2,14 +2,11 @@ COMMENT-main=		service daemon that monitors one or more GPSes
 COMMENT-x11=		GUI test apps using gpsd
 COMMENT-php=		web-based gpsd monitor in php
 
-VERSION=		3.27.5
+VERSION=		3.28
 DISTNAME=		gpsd-${VERSION}
 PKGNAME-main=		gpsd-${VERSION}
 PKGNAME-x11=		gpsd-x11-${VERSION}
 PKGNAME-php=		gpsd-php-${VERSION}
-REVISION-main=		0
-REVISION-php=		0
-REVISION-x11=		0
 
 # version from libgps_version_current/libgps_version_revision in SConscript
 SHARED_LIBS +=		gps		24.0 # 32.0

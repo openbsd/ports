@@ -1,8 +1,8 @@
 Index: SConscript
 --- SConscript.orig
 +++ SConscript
-@@ -237,8 +237,7 @@ api_version_minor = 1
- libgps_version_current = 32
+@@ -264,8 +264,7 @@ api_version_minor = 0
+ libgps_version_current = 33
  libgps_version_revision = 0
  libgps_version_age = 0
 -libgps_version = "%d.%d.%d" % (libgps_version_current, libgps_version_age,
@@ -11,7 +11,7 @@ Index: SConscript
  #
  # Release identification ends here
  
-@@ -964,7 +963,7 @@ if not cleaning and not helping:
+@@ -991,7 +990,7 @@ if not cleaning and not helping:
           not config.env['target_platform'].startswith('darwin'))):
          config.env.MergeFlags("-pthread")
  
@@ -20,7 +20,7 @@ Index: SConscript
          # as of 5 Jan 23:
          # scons 4.4.0 with clang 13.0.0 has trouble determining clang version.
          # Then fails to add -fPIC.  So we force it here:
-@@ -1929,7 +1928,7 @@ libgpsd_static = env.StaticLibrary(
+@@ -1956,7 +1955,7 @@ libgpsd_static = env.StaticLibrary(
  packet_ffi_objects = [env.SharedObject(s) for s in packet_ffi_extension]
  packet_ffi_shared = env.SharedLibrary(target="gpsdpacket",
                                        source=packet_ffi_objects,
