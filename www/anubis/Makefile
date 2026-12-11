@@ -1,6 +1,6 @@
 COMMENT=	proof-of-work proxy to protect web resources from scrapers
 
-V=		1.28.2
+V=		1.29.0
 DISTNAME=	anubis-src-vendor-npm-$V
 PKGNAME=	anubis-$V
 
