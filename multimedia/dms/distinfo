@@ -1,4 +1,4 @@
-SHA256 (dms-v1.9.0.zip) = tbBxh8ZnZc2DH/vlcTLgGs8llGZMlr9F6wJHjkzejYM=
+SHA256 (dms-v1.9.1.zip) = Y7jJQCCxkwW7HnmWaPPgJOqi2PvzFCevygrNiOoeSQw=
 SHA256 (go_modules/github.com/anacrolix/envpprof/@v/v1.0.0.mod) = DvyYIC+xlI19QnUjisxre2TxKn8faLyJcs6e3ME1ky0=
 SHA256 (go_modules/github.com/anacrolix/envpprof/@v/v1.0.0.zip) = pCza9Xjf/7rNzYrwn/lDOykgDUf/cCcv8rvoS1cg76k=
 SHA256 (go_modules/github.com/anacrolix/ffprobe/@v/v1.1.0.mod) = ghkdW71/THNzgDJ3Qx7OuRofd6cUNXY2dX/jRV+1Fwk=
@@ -25,7 +25,7 @@ SHA256 (go_modules/golang.org/x/term/@v/v0.40.0.mod) = KuG4WZaxS6tL70U1FUXdoPK5y
 SHA256 (go_modules/golang.org/x/term/@v/v0.40.0.zip) = DbdAO0YY24Ee6Ecvxw/p2JVwcFKKSiHI2iE00Rt9gbc=
 SHA256 (go_modules/golang.org/x/text/@v/v0.34.0.mod) = Q7jEOyVOnBiVrKaG9WLckCnsMFH1/FaMVu/3woIITc8=
 SHA256 (go_modules/golang.org/x/text/@v/v0.34.0.zip) = Z6bKs1Kk8xPVZnFhjf/y+C2QihcVHcTKm3+7/UCCgTQ=
-SIZE (dms-v1.9.0.zip) = 94706
+SIZE (dms-v1.9.1.zip) = 96177
 SIZE (go_modules/github.com/anacrolix/envpprof/@v/v1.0.0.mod) = 37
 SIZE (go_modules/github.com/anacrolix/envpprof/@v/v1.0.0.zip) = 2004
 SIZE (go_modules/github.com/anacrolix/ffprobe/@v/v1.1.0.mod) = 354

@@ -2,7 +2,7 @@ COMMENT =		UPnP DLNA server with transcoding
 CATEGORIES =		multimedia net
 
 MODGO_MODNAME =		github.com/anacrolix/dms
-MODGO_VERSION =		v1.9.0
+MODGO_VERSION =		v1.9.1
 DISTNAME =		dms-${MODGO_VERSION}
 
 HOMEPAGE =		https://github.com/anacrolix/dms
