@@ -1,4 +1,4 @@
-# $OpenBSD: arch-defines.mk,v 1.121 2026/10/20 19:38:12 kirill Exp $
+# $OpenBSD: arch-defines.mk,v 1.122 2026/12/11 17:58:00 kirill Exp $
 #
 # ex:ts=4 sw=4 filetype=make:
 #
@@ -34,7 +34,7 @@ OCAML_NATIVE_DYNLINK_ARCHS = aarch64 amd64 i386
 # arches where the base compiler is clang
 CLANG_ARCHS = aarch64 amd64 arm i386 mips64 mips64el powerpc powerpc64 riscv64 sparc64
 # arches using LLVM's linker (ld.lld); others use binutils' ld.bfd
-LLD_ARCHS = aarch64 amd64 arm i386 powerpc powerpc64 riscv64 sparc64
+LLD_ARCHS = aarch64 amd64 arm i386 mips64 powerpc powerpc64 riscv64 sparc64
 
 # arches where ports devel/llvm builds - populates llvm ONLY_FOR_ARCHS
 # as well as available for PROPERTIES checks.
@@ -90,7 +90,7 @@ _SYSTEM_VERSION-aarch64 = 9
 _SYSTEM_VERSION-amd64 = 9
 _SYSTEM_VERSION-arm = 6
 _SYSTEM_VERSION-i386 = 5
-_SYSTEM_VERSION-mips64 = 5
+_SYSTEM_VERSION-mips64 = 6
 _SYSTEM_VERSION-mips64el = 4
 _SYSTEM_VERSION-powerpc = 5
 _SYSTEM_VERSION-powerpc64 = 3
