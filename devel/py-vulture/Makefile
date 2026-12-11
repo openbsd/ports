@@ -1,6 +1,6 @@
 COMMENT =	finds unused code in Python programs
 
-MODPY_DISTV =	2.15
+MODPY_DISTV =	2.16
 
 DISTNAME =	vulture-${MODPY_DISTV}
 PKGNAME =	py-${DISTNAME}
