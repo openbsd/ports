@@ -1,7 +1,7 @@
 COMMENT=	lame ain't an MP3 encoder
 #'
 
-DISTNAME=	lame-4.1beta1
+DISTNAME=	lame-4.1
 
 SHARED_LIBS +=  mp3lame              2.3      # 0.0
 
