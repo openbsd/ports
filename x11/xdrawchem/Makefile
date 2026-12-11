@@ -1,6 +1,6 @@
 COMMENT=	two-dimensional molecule drawing program
 
-DIST_TUPLE=	github bryanherger xdrawchem v2.0.1 .
+DIST_TUPLE=	github bryanherger xdrawchem v2.1.1 .
 
 CATEGORIES=	x11 biology
 
@@ -19,7 +19,9 @@ MODCMAKE_LDFLAGS=	-L${LOCALBASE}/lib -lexecinfo
 
 LIB_DEPENDS=	misc/openbabel>=3.0.0 \
 		x11/qt6/qtsvg
+RUN_DEPENDS=	devel/desktop-file-utils \
+		x11/gtk+4,-guic
 
-WRKSRC=		${WRKDIST}/xdrawchem-qt5
+WRKSRC=		${WRKDIST}/xdrawchem
 
 .include <bsd.port.mk>

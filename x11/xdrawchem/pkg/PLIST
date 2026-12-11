@@ -1,6 +1,11 @@
 @bin bin/xdrawchem
+share/applications/
 share/applications/io.github.bryanherger.xdrawchem.desktop
 share/applications/xdrawchem.desktop
+share/icons/
+share/icons/hicolor/
+share/icons/hicolor/256x256/
+share/icons/hicolor/256x256/apps/
 share/icons/hicolor/256x256/apps/io.github.bryanherger.xdrawchem.png
 share/metainfo/
 share/metainfo/io.github.bryanherger.xdrawchem.metainfo.xml
