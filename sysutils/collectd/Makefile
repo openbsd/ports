@@ -1,53 +1,26 @@
 COMMENT-main =		system metrics collection engine
-COMMENT-mysql =		collectd mysql plugin
-COMMENT-pgsql =		collectd postgresql plugin
-COMMENT-rrdtool =	collectd rrdtool plugin
-COMMENT-snmp =		collectd snmp plugin
-COMMENT-virt =		collectd libvirt plugin
-COMMENT-python =	collectd python plugin
-COMMENT-memcachec =	collectd memcachec plugin
-COMMENT-mqtt =		collectd mqtt plugin
-COMMENT-nut =		collectd nut plugin
-COMMENT-riemann =	collectd riemann plugin
-COMMENT-redis =		collectd redis plugin
-COMMENT-prometheus =	collectd prometheus plugin
-COMMENT-ping =		collectd ping plugin
 
-V =			5.12.0
+V =			5.13.0
 DISTNAME =		collectd-$V
-PKGNAME-main =		collectd-$V
-PKGNAME-mysql =		collectd-mysql-$V
-PKGNAME-pgsql =		collectd-pgsql-$V
-PKGNAME-rrdtool =	collectd-rrdtool-$V
-PKGNAME-snmp =		collectd-snmp-$V
-PKGNAME-virt =		collectd-virt-$V
-PKGNAME-python =	collectd-python-$V
-PKGNAME-memcachec =	collectd-memcachec-$V
-PKGNAME-mqtt =		collectd-mqtt-$V
-PKGNAME-nut =		collectd-nut-$V
-PKGNAME-riemann =	collectd-riemann-$V
-PKGNAME-redis =		collectd-redis-$V
-PKGNAME-prometheus =	collectd-prometheus-$V
-PKGNAME-ping =		collectd-ping-$V
 CATEGORIES =		sysutils
 
-REVISION =		7
-REVISION-nut =		7
+HOMEPAGE =		https://collectd.org/
+SITES =			https://github.com/collectd/collectd/releases/download/collectd-$V/
+EXTRACT_SUFX =		.tar.bz2
 
-HOMEPAGE =		http://www.collectd.org/
 SHARED_LIBS +=		collectdclient 1.0
 
 # GPLv2
 PERMIT_PACKAGE =	Yes
-
-SITES =			${HOMEPAGE}/files/
-EXTRACT_SUFX =		.tar.bz2
 
 MODULES =		lang/python
 MODPY_RUNDEP =		No
 
 MULTI_PACKAGES =	-main -mysql -pgsql -rrdtool -snmp -virt -python \
 			-memcachec -mqtt -nut -riemann -redis -prometheus -ping
+.for p in ${MULTI_PACKAGES:N-main}
+COMMENT$p =		collectd ${p:S/-//} plugin
+.endfor
 
 WANTLIB-mysql =		mariadb pthread
 LIB_DEPENDS-mysql =	databases/mariadb
@@ -89,13 +62,13 @@ WANTLIB-nut =		crypto kvm pthread ssl upsclient
 
 LIB_DEPENDS-riemann =	sysutils/riemann-c-client
 WANTLIB-riemann =	gmp gnutls hogweed intl iconv idn2 nettle \
-			protobuf-c p11-kit pthread riemann-client-gnutls tasn1 \
-			unistring z
+			protobuf-c p11-kit pthread riemann-client-gnutls \
+			tasn1 unistring
 RUN_DEPENDS-riemann =	collectd-$V:${BASE_PKGPATH},-main
 
 LIB_DEPENDS-mqtt =	net/mosquitto
 RUN_DEPENDS-mqtt =	collectd-$V:${BASE_PKGPATH},-main
-WANTLIB-mqtt =		mosquitto pthread
+WANTLIB-mqtt =		mosquitto pthread yajl
 
 LIB_DEPENDS-prometheus =	www/libmicrohttpd \
 				devel/protobuf-c
@@ -122,12 +95,12 @@ WANTLIB += nghttp2 nghttp3 ngtcp2 ngtcp2_crypto_libressl
 WANTLIB += pcap pthread ssl xml2 z statgrab gcrypt iconv intl
 WANTLIB += yajl
 
-CONFIGURE_STYLE =	autoconf
-AUTOCONF_VERSION =	2.69
+CONFIGURE_STYLE=  autoconf
+AUTOCONF_VERSION= 2.72
 # uses -export-symbol-regex
-USE_LIBTOOL=		gnu
-LIBTOOL_FLAGS =	--tag=disable-static
-CONFIGURE_ARGS +=--with-librrd=${LOCALBASE} \
+USE_LIBTOOL=	gnu
+LIBTOOL_FLAGS=	--tag=disable-static
+CONFIGURE_ARGS=	--with-librrd=${LOCALBASE} \
 		--with-libstatgrab=${LOCALBASE} \
 		--with-libnetsnmp=${LOCALBASE} \
 		--enable-all-plugins=no \
@@ -152,9 +125,10 @@ ENABLED_PLUGINS =	apache apcups ascent bind cpu csv curl curl_xml \
 CONFIGURE_ARGS += --enable-${_plugin}
 .endfor
 
-CONFIGURE_ENV +=	PYTHON_CONFIG='${LOCALBASE}/bin/python${MODPY_VERSION}-config' \
-			CPPFLAGS='-I${LOCALBASE}/include -I${MODPY_INCDIR}/cpython' \
-			LDFLAGS='-L${LOCALBASE}/lib -L${X11BASE}/lib -pthread'
+CONFIGURE_ENV=	PYTHON_CONFIG='${LOCALBASE}/bin/python${MODPY_VERSION}-config' \
+		CPPFLAGS='-I${LOCALBASE}/include -I${MODPY_INCDIR}/cpython' \
+		LDFLAGS='-L${LOCALBASE}/lib -L${X11BASE}/lib -pthread'
+FAKE_FLAGS=	sysconfdir=${TRUEPREFIX}/share/examples/collectd
 
 post-install:
 	rm -f ${PREFIX}/lib/collectd/*.la

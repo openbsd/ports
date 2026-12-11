@@ -1,7 +1,7 @@
 Index: configure.ac
 --- configure.ac.orig
 +++ configure.ac
-@@ -358,6 +358,7 @@ AC_CHECK_HEADERS([netinet/udp.h], [], [],
+@@ -364,6 +364,7 @@ AC_CHECK_HEADERS([netinet/udp.h], [], [],
  
  # For cpu modules
  AC_CHECK_HEADERS([sys/dkstat.h])

@@ -1,16 +1,16 @@
 Index: Makefile.in
 --- Makefile.in.orig
 +++ Makefile.in
-@@ -129,7 +129,7 @@ TESTS = $(check_PROGRAMS) $(am__EXEEXT_3) $(am__EXEEXT
+@@ -135,7 +135,7 @@ TESTS = $(check_PROGRAMS) $(am__EXEEXT_3) $(am__EXEEXT
  @BUILD_WIN32_TRUE@am__append_13 = -ldl -Wl,--out-implib,libcollectd.a \
  @BUILD_WIN32_TRUE@	-Wl,--out-implib,libcollectd.a
  @BUILD_WIN32_FALSE@am__append_14 = src/daemon/cmd.c
--@BUILD_FEATURE_DAEMON_TRUE@am__append_15 = -DPIDFILE='"${localstatedir}/run/${PACKAGE_NAME}.pid"'
+-@BUILD_FEATURE_DAEMON_TRUE@am__append_15 = -DPIDFILE='"${runstatedir}/${PACKAGE_NAME}.pid"'
 +@BUILD_FEATURE_DAEMON_TRUE@am__append_15 = -DPIDFILE='"${localstatedir}/${PACKAGE_NAME}/${PACKAGE_NAME}.pid"'
  
  # The daemon needs to call sg_init, so we need to link it against libstatgrab,
  # too. -octo
-@@ -4000,7 +4000,7 @@ AM_YFLAGS = -d
+@@ -4172,7 +4172,7 @@ AM_YFLAGS = -d
  @BUILD_WIN32_TRUE@cpkgdatadir = $(datadir)
  @BUILD_WIN32_FALSE@cpkglibdir = $(pkglibdir)
  @BUILD_WIN32_TRUE@cpkglibdir = $(libdir)/plugins
@@ -18,23 +18,14 @@ Index: Makefile.in
 +@BUILD_WIN32_FALSE@cpkglocalstatedir = ${localstatedir}/${PACKAGE_NAME}
  @BUILD_WIN32_TRUE@cpkglocalstatedir = ${localstatedir}
  BUILT_SOURCES = src/libcollectdclient/collectd/lcc_features.h \
- 	src/liboconfig/parser.h $(dist_man_MANS) $(am__append_298) \
-@@ -11535,16 +11535,8 @@ uninstall-man: uninstall-man1 uninstall-man5
+ 	src/liboconfig/parser.h $(dist_man_MANS) $(am__append_309) \
+@@ -12162,9 +12162,6 @@ uninstall-man: uninstall-man1 uninstall-man5
  @HAVE_GRPC_CPP_TRUE@@HAVE_PROTOC3_TRUE@	$(srcdir)/proto/types.proto
  
  install-exec-hook:
--	$(mkinstalldirs) $(DESTDIR)$(localstatedir)/run
+-	$(mkinstalldirs) $(DESTDIR)$(runstatedir)
 -	$(mkinstalldirs) $(DESTDIR)$(localstatedir)/lib/$(PACKAGE_NAME)
 -	$(mkinstalldirs) $(DESTDIR)$(localstatedir)/log
--	$(mkinstalldirs) $(DESTDIR)$(sysconfdir)
--	if test -e $(DESTDIR)$(sysconfdir)/collectd.conf; \
--	then \
--		$(INSTALL) -m 0640 $(builddir)/src/collectd.conf $(DESTDIR)$(sysconfdir)/collectd.conf.pkg-orig; \
--	else \
--		$(INSTALL) -m 0640 $(builddir)/src/collectd.conf $(DESTDIR)$(sysconfdir)/collectd.conf; \
--	fi; \
-+	$(mkinstalldirs) ${PREFIX}/share/examples
-+	$(INSTALL) -m 0644 $(srcdir)/src/collectd.conf ${PREFIX}/share/examples/collectd.conf;
- 	$(mkinstalldirs) $(DESTDIR)$(cpkgdatadir)
- 	$(INSTALL) -m 0644 $(srcdir)/src/types.db $(DESTDIR)$(cpkgdatadir)/types.db;
- 	$(INSTALL) -m 0644 $(srcdir)/src/postgresql_default.conf \
+ 	$(mkinstalldirs) $(DESTDIR)$(sysconfdir)
+ 	if test -e $(DESTDIR)$(sysconfdir)/collectd.conf; \
+ 	then \

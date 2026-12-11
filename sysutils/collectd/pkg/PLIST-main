@@ -102,7 +102,8 @@ share/collectd/
 share/collectd/postgresql_default.conf
 share/collectd/types.db
 share/doc/pkg-readmes/${PKGSTEM}
-share/examples/collectd.conf
+share/examples/collectd/
+share/examples/collectd/collectd.conf
 @mode 640
 @group _collectd
 @sample ${SYSCONFDIR}/collectd.conf

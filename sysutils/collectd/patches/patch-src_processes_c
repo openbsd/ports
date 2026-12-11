@@ -10,7 +10,7 @@ Index: src/processes.c
  #endif
  #endif
  
-@@ -2544,7 +2544,7 @@ static int ps_read(void) {
+@@ -2586,7 +2586,7 @@ static int ps_read(void) {
  
        proc_ptr = &(procs[i]);
        /* Don't probe zombie processes  */

@@ -1,13 +1,51 @@
---- src/collectd.conf.in.orig	Wed Nov  9 20:06:20 2016
-+++ src/collectd.conf.in	Wed Nov  9 20:07:11 2016
+Index: src/collectd.conf.in
+--- src/collectd.conf.in.orig
++++ src/collectd.conf.in
 @@ -12,8 +12,8 @@
  
  #Hostname    "localhost"
  #FQDNLookup   true
 -#BaseDir     "@localstatedir@/lib/@PACKAGE_NAME@"
--#PIDFile     "@localstatedir@/run/@PACKAGE_NAME@.pid"
-+#BaseDir     "/var/@PACKAGE_NAME@"
-+#PIDFile     "/var/@PACKAGE_NAME@/@PACKAGE_NAME@.pid"
+-#PIDFile     "@runstatedir@/@PACKAGE_NAME@.pid"
++#BaseDir     "@localstatedir@/@PACKAGE_NAME@"
++#PIDFile     "@localstatedir@/@PACKAGE_NAME@/@PACKAGE_NAME@.pid"
  #PluginDir   "@libdir@/@PACKAGE_NAME@"
  #TypesDB     "@prefix@/share/@PACKAGE_NAME@/types.db"
  
+@@ -433,7 +433,7 @@
+ #</Plugin>
+ 
+ #<Plugin csv>
+-#	DataDir "@localstatedir@/lib/@PACKAGE_NAME@/csv"
++#	DataDir "@localstatedir@/@PACKAGE_NAME@/csv"
+ #	StoreRates false
+ #	FileDate true
+ #</Plugin>
+@@ -1586,14 +1586,14 @@
+ 
+ #<Plugin rrdcached>
+ #	DaemonAddress "unix:/tmp/rrdcached.sock"
+-#	DataDir "@localstatedir@/lib/@PACKAGE_NAME@/rrd"
++#	DataDir "@localstatedir@/@PACKAGE_NAME@/rrd"
+ #	CreateFiles true
+ #	CreateFilesAsync false
+ #	CollectStatistics true
+ #</Plugin>
+ 
+ #<Plugin rrdtool>
+-#	DataDir "@localstatedir@/lib/@PACKAGE_NAME@/rrd"
++#	DataDir "@localstatedir@/@PACKAGE_NAME@/rrd"
+ #	CreateFilesAsync false
+ #	CacheTimeout 120
+ #	CacheFlush   900
+@@ -1910,8 +1910,8 @@
+ #</Plugin>
+ 
+ #<Plugin unixsock>
+-#	SocketFile "@prefix@/var/run/@PACKAGE_NAME@-unixsock"
+-#	SocketGroup "collectd"
++#	SocketFile "/var/run/@PACKAGE_NAME@-unixsock"
++#	SocketGroup "_collectd"
+ #	SocketPerms "0660"
+ #	DeleteSocket false
+ #</Plugin>
