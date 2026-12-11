@@ -1,6 +1,6 @@
 COMMENT=	bash tab completion for argparse
 
-MODPY_DISTV=	3.7.2
+MODPY_DISTV=	3.9.1
 DISTNAME=	argcomplete-${MODPY_DISTV}
 PKGNAME=	py-${DISTNAME}
 CATEGORIES=	devel
