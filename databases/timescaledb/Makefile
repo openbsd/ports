@@ -4,7 +4,7 @@ ONLY_FOR_ARCHS = ${LP64_ARCHS}
 
 GH_ACCOUNT =	timescale
 GH_PROJECT =	timescaledb
-GH_TAGNAME =	2.32.2
+GH_TAGNAME =	2.32.3
 
 # -extras is only used for 2.15.X-fix_hypertable_foreign_keys.sql
 EXTRAS_COMMIT =	4cdf12d2a9588bb77ca016961d9caac9bba63cba
