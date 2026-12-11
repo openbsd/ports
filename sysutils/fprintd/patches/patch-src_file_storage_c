@@ -1,0 +1,12 @@
+Index: src/file_storage.c
+--- src/file_storage.c.orig
++++ src/file_storage.c
+@@ -39,7 +39,7 @@
+ 
+ #include "file_storage.h"
+ 
+-#define FILE_STORAGE_PATH "/var/lib/fprint"
++#define FILE_STORAGE_PATH "/var/db/fprint"
+ #define DIR_PERMS 0700
+ 
+ static char *storage_path = NULL;
