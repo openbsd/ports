@@ -5,7 +5,7 @@ MODGO_MODULES =	\
 	cyphar.com/go-pathrs				 v0.2.1 \
 	dario.cat/mergo					 v1.0.0 \
 	dmitri.shuralyov.com/gpu/mtl			 v0.0.0-20221208032759-85de2813cf6b \
-	filippo.io/age					 v1.3.2 \
+	filippo.io/age					 v1.4.0 \
 	filippo.io/edwards25519				 v1.2.0 \
 	filippo.io/hpke					 v0.4.0 \
 	filippo.io/nistec				 v0.0.4 \
@@ -29,7 +29,6 @@ MODGO_MODULES =	\
 	github.com/davecgh/go-spew			 v1.1.1 \
 	github.com/dustin/go-humanize			 v1.1.0 \
 	github.com/ebitengine/purego			 v0.11.1 \
-	github.com/elazarl/goproxy			 v1.7.2 \
 	github.com/emirpasic/gods			 v1.18.1 \
 	github.com/ergochat/readline			 v0.1.3 \
 	github.com/fatih/color				 v1.19.0 \
@@ -42,7 +41,7 @@ MODGO_MODULES =	\
 	github.com/go-git/gcfg				 v1.5.1-0.20230307220236-3a3c6141e376 \
 	github.com/go-git/go-billy/v5			 v5.9.2 \
 	github.com/go-git/go-git-fixtures/v4		 v4.3.2-0.20231010084843-55a94097c399 \
-	github.com/go-git/go-git/v5			 v5.19.3 \
+	github.com/go-git/go-git/v5			 v5.19.4 \
 	github.com/go-gl/glfw/v3.3/glfw			 v0.0.0-20231223183121-56fa3ac82ce7 \
 	github.com/go-viper/mapstructure/v2		 v2.5.0 \
 	github.com/gobwas/glob				 v1.0.0 \
@@ -69,7 +68,6 @@ MODGO_MODULES =	\
 	github.com/kbinani/screenshot			 v0.0.0-20250624051815-089614a94018 \
 	github.com/kevinburke/ssh_config		 v1.2.0 \
 	github.com/klauspost/compress			 v1.20.5 \
-	github.com/klauspost/cpuid/v2			 v2.3.0 \
 	github.com/kr/pretty				 v0.3.1 \
 	github.com/kr/pty				 v1.1.1 \
 	github.com/kr/text				 v0.2.0 \
@@ -89,7 +87,7 @@ MODGO_MODULES =	\
 	github.com/onsi/gomega				 v1.34.1 \
 	github.com/pelletier/go-toml/v2			 v2.4.3 \
 	github.com/pierrec/lz4/v4			 v4.1.31 \
-	github.com/pjbgf/sha1cd				 v0.7.0 \
+	github.com/pjbgf/sha1cd				 v0.8.0 \
 	github.com/pkg/errors				 v0.9.1 \
 	github.com/pmezard/go-difflib			 v1.0.0 \
 	github.com/pquerna/otp				 v1.5.0 \
@@ -119,7 +117,7 @@ MODGO_MODULES =	\
 	github.com/yuin/goldmark			 v1.4.13 \
 	github.com/zalando/go-keyring			 v0.2.8 \
 	github.com/zeebo/assert				 v1.1.0 \
-	github.com/zeebo/blake3				 v0.2.4 \
+	github.com/zeebo/blake3				 v0.3.0 \
 	github.com/zeebo/pcg				 v1.0.1 \
 	go.yaml.in/yaml/v3				 v3.0.6 \
 	golang.design/x/clipboard			 v0.11.0 \
@@ -171,7 +169,6 @@ MODGO_MODFILES =	\
 	github.com/gopasspw/gopass		 v1.16.1 \
 	github.com/jwalton/go-supportscolor	 v1.1.0 \
 	github.com/klauspost/compress		 v1.20.1 \
-	github.com/klauspost/cpuid/v2		 v2.0.12 \
 	github.com/kr/pretty			 v0.1.0 \
 	github.com/kr/text			 v0.1.0 \
 	github.com/lucasb-eyer/go-colorful	 v1.3.0 \
@@ -207,7 +204,6 @@ MODGO_MODFILES =	\
 	golang.org/x/crypto			 v0.41.0 \
 	golang.org/x/crypto			 v0.54.0 \
 	golang.org/x/crypto			 v0.55.0 \
-	golang.org/x/crypto			 v0.56.0 \
 	golang.org/x/exp			 v0.0.0-20260209203927-2842357ff358 \
 	golang.org/x/exp/shiny			 v0.0.0-20250606033433-dcc06ee1d476 \
 	golang.org/x/exp/shiny			 v0.0.0-20260824195058-e88cd73687aa \
@@ -227,7 +223,6 @@ MODGO_MODFILES =	\
 	golang.org/x/net			 v0.0.0-20220722155237-a158d28d115b \
 	golang.org/x/net			 v0.0.0-20220921155015-db77216a4ee9 \
 	golang.org/x/net			 v0.56.0 \
-	golang.org/x/net			 v0.57.0 \
 	golang.org/x/net			 v0.6.0 \
 	golang.org/x/net			 v0.62.0 \
 	golang.org/x/sync			 v0.0.0-20190423024810-112230192c58 \

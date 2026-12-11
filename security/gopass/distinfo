@@ -10,8 +10,8 @@ SHA256 (go_modules/dario.cat/mergo/@v/v1.0.0.mod) = 4jxLgDpsbm5FdHlG6H0kcEzXd1bM
 SHA256 (go_modules/dario.cat/mergo/@v/v1.0.0.zip) = Gn7zlnCcWDUha7R7qSGN1ECsUwdYPGnReYzp5FfxMR0=
 SHA256 (go_modules/dmitri.shuralyov.com/gpu/mtl/@v/v0.0.0-20221208032759-85de2813cf6b.mod) = +sTF2PaC+eyXchsvyf1TBiqxcLLSt/q4/8EK4YOhlR4=
 SHA256 (go_modules/dmitri.shuralyov.com/gpu/mtl/@v/v0.0.0-20221208032759-85de2813cf6b.zip) = oLJk6I9aT0uX47ariz0ShKWhTJmlRbc0MSzlsyzI3GU=
-SHA256 (go_modules/filippo.io/age/@v/v1.3.2.mod) = BdvX3uX4Dmz5GEZTVuok7AB3vL3Eh3QeYyQF0j6Borw=
-SHA256 (go_modules/filippo.io/age/@v/v1.3.2.zip) = Ux+bi5ZoJ9NWdmwCShroa7yu8hyvWMy+VvN48KbOWfc=
+SHA256 (go_modules/filippo.io/age/@v/v1.4.0.mod) = BdvX3uX4Dmz5GEZTVuok7AB3vL3Eh3QeYyQF0j6Borw=
+SHA256 (go_modules/filippo.io/age/@v/v1.4.0.zip) = RgklE1fgaDXauHOSOQK+/XAppFoSZRqjAvvW7dmlY6s=
 SHA256 (go_modules/filippo.io/edwards25519/@v/v1.2.0.mod) = dJLHZ9w2G4bpaTPKF5DUksL3w2jD7A4A4QUO3a17qn0=
 SHA256 (go_modules/filippo.io/edwards25519/@v/v1.2.0.zip) = mPLTypuI2qAxsPsvtSG36jhq8f7WG29EWiC+9/o4HBc=
 SHA256 (go_modules/filippo.io/hpke/@v/v0.4.0.mod) = /msRgItB5zVeHxo1vp0+nIDzE2iXkYbJNVYnYWHNVwI=
@@ -64,8 +64,6 @@ SHA256 (go_modules/github.com/dustin/go-humanize/@v/v1.1.0.zip) = uHr2YTv/MOm09+
 SHA256 (go_modules/github.com/ebitengine/purego/@v/v0.10.1.mod) = SSDsxSOdeURtm2FULDdJxzidIXjToULlV+A3kFGGZRQ=
 SHA256 (go_modules/github.com/ebitengine/purego/@v/v0.11.1.mod) = tjyRN7DCYIxM1DoCNMuut3e8DUOil0TyBYwdqCttNY4=
 SHA256 (go_modules/github.com/ebitengine/purego/@v/v0.11.1.zip) = 8xQAN2d1f9PBUAKUlq7briWSsthbDnbbD5B/d/AXDyY=
-SHA256 (go_modules/github.com/elazarl/goproxy/@v/v1.7.2.mod) = GGJjYRbMoJwAMc+MbEWt0ti5/jju60P5NjvKdDj6NDk=
-SHA256 (go_modules/github.com/elazarl/goproxy/@v/v1.7.2.zip) = VFnDKkQf4kPDEpZU1VYyQhowaAUN8b73DxM8Ru1wZTI=
 SHA256 (go_modules/github.com/emirpasic/gods/@v/v1.18.1.mod) = DhV8fvGXUTm3UmlrqQWKXpb1H8go4ecqCUKxkAZSzo4=
 SHA256 (go_modules/github.com/emirpasic/gods/@v/v1.18.1.zip) = HXXikawVz5yi/Ni9JOL3IDq60xnNNiLNGxnbXE+52qU=
 SHA256 (go_modules/github.com/ergochat/readline/@v/v0.1.3.mod) = trSNs9L8C7dul60H/t85ixoBIi+Vaiqh76GmGo+nJbI=
@@ -94,8 +92,8 @@ SHA256 (go_modules/github.com/go-git/go-billy/v5/@v/v5.9.2.mod) = yjarxUboiY1b8/
 SHA256 (go_modules/github.com/go-git/go-billy/v5/@v/v5.9.2.zip) = mXSjBRAvYaynYmYi4k2dvjB9e2LB5pC+ZIrzJsHydK8=
 SHA256 (go_modules/github.com/go-git/go-git-fixtures/v4/@v/v4.3.2-0.20231010084843-55a94097c399.mod) = C9xCgRy2U3CjDmfM2uzn1dth3TWm3IJzwPUVQy+XQkc=
 SHA256 (go_modules/github.com/go-git/go-git-fixtures/v4/@v/v4.3.2-0.20231010084843-55a94097c399.zip) = UJGBEWUTNQAc1YN7pxKDZHuquRGEKiDSMzgRSHUhAMI=
-SHA256 (go_modules/github.com/go-git/go-git/v5/@v/v5.19.3.mod) = oxFETlPt7n1Eqz0Ou10WwbrYnujo1OUcvZ2Y/IsLA9M=
-SHA256 (go_modules/github.com/go-git/go-git/v5/@v/v5.19.3.zip) = fEET8Aoj82Gm6LUGP5gfCamBaG43QnGrbdWmE+5P52M=
+SHA256 (go_modules/github.com/go-git/go-git/v5/@v/v5.19.4.mod) = gds1HaqwxN3dn9CEnUQowBl9YAQsvTNcK1BruFTPSko=
+SHA256 (go_modules/github.com/go-git/go-git/v5/@v/v5.19.4.zip) = Chg3nQOUpMozdgp9SyxDOB4GA3rUetiQOMAJE5u42LI=
 SHA256 (go_modules/github.com/go-gl/glfw/v3.3/glfw/@v/v0.0.0-20231223183121-56fa3ac82ce7.mod) = 1WNuRK+jDUmMutczAQLwzsjeXbXGpwN25pxs/j4UNco=
 SHA256 (go_modules/github.com/go-gl/glfw/v3.3/glfw/@v/v0.0.0-20231223183121-56fa3ac82ce7.zip) = Coq73Y9D02wi2OrU8L3jaZwiFWpdZPjkNY9MgFSp0p8=
 SHA256 (go_modules/github.com/go-viper/mapstructure/v2/@v/v2.4.0.mod) = U5P+Nk8aIAxqhO4se/cn8CyeCx+ETKE7GIypJfRxiwg=
@@ -159,9 +157,6 @@ SHA256 (go_modules/github.com/kevinburke/ssh_config/@v/v1.2.0.zip) = nduAOKIiiA+
 SHA256 (go_modules/github.com/klauspost/compress/@v/v1.20.1.mod) = DU6Q2ZrLwZ7qVwbnOQ+MklsmsfWGE4W7TxMh1FSh1Iw=
 SHA256 (go_modules/github.com/klauspost/compress/@v/v1.20.5.mod) = DU6Q2ZrLwZ7qVwbnOQ+MklsmsfWGE4W7TxMh1FSh1Iw=
 SHA256 (go_modules/github.com/klauspost/compress/@v/v1.20.5.zip) = LLlcRk8cFSKzKZdZ/g3KR0cEUbBWMnQjX1kQ5ciGeEc=
-SHA256 (go_modules/github.com/klauspost/cpuid/v2/@v/v2.0.12.mod) = aad6HA2aaPIerFlR+f5BQTBpl6go38ofHEjJU/0WVuE=
-SHA256 (go_modules/github.com/klauspost/cpuid/v2/@v/v2.3.0.mod) = /2HUfyVPIzO/RKj/QYei8ulzaTgHwQAlAzuzcUNXcjc=
-SHA256 (go_modules/github.com/klauspost/cpuid/v2/@v/v2.3.0.zip) = 5nZvdez63xL9BF5L3ZOD8qW9P5vUyIpttyhhyEz0FIY=
 SHA256 (go_modules/github.com/kr/pretty/@v/v0.1.0.mod) = 49XUbS9qyUpmalS16GfsFr8ZnZ9LcAgnzXMWB+/dEJo=
 SHA256 (go_modules/github.com/kr/pretty/@v/v0.3.1.mod) = hPPkCAOx69SoAuVXlLmZffCxc8SAnoVy/5BC7FWMobw=
 SHA256 (go_modules/github.com/kr/pretty/@v/v0.3.1.zip) = 7PWkrySCbDrXWM4GQQygji1Y5NlQU747nd4uFIUsDNw=
@@ -208,8 +203,8 @@ SHA256 (go_modules/github.com/pelletier/go-toml/v2/@v/v2.4.3.mod) = crLd0gWDA50R
 SHA256 (go_modules/github.com/pelletier/go-toml/v2/@v/v2.4.3.zip) = vA3hbUlC34UDvhO94ER+C3zhaU87sbhA9IXOg5+JdM8=
 SHA256 (go_modules/github.com/pierrec/lz4/v4/@v/v4.1.31.mod) = l/cT4GhwJb9R/M2xrj3YL9QdL5oobrnpPWBrjrzLdr8=
 SHA256 (go_modules/github.com/pierrec/lz4/v4/@v/v4.1.31.zip) = u3Y76rbbZi/zD1E3IH3xPFdX1/K6+tp93tJC15Z+zuo=
-SHA256 (go_modules/github.com/pjbgf/sha1cd/@v/v0.7.0.mod) = Pu2oVR4+KTQk7kzFKdEEMtBtemi3fZCqU09kulTMVFQ=
-SHA256 (go_modules/github.com/pjbgf/sha1cd/@v/v0.7.0.zip) = XWQYYrHyuk8Z2ZCJqXNmM3jcRGsbQtbTgcW+gwD+W9Y=
+SHA256 (go_modules/github.com/pjbgf/sha1cd/@v/v0.8.0.mod) = Pu2oVR4+KTQk7kzFKdEEMtBtemi3fZCqU09kulTMVFQ=
+SHA256 (go_modules/github.com/pjbgf/sha1cd/@v/v0.8.0.zip) = PmrT++8wSW4G7D0E8+jFJE7pRJZzCBNKT03yqoHLSTM=
 SHA256 (go_modules/github.com/pkg/errors/@v/v0.8.1.mod) = 3yjGqCPxgddheWlxd8DFlDxv+zjzwQstxTvjYO59RYk=
 SHA256 (go_modules/github.com/pkg/errors/@v/v0.9.1.mod) = 3yjGqCPxgddheWlxd8DFlDxv+zjzwQstxTvjYO59RYk=
 SHA256 (go_modules/github.com/pkg/errors/@v/v0.9.1.zip) = 1MNri80GFikKORMhXg9TuTG9bgBnBZbylg3xtEryvQc=
@@ -285,8 +280,8 @@ SHA256 (go_modules/github.com/zalando/go-keyring/@v/v0.2.8.mod) = WC8nrEHyvQwFQ2
 SHA256 (go_modules/github.com/zalando/go-keyring/@v/v0.2.8.zip) = r50TENbh6q22yXXy+bHCLIotHqJJdkX17mLqwmRyyXo=
 SHA256 (go_modules/github.com/zeebo/assert/@v/v1.1.0.mod) = y4zqaey8mWkq8h1EkJCD9Nli6V3Lety1/QZ2t3NYfpw=
 SHA256 (go_modules/github.com/zeebo/assert/@v/v1.1.0.zip) = FHldieHZk3urnj1tVN83qHD7cO+3TYvB4avGdt6KMqM=
-SHA256 (go_modules/github.com/zeebo/blake3/@v/v0.2.4.mod) = ni2fWvrvuR1jQFkH9z+A8dFHH9K+wmQgaBBt0Z0d8UE=
-SHA256 (go_modules/github.com/zeebo/blake3/@v/v0.2.4.zip) = ZaqjSHwJf6AUD1IEHo5v6CFMJEopIj/UyqpgmGGSoI8=
+SHA256 (go_modules/github.com/zeebo/blake3/@v/v0.3.0.mod) = /1E1Qb781ubriSFnIQ/QFLVTKAzFPkuHd/kNe4ceQDo=
+SHA256 (go_modules/github.com/zeebo/blake3/@v/v0.3.0.zip) = T9LGcfkFXS6pg8QvN0xJShIhasCvWk7z9XadiLQFLOY=
 SHA256 (go_modules/github.com/zeebo/pcg/@v/v1.0.1.mod) = TVuz/sdIXlTBx9kRkJGq3dBx+fSolptsgqWI9MjggXk=
 SHA256 (go_modules/github.com/zeebo/pcg/@v/v1.0.1.zip) = Of8Gm56x/W+e3ROLEjOKGwp2H0ewVE9BSNPSfddMUsA=
 SHA256 (go_modules/go.yaml.in/yaml/v3/@v/v3.0.4.mod) = KYn4uABgWJCtQM9JEJsLapcr2nnZLfI21A3beYCTEn4=
@@ -305,7 +300,6 @@ SHA256 (go_modules/golang.org/x/crypto/@v/v0.32.0.mod) = P9Trc7FrAHV2XHy1GNpTULS
 SHA256 (go_modules/golang.org/x/crypto/@v/v0.41.0.mod) = 5P0QkFLum+U2UnKqF0T1kvV8AxF56IfRtW/wdQnBrHc=
 SHA256 (go_modules/golang.org/x/crypto/@v/v0.54.0.mod) = 2FK5O5P5zZEXCP/UVAlDmVbU6chJfFuH80j8g9CtxXc=
 SHA256 (go_modules/golang.org/x/crypto/@v/v0.55.0.mod) = Xq4B3PAWdE+zyX9ILuIm2/nueA4vryiQ1bOzeED70Wg=
-SHA256 (go_modules/golang.org/x/crypto/@v/v0.56.0.mod) = +bggYVU3nEE2L+zXGbDvJC3nucHccA5iHHKyMVR8bnI=
 SHA256 (go_modules/golang.org/x/crypto/@v/v0.59.0.mod) = VrXH6SVNE3vDSHaqDZEPePsGIPcwK6o8onhGWgdMqU4=
 SHA256 (go_modules/golang.org/x/crypto/@v/v0.59.0.zip) = tc/2RQE6OdazNI3OPFPrRS3nEwn5poMcWxKz+NbK8dI=
 SHA256 (go_modules/golang.org/x/exp/@v/v0.0.0-20260209203927-2842357ff358.mod) = J03tZfOVZ1C3wTuII2BbluOl2cwXmyJqVsFyhmZlqBc=
@@ -337,7 +331,6 @@ SHA256 (go_modules/golang.org/x/net/@v/v0.0.0-20211112202133-69e39bad7dc2.mod) =
 SHA256 (go_modules/golang.org/x/net/@v/v0.0.0-20220722155237-a158d28d115b.mod) = sxXFJkfS2i925c2502fh1nJ3hCNqm/+2EhkrGbEKEo0=
 SHA256 (go_modules/golang.org/x/net/@v/v0.0.0-20220921155015-db77216a4ee9.mod) = RchlScbaiI0Gy5B2u6/uyZ9PtWwlnLbilO0+gEM9vKA=
 SHA256 (go_modules/golang.org/x/net/@v/v0.56.0.mod) = EHKRUjOmYXpgOjaZaJLKiq/MfYuNwPQ+cUbYPH6knEM=
-SHA256 (go_modules/golang.org/x/net/@v/v0.57.0.mod) = v8TDS5+l1w5IN1Qld1YOkvdD4k9YSjmHeFBlDBmkRKE=
 SHA256 (go_modules/golang.org/x/net/@v/v0.6.0.mod) = Qex26iFy8+4wMeOPmlNZOaWE1rs170gIVP3LjCAmcBs=
 SHA256 (go_modules/golang.org/x/net/@v/v0.62.0.mod) = e7zsa2r4WZOewBu+UjTlVshnv4DhcavCOtFsLI45Uf4=
 SHA256 (go_modules/golang.org/x/net/@v/v0.63.0.mod) = 4bioQwggpf7A+Ip8aJTxKxPZfbKOC38p0D1mh7/8c3o=
@@ -457,7 +450,7 @@ SHA256 (go_modules/gotest.tools/v3/@v/v3.0.2.mod) = s8e04chosntRS61QNyeHctPkz8wN
 SHA256 (go_modules/gotest.tools/v3/@v/v3.0.2.zip) = UWSgM5xm+RehIP1wwD+AP6nRNkZGyPJcM4lRcxFJk7Q=
 SHA256 (go_modules/rsc.io/qr/@v/v0.2.0.mod) = rF8L77z0BKpyO/55gGzWFPkVobfy0HqYue9VeYJCmas=
 SHA256 (go_modules/rsc.io/qr/@v/v0.2.0.zip) = jrITcCzWmjG/fOJ4Og6C0PqA37mBeL+wIB95RSpAZ8k=
-SHA256 (gopass-v1.17.7.zip) = OMgPpJ7G8tqRmek3DgrwUYenMVWiWozj79BgiTPHVb8=
+SHA256 (gopass-v1.17.8.zip) = QkztFJMlvF36zdVyNOV6RL2FBDj8KVFQ2YAizwJPGnI=
 SIZE (go_modules/c2sp.org/!c!c!t!v/age/@v/v0.0.0-20260829155415-4448f2097b2d.mod) = 159
 SIZE (go_modules/c2sp.org/!c!c!t!v/age/@v/v0.0.0-20260829155415-4448f2097b2d.zip) = 253816
 SIZE (go_modules/cloud.google.com/go/compute/metadata/@v/v0.3.0.mod) = 53
@@ -470,8 +463,8 @@ SIZE (go_modules/dario.cat/mergo/@v/v1.0.0.mod) = 65
 SIZE (go_modules/dario.cat/mergo/@v/v1.0.0.zip) = 49320
 SIZE (go_modules/dmitri.shuralyov.com/gpu/mtl/@v/v0.0.0-20221208032759-85de2813cf6b.mod) = 36
 SIZE (go_modules/dmitri.shuralyov.com/gpu/mtl/@v/v0.0.0-20221208032759-85de2813cf6b.zip) = 34584
-SIZE (go_modules/filippo.io/age/@v/v1.3.2.mod) = 426
-SIZE (go_modules/filippo.io/age/@v/v1.3.2.zip) = 305919
+SIZE (go_modules/filippo.io/age/@v/v1.4.0.mod) = 426
+SIZE (go_modules/filippo.io/age/@v/v1.4.0.zip) = 322902
 SIZE (go_modules/filippo.io/edwards25519/@v/v1.2.0.mod) = 42
 SIZE (go_modules/filippo.io/edwards25519/@v/v1.2.0.zip) = 56057
 SIZE (go_modules/filippo.io/hpke/@v/v0.4.0.mod) = 117
@@ -524,8 +517,6 @@ SIZE (go_modules/github.com/dustin/go-humanize/@v/v1.1.0.zip) = 37052
 SIZE (go_modules/github.com/ebitengine/purego/@v/v0.10.1.mod) = 45
 SIZE (go_modules/github.com/ebitengine/purego/@v/v0.11.1.mod) = 47
 SIZE (go_modules/github.com/ebitengine/purego/@v/v0.11.1.zip) = 261919
-SIZE (go_modules/github.com/elazarl/goproxy/@v/v1.7.2.mod) = 305
-SIZE (go_modules/github.com/elazarl/goproxy/@v/v1.7.2.zip) = 91331
 SIZE (go_modules/github.com/emirpasic/gods/@v/v1.18.1.mod) = 41
 SIZE (go_modules/github.com/emirpasic/gods/@v/v1.18.1.zip) = 191646
 SIZE (go_modules/github.com/ergochat/readline/@v/v0.1.3.mod) = 110
@@ -554,8 +545,8 @@ SIZE (go_modules/github.com/go-git/go-billy/v5/@v/v5.9.2.mod) = 723
 SIZE (go_modules/github.com/go-git/go-billy/v5/@v/v5.9.2.zip) = 75232
 SIZE (go_modules/github.com/go-git/go-git-fixtures/v4/@v/v4.3.2-0.20231010084843-55a94097c399.mod) = 509
 SIZE (go_modules/github.com/go-git/go-git-fixtures/v4/@v/v4.3.2-0.20231010084843-55a94097c399.zip) = 98219866
-SIZE (go_modules/github.com/go-git/go-git/v5/@v/v5.19.3.mod) = 1637
-SIZE (go_modules/github.com/go-git/go-git/v5/@v/v5.19.3.zip) = 891038
+SIZE (go_modules/github.com/go-git/go-git/v5/@v/v5.19.4.mod) = 1602
+SIZE (go_modules/github.com/go-git/go-git/v5/@v/v5.19.4.zip) = 891779
 SIZE (go_modules/github.com/go-gl/glfw/v3.3/glfw/@v/v0.0.0-20231223183121-56fa3ac82ce7.mod) = 48
 SIZE (go_modules/github.com/go-gl/glfw/v3.3/glfw/@v/v0.0.0-20231223183121-56fa3ac82ce7.zip) = 745273
 SIZE (go_modules/github.com/go-viper/mapstructure/v2/@v/v2.4.0.mod) = 52
@@ -619,9 +610,6 @@ SIZE (go_modules/github.com/kevinburke/ssh_config/@v/v1.2.0.zip) = 31942
 SIZE (go_modules/github.com/klauspost/compress/@v/v1.20.1.mod) = 201
 SIZE (go_modules/github.com/klauspost/compress/@v/v1.20.5.mod) = 201
 SIZE (go_modules/github.com/klauspost/compress/@v/v1.20.5.zip) = 40582210
-SIZE (go_modules/github.com/klauspost/cpuid/v2/@v/v2.0.12.mod) = 46
-SIZE (go_modules/github.com/klauspost/cpuid/v2/@v/v2.3.0.mod) = 80
-SIZE (go_modules/github.com/klauspost/cpuid/v2/@v/v2.3.0.zip) = 55006
 SIZE (go_modules/github.com/kr/pretty/@v/v0.1.0.mod) = 67
 SIZE (go_modules/github.com/kr/pretty/@v/v0.3.1.mod) = 117
 SIZE (go_modules/github.com/kr/pretty/@v/v0.3.1.zip) = 13388
@@ -668,8 +656,8 @@ SIZE (go_modules/github.com/pelletier/go-toml/v2/@v/v2.4.3.mod) = 50
 SIZE (go_modules/github.com/pelletier/go-toml/v2/@v/v2.4.3.zip) = 1025455
 SIZE (go_modules/github.com/pierrec/lz4/v4/@v/v4.1.31.mod) = 42
 SIZE (go_modules/github.com/pierrec/lz4/v4/@v/v4.1.31.zip) = 47777060
-SIZE (go_modules/github.com/pjbgf/sha1cd/@v/v0.7.0.mod) = 62
-SIZE (go_modules/github.com/pjbgf/sha1cd/@v/v0.7.0.zip) = 3663866
+SIZE (go_modules/github.com/pjbgf/sha1cd/@v/v0.8.0.mod) = 62
+SIZE (go_modules/github.com/pjbgf/sha1cd/@v/v0.8.0.zip) = 3688944
 SIZE (go_modules/github.com/pkg/errors/@v/v0.8.1.mod) = 29
 SIZE (go_modules/github.com/pkg/errors/@v/v0.9.1.mod) = 29
 SIZE (go_modules/github.com/pkg/errors/@v/v0.9.1.zip) = 17866
@@ -745,8 +733,8 @@ SIZE (go_modules/github.com/zalando/go-keyring/@v/v0.2.8.mod) = 177
 SIZE (go_modules/github.com/zalando/go-keyring/@v/v0.2.8.zip) = 21658
 SIZE (go_modules/github.com/zeebo/assert/@v/v1.1.0.mod) = 40
 SIZE (go_modules/github.com/zeebo/assert/@v/v1.1.0.zip) = 998
-SIZE (go_modules/github.com/zeebo/blake3/@v/v0.2.4.mod) = 153
-SIZE (go_modules/github.com/zeebo/blake3/@v/v0.2.4.zip) = 111107
+SIZE (go_modules/github.com/zeebo/blake3/@v/v0.3.0.mod) = 140
+SIZE (go_modules/github.com/zeebo/blake3/@v/v0.3.0.zip) = 151709
 SIZE (go_modules/github.com/zeebo/pcg/@v/v1.0.1.mod) = 77
 SIZE (go_modules/github.com/zeebo/pcg/@v/v1.0.1.zip) = 9144
 SIZE (go_modules/go.yaml.in/yaml/v3/@v/v3.0.4.mod) = 97
@@ -765,7 +753,6 @@ SIZE (go_modules/golang.org/x/crypto/@v/v0.32.0.mod) = 190
 SIZE (go_modules/golang.org/x/crypto/@v/v0.41.0.mod) = 192
 SIZE (go_modules/golang.org/x/crypto/@v/v0.54.0.mod) = 192
 SIZE (go_modules/golang.org/x/crypto/@v/v0.55.0.mod) = 192
-SIZE (go_modules/golang.org/x/crypto/@v/v0.56.0.mod) = 192
 SIZE (go_modules/golang.org/x/crypto/@v/v0.59.0.mod) = 192
 SIZE (go_modules/golang.org/x/crypto/@v/v0.59.0.zip) = 2166031
 SIZE (go_modules/golang.org/x/exp/@v/v0.0.0-20260209203927-2842357ff358.mod) = 310
@@ -797,7 +784,6 @@ SIZE (go_modules/golang.org/x/net/@v/v0.0.0-20211112202133-69e39bad7dc2.mod) = 1
 SIZE (go_modules/golang.org/x/net/@v/v0.0.0-20220722155237-a158d28d115b.mod) = 179
 SIZE (go_modules/golang.org/x/net/@v/v0.0.0-20220921155015-db77216a4ee9.mod) = 179
 SIZE (go_modules/golang.org/x/net/@v/v0.56.0.mod) = 157
-SIZE (go_modules/golang.org/x/net/@v/v0.57.0.mod) = 157
 SIZE (go_modules/golang.org/x/net/@v/v0.6.0.mod) = 123
 SIZE (go_modules/golang.org/x/net/@v/v0.62.0.mod) = 157
 SIZE (go_modules/golang.org/x/net/@v/v0.63.0.mod) = 157
@@ -917,4 +903,4 @@ SIZE (go_modules/gotest.tools/v3/@v/v3.0.2.mod) = 194
 SIZE (go_modules/gotest.tools/v3/@v/v3.0.2.zip) = 92950
 SIZE (go_modules/rsc.io/qr/@v/v0.2.0.mod) = 17
 SIZE (go_modules/rsc.io/qr/@v/v0.2.0.zip) = 23674
-SIZE (gopass-v1.17.7.zip) = 3290514
+SIZE (gopass-v1.17.8.zip) = 4904027
