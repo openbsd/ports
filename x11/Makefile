@@ -229,7 +229,6 @@
      SUBDIR += p5-Tk-TableMatrix
      SUBDIR += p5-Tkx
      SUBDIR += p5-Wx
-     SUBDIR += p5-X-Osd
      SUBDIR += p5-X11-Protocol
      SUBDIR += p5-X11-Protocol-Other
      SUBDIR += paper-gtk-theme
