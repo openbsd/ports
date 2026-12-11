@@ -1,8 +1,7 @@
 COMMENT=	GUI for Borg Backup
 
-MODPY_DISTV=	0.8.12
+MODPY_DISTV=	0.12.2
 DISTNAME=	vorta-${MODPY_DISTV}
-REVISION=	1
 
 CATEGORIES=	sysutils
 
@@ -13,17 +12,18 @@ HOMEPAGE=	https://vorta.borgbase.com/
 PERMIT_PACKAGE=	Yes
 
 MODULES=	lang/python
-
-MODPY_PI=	Yes
 MODPY_PYBUILD=	setuptools
+MODPY_PI=	Yes
+
+# git repo has tests, but no translations. tests need X11, !privsep, PORTHOME
 NO_TEST=	Yes
 
-BUILD_DEPENDS=	devel/py-pip
-RUN_DEPENDS=	databases/py-peewee \
-		devel/py-appdirs \
-		security/py-secretstorage \
-		borgbackup-*:sysutils/borgbackup/1.4 \
+RUN_DEPENDS=	sysutils/py-packaging \
+		databases/py-peewee \
+		sysutils/py-platformdirs \
 		sysutils/py-psutil \
-		x11/py-qt5
+		x11/py-qt6 \
+		security/py-secretstorage \
+		borgbackup-*:sysutils/borgbackup/1.4
 
 .include <bsd.port.mk>
