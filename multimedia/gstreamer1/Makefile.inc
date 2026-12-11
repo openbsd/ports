@@ -13,7 +13,7 @@
 
 PORTROACH=		limitw:1,even
 
-V ?=			1.28.9
+V ?=			1.28.10
 API=			1.0
 SUBST_VARS +=		API
 
