@@ -1,6 +1,6 @@
 COMMENT=	small SSH server and client
 
-DISTNAME=	dropbear-2026.94
+DISTNAME=	dropbear-2026.95
 EXTRACT_SUFX=	.tar.bz2
 
 CATEGORIES=	security net
