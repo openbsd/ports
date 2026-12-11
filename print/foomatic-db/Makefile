@@ -2,7 +2,7 @@ PKG_ARCH=		*
 
 COMMENT=		Foomatic PPD data
 
-V=			20210611
+V=			20260511
 DISTNAME=		foomatic-db-4.0-${V}
 PKGNAME=		foomatic-db-4.0.${V}
 
@@ -15,9 +15,10 @@ MAINTAINER=		Antoine Jacoutot <ajacoutot@openbsd.org>
 # GPLv2 - MIT
 PERMIT_PACKAGE=	Yes
 
+
 # tarballs are only available for a 24 hour period
 #SITES=		http://www.openprinting.org/download/foomatic/
-SITES=		https://src.fedoraproject.org/repo/extras/foomatic-db/${DISTFILES}/sha512/b6d2526f6c392620f1bb1511063ff8c709f66a8b20ee2f9026017884d29b80cdf52727d6c44f98559f2b461c2cabeb3c672284af7218a4316921ff1698499d27/
+SITES=		https://src.fedoraproject.org/repo/extras/foomatic-db/${DISTFILES}/sha512/c7134c450392d410c580699cdc258ddf79232d212f4f20ddaf1c9ce6a0468840c2b0c51850b088038ead57d91a4379ebd958e18d1300fb1adca8f12dd123a288/
 
 BUILD_DEPENDS=		print/cups,-libs
 
@@ -35,7 +36,6 @@ pre-configure:
 # splix
 	find ${WRKSRC}/db/source/printer -name '*.xml' \
 		-exec grep -l "<driver>splix" {} + | xargs -r rm
-	rm ${WRKSRC}/db/source/driver/splix.xml
 # foo2zjs
 .for x in zjs zjs-z1 zjs-z2 zjs-z3 oak oak-z1 hp qpdl lava kyo xqx slx hiperc hiperc-z1 hbpl2
 	find ${WRKSRC}/db/source/printer -name '*.xml' \
