@@ -1,6 +1,6 @@
 COMMENT=	ODBC driver for PostgreSQL
 
-VERSION=	18.00.0008
+VERSION=	18.00.0009
 GH_ACCOUNT=	postgresql-interfaces
 GH_PROJECT=	psqlodbc
 GH_TAGNAME=	REL-${VERSION:S/./_/g}
