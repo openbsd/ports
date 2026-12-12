@@ -1,18 +1,27 @@
 +-------------------------------------------------------------------------------
 | Running ${PKGSTEM} on OpenBSD
 +-------------------------------------------------------------------------------
-
+ 
 Resource limits
 ===============
+ 
+Epiphany needs a larger data size limit than the default login class allows.
+Each tab runs in its own web process which maps large anonymous regions for the
+JIT, the JavaScript heap and decoded images; on OpenBSD these are all charged
+against the data size limit. Reaching it crashes the web process, usually with
+"Illegal instruction" or "Web process crashed".
 
-The ad blocker uses large content filter lists which WebKit compiles inside
-the epiphany process on first start, and whenever the lists are updated.
-With the default lists this requires a lot of memory; if the data size limit is
-reached, epiphany crashes with "Illegal instruction" (WebKit's allocator
-aborting on out of memory).
+The datasize-cur and datasize-max set by the "default" class are too small, so
+`ulimit -Sd' alone cannot raise it. Increase these values or create a dedicated
+class and move your user to it.
 
-Increase your datasize limit using `ulimit -Sd' (you can make this permanent in
-login.conf(5).
+Then raise the soft limit (or set it in login.conf(5)):
 
-Or disable the ad blocker entirely:
+    $ ulimit -Sd 4194304
+
+4GB is a reasonable starting point; more if you keep many tabs open.
+ 
+The ad blocker compiles large content filter lists inside the process on first
+start and when they are updated. Disabling it reduces the peak:
+ 
     $ gsettings set org.gnome.Epiphany.web:/org/gnome/epiphany/web/ enable-adblock false
