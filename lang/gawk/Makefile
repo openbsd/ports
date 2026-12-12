@@ -1,7 +1,6 @@
 COMMENT=	GNU awk
 
-V=		5.4.1
-REVISION=	0
+V=		5.4.2
 DISTNAME=	gawk-$V
 EXTRACT_SUFX=	.tar.xz
 CATEGORIES=	lang
@@ -12,7 +11,7 @@ HOMEPAGE=	https://www.gnu.org/software/gawk/
 # GPLv3+
 PERMIT_PACKAGE=	Yes
 
-WANTLIB += c curses gmp iconv intl m mpfr pthread readline
+WANTLIB += c curses gmp iconv intl m mpfr readline
 
 DEBUG_PACKAGES=	${BUILD_PACKAGES}
 
