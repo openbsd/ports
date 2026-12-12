@@ -68,6 +68,7 @@ lib/python${MODPY_VERSION}/site-packages/cryptography/hazmat/bindings/_rust/asn1
 lib/python${MODPY_VERSION}/site-packages/cryptography/hazmat/bindings/_rust/cobblestone.pyi
 lib/python${MODPY_VERSION}/site-packages/cryptography/hazmat/bindings/_rust/declarative_asn1.pyi
 lib/python${MODPY_VERSION}/site-packages/cryptography/hazmat/bindings/_rust/exceptions.pyi
+lib/python${MODPY_VERSION}/site-packages/cryptography/hazmat/bindings/_rust/fernet.pyi
 lib/python${MODPY_VERSION}/site-packages/cryptography/hazmat/bindings/_rust/ocsp.pyi
 lib/python${MODPY_VERSION}/site-packages/cryptography/hazmat/bindings/_rust/openssl/
 lib/python${MODPY_VERSION}/site-packages/cryptography/hazmat/bindings/_rust/openssl/__init__.pyi
