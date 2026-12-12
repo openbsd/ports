@@ -97,6 +97,9 @@ lib/python${MODPY_VERSION}/site-packages/pycryptodome_test_vectors/Cipher/AES/te
 lib/python${MODPY_VERSION}/site-packages/pycryptodome_test_vectors/Cipher/AES/test-vector-2-nonce104.txt
 lib/python${MODPY_VERSION}/site-packages/pycryptodome_test_vectors/Cipher/AES/test-vector-2-nonce112.txt
 lib/python${MODPY_VERSION}/site-packages/pycryptodome_test_vectors/Cipher/AES/test-vector-2-nonce120.txt
+lib/python${MODPY_VERSION}/site-packages/pycryptodome_test_vectors/Cipher/Ascon/
+lib/python${MODPY_VERSION}/site-packages/pycryptodome_test_vectors/Cipher/Ascon/LWC_AEAD_KAT_128_128.txt
+lib/python${MODPY_VERSION}/site-packages/pycryptodome_test_vectors/Cipher/Ascon/acvp_aead128.txt
 lib/python${MODPY_VERSION}/site-packages/pycryptodome_test_vectors/Cipher/PKCS1_v1_5/
 lib/python${MODPY_VERSION}/site-packages/pycryptodome_test_vectors/Cipher/PKCS1_v1_5/implicit_rejection.txt
 lib/python${MODPY_VERSION}/site-packages/pycryptodome_test_vectors/Cipher/TDES/
@@ -144,6 +147,7 @@ lib/python${MODPY_VERSION}/site-packages/pycryptodome_test_vectors/Cipher/wychep
 lib/python${MODPY_VERSION}/site-packages/pycryptodome_test_vectors/Cipher/wycheproof/aes_siv_cmac_test.json
 lib/python${MODPY_VERSION}/site-packages/pycryptodome_test_vectors/Cipher/wycheproof/aes_wrap_test.json
 lib/python${MODPY_VERSION}/site-packages/pycryptodome_test_vectors/Cipher/wycheproof/aes_xts_test.json
+lib/python${MODPY_VERSION}/site-packages/pycryptodome_test_vectors/Cipher/wycheproof/ascon_sp800_232_aead128_test.json
 lib/python${MODPY_VERSION}/site-packages/pycryptodome_test_vectors/Cipher/wycheproof/chacha20_counter_test.json
 lib/python${MODPY_VERSION}/site-packages/pycryptodome_test_vectors/Cipher/wycheproof/chacha20_poly1305_test.json
 lib/python${MODPY_VERSION}/site-packages/pycryptodome_test_vectors/Cipher/wycheproof/rsa_oaep_2048_sha1_mgf1sha1_test.json
@@ -173,6 +177,13 @@ lib/python${MODPY_VERSION}/site-packages/pycryptodome_test_vectors/Cipher/wychep
 lib/python${MODPY_VERSION}/site-packages/pycryptodome_test_vectors/Cipher/wycheproof/rsa_pkcs1_4096_test.json
 lib/python${MODPY_VERSION}/site-packages/pycryptodome_test_vectors/Cipher/wycheproof/xchacha20_poly1305_test.json
 lib/python${MODPY_VERSION}/site-packages/pycryptodome_test_vectors/Hash/
+lib/python${MODPY_VERSION}/site-packages/pycryptodome_test_vectors/Hash/Ascon/
+lib/python${MODPY_VERSION}/site-packages/pycryptodome_test_vectors/Hash/Ascon/LWC_CXOF_KAT_128_512.txt
+lib/python${MODPY_VERSION}/site-packages/pycryptodome_test_vectors/Hash/Ascon/LWC_HASH_KAT_128_256.txt
+lib/python${MODPY_VERSION}/site-packages/pycryptodome_test_vectors/Hash/Ascon/LWC_XOF_KAT_128_512.txt
+lib/python${MODPY_VERSION}/site-packages/pycryptodome_test_vectors/Hash/Ascon/acvp_cxof128.txt
+lib/python${MODPY_VERSION}/site-packages/pycryptodome_test_vectors/Hash/Ascon/acvp_hash256.txt
+lib/python${MODPY_VERSION}/site-packages/pycryptodome_test_vectors/Hash/Ascon/acvp_xof128.txt
 lib/python${MODPY_VERSION}/site-packages/pycryptodome_test_vectors/Hash/BLAKE2b/
 lib/python${MODPY_VERSION}/site-packages/pycryptodome_test_vectors/Hash/BLAKE2b/blake2b-test.txt
 lib/python${MODPY_VERSION}/site-packages/pycryptodome_test_vectors/Hash/BLAKE2b/tv1.txt
@@ -482,6 +493,7 @@ lib/python${MODPY_VERSION}/site-packages/pycryptodome_test_vectors/PublicKey/ECC
 lib/python${MODPY_VERSION}/site-packages/pycryptodome_test_vectors/PublicKey/ECC/point-at-infinity.org-P521.txt
 lib/python${MODPY_VERSION}/site-packages/pycryptodome_test_vectors/PublicKey/Hybrid/
 lib/python${MODPY_VERSION}/site-packages/pycryptodome_test_vectors/PublicKey/Hybrid/README.txt
+lib/python${MODPY_VERSION}/site-packages/pycryptodome_test_vectors/PublicKey/Hybrid/rfc10073-testvectors.json
 lib/python${MODPY_VERSION}/site-packages/pycryptodome_test_vectors/PublicKey/Hybrid/test-vectors.json
 lib/python${MODPY_VERSION}/site-packages/pycryptodome_test_vectors/PublicKey/MLDSA/
 lib/python${MODPY_VERSION}/site-packages/pycryptodome_test_vectors/PublicKey/MLDSA/ML-DSA-keyGen-FIPS204.json
