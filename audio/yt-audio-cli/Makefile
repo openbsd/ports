@@ -1,6 +1,7 @@
 COMMENT=	download youtube audio
 
 MODPY_DISTV=	1.0.1
+REVISION=	0
 DISTNAME=	yt_audio_cli-${MODPY_DISTV}
 PKGNAME=	yt-audio-cli-${MODPY_DISTV}
 CATEGORIES=	audio
