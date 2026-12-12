@@ -11,6 +11,7 @@ share/icons/hicolor/symbolic/apps/de.schmidhuberj.DieBahn-symbolic.svg
 share/locale/ar/LC_MESSAGES/diebahn.mo
 share/locale/bg/LC_MESSAGES/diebahn.mo
 share/locale/bn/LC_MESSAGES/diebahn.mo
+share/locale/bs/LC_MESSAGES/diebahn.mo
 share/locale/cs/LC_MESSAGES/diebahn.mo
 share/locale/da/LC_MESSAGES/diebahn.mo
 share/locale/de/LC_MESSAGES/diebahn.mo
@@ -29,6 +30,7 @@ share/locale/kab/LC_MESSAGES/diebahn.mo
 share/locale/ko/LC_MESSAGES/diebahn.mo
 share/locale/nb_NO/LC_MESSAGES/diebahn.mo
 share/locale/nl/LC_MESSAGES/diebahn.mo
+share/locale/nn/LC_MESSAGES/diebahn.mo
 share/locale/oc/LC_MESSAGES/diebahn.mo
 share/locale/pl/LC_MESSAGES/diebahn.mo
 share/locale/pt/LC_MESSAGES/diebahn.mo
@@ -37,8 +39,10 @@ share/locale/ro/LC_MESSAGES/diebahn.mo
 share/locale/ru/LC_MESSAGES/diebahn.mo
 share/locale/sv/LC_MESSAGES/diebahn.mo
 share/locale/ta/LC_MESSAGES/diebahn.mo
+share/locale/te/LC_MESSAGES/diebahn.mo
 share/locale/tr/LC_MESSAGES/diebahn.mo
 share/locale/uk/LC_MESSAGES/diebahn.mo
+share/locale/vi/LC_MESSAGES/diebahn.mo
 share/locale/zh_Hans/
 share/locale/zh_Hans/LC_MESSAGES/
 share/locale/zh_Hans/LC_MESSAGES/diebahn.mo

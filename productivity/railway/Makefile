@@ -1,11 +1,10 @@
 COMMENT=		look up travel information for many different railways
 
 GNOME_PROJECT=		railway
-GNOME_VERSION=		2.9.2
+GNOME_VERSION=		2.10.1
 DISTFILES=		diebahn-${GNOME_VERSION}${EXTRACT_SUFX}
 WRKDIST=		${WRKDIR}/diebahn-${GNOME_VERSION}
 SITES=			https://gitlab.com/api/v4/projects/34570753/packages/generic/railway/${GNOME_VERSION}/
-REVISION=		0
 
 CATEGORIES=		productivity
 
