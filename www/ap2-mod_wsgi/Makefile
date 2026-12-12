@@ -1,6 +1,6 @@
 COMMENT=	Python WSGI compliant interface module for Apache2
 
-DISTNAME=	mod_wsgi-6.1.0
+DISTNAME=	mod_wsgi-6.1.1
 PKGNAME=	ap2-${DISTNAME}
 
 CATEGORIES=	www
