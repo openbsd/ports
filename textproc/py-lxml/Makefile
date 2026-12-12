@@ -1,12 +1,10 @@
 COMMENT=	Python binding for the libxml2 and libxslt libraries
 
-MODPY_DISTV=	6.1.3
+MODPY_DISTV=	6.2.1
 GH_ACCOUNT=	lxml
 GH_PROJECT=	lxml
 GH_TAGNAME=	lxml-${MODPY_DISTV}
-DISTNAME=	lxml-${MODPY_DISTV}
-PKGNAME=	py-${DISTNAME}
-REVISION=	0
+PKGNAME=	py-${GH_TAGNAME}
 
 CATEGORIES=	textproc devel
 
