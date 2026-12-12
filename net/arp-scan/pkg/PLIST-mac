@@ -1,9 +1,9 @@
 @conflict arp-scan-<=1.9p10
 @conflict arpwatch-<=2.1a15p12
+@sample ${SYSCONFDIR}/arp-scan/
 share/arp-scan/
 share/arp-scan/ieee-oui.txt
 share/arp-scan/mac-vendor.txt.dist
-@sample ${SYSCONFDIR}/arp-scan/
 @sample ${SYSCONFDIR}/arp-scan/mac-vendor.txt
 share/examples/arpwatch/
 share/examples/arpwatch/ethercodes.dat
