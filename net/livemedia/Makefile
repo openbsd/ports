@@ -1,6 +1,6 @@
 COMMENT=	LIVE555 streaming media library
 
-VERSION=	2023.01.19
+VERSION=	2026.06.24
 DISTNAME=	live.${VERSION}
 PKGNAME=	liveMedia-${VERSION:S/.//g}
 CATEGORIES=	net devel
