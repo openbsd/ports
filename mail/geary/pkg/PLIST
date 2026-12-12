@@ -2,7 +2,7 @@
 @pkgpath mail/postler
 @bin bin/geary
 lib/geary/
-@so lib/geary/libgeary-client-46.0.so
+@so lib/geary/libgeary-client-51.0.so
 lib/geary/plugins/
 lib/geary/plugins/desktop-notifications/
 lib/geary/plugins/desktop-notifications/desktop-notifications.plugin
@@ -234,6 +234,40 @@ share/help/it/geary/search.page
 share/help/it/geary/shortcuts.page
 share/help/it/geary/star.page
 share/help/it/geary/write.page
+share/help/kk/
+share/help/kk/geary/
+share/help/kk/geary/accounts.page
+share/help/kk/geary/archive.page
+share/help/kk/geary/bugs.page
+share/help/kk/geary/contributing.page
+share/help/kk/geary/figures/
+share/help/kk/geary/figures/geary.svg
+share/help/kk/geary/index.page
+share/help/kk/geary/label.page
+share/help/kk/geary/limits.page
+share/help/kk/geary/overview.page
+share/help/kk/geary/preferences.page
+share/help/kk/geary/search.page
+share/help/kk/geary/shortcuts.page
+share/help/kk/geary/star.page
+share/help/kk/geary/write.page
+share/help/nn/
+share/help/nn/geary/
+share/help/nn/geary/accounts.page
+share/help/nn/geary/archive.page
+share/help/nn/geary/bugs.page
+share/help/nn/geary/contributing.page
+share/help/nn/geary/figures/
+share/help/nn/geary/figures/geary.svg
+share/help/nn/geary/index.page
+share/help/nn/geary/label.page
+share/help/nn/geary/limits.page
+share/help/nn/geary/overview.page
+share/help/nn/geary/preferences.page
+share/help/nn/geary/search.page
+share/help/nn/geary/shortcuts.page
+share/help/nn/geary/star.page
+share/help/nn/geary/write.page
 share/help/pl/
 share/help/pl/geary/
 share/help/pl/geary/accounts.page
@@ -285,6 +319,23 @@ share/help/ru/geary/search.page
 share/help/ru/geary/shortcuts.page
 share/help/ru/geary/star.page
 share/help/ru/geary/write.page
+share/help/sr/
+share/help/sr/geary/
+share/help/sr/geary/accounts.page
+share/help/sr/geary/archive.page
+share/help/sr/geary/bugs.page
+share/help/sr/geary/contributing.page
+share/help/sr/geary/figures/
+share/help/sr/geary/figures/geary.svg
+share/help/sr/geary/index.page
+share/help/sr/geary/label.page
+share/help/sr/geary/limits.page
+share/help/sr/geary/overview.page
+share/help/sr/geary/preferences.page
+share/help/sr/geary/search.page
+share/help/sr/geary/shortcuts.page
+share/help/sr/geary/star.page
+share/help/sr/geary/write.page
 share/help/sv/
 share/help/sv/geary/
 share/help/sv/geary/accounts.page
@@ -361,6 +412,7 @@ share/icons/hicolor/scalable/apps/org.gnome.Geary.svg
 share/icons/hicolor/symbolic/apps/org.gnome.Geary-symbolic.svg
 share/locale/ar/LC_MESSAGES/geary.mo
 share/locale/be/LC_MESSAGES/geary.mo
+share/locale/bg/LC_MESSAGES/geary.mo
 share/locale/bs/LC_MESSAGES/geary.mo
 share/locale/ca/LC_MESSAGES/geary.mo
 share/locale/cs/LC_MESSAGES/geary.mo
@@ -393,6 +445,7 @@ share/locale/lt/LC_MESSAGES/geary.mo
 share/locale/ms/LC_MESSAGES/geary.mo
 share/locale/nb/LC_MESSAGES/geary.mo
 share/locale/nl/LC_MESSAGES/geary.mo
+share/locale/nn/LC_MESSAGES/geary.mo
 share/locale/oc/LC_MESSAGES/geary.mo
 share/locale/pl/LC_MESSAGES/geary.mo
 share/locale/pt/LC_MESSAGES/geary.mo
@@ -410,7 +463,7 @@ share/locale/uk/LC_MESSAGES/geary.mo
 share/locale/vi/LC_MESSAGES/geary.mo
 share/locale/zh_CN/LC_MESSAGES/geary.mo
 share/locale/zh_TW/LC_MESSAGES/geary.mo
-share/metainfo/org.gnome.Geary.appdata.xml
+share/metainfo/org.gnome.Geary.metainfo.xml
 @tag gtk-update-icon-cache %D/share/icons/hicolor
 @tag glib-compile-schemas
 @tag update-desktop-database

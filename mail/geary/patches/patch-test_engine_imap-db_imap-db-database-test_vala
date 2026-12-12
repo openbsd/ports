@@ -3,7 +3,7 @@ fix conflict with stdin symbol in headers
 Index: test/engine/imap-db/imap-db-database-test.vala
 --- test/engine/imap-db/imap-db-database-test.vala.orig
 +++ test/engine/imap-db/imap-db-database-test.vala
-@@ -179,16 +179,16 @@ class Geary.ImapDB.DatabaseTest : TestCase {
+@@ -178,16 +178,16 @@ class Geary.ImapDB.DatabaseTest : TestCase {
              GLib.SubprocessFlags.STDIN_PIPE,
              "tar", "-xJf", "-", "-C", dest.get_path()
          );
