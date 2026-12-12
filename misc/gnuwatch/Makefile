@@ -1,6 +1,6 @@
 COMMENT=	GNU watch command
 
-DISTNAME=	procps-ng-4.0.7
+DISTNAME=	procps-ng-4.0.8
 PKGNAME=	${DISTNAME:S/procps-ng/gnuwatch/}
 EXTRACT_SUFX=	.tar.xz
 CATEGORIES=	misc

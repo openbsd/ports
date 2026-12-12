@@ -1,15 +1,15 @@
 Index: src/watch.c
 --- src/watch.c.orig
 +++ src/watch.c
-@@ -47,6 +47,7 @@
- #include <locale.h>
+@@ -48,6 +48,7 @@
  #include <signal.h>
+ #include <stdbool.h>
  #include <sys/ioctl.h>
 +#include <sys/stat.h>
  #include <sys/time.h>
  #include <sys/wait.h>
  #include <termios.h>
-@@ -141,7 +142,7 @@ static void __attribute__ ((__noreturn__)) usage(FILE 
+@@ -142,7 +143,7 @@ static void __attribute__ ((__noreturn__)) usage(FILE 
  	fputs(USAGE_SEPARATOR, out);
  	fputs(USAGE_HELP, out);
  	fputs(_(" -v, --version  output version information and exit\n"), out);
