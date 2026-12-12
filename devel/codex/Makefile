@@ -12,7 +12,7 @@ DPB_PROPERTIES =	parallel
 
 USE_WXNEEDED =		Yes
 
-V =			0.174.0
+V =			0.177.3
 GH_ACCOUNT =		openai
 GH_PROJECT =		codex
 GH_TAGNAME =		rust-v${V}
@@ -21,7 +21,7 @@ PKGNAME =		codex-${V}
 # only build the Rust workspace (the repo also contains JS tooling).
 WRKSRC =		${WRKDIST}/codex-rs
 
-DIST_TUPLE += github nornagon crossterm 37ca4a27a9424ec5dbe6451f48c339d7b45f8d63 ./crossterm
+DIST_TUPLE += github openai-oss-forks crossterm dba8a0c326f197ff20ad2653cbecd736eb8374d0 ./crossterm
 DIST_TUPLE += github transact-rs sqlx 10462fa4414c6c7f1ed1d39bb31678e3b726878c ./sqlx
 DIST_TUPLE += github openai-oss-forks tokio-tungstenite 7a920470d62138955446b64220c7609e46ad770e ./tokio-tungstenite
 DIST_TUPLE += github openai-oss-forks tungstenite-rs e19950ef7828cb311e6d51a6bedcebf0192e055c ./tungstenite
