@@ -1,6 +1,6 @@
 COMMENT=	header-only C++ library for asynchronous I/O programming
 
-DISTNAME=	asio-1.36.0
+DISTNAME=	asio-1.38.2
 CATEGORIES=	devel
 SITES=		${SITE_SOURCEFORGE:=asio/}
 EXTRACT_SUFX=	.tar.bz2
