@@ -1,0 +1,141 @@
+OpenBSD allocates both sides of a pty at once and posix_openpt(3) closes
+the producer. That last close runs ttyclose(), which zeroes t_state and
+so clears TS_CARR_ON: until something opens the producer again,
+ptcpoll() returns POLLHUP on the consumer, ptcread() returns 0 (EOF) and
+ptcwrite() returns EIO. The consumer fd is handed to the terminal widget
+before the agent is asked for the producer, so the widget can see that
+hangup and drop the pty, killing the child about to be spawned.
+
+Reopen the producer right away and hold it until CreatePtyProducer asks
+for it, so the carrier is already back up by the time the consumer
+leaves the agent.
+
+While here, posix_openpt(3) fails with EINVAL unless oflag is O_RDWR,
+optionally OR'ed with O_NOCTTY, so never ask it for O_CLOEXEC and let
+the existing non-Linux fallback set FD_CLOEXEC with fcntl(2). Make the
+failure paths set *error too: ptyxis_agent_pty_new() returned -1 without
+touching it, and its only caller feeds that straight to
+g_dbus_method_invocation_return_gerror(), which asserts on a NULL GError
+and leaves the D-Bus call unanswered. Close the fd instead of leaking it
+when fcntl(2) fails.
+
+Index: agent/ptyxis-agent-util.c
+--- agent/ptyxis-agent-util.c.orig
++++ agent/ptyxis-agent-util.c
+@@ -82,6 +82,25 @@ gio_stat (const char *path,
+ }
+ #endif
+ 
++#ifdef __OpenBSD__
++static int   pending_producer_fd = -1;
++static dev_t pending_producer_rdev;
++
++static gboolean
++ptyxis_fd_get_rdev (int    fd,
++                    dev_t *rdev)
++{
++  struct stat st;
++
++  if (fstat (fd, &st) != 0 || !S_ISCHR (st.st_mode))
++    return FALSE;
++
++  *rdev = st.st_rdev;
++
++  return TRUE;
++}
++#endif
++
+ static int
+ ptyxis_pty_create_producer (int      consumer_fd,
+                             gboolean blocking)
+@@ -96,6 +115,25 @@ ptyxis_pty_create_producer (int      consumer_fd,
+ 
+   g_return_val_if_fail (consumer_fd != -1, -1);
+ 
++#ifdef __OpenBSD__
++  if (pending_producer_fd != -1)
++    {
++      dev_t rdev;
++
++      if (ptyxis_fd_get_rdev (consumer_fd, &rdev) &&
++          rdev == pending_producer_rdev)
++        {
++          ret = pending_producer_fd;
++          pending_producer_fd = -1;
++
++          if (!blocking && !g_unix_set_fd_nonblocking (ret, TRUE, NULL))
++            return -1;
++
++          return _g_steal_fd (&ret);
++        }
++    }
++#endif
++
+   if (grantpt (consumer_fd) != 0)
+     return -1;
+ 
+@@ -233,25 +271,53 @@ ptyxis_agent_pty_new_producer (int      consumer_fd,
+ int
+ ptyxis_agent_pty_new (GError **error)
+ {
+-  int pty_fd = posix_openpt (O_RDWR | O_NOCTTY | O_CLOEXEC);
++  int pty_fd;
+ 
++#ifdef __OpenBSD__
++  pty_fd = posix_openpt (O_RDWR | O_NOCTTY);
++
++  if (pty_fd != -1)
++    {
++      const char *name = ptsname (pty_fd);
++
++      if (pending_producer_fd != -1)
++        close (pending_producer_fd);
++
++      pending_producer_fd = -1;
++
++      if (name != NULL && ptyxis_fd_get_rdev (pty_fd, &pending_producer_rdev))
++        pending_producer_fd = open (name, O_RDWR | O_NOCTTY | O_CLOEXEC);
++    }
++#else
++  pty_fd = posix_openpt (O_RDWR | O_NOCTTY | O_CLOEXEC);
++#endif
++
+ #ifndef __linux__
+   if (pty_fd == -1 && errno == EINVAL)
++    pty_fd = posix_openpt (O_RDWR | O_NOCTTY);
++
++  if (pty_fd != -1)
+     {
+-      int flags;
++      int flags = fcntl (pty_fd, F_GETFD, 0);
+ 
+-      pty_fd = posix_openpt (O_RDWR | O_NOCTTY);
+-      if (pty_fd == -1)
+-        return -1;
++      if (flags == -1 ||
++          ((flags & FD_CLOEXEC) == 0 &&
++           fcntl (pty_fd, F_SETFD, flags | FD_CLOEXEC) == -1))
++        _ptyxis_clear_fd_ignore_error (&pty_fd);
++    }
++#endif
+ 
+-      flags = fcntl (pty_fd, F_GETFD, 0);
+-      if (flags < 0)
+-        return -1;
++  if (pty_fd == -1)
++    {
++      int errsv = errno;
+ 
+-      if (fcntl (pty_fd, F_SETFD, flags | FD_CLOEXEC) < 0)
+-        return -1;
++      g_set_error_literal (error,
++                           G_IO_ERROR,
++                           g_io_error_from_errno (errsv),
++                           g_strerror (errsv));
++
++      return -1;
+     }
+-#endif
+ 
+   g_unix_set_fd_nonblocking (pty_fd, TRUE, NULL);
+ 

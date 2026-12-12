@@ -1,0 +1,12 @@
+Index: src/meson.build
+--- src/meson.build.orig
++++ src/meson.build
+@@ -89,7 +89,7 @@ ptyxis_deps = [
+   cc.find_library('m', required: false),
+ ]
+ 
+-if host_machine.system() == 'linux'
++if host_machine.system() == 'linux' or host_machine.system() == 'openbsd'
+   ptyxis_deps += [dependency('libportal-gtk4')]
+ endif
+ 

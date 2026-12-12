@@ -1,0 +1,12 @@
+Index: src/ptyxis-tab.c
+--- src/ptyxis-tab.c.orig
++++ src/ptyxis-tab.c
+@@ -21,6 +21,8 @@
+ 
+ #include "config.h"
+ 
++#include <sys/wait.h> /* WIFEXITED */
++
+ #include <glib/gi18n.h>
+ 
+ #include <cairo.h>

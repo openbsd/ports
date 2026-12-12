@@ -1,0 +1,61 @@
+Index: src/ptyxis-util.c
+--- src/ptyxis-util.c.orig
++++ src/ptyxis-util.c
+@@ -30,7 +30,9 @@
+ #include <sys/ioctl.h>
+ #include <termios.h>
+ #include <unistd.h>
++#ifndef __OpenBSD__
+ #include <wordexp.h>
++#endif
+ 
+ #include <glib-unix.h>
+ #include <glib/gi18n.h>
+@@ -95,6 +97,7 @@ ptyxis_shell_supports_dash_l (const char *shell)
+          strcmp (shell, "fish") == 0 || g_str_has_suffix (shell, "/fish") ||
+          strcmp (shell, "zsh") == 0 || g_str_has_suffix (shell, "/zsh") ||
+          strcmp (shell, "dash") == 0 || g_str_has_suffix (shell, "/dash") ||
++         strcmp (shell, "ksh") == 0 || g_str_has_suffix (shell, "/ksh") ||
+          strcmp (shell, "tcsh") == 0 || g_str_has_suffix (shell, "/tcsh") ||
+          strcmp (shell, "sh") == 0 || g_str_has_suffix (shell, "/sh");
+ }
+@@ -179,11 +182,13 @@ ptyxis_host_environ (void)
+ char *
+ ptyxis_path_expand (const char *path)
+ {
+-  wordexp_t state = { 0 };
+   char *replace_home = NULL;
+   char *ret = NULL;
++#ifndef __OpenBSD__
++  wordexp_t state = { 0 };
+   char *escaped;
+   int r;
++#endif
+ 
+   if (path == NULL)
+     return NULL;
+@@ -204,11 +209,16 @@ ptyxis_path_expand (const char *path)
+         path = replace_home = g_strdup_printf ("%s%s", g_get_home_dir (), &path[5]);
+     }
+ 
++#ifndef __OpenBSD__
+   escaped = g_shell_quote (path);
+   r = wordexp (escaped, &state, WRDE_NOCMD);
+   if (r == 0 && state.we_wordc > 0)
+     ret = g_strdup (state.we_wordv [0]);
+   wordfree (&state);
++  g_free (escaped);
++#else
++  ret = g_strdup (path);
++#endif
+ 
+   if (!g_path_is_absolute (ret))
+     {
+@@ -218,7 +228,6 @@ ptyxis_path_expand (const char *path)
+     }
+ 
+   g_free (replace_home);
+-  g_free (escaped);
+ 
+   return ret;
+ }
