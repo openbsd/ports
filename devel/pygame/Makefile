@@ -4,7 +4,7 @@ MODPY_DISTV=	2.6.1
 DISTNAME=	pygame-${MODPY_DISTV}
 PKGNAME=	py-game-${MODPY_DISTV}
 CATEGORIES=	devel games
-REVISION=	5
+REVISION=	6
 
 # https://github.com/pygame/pygame
 HOMEPAGE=	https://www.pygame.org/
