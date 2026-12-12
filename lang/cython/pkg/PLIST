@@ -105,6 +105,7 @@ lib/python${MODPY_VERSION}/site-packages/Cython/Compiler/Pythran.py
 @so lib/python${MODPY_VERSION}/site-packages/Cython/Compiler/Scanning.${MODPY_PYC_MAGIC_TAG}so
 lib/python${MODPY_VERSION}/site-packages/Cython/Compiler/Scanning.pxd
 lib/python${MODPY_VERSION}/site-packages/Cython/Compiler/Scanning.py
+@so lib/python${MODPY_VERSION}/site-packages/Cython/Compiler/StringEncoding.${MODPY_PYC_MAGIC_TAG}so
 lib/python${MODPY_VERSION}/site-packages/Cython/Compiler/StringEncoding.py
 lib/python${MODPY_VERSION}/site-packages/Cython/Compiler/Symtab.py
 lib/python${MODPY_VERSION}/site-packages/Cython/Compiler/Tests/
@@ -335,6 +336,7 @@ lib/python${MODPY_VERSION}/site-packages/Cython/Includes/cpython/dict.pxd
 lib/python${MODPY_VERSION}/site-packages/Cython/Includes/cpython/exc.pxd
 lib/python${MODPY_VERSION}/site-packages/Cython/Includes/cpython/fileobject.pxd
 lib/python${MODPY_VERSION}/site-packages/Cython/Includes/cpython/float.pxd
+lib/python${MODPY_VERSION}/site-packages/Cython/Includes/cpython/frozendict.pxd
 lib/python${MODPY_VERSION}/site-packages/Cython/Includes/cpython/function.pxd
 lib/python${MODPY_VERSION}/site-packages/Cython/Includes/cpython/genobject.pxd
 lib/python${MODPY_VERSION}/site-packages/Cython/Includes/cpython/getargs.pxd
@@ -358,6 +360,7 @@ lib/python${MODPY_VERSION}/site-packages/Cython/Includes/cpython/pyport.pxd
 lib/python${MODPY_VERSION}/site-packages/Cython/Includes/cpython/pystate.pxd
 lib/python${MODPY_VERSION}/site-packages/Cython/Includes/cpython/pythread.pxd
 lib/python${MODPY_VERSION}/site-packages/Cython/Includes/cpython/ref.pxd
+lib/python${MODPY_VERSION}/site-packages/Cython/Includes/cpython/sentinel.pxd
 lib/python${MODPY_VERSION}/site-packages/Cython/Includes/cpython/sequence.pxd
 lib/python${MODPY_VERSION}/site-packages/Cython/Includes/cpython/set.pxd
 lib/python${MODPY_VERSION}/site-packages/Cython/Includes/cpython/slice.pxd
@@ -377,6 +380,7 @@ lib/python${MODPY_VERSION}/site-packages/Cython/Includes/libc/locale.pxd
 lib/python${MODPY_VERSION}/site-packages/Cython/Includes/libc/math.pxd
 lib/python${MODPY_VERSION}/site-packages/Cython/Includes/libc/setjmp.pxd
 lib/python${MODPY_VERSION}/site-packages/Cython/Includes/libc/signal.pxd
+lib/python${MODPY_VERSION}/site-packages/Cython/Includes/libc/stdbool.pxd
 lib/python${MODPY_VERSION}/site-packages/Cython/Includes/libc/stddef.pxd
 lib/python${MODPY_VERSION}/site-packages/Cython/Includes/libc/stdint.pxd
 lib/python${MODPY_VERSION}/site-packages/Cython/Includes/libc/stdio.pxd
@@ -449,6 +453,8 @@ lib/python${MODPY_VERSION}/site-packages/Cython/Includes/posix/types.pxd
 lib/python${MODPY_VERSION}/site-packages/Cython/Includes/posix/uio.pxd
 lib/python${MODPY_VERSION}/site-packages/Cython/Includes/posix/unistd.pxd
 lib/python${MODPY_VERSION}/site-packages/Cython/Includes/posix/wait.pxd
+@so lib/python${MODPY_VERSION}/site-packages/Cython/LZSS.${MODPY_PYC_MAGIC_TAG}so
+lib/python${MODPY_VERSION}/site-packages/Cython/LZSS.py
 lib/python${MODPY_VERSION}/site-packages/Cython/Plex/
 @so lib/python${MODPY_VERSION}/site-packages/Cython/Plex/Actions.${MODPY_PYC_MAGIC_TAG}so
 lib/python${MODPY_VERSION}/site-packages/Cython/Plex/Actions.pxd
@@ -496,7 +502,6 @@ lib/python${MODPY_VERSION}/site-packages/Cython/Runtime/${MODPY_PYCACHE}__init__
 @so lib/python${MODPY_VERSION}/site-packages/Cython/Runtime/refnanny.${MODPY_PYC_MAGIC_TAG}so
 lib/python${MODPY_VERSION}/site-packages/Cython/Runtime/refnanny.pyx
 lib/python${MODPY_VERSION}/site-packages/Cython/Shadow.py
-lib/python${MODPY_VERSION}/site-packages/Cython/Shadow.pyi
 @so lib/python${MODPY_VERSION}/site-packages/Cython/StringIOTree.${MODPY_PYC_MAGIC_TAG}so
 lib/python${MODPY_VERSION}/site-packages/Cython/StringIOTree.py
 lib/python${MODPY_VERSION}/site-packages/Cython/Tempita/
@@ -555,10 +560,13 @@ lib/python${MODPY_VERSION}/site-packages/Cython/Utility/CythonFunction.c
 lib/python${MODPY_VERSION}/site-packages/Cython/Utility/Dataclasses.c
 lib/python${MODPY_VERSION}/site-packages/Cython/Utility/Embed.c
 lib/python${MODPY_VERSION}/site-packages/Cython/Utility/Exceptions.c
+lib/python${MODPY_VERSION}/site-packages/Cython/Utility/Exceptions_Cy.pyx
 lib/python${MODPY_VERSION}/site-packages/Cython/Utility/ExtensionTypes.c
 lib/python${MODPY_VERSION}/site-packages/Cython/Utility/FunctionArguments.c
 lib/python${MODPY_VERSION}/site-packages/Cython/Utility/FusedFunction.pyx
 lib/python${MODPY_VERSION}/site-packages/Cython/Utility/ImportExport.c
+lib/python${MODPY_VERSION}/site-packages/Cython/Utility/MatchCase.c
+lib/python${MODPY_VERSION}/site-packages/Cython/Utility/MatchCase_Cy.pyx
 lib/python${MODPY_VERSION}/site-packages/Cython/Utility/MemoryView.pxd
 lib/python${MODPY_VERSION}/site-packages/Cython/Utility/MemoryView.pyx
 lib/python${MODPY_VERSION}/site-packages/Cython/Utility/MemoryView_C.c
@@ -567,7 +575,6 @@ lib/python${MODPY_VERSION}/site-packages/Cython/Utility/NumpyImportArray.c
 lib/python${MODPY_VERSION}/site-packages/Cython/Utility/ObjectHandling.c
 lib/python${MODPY_VERSION}/site-packages/Cython/Utility/Optimize.c
 lib/python${MODPY_VERSION}/site-packages/Cython/Utility/Overflow.c
-lib/python${MODPY_VERSION}/site-packages/Cython/Utility/Printing.c
 lib/python${MODPY_VERSION}/site-packages/Cython/Utility/Profile.c
 lib/python${MODPY_VERSION}/site-packages/Cython/Utility/StringTools.c
 lib/python${MODPY_VERSION}/site-packages/Cython/Utility/Synchronization.c
@@ -586,7 +593,6 @@ lib/python${MODPY_VERSION}/site-packages/Cython/Utility/arrayarray.h
 @so lib/python${MODPY_VERSION}/site-packages/Cython/Utils.${MODPY_PYC_MAGIC_TAG}so
 lib/python${MODPY_VERSION}/site-packages/Cython/Utils.py
 lib/python${MODPY_VERSION}/site-packages/Cython/__init__.py
-lib/python${MODPY_VERSION}/site-packages/Cython/__init__.pyi
 lib/python${MODPY_VERSION}/site-packages/Cython/${MODPY_PYCACHE}/
 lib/python${MODPY_VERSION}/site-packages/Cython/${MODPY_PYCACHE}CodeWriter.${MODPY_PYC_MAGIC_TAG}${MODPY_PYOEXTENSION}
 lib/python${MODPY_VERSION}/site-packages/Cython/${MODPY_PYCACHE}CodeWriter.${MODPY_PYC_MAGIC_TAG}pyc
@@ -594,6 +600,8 @@ lib/python${MODPY_VERSION}/site-packages/Cython/${MODPY_PYCACHE}Coverage.${MODPY
 lib/python${MODPY_VERSION}/site-packages/Cython/${MODPY_PYCACHE}Coverage.${MODPY_PYC_MAGIC_TAG}pyc
 lib/python${MODPY_VERSION}/site-packages/Cython/${MODPY_PYCACHE}Debugging.${MODPY_PYC_MAGIC_TAG}${MODPY_PYOEXTENSION}
 lib/python${MODPY_VERSION}/site-packages/Cython/${MODPY_PYCACHE}Debugging.${MODPY_PYC_MAGIC_TAG}pyc
+lib/python${MODPY_VERSION}/site-packages/Cython/${MODPY_PYCACHE}LZSS.${MODPY_PYC_MAGIC_TAG}${MODPY_PYOEXTENSION}
+lib/python${MODPY_VERSION}/site-packages/Cython/${MODPY_PYCACHE}LZSS.${MODPY_PYC_MAGIC_TAG}pyc
 lib/python${MODPY_VERSION}/site-packages/Cython/${MODPY_PYCACHE}Shadow.${MODPY_PYC_MAGIC_TAG}${MODPY_PYOEXTENSION}
 lib/python${MODPY_VERSION}/site-packages/Cython/${MODPY_PYCACHE}Shadow.${MODPY_PYC_MAGIC_TAG}pyc
 lib/python${MODPY_VERSION}/site-packages/Cython/${MODPY_PYCACHE}StringIOTree.${MODPY_PYC_MAGIC_TAG}${MODPY_PYOEXTENSION}
@@ -604,6 +612,7 @@ lib/python${MODPY_VERSION}/site-packages/Cython/${MODPY_PYCACHE}Utils.${MODPY_PY
 lib/python${MODPY_VERSION}/site-packages/Cython/${MODPY_PYCACHE}Utils.${MODPY_PYC_MAGIC_TAG}pyc
 lib/python${MODPY_VERSION}/site-packages/Cython/${MODPY_PYCACHE}__init__.${MODPY_PYC_MAGIC_TAG}${MODPY_PYOEXTENSION}
 lib/python${MODPY_VERSION}/site-packages/Cython/${MODPY_PYCACHE}__init__.${MODPY_PYC_MAGIC_TAG}pyc
+@so lib/python${MODPY_VERSION}/site-packages/Cython/_shared.${MODPY_PYC_MAGIC_TAG}so
 lib/python${MODPY_VERSION}/site-packages/Cython/py.typed
 lib/python${MODPY_VERSION}/site-packages/${MODPY_PYCACHE}/
 lib/python${MODPY_VERSION}/site-packages/${MODPY_PYCACHE}cython.${MODPY_PYC_MAGIC_TAG}${MODPY_PYOEXTENSION}
