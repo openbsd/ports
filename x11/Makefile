@@ -247,6 +247,7 @@
      SUBDIR += polkit-qt
      SUBDIR += polkit-qt,qt5
      SUBDIR += polybar
+     SUBDIR += ptyxis
      SUBDIR += pwm
      SUBDIR += py-dasbus
      SUBDIR += py-gtk2
