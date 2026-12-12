@@ -1,6 +1,6 @@
 COMMENT =		serial and network communications package
 
-V =			11.1.520
+V =			11.1.524
 GH_ACCOUNT =		OpenKermit
 GH_PROJECT =		ckermit
 GH_TAGNAME =		v$V

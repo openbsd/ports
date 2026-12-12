@@ -1,7 +1,7 @@
 Index: makefile
 --- makefile.orig
 +++ makefile
-@@ -2545,7 +2545,7 @@ openbsd:
+@@ -2556,7 +2556,7 @@ openbsd:
  	$$NOSYSTIMEBH -DHERALD=\"\\\" OpenBSD `uname -r`\\\"\" \
  	-DUSE_UU_LOCK -DFNFLOAT -DUSE_STRERROR $$HAVETERMH $$HAVE_WAITH \
  	$$HAVE_UTIMES \
