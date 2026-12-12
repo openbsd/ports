@@ -1,6 +1,6 @@
 COMMENT =	framework to parse and edit binary files
 
-MODPY_DISTV =	3.3.0
+MODPY_DISTV =	3.4.0
 DISTNAME =	hachoir-${MODPY_DISTV}
 PKGNAME =	py-${DISTNAME}
 

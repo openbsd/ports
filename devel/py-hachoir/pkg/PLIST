@@ -19,6 +19,8 @@ lib/python${MODPY_VERSION}/site-packages/hachoir/${MODPY_PYCACHE}__init__.${MODP
 lib/python${MODPY_VERSION}/site-packages/hachoir/${MODPY_PYCACHE}__init__.${MODPY_PYC_MAGIC_TAG}pyc
 lib/python${MODPY_VERSION}/site-packages/hachoir/${MODPY_PYCACHE}grep.${MODPY_PYC_MAGIC_TAG}${MODPY_PYOEXTENSION}
 lib/python${MODPY_VERSION}/site-packages/hachoir/${MODPY_PYCACHE}grep.${MODPY_PYC_MAGIC_TAG}pyc
+lib/python${MODPY_VERSION}/site-packages/hachoir/${MODPY_PYCACHE}listtool.${MODPY_PYC_MAGIC_TAG}${MODPY_PYOEXTENSION}
+lib/python${MODPY_VERSION}/site-packages/hachoir/${MODPY_PYCACHE}listtool.${MODPY_PYC_MAGIC_TAG}pyc
 lib/python${MODPY_VERSION}/site-packages/hachoir/${MODPY_PYCACHE}strip.${MODPY_PYC_MAGIC_TAG}${MODPY_PYOEXTENSION}
 lib/python${MODPY_VERSION}/site-packages/hachoir/${MODPY_PYCACHE}strip.${MODPY_PYC_MAGIC_TAG}pyc
 lib/python${MODPY_VERSION}/site-packages/hachoir/${MODPY_PYCACHE}test.${MODPY_PYC_MAGIC_TAG}${MODPY_PYOEXTENSION}
@@ -167,6 +169,7 @@ lib/python${MODPY_VERSION}/site-packages/hachoir/field/sub_file.py
 lib/python${MODPY_VERSION}/site-packages/hachoir/field/timestamp.py
 lib/python${MODPY_VERSION}/site-packages/hachoir/field/vector.py
 lib/python${MODPY_VERSION}/site-packages/hachoir/grep.py
+lib/python${MODPY_VERSION}/site-packages/hachoir/listtool.py
 lib/python${MODPY_VERSION}/site-packages/hachoir/metadata/
 lib/python${MODPY_VERSION}/site-packages/hachoir/metadata/__init__.py
 lib/python${MODPY_VERSION}/site-packages/hachoir/metadata/__main__.py
@@ -524,6 +527,8 @@ lib/python${MODPY_VERSION}/site-packages/hachoir/parser/misc/${MODPY_PYCACHE}fil
 lib/python${MODPY_VERSION}/site-packages/hachoir/parser/misc/${MODPY_PYCACHE}file_3ds.${MODPY_PYC_MAGIC_TAG}pyc
 lib/python${MODPY_VERSION}/site-packages/hachoir/parser/misc/${MODPY_PYCACHE}fit.${MODPY_PYC_MAGIC_TAG}${MODPY_PYOEXTENSION}
 lib/python${MODPY_VERSION}/site-packages/hachoir/parser/misc/${MODPY_PYCACHE}fit.${MODPY_PYC_MAGIC_TAG}pyc
+lib/python${MODPY_VERSION}/site-packages/hachoir/parser/misc/${MODPY_PYCACHE}git_pack.${MODPY_PYC_MAGIC_TAG}${MODPY_PYOEXTENSION}
+lib/python${MODPY_VERSION}/site-packages/hachoir/parser/misc/${MODPY_PYCACHE}git_pack.${MODPY_PYC_MAGIC_TAG}pyc
 lib/python${MODPY_VERSION}/site-packages/hachoir/parser/misc/${MODPY_PYCACHE}gnome_keyring.${MODPY_PYC_MAGIC_TAG}${MODPY_PYOEXTENSION}
 lib/python${MODPY_VERSION}/site-packages/hachoir/parser/misc/${MODPY_PYCACHE}gnome_keyring.${MODPY_PYC_MAGIC_TAG}pyc
 lib/python${MODPY_VERSION}/site-packages/hachoir/parser/misc/${MODPY_PYCACHE}hlp.${MODPY_PYC_MAGIC_TAG}${MODPY_PYOEXTENSION}
@@ -563,6 +568,7 @@ lib/python${MODPY_VERSION}/site-packages/hachoir/parser/misc/dsstore.py
 lib/python${MODPY_VERSION}/site-packages/hachoir/parser/misc/file_3do.py
 lib/python${MODPY_VERSION}/site-packages/hachoir/parser/misc/file_3ds.py
 lib/python${MODPY_VERSION}/site-packages/hachoir/parser/misc/fit.py
+lib/python${MODPY_VERSION}/site-packages/hachoir/parser/misc/git_pack.py
 lib/python${MODPY_VERSION}/site-packages/hachoir/parser/misc/gnome_keyring.py
 lib/python${MODPY_VERSION}/site-packages/hachoir/parser/misc/hlp.py
 lib/python${MODPY_VERSION}/site-packages/hachoir/parser/misc/lnk.py
