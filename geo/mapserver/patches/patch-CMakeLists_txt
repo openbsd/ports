@@ -1,7 +1,7 @@
 Index: CMakeLists.txt
 --- CMakeLists.txt.orig
 +++ CMakeLists.txt
-@@ -1124,7 +1124,7 @@ if(UNIX)
+@@ -1142,7 +1142,7 @@ if(UNIX)
  else()
    set(DEFAULT_DATA_SUBDIR share/mapserver)
  endif()
@@ -10,7 +10,7 @@ Index: CMakeLists.txt
  
  # Locations are changeable by user to customize layout of MapServer installation
  # (default values are platform-specific)
-@@ -1190,7 +1190,7 @@ endif()
+@@ -1208,7 +1208,7 @@ endif()
  
  install(
    FILES ${PROJECT_SOURCE_DIR}/etc/mapserver-sample.conf
