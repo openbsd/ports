@@ -20,7 +20,8 @@ RUN_DEPENDS =		devel/grcs \
 
 TEST_DEPENDS =		devel/git \
 			devel/pylint \
-			shells/bash
+			shells/bash \
+			${RUN_DEPENDS}
 
 USE_GMAKE =		Yes
 NO_BUILD =		Yes
