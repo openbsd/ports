@@ -1,28 +1,23 @@
-riscv64 JIT/Wasm etc support isn't ready for prime time.
+riscv64 JIT/Wasm support isn't ready for prime time: run the C loop instead.
+Keep USE_SYSTEM_MALLOC off, it is broken at runtime for us; with USE_MIMALLOC
+off too and BENABLE_LIBPAS not covering riscv64, riscv64 gets plain bmalloc.
 
 Index: Source/cmake/WebKitFeatures.cmake
 --- Source/cmake/WebKitFeatures.cmake.orig
 +++ Source/cmake/WebKitFeatures.cmake
-@@ -110,13 +110,6 @@ macro(WEBKIT_OPTION_BEGIN)
-         set(USE_MIMALLOC_DEFAULT ON)
+@@ -111,11 +111,11 @@ macro(WEBKIT_OPTION_BEGIN)
          set(ENABLE_C_LOOP_DEFAULT ON)
          set(ENABLE_SAMPLING_PROFILER_DEFAULT OFF)
--    elseif (WTF_CPU_RISCV64)
+     elseif (WTF_CPU_RISCV64)
 -        set(ENABLE_JIT_DEFAULT ON)
 -        set(ENABLE_FTL_DEFAULT ON)
--        set(USE_SYSTEM_MALLOC_DEFAULT OFF)
++        set(ENABLE_JIT_DEFAULT OFF)
++        set(ENABLE_FTL_DEFAULT OFF)
+         set(USE_SYSTEM_MALLOC_DEFAULT OFF)
 -        set(USE_MIMALLOC_DEFAULT ON)
 -        set(ENABLE_C_LOOP_DEFAULT OFF)
--        set(ENABLE_SAMPLING_PROFILER_DEFAULT OFF)
++        set(USE_MIMALLOC_DEFAULT OFF)
++        set(ENABLE_C_LOOP_DEFAULT ON)
+         set(ENABLE_SAMPLING_PROFILER_DEFAULT OFF)
      else ()
          set(ENABLE_JIT_DEFAULT OFF)
-         set(ENABLE_FTL_DEFAULT OFF)
-@@ -608,7 +601,7 @@ macro(GET_WEBKIT_CONFIG_VARIABLES _set_vars)
- endmacro()
- 
- macro(WEBKIT_CHECK_HAVE_INCLUDE _variable _header)
--    check_include_file(${_header} ${_variable}_value)
-+    check_include_files("${_header}" ${_variable}_value)
-     SET_AND_EXPOSE_TO_BUILD(${_variable} ${${_variable}_value})
- endmacro()
- 

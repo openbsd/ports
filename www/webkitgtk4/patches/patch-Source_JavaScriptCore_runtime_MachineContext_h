@@ -1,4 +1,6 @@
-Map sigcontext registers for OpenBSD.
+Map sigcontext registers for OpenBSD; mcontext_t is a struct sigcontext here
+(see Source/WTF/wtf/PlatformRegisters.h).  Without this, stackPointerImpl()
+has no return and five other accessors hit "#error Need a way to get the ...".
 
 Index: Source/JavaScriptCore/runtime/MachineContext.h
 --- Source/JavaScriptCore/runtime/MachineContext.h.orig

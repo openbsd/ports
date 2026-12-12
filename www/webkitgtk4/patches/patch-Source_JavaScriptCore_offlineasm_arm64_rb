@@ -1,3 +1,5 @@
+Use ELF GOT relocation specifiers on OpenBSD too.
+
 Index: Source/JavaScriptCore/offlineasm/arm64.rb
 --- Source/JavaScriptCore/offlineasm/arm64.rb.orig
 +++ Source/JavaScriptCore/offlineasm/arm64.rb

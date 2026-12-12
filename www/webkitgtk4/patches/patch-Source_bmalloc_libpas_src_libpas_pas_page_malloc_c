@@ -1,3 +1,5 @@
+MADV_FREE is the advice that actually frees pages here.
+
 Index: Source/bmalloc/libpas/src/libpas/pas_page_malloc.c
 --- Source/bmalloc/libpas/src/libpas/pas_page_malloc.c.orig
 +++ Source/bmalloc/libpas/src/libpas/pas_page_malloc.c

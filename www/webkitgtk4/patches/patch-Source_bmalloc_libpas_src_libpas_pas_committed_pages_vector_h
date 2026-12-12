@@ -1,3 +1,5 @@
+No mincore(2) on OpenBSD: raw_data holds a boolean, not MINCORE_* bits.
+
 Index: Source/bmalloc/libpas/src/libpas/pas_committed_pages_vector.h
 --- Source/bmalloc/libpas/src/libpas/pas_committed_pages_vector.h.orig
 +++ Source/bmalloc/libpas/src/libpas/pas_committed_pages_vector.h

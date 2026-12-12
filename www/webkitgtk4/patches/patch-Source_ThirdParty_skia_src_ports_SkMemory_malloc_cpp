@@ -1,3 +1,4 @@
+No <malloc.h> and no malloc_usable_size(3).
 See www/chromium/patches/patch-third_party_skia_src_ports_SkMemory_malloc_cpp
 
 Index: Source/ThirdParty/skia/src/ports/SkMemory_malloc.cpp
@@ -8,7 +9,7 @@ Index: Source/ThirdParty/skia/src/ports/SkMemory_malloc.cpp
  #if defined(SK_BUILD_FOR_MAC) || defined(SK_BUILD_FOR_IOS)
  #include <malloc/malloc.h>
 -#elif defined(SK_BUILD_FOR_ANDROID) || defined(SK_BUILD_FOR_UNIX)
-+#elif defined(SK_BUILD_FOR_ANDROID) || defined(SK_BUILD_FOR_UNIX) && !defined(__OpenBSD__)
++#elif defined(SK_BUILD_FOR_ANDROID) || (defined(SK_BUILD_FOR_UNIX) && !defined(__OpenBSD__))
  #include <malloc.h>
  #elif defined(SK_BUILD_FOR_WIN)
  #include <malloc.h>
@@ -17,7 +18,7 @@ Index: Source/ThirdParty/skia/src/ports/SkMemory_malloc.cpp
          completeSize = malloc_usable_size(addr);
          SkASSERT(completeSize >= size);
 -    #elif defined(SK_BUILD_FOR_UNIX)
-+    #elif defined(SK_BUILD_FOR_UNIX) && !defined(__OpenBSD__)
++    #elif (defined(SK_BUILD_FOR_UNIX) && !defined(__OpenBSD__))
          completeSize = malloc_usable_size(addr);
          SkASSERT(completeSize >= size);
      #elif defined(SK_BUILD_FOR_WIN)

@@ -1,15 +1,9 @@
+On OpenBSD intptr_t is a long while int64_t is a long long, so the
+int64_t/uint64_t overloads are not already covered by the intptr_t ones.
+
 Index: Source/WTF/wtf/RawHex.h
 --- Source/WTF/wtf/RawHex.h.orig
 +++ Source/WTF/wtf/RawHex.h
-@@ -51,7 +51,7 @@ class RawHex { (public)
-         : RawHex(static_cast<uintptr_t>(value))
-     { }
- 
--#if CPU(ADDRESS64) || OS(DARWIN) || OS(HAIKU)
-+#if CPU(ADDRESS64) || OS(DARWIN) || OS(HAIKU) || OS(OPENBSD)
-     // These causes build errors for CPU(ADDRESS32) on some ports because int32_t
-     // is already handled by intptr_t, and uint32_t is handled by uintptr_t.
-     explicit RawHex(int32_t value)
 @@ -62,7 +62,7 @@ class RawHex { (public)
      { }
  #endif

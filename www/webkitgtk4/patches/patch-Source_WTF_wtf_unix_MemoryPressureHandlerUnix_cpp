@@ -1,3 +1,7 @@
+Process footprint (RSS minus text) from KERN_PROC.  struct kinfo_proc is in
+<sys/sysctl.h>; <sys/user.h> is a kernel header here.  <malloc.h> is only
+there for malloc_trim(3), which is already behind HAVE(MALLOC_TRIM).
+
 Index: Source/WTF/wtf/unix/MemoryPressureHandlerUnix.cpp
 --- Source/WTF/wtf/unix/MemoryPressureHandlerUnix.cpp.orig
 +++ Source/WTF/wtf/unix/MemoryPressureHandlerUnix.cpp
@@ -5,22 +9,24 @@ Index: Source/WTF/wtf/unix/MemoryPressureHandlerUnix.cpp
  #include "config.h"
  #include <wtf/MemoryPressureHandler.h>
  
-+#if !OS(OPENBSD)
++#if HAVE(MALLOC_TRIM)
  #include <malloc.h>
 +#endif
  #include <unistd.h>
  #include <wtf/Logging.h>
  #include <wtf/MainThread.h>
-@@ -39,7 +41,7 @@
- #include <wtf/linux/CurrentProcessMemoryStatus.h>
- #elif OS(HAIKU)
- #include <wtf/haiku/CurrentProcessMemoryStatus.h>
--#elif OS(FREEBSD)
-+#elif (OS(FREEBSD) || OS(OPENBSD))
- #include <array>
+@@ -44,6 +46,10 @@
  #include <sys/sysctl.h>
  #include <sys/types.h>
-@@ -123,6 +125,23 @@ static size_t processMemoryUsage()
+ #include <sys/user.h>
++#elif OS(OPENBSD)
++#include <array>
++#include <sys/sysctl.h>
++#include <sys/types.h>
+ #elif OS(QNX)
+ #include <fcntl.h>
+ #include <sys/procfs.h>
+@@ -123,6 +129,18 @@ static size_t processMemoryUsage()
      ProcessMemoryStatus memoryStatus;
      currentProcessMemoryStatus(memoryStatus);
      return (memoryStatus.resident - memoryStatus.shared);
@@ -29,15 +35,10 @@ Index: Source/WTF/wtf/unix/MemoryPressureHandlerUnix.cpp
 +    struct kinfo_proc info;
 +    size_t infolen = sizeof(info);
 +
-+    int mib[6];
-+    mib[0] = CTL_KERN;
-+    mib[1] = KERN_PROC;
-+    mib[2] = KERN_PROC_PID;
-+    mib[3] = getpid();
-+    mib[4] = sizeof(struct kinfo_proc);
-+    mib[5] = 1;
++    std::array<int, 6> mib { CTL_KERN, KERN_PROC, KERN_PROC_PID, getpid(),
++        static_cast<int>(sizeof(struct kinfo_proc)), 1 };
 +
-+    if (sysctl(mib, 6, &info, &infolen, nullptr, 0))
++    if (sysctl(mib.data(), mib.size(), &info, &infolen, nullptr, 0))
 +        return 0;
 +
 +    return static_cast<size_t>(info.p_vm_rssize - info.p_vm_tsize) * pageSize;

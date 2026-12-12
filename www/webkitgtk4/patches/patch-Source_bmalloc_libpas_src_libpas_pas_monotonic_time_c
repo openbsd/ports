@@ -1,3 +1,5 @@
+No CLOCK_MONOTONIC_COARSE.
+
 Index: Source/bmalloc/libpas/src/libpas/pas_monotonic_time.c
 --- Source/bmalloc/libpas/src/libpas/pas_monotonic_time.c.orig
 +++ Source/bmalloc/libpas/src/libpas/pas_monotonic_time.c

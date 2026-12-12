@@ -1,3 +1,6 @@
+No <linux/dma-buf.h>: mmap(2)/ioctl(2) on dma-buf fds is not implemented in
+our drm(4).
+
 Index: Source/WebCore/platform/graphics/gbm/MemoryMappedGPUBuffer.cpp
 --- Source/WebCore/platform/graphics/gbm/MemoryMappedGPUBuffer.cpp.orig
 +++ Source/WebCore/platform/graphics/gbm/MemoryMappedGPUBuffer.cpp
@@ -5,7 +8,7 @@ Index: Source/WebCore/platform/graphics/gbm/MemoryMappedGPUBuffer.cpp
  #include "VivanteSuperTiledTextureInlines.h"
  #include <epoxy/egl.h>
  #include <fcntl.h>
-+#ifdef __linux__
++#if OS(LINUX)
  #include <linux/dma-buf.h>
 +#endif
  #include <sys/ioctl.h>
@@ -15,15 +18,16 @@ Index: Source/WebCore/platform/graphics/gbm/MemoryMappedGPUBuffer.cpp
  
  bool MemoryMappedGPUBuffer::performDMABufSyncSystemCall(OptionSet<DMABufSyncFlag> flags)
  {
-+#ifdef __linux__
++#if OS(LINUX)
      constexpr unsigned maxRetries = 10;
  
      struct dma_buf_sync sync;
-@@ -537,6 +540,9 @@ bool MemoryMappedGPUBuffer::performDMABufSyncSystemCal
+@@ -537,6 +540,10 @@ bool MemoryMappedGPUBuffer::performDMABufSyncSystemCal
      }
  
      return true;
 +#else
++    UNUSED_PARAM(flags);
 +    return false;
 +#endif
  }

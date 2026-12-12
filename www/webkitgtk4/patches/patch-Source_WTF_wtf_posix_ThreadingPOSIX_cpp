@@ -1,0 +1,26 @@
+Ours is pthread_set_name_np(3), so HAVE(PTHREAD_SETNAME_NP) is 0 and
+upstream left the threads unnamed.
+
+Index: Source/WTF/wtf/posix/ThreadingPOSIX.cpp
+--- Source/WTF/wtf/posix/ThreadingPOSIX.cpp.orig
++++ Source/WTF/wtf/posix/ThreadingPOSIX.cpp
+@@ -49,6 +49,10 @@
+ #include <OS.h>
+ #endif
+ 
++#if OS(OPENBSD)
++#include <pthread_np.h>
++#endif
++
+ #if OS(LINUX)
+ #include <sched.h>
+ #include <sys/prctl.h>
+@@ -464,6 +468,8 @@ void Thread::initializeCurrentThreadInternal(const cha
+ {
+ #if HAVE(PTHREAD_SETNAME_NP)
+     pthread_setname_np(normalizeThreadName(threadName));
++#elif OS(OPENBSD)
++    pthread_set_name_np(pthread_self(), normalizeThreadName(threadName));
+ #elif OS(HAIKU)
+     rename_thread(find_thread(nullptr), normalizeThreadName(threadName));
+ #elif OS(LINUX)

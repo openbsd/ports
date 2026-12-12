@@ -1,3 +1,6 @@
+AF_INET/AF_INET6 come from <sys/socket.h>, which <netinet/in.h> does not
+pull in for us.
+
 Index: Source/WebCore/platform/network/DNS.h
 --- Source/WebCore/platform/network/DNS.h.orig
 +++ Source/WebCore/platform/network/DNS.h

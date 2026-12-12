@@ -1,3 +1,5 @@
+Needed to select OpenBSD-specific code in SimpleMutex.h and DisplayEGL.cpp.
+
 Index: Source/ThirdParty/ANGLE/src/common/platform.h
 --- Source/ThirdParty/ANGLE/src/common/platform.h.orig
 +++ Source/ThirdParty/ANGLE/src/common/platform.h

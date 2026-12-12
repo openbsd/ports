@@ -1,16 +1,12 @@
 Index: Source/WTF/wtf/PlatformGTK.cmake
 --- Source/WTF/wtf/PlatformGTK.cmake.orig
 +++ Source/WTF/wtf/PlatformGTK.cmake
-@@ -76,6 +76,12 @@ elseif (CMAKE_SYSTEM_NAME MATCHES "FreeBSD" OR CMAKE_S
+@@ -70,7 +70,7 @@ if (CMAKE_SYSTEM_NAME MATCHES "Linux")
  
          unix/MemoryPressureHandlerUnix.cpp
      )
-+elseif (CMAKE_SYSTEM_NAME MATCHES "OpenBSD")
-+    list(APPEND WTF_SOURCES
-+        generic/MemoryFootprintGeneric.cpp
-+
-+        unix/MemoryPressureHandlerUnix.cpp
-+    )
- else ()
+-elseif (CMAKE_SYSTEM_NAME MATCHES "FreeBSD" OR CMAKE_SYSTEM_NAME MATCHES "QNX")
++elseif (CMAKE_SYSTEM_NAME MATCHES "FreeBSD" OR CMAKE_SYSTEM_NAME MATCHES "OpenBSD" OR CMAKE_SYSTEM_NAME MATCHES "QNX")
      list(APPEND WTF_SOURCES
          generic/MemoryFootprintGeneric.cpp
+ 

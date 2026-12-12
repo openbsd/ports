@@ -1,0 +1,26 @@
+OSAllocator::decommit() and hintMemoryNotNeededSoon() in
+wtf/posix/OSAllocatorPOSIX.cpp were doing nothing at all, so WTF never
+returned any physical memory.  MADV_FREE is uvm_map_clean(PGO_FREE) and
+really frees; MADV_DONTNEED only deactivates.
+
+Index: Source/WTF/wtf/PlatformHave.h
+--- Source/WTF/wtf/PlatformHave.h.orig
++++ Source/WTF/wtf/PlatformHave.h
+@@ -205,7 +205,7 @@
+ #define HAVE_DISPATCH_H 1
+ #endif
+ 
+-#if OS(DARWIN) || OS(HAIKU)
++#if OS(DARWIN) || OS(HAIKU) || OS(OPENBSD)
+ #define HAVE_MADV_FREE 1
+ #endif
+ 
+@@ -213,7 +213,7 @@
+ #define HAVE_MADV_FREE_REUSE 1
+ #endif
+ 
+-#if OS(DARWIN) || OS(HAIKU) || OS(QNX)
++#if OS(DARWIN) || OS(HAIKU) || OS(QNX) || OS(OPENBSD)
+ #define HAVE_MADV_DONTNEED 1
+ #endif
+ 

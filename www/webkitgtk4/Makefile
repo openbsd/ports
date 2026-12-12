@@ -17,7 +17,7 @@ V =			2.54.4
 DISTNAME =		webkitgtk-${V}
 PKGNAME =		webkitgtk${API:S/.//}-${V}
 FULLPKGNAME =		${PKGNAME}
-REVISION =		0
+REVISION =		1
 
 EXTRACT_SUFX =		.tar.xz
 SUBST_VARS =		API
@@ -112,25 +112,10 @@ CPUARCH =		x86_64
 .else
 CPUARCH =		${ARCH}
 .endif
-#XXXTODO CONFIGURE_ARGS +=	-DUSER_AGENT_BRANDING="Linux ${CPUARCH}; OpenBSD ${ARCH}"
 CONFIGURE_ARGS +=	-DUSER_AGENT_BRANDING="Linux ${CPUARCH}"
 
 # Needs libmanette
 CONFIGURE_ARGS +=	-DENABLE_GAMEPAD=OFF
-
-# sync with Source/JavaScriptCore/assembler/MacroAssembler.h;
-# riscv64 is deliberately left out until its JIT is usable:
-# "The MacroAssembler is not supported on this platform."
-# see: patches/patch-Source_cmake_WebKitFeatures_cmake.
-.if ${MACHINE_ARCH} == riscv64
-CONFIGURE_ARGS +=	-DENABLE_JIT=OFF
-CONFIGURE_ARGS +=	-DENABLE_C_LOOP=ON
-# XXX when riscv64 supports JIT
-## WEBASSEMBLY and FTL_JIT need at least one of OMGJIT/BBQJIT
-## Check patches/patch-Source_WTF_wtf_PlatformEnable_h
-#CONFIGURE_ARGS +=	-DENABLE_WEBASSEMBLY=OFF
-#CONFIGURE_ARGS +=	-DENABLE_FTL_JIT=OFF
-.endif
 
 # we don't want an allocation of 1GB, it's above the "default" class ulimit;
 # see Source/JavaScriptCore/jit/ExecutableAllocator.cpp for default values
@@ -145,7 +130,7 @@ CXXFLAGS +=		-DSTRUCTURE_HEAP_ADDRESS_SIZE_IN_MB=256
 CXXFLAGS +=		-I${X11BASE}/include
 
 # needs sys/eventfd.h
-# patch-Source_WebCore_CMakeLists_txt
+# patch-Source_WebKit_PlatformGTK_cmake
 LIB_DEPENDS +=		devel/epoll-shim
 CXXFLAGS +=		$$(pkg-config --cflags epoll-shim)
 

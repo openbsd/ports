@@ -1,17 +1,20 @@
+No /proc and no KERN_PROC_PATHNAME, so fall back to getprogname(3).
+
 Index: Source/WTF/wtf/glib/FileSystemGlib.cpp
 --- Source/WTF/wtf/glib/FileSystemGlib.cpp.orig
 +++ Source/WTF/wtf/glib/FileSystemGlib.cpp
-@@ -87,6 +87,17 @@ CString currentExecutablePath()
+@@ -87,6 +87,18 @@ CString currentExecutablePath()
          return { };
      return CString(unsafeMakeSpan(readBuffer, static_cast<size_t>(result)));
  }
 +#elif OS(OPENBSD)
++#include <stdlib.h>
++
 +CString currentExecutablePath()
 +{
-+    /* XXX
-+     * This returns just the basename, not a full path, but
-+     * currentExecutableName() takes the basename of it, so it should not
-+     * matter.
++    /* XXX basename only; wtf/glib/Application.cpp hashes this into the
++     * xdg-desktop-portal application id, so binaries sharing a basename
++     * share an id.
 +     */
 +    const char* name = getprogname();
 +    return name ? CString(name) : CString();

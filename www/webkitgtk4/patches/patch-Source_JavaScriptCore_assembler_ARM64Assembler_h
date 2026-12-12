@@ -1,3 +1,6 @@
+Upstream has no BSD case and falls through to
+"#error The cacheFlush support is missing on this platform."
+
 Index: Source/JavaScriptCore/assembler/ARM64Assembler.h
 --- Source/JavaScriptCore/assembler/ARM64Assembler.h.orig
 +++ Source/JavaScriptCore/assembler/ARM64Assembler.h

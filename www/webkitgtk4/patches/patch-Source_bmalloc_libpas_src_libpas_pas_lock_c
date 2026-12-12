@@ -12,33 +12,36 @@ Index: Source/bmalloc/libpas/src/libpas/pas_lock.c
  
  #if PAS_OS(LINUX)
  #include <linux/futex.h>
-@@ -43,6 +43,8 @@
+@@ -43,6 +43,11 @@
  #include <synchapi.h>
  #elif PAS_OS(FREEBSD)
  #include <sys/umtx.h>
 +#elif PAS_OS(OPENBSD)
++/* <sys/futex.h> uses uint32_t and struct timespec without including either. */
++#include <stdint.h>
++#include <time.h>
 +#include <sys/futex.h>
  #endif
  
  #if PAS_OS(LINUX)
-@@ -85,6 +87,16 @@ static inline long pas_lock_futex_wake(unsigned* addr)
+@@ -85,6 +90,16 @@ static inline long pas_lock_futex_wake(unsigned* addr)
  {
      return _umtx_op(addr, UMTX_OP_WAKE_PRIVATE, 1, NULL, NULL);
  }
 +#elif PAS_OS(OPENBSD)
 +static inline long pas_lock_futex_wait(unsigned* addr, unsigned val)
 +{
-+    return futex((volatile uint32_t*)addr, FUTEX_WAIT | FUTEX_PRIVATE_FLAG, (int)val, NULL, NULL);
++    return futex((volatile uint32_t*)addr, FUTEX_WAIT_PRIVATE, (int)val, NULL, NULL);
 +}
 +
 +static inline long pas_lock_futex_wake(unsigned* addr)
 +{
-+    return futex((volatile uint32_t*)addr, FUTEX_WAKE | FUTEX_PRIVATE_FLAG, 1, NULL, NULL);
++    return futex((volatile uint32_t*)addr, FUTEX_WAKE_PRIVATE, 1, NULL, NULL);
 +}
  #endif
  
  void pas_lock_lock_slow(pas_lock* lock, unsigned expected)
-@@ -115,6 +127,6 @@ void pas_lock_unlock_slow(pas_lock* lock)
+@@ -115,6 +130,6 @@ void pas_lock_unlock_slow(pas_lock* lock)
      pas_lock_futex_wake(&lock->futex);
  }
  

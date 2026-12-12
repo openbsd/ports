@@ -1,3 +1,6 @@
+Enable libpas on amd64 and arm64; riscv64 gets plain bmalloc, see
+patches/patch-Source_cmake_WebKitFeatures_cmake.
+
 Index: Source/bmalloc/bmalloc/BPlatform.h
 --- Source/bmalloc/bmalloc/BPlatform.h.orig
 +++ Source/bmalloc/bmalloc/BPlatform.h

@@ -19,7 +19,7 @@ WEBKIT_DISABLE_COMPOSITING_MODE=1
 Index: Source/WebKit/WebProcess/WebPage/CoordinatedGraphics/AcceleratedSurface.cpp
 --- Source/WebKit/WebProcess/WebPage/CoordinatedGraphics/AcceleratedSurface.cpp.orig
 +++ Source/WebKit/WebProcess/WebPage/CoordinatedGraphics/AcceleratedSurface.cpp
-@@ -107,6 +107,14 @@ static uint64_t generateID()
+@@ -107,9 +107,18 @@ static uint64_t generateID()
  
  static bool useExplicitSync()
  {
@@ -30,7 +30,11 @@ Index: Source/WebKit/WebProcess/WebPage/CoordinatedGraphics/AcceleratedSurface.c
 +    // immediately), so the UI process FenceMonitor would consider the frame
 +    // ready before the GPU is done with it.  Wait client-side instead.
 +    return false;
-+#endif
++#else
      auto& display = PlatformDisplay::sharedDisplay();
      auto& extensions = display.eglExtensions();
      return extensions.ANDROID_native_fence_sync && (display.eglCheckVersion(1, 5) || extensions.KHR_fence_sync);
++#endif
+ }
+ 
+ AcceleratedSurface::AcceleratedSurface(WebPage& webPage, Function<void()>&& frameCompleteHandler, RenderingPurpose renderingPurpose, bool useSkia)

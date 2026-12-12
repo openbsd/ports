@@ -1,12 +1,16 @@
+ANGLE's CMakeLists.txt sets is_linux for any UNIX, so this is built here.
+No /proc/self/exe, no CLOCK_MONOTONIC_RAW, and ours is pthread_set_name_np(3).
+
 Index: Source/ThirdParty/ANGLE/src/common/system_utils_linux.cpp
 --- Source/ThirdParty/ANGLE/src/common/system_utils_linux.cpp.orig
 +++ Source/ThirdParty/ANGLE/src/common/system_utils_linux.cpp
-@@ -14,10 +14,17 @@
+@@ -14,14 +14,26 @@
  #include <sys/stat.h>
  #include <sys/time.h>
  #include <sys/types.h>
 +#ifdef __OpenBSD__
 +#include <pthread_np.h>
++#include <stdlib.h>
 +#endif
  #include <unistd.h>
  
@@ -19,7 +23,23 @@ Index: Source/ThirdParty/ANGLE/src/common/system_utils_linux.cpp
  namespace angle
  {
  std::string GetExecutablePath()
-@@ -67,6 +74,10 @@ void SetCurrentThreadName(const char *name)
+ {
++#if defined(__OpenBSD__)
++    const char *name = getprogname();
++    return name ? std::string(name) : std::string();
++#else
+     // We cannot use lstat to get the size of /proc/self/exe as it always returns 0
+     // so we just use a big buffer and hope the path fits in it.
+     char path[4096];
+@@ -34,6 +46,7 @@ std::string GetExecutablePath()
+ 
+     ANGLE_UNSAFE_TODO(path[result]) = '\0';
+     return path;
++#endif
+ }
+ 
+ std::string GetExecutableDirectory()
+@@ -67,6 +80,10 @@ void SetCurrentThreadName(const char *name)
      // There's a 15-character (16 including '\0') limit.  If the name is too big (and ERANGE is
      // returned), name will be ignored.
      ASSERT(strlen(name) < 16);

@@ -1,3 +1,5 @@
+MADV_FREE is the advice that actually frees pages here.
+
 Index: Source/bmalloc/bmalloc/VMAllocate.h
 --- Source/bmalloc/bmalloc/VMAllocate.h.orig
 +++ Source/bmalloc/bmalloc/VMAllocate.h

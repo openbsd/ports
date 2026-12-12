@@ -1,15 +1,25 @@
+Upstream lists OS(OPENBSD) here but reads fileInfo.st_birthtime, which does
+not exist: ours is __st_birthtim and the kernel never fills it in (struct
+vattr has no va_birthtime).  Report no creation time rather than the epoch.
+
 Index: Source/WTF/wtf/posix/FileSystemPOSIX.cpp
 --- Source/WTF/wtf/posix/FileSystemPOSIX.cpp.orig
 +++ Source/WTF/wtf/posix/FileSystemPOSIX.cpp
-@@ -112,7 +112,11 @@ std::optional<WallTime> fileCreationTime(const String&
-     if (stat(fsRep.data(), &fileInfo) == -1)
+@@ -94,7 +94,7 @@ FileHandle openFile(const String& path, FileOpenMode m
+ 
+ std::optional<WallTime> fileCreationTime(const String& path)
+ {
+-#if (OS(LINUX) && HAVE(STATX)) || OS(DARWIN) || OS(OPENBSD) || OS(NETBSD) || OS(FREEBSD)
++#if (OS(LINUX) && HAVE(STATX)) || OS(DARWIN) || OS(NETBSD) || OS(FREEBSD)
+     CString fsRep = fileSystemRepresentation(path);
+     if (!fsRep.data() || fsRep.data()[0] == '\0')
+         return std::nullopt;
+@@ -106,7 +106,7 @@ std::optional<WallTime> fileCreationTime(const String&
          return std::nullopt;
  
-+#if OS(OPENBSD)
-+    return WallTime::fromRawSeconds(fileInfo.__st_birthtime);
-+#else
-     return WallTime::fromRawSeconds(fileInfo.st_birthtime);
-+#endif
- #endif
- #endif
+     return WallTime::fromRawSeconds(fileInfo.stx_btime.tv_sec);
+-#elif OS(DARWIN) || OS(OPENBSD) || OS(NETBSD) || OS(FREEBSD) || OS(HAIKU)
++#elif OS(DARWIN) || OS(NETBSD) || OS(FREEBSD) || OS(HAIKU)
+     struct stat fileInfo;
  
+     if (stat(fsRep.data(), &fileInfo) == -1)

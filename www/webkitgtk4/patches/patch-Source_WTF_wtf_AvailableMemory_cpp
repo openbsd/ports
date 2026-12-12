@@ -1,45 +1,20 @@
-Total memory from uvmexp(VM_UVMEXP), process footprint (RSS) from KERN_PROC.
+Process footprint (RSS) from KERN_PROC.  struct kinfo_proc is in
+<sys/sysctl.h>; <sys/user.h> is a kernel header here.
 
 Index: Source/WTF/wtf/AvailableMemory.cpp
 --- Source/WTF/wtf/AvailableMemory.cpp.orig
 +++ Source/WTF/wtf/AvailableMemory.cpp
-@@ -46,11 +46,14 @@
- #endif
- #if OS(LINUX)
- #include <fcntl.h>
--#elif OS(FREEBSD)
-+#elif OS(FREEBSD) || OS(OPENBSD)
+@@ -50,6 +50,9 @@
  #include <sys/sysctl.h>
  #include <sys/types.h>
  #include <sys/user.h>
-+#if OS(OPENBSD)
-+#include <uvm/uvmexp.h>
++#elif OS(OPENBSD)
++#include <sys/sysctl.h>
++#include <sys/types.h>
  #endif
-+#endif
  #include <unistd.h>
  #elif OS(WINDOWS)
- #include <windows.h>
-@@ -154,6 +157,19 @@ static size_t computeAvailableMemory()
-     if (!sysinfo(&info))
-         return info.totalram * info.mem_unit;
-     return availableMemoryGuess;
-+#elif OS(OPENBSD)
-+    struct uvmexp uvmexp;
-+    size_t length = sizeof(uvmexp);
-+    static const int uvmexp_mib[] = { CTL_VM, VM_UVMEXP };
-+    long pageSize = sysconf(_SC_PAGE_SIZE);
-+    if (pageSize == -1)
-+        return availableMemoryGuess;
-+    if (sysctl(uvmexp_mib, std::size(uvmexp_mib), &uvmexp, &length, nullptr, 0) == 0)
-+        return static_cast<size_t>(uvmexp.npages) * pageSize;
-+    long pages = sysconf(_SC_PHYS_PAGES);
-+    if (pages == -1)
-+        return availableMemoryGuess;
-+    return static_cast<size_t>(pages) * pageSize;
- #elif OS(UNIX) || OS(HAIKU)
-     long pages = sysconf(_SC_PHYS_PAGES);
-     long pageSize = sysconf(_SC_PAGE_SIZE);
-@@ -182,7 +198,7 @@ size_t availableMemory()
+@@ -182,7 +185,7 @@ size_t availableMemory()
      return availableMemory;
  }
  
@@ -48,7 +23,7 @@ Index: Source/WTF/wtf/AvailableMemory.cpp
  MemoryStatus memoryStatus()
  {
  #if PLATFORM(IOS_FAMILY)
-@@ -204,6 +220,16 @@ MemoryStatus memoryStatus()
+@@ -204,6 +207,16 @@ MemoryStatus memoryStatus()
      size_t memoryFootprint = 0;
      if (!sysctl(mib.data(), mib.size(), &info, &infolen, nullptr, 0))
          memoryFootprint = static_cast<size_t>(info.ki_rssize) * pageSize();

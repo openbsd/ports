@@ -1,3 +1,5 @@
+pthread_get_name_np(3) lives in <pthread_np.h> and returns void.
+
 Index: Source/bmalloc/libpas/src/libpas/pas_thread_local_cache.c
 --- Source/bmalloc/libpas/src/libpas/pas_thread_local_cache.c.orig
 +++ Source/bmalloc/libpas/src/libpas/pas_thread_local_cache.c
