@@ -1,6 +1,7 @@
 COMMENT=	library and CLI tool (ykman) for configuring a YubiKey
 
 MODPY_DISTV=	5.9.2
+REVISION=	0
 DISTNAME=	yubikey_manager-${MODPY_DISTV}
 PKGNAME=	yubikey-manager-${MODPY_DISTV}
 YK_PROJECT=	yubikey-manager
@@ -13,7 +14,7 @@ MODPY_PI=	Yes
 
 RUN_DEPENDS=	devel/py-click<9 \
 		security/pcsc-lite \
-		security/py-cryptography \
+		security/py-cryptography<52 \
 		security/py-fido2<3 \
 		security/py-keyring<26 \
 		security/py-python-pskc<2 \
