@@ -1,0 +1,36 @@
+Cap the structure heap reservation at 512MB.
+
+Upstream reserves 4GB for anything that is not PlayStation, QNX or iOS, on the
+assumption that a reservation is cheap.  It is not cheap here:
+OSAllocator::tryReserveUncommitted() has no decommit primitive for us (no
+MADV_FREE_REUSE), so it falls through to tryReserveAndCommit() and maps the
+whole range PROT_READ|PROT_WRITE, which uvm_mmap.c charges in full against
+RLIMIT_DATA.  We have no MAP_ALIGNED either, so the aligned path in
+tryReserveUncommittedAligned() maps size + alignment and frees the slack
+afterwards, doubling the peak: a 4GB request is an 8GB mmap.
+
+StructureMemoryManager halves and retries eight times, so too large is
+corrected downwards but too small is not; exhausting the heap makes
+bmalloc_try_allocate_auxiliary_with_alignment_inline() return null, which
+becomes a MemoryExhaustion crash.  512MB is therefore a ceiling, not a target.
+Under the default login class it cannot be met (the JIT pool is already mapped
+by VM::computeCanUseJIT() when we get here, and 1024 + 512 > 1536) so the loop
+settles on 256MB; where the data limit allows it, we keep the full 512MB
+instead of upstream's 4GB.
+
+Sharing the branch with watchOS/appleTV is a coincidence of value, not of
+reason.  JSC_structureHeapSizeInKB overrides this at runtime for testing; it
+must be a power of two.
+
+Index: Source/JavaScriptCore/heap/StructureAlignedMemoryAllocator.cpp
+--- Source/JavaScriptCore/heap/StructureAlignedMemoryAllocator.cpp.orig
++++ Source/JavaScriptCore/heap/StructureAlignedMemoryAllocator.cpp
+@@ -263,7 +263,7 @@ size_t StructureMemoryManager::computePreferredStructu
+         size_t baseSize { 0 };
+ #if PLATFORM(PLAYSTATION) || OS(QNX)
+         baseSize = 128 * MB;
+-#elif (PLATFORM(IOS_FAMILY) && !CPU(ARM64E)) || PLATFORM(WATCHOS) || PLATFORM(APPLETV)
++#elif (PLATFORM(IOS_FAMILY) && !CPU(ARM64E)) || PLATFORM(WATCHOS) || PLATFORM(APPLETV) || OS(OPENBSD)
+         baseSize = 512 * MB;
+ #elif PLATFORM(IOS_FAMILY)
+         baseSize = 2 * GB;

@@ -1,20 +1,50 @@
 Process footprint (RSS) from KERN_PROC.  struct kinfo_proc is in
 <sys/sysctl.h>; <sys/user.h> is a kernel header here.
 
+Clamp availableMemory() to RLIMIT_DATA.  mmap(2) of writable anonymous memory
+is charged against it (see uvm_mmap.c), so on a machine with more RAM than the
+login class allows, JSC sizes its heap, its GC thresholds and WebKit's caches
+for memory the process can never map, and hits ENOMEM rather than collecting:
+  ASSERTION FAILED: MemoryExhaustion: Crash intentionally because memory is
+  exhausted. -- JSC::LocalAllocator::allocateSlowCase
+
 Index: Source/WTF/wtf/AvailableMemory.cpp
 --- Source/WTF/wtf/AvailableMemory.cpp.orig
 +++ Source/WTF/wtf/AvailableMemory.cpp
-@@ -50,6 +50,9 @@
+@@ -50,6 +50,10 @@
  #include <sys/sysctl.h>
  #include <sys/types.h>
  #include <sys/user.h>
 +#elif OS(OPENBSD)
++#include <sys/resource.h>
 +#include <sys/sysctl.h>
 +#include <sys/types.h>
  #endif
  #include <unistd.h>
  #elif OS(WINDOWS)
-@@ -182,7 +185,7 @@ size_t availableMemory()
+@@ -154,6 +158,21 @@ static size_t computeAvailableMemory()
+     if (!sysinfo(&info))
+         return info.totalram * info.mem_unit;
+     return availableMemoryGuess;
++#elif OS(OPENBSD)
++    // mmap(2) of writable anonymous memory is charged against RLIMIT_DATA, so
++    // that limit, and not the amount of physical memory, is what actually
++    // bounds us.  Reporting the machine's RAM here makes JSC size its heap and
++    // GC thresholds, and WebKit its caches, for memory we are never allowed to
++    // map, so we walk into ENOMEM instead of collecting.
++    long pages = sysconf(_SC_PHYS_PAGES);
++    long pageSize = sysconf(_SC_PAGE_SIZE);
++    if (pages == -1 || pageSize == -1)
++        return availableMemoryGuess;
++    size_t memory = static_cast<size_t>(pages) * pageSize;
++    struct rlimit rlim;
++    if (!getrlimit(RLIMIT_DATA, &rlim) && rlim.rlim_cur != RLIM_INFINITY && rlim.rlim_cur < memory)
++        memory = rlim.rlim_cur;
++    return memory;
+ #elif OS(UNIX) || OS(HAIKU)
+     long pages = sysconf(_SC_PHYS_PAGES);
+     long pageSize = sysconf(_SC_PAGE_SIZE);
+@@ -182,7 +201,7 @@ size_t availableMemory()
      return availableMemory;
  }
  
@@ -23,7 +53,7 @@ Index: Source/WTF/wtf/AvailableMemory.cpp
  MemoryStatus memoryStatus()
  {
  #if PLATFORM(IOS_FAMILY)
-@@ -204,6 +207,16 @@ MemoryStatus memoryStatus()
+@@ -204,6 +223,16 @@ MemoryStatus memoryStatus()
      size_t memoryFootprint = 0;
      if (!sysctl(mib.data(), mib.size(), &info, &infolen, nullptr, 0))
          memoryFootprint = static_cast<size_t>(info.ki_rssize) * pageSize();

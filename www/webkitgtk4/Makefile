@@ -17,7 +17,7 @@ V =			2.54.4
 DISTNAME =		webkitgtk-${V}
 PKGNAME =		webkitgtk${API:S/.//}-${V}
 FULLPKGNAME =		${PKGNAME}
-REVISION =		1
+REVISION =		2
 
 EXTRACT_SUFX =		.tar.xz
 SUBST_VARS =		API
@@ -122,9 +122,6 @@ CONFIGURE_ARGS +=	-DENABLE_GAMEPAD=OFF
 .if ${MACHINE_ARCH} == "amd64"
 CXXFLAGS +=		-DFIXED_EXECUTABLE_MEMORY_POOL_SIZE_IN_MB=512
 .endif
-
-# see Source/JavaScriptCore/runtime/StructureID.h for default values
-CXXFLAGS +=		-DSTRUCTURE_HEAP_ADDRESS_SIZE_IN_MB=256
 
 # X11/Xlib.h
 CXXFLAGS +=		-I${X11BASE}/include
