@@ -1,0 +1,12 @@
+Index: sources/pyside-tools/cmake/PySideToolsHelpers.cmake
+--- sources/pyside-tools/cmake/PySideToolsHelpers.cmake.orig
++++ sources/pyside-tools/cmake/PySideToolsHelpers.cmake
+@@ -69,7 +69,7 @@ function(pyside_tools_install_executable_files out_mis
+         if(EXISTS "${file}")
+             message(STATUS "Installing tool: ${file}")
+             install(FILES "${file}"
+-                    DESTINATION bin
++                    DESTINATION bin/pyside6
+                     PERMISSIONS
+                     OWNER_EXECUTE OWNER_WRITE OWNER_READ
+                     GROUP_EXECUTE GROUP_READ

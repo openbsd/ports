@@ -1,16 +1,23 @@
 Index: sources/pyside-tools/CMakeLists.txt
 --- sources/pyside-tools/CMakeLists.txt.orig
 +++ sources/pyside-tools/CMakeLists.txt
-@@ -70,7 +70,7 @@ else()
-         if(EXISTS ${file})
-             message(STATUS "Installing tool: ${file}")
-             install(FILES "${file}"
--                    DESTINATION bin
-+                    DESTINATION bin/pyside6
-                     PERMISSIONS
-                     OWNER_EXECUTE OWNER_WRITE OWNER_READ
-                     GROUP_EXECUTE GROUP_READ
-@@ -82,7 +82,7 @@ else()
+@@ -111,7 +111,7 @@ else()
+     qfp_sbom_add_files(PySideToolsScripts
+         FILES "${pyside_tools_scripts}"
+         FILE_TYPE "BINARY"
+-        INSTALL_PATH "bin"
++        INSTALL_PATH "bin/pyside6"
+     )
+ 
+     # Skipped tools are not installed, so they must not be in the SBOM either.
+@@ -130,13 +130,13 @@ else()
+         qfp_sbom_add_files(PySideToolsQtEssentialsTools
+             FILES "${qt_tools_Essentials}"
+             FILE_TYPE "BINARY"
+-            INSTALL_PATH "bin"
++            INSTALL_PATH "bin/pyside6"
+         )
+     endif()
  
      foreach(directory ${directories})
          install(DIRECTORY "${directory}"
@@ -19,12 +26,82 @@ Index: sources/pyside-tools/CMakeLists.txt
                  FILE_PERMISSIONS
                  OWNER_EXECUTE OWNER_WRITE OWNER_READ
                  GROUP_EXECUTE GROUP_READ
-@@ -96,7 +96,7 @@ else()
+@@ -154,7 +154,7 @@ else()
+         )
+         qfp_sbom_add_directory_files(${sbom_target}
+             DIRECTORY "${deploy_lib_resource_dir}"
+-            INSTALL_PATH "bin"
++            INSTALL_PATH "bin/pyside6"
+             FILE_TYPE "RESOURCE"
+             # Mirror the symlink exclusions of install(DIRECTORY) above. The real files are added
+             # to PySideToolsScripts further below.
+@@ -164,7 +164,7 @@ else()
+ 
+     qfp_sbom_add_directory_files(PySideToolsScripts
+         DIRECTORY "${qtpty2_lib}"
+-        INSTALL_PATH "bin"
++        INSTALL_PATH "bin/pyside6"
+         FILE_TYPE "SOURCE"
+         EXCLUDE_REGEX "^tests/baseline/"
+     )
+@@ -175,7 +175,7 @@ else()
+     )
+     qfp_sbom_add_directory_files(PySideToolsQtPy2CppTestBaselines
+         DIRECTORY "${qtpty2_lib}"
+-        INSTALL_PATH "bin"
++        INSTALL_PATH "bin/pyside6"
+         FILE_TYPE "SOURCE"
+         INCLUDE_REGEX "^tests/baseline/"
+     )
+@@ -183,13 +183,13 @@ else()
+     foreach(apple_bundle_app IN LISTS apple_bundle_apps)
+         qfp_sbom_add_directory_files(PySideToolsQtEssentialsTools
+             DIRECTORY "${apple_bundle_app}"
+-            INSTALL_PATH "bin"
++            INSTALL_PATH "bin/pyside6"
+             FILE_TYPE "BINARY"
+             INCLUDE_REGEX "^Contents/MacOS/"
+         )
+         qfp_sbom_add_directory_files(PySideToolsQtEssentialsTools
+             DIRECTORY "${apple_bundle_app}"
+-            INSTALL_PATH "bin"
++            INSTALL_PATH "bin/pyside6"
+             FILE_TYPE "RESOURCE"
+             EXCLUDE_REGEX "^Contents/MacOS/"
+         )
+@@ -199,7 +199,7 @@ else()
+     set(ANDROID_UTILITIES_REALPATH
          "${CMAKE_CURRENT_SOURCE_DIR}/../../tools/cross_compile_android/android_utilities.py")
      message(STATUS "Installing ${ANDROID_UTILITIES_REALPATH}")
+-    set(destination_path "bin/deploy_lib/android")
++    set(destination_path "bin/pyside6/deploy_lib/android")
      install(FILES "${ANDROID_UTILITIES_REALPATH}"
--            DESTINATION bin/deploy_lib/android
-+            DESTINATION bin/pyside6/deploy_lib/android
+             DESTINATION "${destination_path}"
+             PERMISSIONS
+@@ -212,7 +212,7 @@ else()
+         "${CMAKE_CURRENT_SOURCE_DIR}/../../tools/cross_compile_ios/python_xcframework.py")
+     message(STATUS "Installing ${PYTHON_XCFRAMEWORK_REALPATH}")
+     install(FILES "${PYTHON_XCFRAMEWORK_REALPATH}"
+-            DESTINATION bin/deploy_lib/ios
++            DESTINATION bin/pyside6/deploy_lib/ios
              PERMISSIONS
                  OWNER_EXECUTE OWNER_WRITE OWNER_READ
                  GROUP_EXECUTE GROUP_READ
+@@ -226,7 +226,7 @@ else()
+     qfp_sbom_add_files(PySideToolsScripts
+         FILES "${PYTHON_XCFRAMEWORK_REALPATH}"
+         FILE_TYPE "BINARY"
+-        INSTALL_PATH "bin/deploy_lib/ios"
++        INSTALL_PATH "bin/pyside6/deploy_lib/ios"
+     )
+ endif()
+ 
+@@ -256,7 +256,7 @@ if(qt_tools_Addons)
+     qfp_sbom_add_files(PySideToolsQtAddonsTools
+         FILES "${qt_tools_Addons}"
+         FILE_TYPE "BINARY"
+-        INSTALL_PATH "bin"
++        INSTALL_PATH "bin/pyside6"
+     )
+ 
+     qfp_sbom_end_project()

@@ -1,7 +1,7 @@
 Index: sources/shiboken6/libshiboken/helper.cpp
 --- sources/shiboken6/libshiboken/helper.cpp.orig
 +++ sources/shiboken6/libshiboken/helper.cpp
-@@ -609,6 +609,8 @@ ThreadId currentThreadId()
+@@ -633,6 +633,8 @@ ThreadId currentThreadId()
      return GetCurrentThreadId();
  #elif defined(__APPLE_CC__)
      return reinterpret_cast<ThreadId>(pthread_self());

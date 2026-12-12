@@ -1,6 +1,3 @@
-bin/deploy_lib/
-bin/deploy_lib/ios/
-bin/deploy_lib/ios/python_xcframework.py
 bin/pyside6/
 bin/pyside6/android_deploy.py
 @bin bin/pyside6/assistant
@@ -33,6 +30,7 @@ bin/pyside6/deploy_lib/ios/ios_dependency.py
 bin/pyside6/deploy_lib/ios/ios_helper.py
 bin/pyside6/deploy_lib/ios/main_mm.py
 bin/pyside6/deploy_lib/ios/pbxproj.py
+bin/pyside6/deploy_lib/ios/python_xcframework.py
 bin/pyside6/deploy_lib/nuitka_helper.py
 bin/pyside6/deploy_lib/pyproject_toml_deploy.py
 bin/pyside6/deploy_lib/pyside_icon.icns

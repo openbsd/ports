@@ -331,6 +331,7 @@ lib/python${MODPY_VERSION}/site-packages/PySide6/QtWebView.pyi
 lib/python${MODPY_VERSION}/site-packages/PySide6/QtWidgets.pyi
 @so lib/python${MODPY_VERSION}/site-packages/PySide6/QtXml${MODPY_ABI3SO}.so
 lib/python${MODPY_VERSION}/site-packages/PySide6/QtXml.pyi
+lib/python${MODPY_VERSION}/site-packages/PySide6/__feature__.pyi
 lib/python${MODPY_VERSION}/site-packages/PySide6/__init__.py
 lib/python${MODPY_VERSION}/site-packages/PySide6/${MODPY_PYCACHE}/
 lib/python${MODPY_VERSION}/site-packages/PySide6/${MODPY_PYCACHE}__init__.${MODPY_PYC_MAGIC_TAG}${MODPY_PYOEXTENSION}
@@ -341,6 +342,7 @@ lib/python${MODPY_VERSION}/site-packages/PySide6/${MODPY_PYCACHE}_git_pyside_ver
 lib/python${MODPY_VERSION}/site-packages/PySide6/${MODPY_PYCACHE}_git_pyside_version.${MODPY_PYC_MAGIC_TAG}pyc
 lib/python${MODPY_VERSION}/site-packages/PySide6/_config.py
 lib/python${MODPY_VERSION}/site-packages/PySide6/_git_pyside_version.py
+lib/python${MODPY_VERSION}/site-packages/PySide6/py.typed
 lib/python${MODPY_VERSION}/site-packages/PySide6/support/
 lib/python${MODPY_VERSION}/site-packages/PySide6/support/__init__.py
 lib/python${MODPY_VERSION}/site-packages/PySide6/support/${MODPY_PYCACHE}/

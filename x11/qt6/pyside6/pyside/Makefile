@@ -75,7 +75,8 @@ WRKSRC =		${WRKDIST}/sources/pyside6
 PORTHOME =		${WRKBUILD}
 
 TEST_IS_INTERACTIVE =	X11
-TEST_DEPENDS =		${BUILD_PKGPATH}
+TEST_DEPENDS =		${BUILD_PKGPATH} \
+			graphics/vulkan-loader
 TEST_ENV +=		PYTHONPATH=${WRKBUILD}/tests/pysidetest
 
 post-patch:
