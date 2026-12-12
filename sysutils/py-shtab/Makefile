@@ -1,13 +1,12 @@
 COMMENT =	automagic shell tab completion for Python CLI applications
 
-MODPY_DISTV =	1.12.1
+MODPY_DISTV =	1.14.2
 DISTNAME =	shtab-${MODPY_DISTV}
 PKGNAME =	py-${DISTNAME}
-REVISION =	0
 
 CATEGORIES =	sysutils
 
-HOMEPAGE =	https://github.com/iterative/shtab
+HOMEPAGE =	https://github.com/tqdm/shtab
 
 MAINTAINER  =	Bjorn Ketelaars <bket@openbsd.org>
 
