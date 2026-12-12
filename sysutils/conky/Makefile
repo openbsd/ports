@@ -1,67 +1,66 @@
-ONLY_FOR_ARCHS = ${APM_ARCHS}
+ONLY_FOR_ARCHS= ${APM_ARCHS}
 
-COMMENT =	light-weight system monitor
+COMMENT=	light-weight system monitor
 
-GH_ACCOUNT =	brndnmtthws
-GH_PROJECT =	conky
-GH_TAGNAME =	v1.24.2
+GH_ACCOUNT=	brndnmtthws
+GH_PROJECT=	conky
+GH_TAGNAME=	v1.27.1
 
-CATEGORIES =	sysutils
+CATEGORIES=	sysutils
 
 # mostly GPLv3; see COPYING
 PERMIT_PACKAGE=	Yes
 
 # C++
-COMPILER =	base-clang ports-gcc
+COMPILER=	base-clang ports-gcc
 
 WANTLIB += ${COMPILER_LIBCXX} ${MODLUA_WANTLIB}
-WANTLIB += Xi c curses intl kvm m ossaudio curl xml2
+WANTLIB += c curses intl kvm m ossaudio curl xml2
 
-MODULES =	devel/cmake \
-		lang/lua \
-		lang/python
+FLAVORS=	no_x11
+FLAVOR?=
 
-# dependency to build docs
-MODPY_RUNDEP = No
+.if ! ${FLAVOR:Mno_x11}
+LIB_DEPENDS +=	graphics/imlib2 \
+		x11/xcb-util-errors
+WANTLIB += ICE Imlib2 SM X11 Xdamage Xext Xfixes Xft Xinerama Xi Xrandr
+WANTLIB += Xrender fontconfig xcb xcb-errors
+.endif
 
-MODLUA_VERSION =	5.3
-MODLUA_SA =		Yes
+MODULES=	devel/cmake \
+		lang/lua
 
-BUILD_DEPENDS =	devel/gperf \
+MODLUA_VERSION=	5.3
+MODLUA_SA=	Yes
+
+BUILD_DEPENDS=	devel/gperf \
 		textproc/lowdown \
 		textproc/py-yaml \
 		www/py-jinja2
 
-LIB_DEPENDS =	devel/gettext,-runtime \
+LIB_DEPENDS +=	devel/gettext,-runtime \
 		net/curl \
 		textproc/libxml \
 		${MODLUA_LIB_DEPENDS}
 
-FLAVORS =	no_x11
-FLAVOR?=
-
-CONFIGURE_ARGS =	-DBUILD_AUDACIOUS=OFF \
-			-DBUILD_HDDTEMP=OFF \
-			-DBUILD_IBM=OFF \
-			-DBUILD_MOC=OFF \
-			-DBUILD_IOSTATS=OFF \
-			-DBUILD_PORT_MONITORS=OFF \
-			-DUSE_CCACHE=OFF
-
-CONFIGURE_ARGS +=	-DBUILD_RSS=ON \
-			-DBUILD_CURL=ON
-
-CONFIGURE_ARGS +=	-DBUILD_DOCS=ON \
-			-DBUILD_TESTING=ON
+CONFIGURE_ARGS=	-DBUILD_AUDACIOUS=OFF \
+		-DBUILD_HDDTEMP=OFF \
+		-DBUILD_IBM=OFF \
+		-DBUILD_MOC=OFF \
+		-DBUILD_IOSTATS=OFF \
+		-DBUILD_PORT_MONITORS=OFF \
+		\
+		-DBUILD_RSS=ON \
+		-DBUILD_CURL=ON \
+		\
+		-DUSE_CCACHE=OFF \
+		-DBUILD_DOCS=ON \
+		-DBUILD_TESTING=ON
 
 .if ${FLAVOR:Mno_x11}
 CONFIGURE_ARGS +=	-DBUILD_X11=OFF
 .else
 CONFIGURE_ARGS +=	-DBUILD_X11=ON
-LIB_DEPENDS +=		graphics/imlib2 \
-			x11/xcb-util-errors
-WANTLIB += ICE Imlib2 SM X11 Xdamage Xext Xfixes Xft Xinerama fontconfig xcb
-WANTLIB += xcb-errors
 .endif
 
 post-install:
