@@ -1,7 +1,6 @@
 COMMENT =		unpack git fast-import streams into RCS file tree
 
-DISTNAME =		rcs-fast-import-1.1
-REVISION =		3
+DISTNAME =		rcs-fast-import-1.6
 
 CATEGORIES =		devel
 
