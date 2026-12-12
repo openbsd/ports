@@ -2257,6 +2257,7 @@ lib/python${MODPY_VERSION}/site-packages/botocore/data/pca-connector-ad/2018-05-
 lib/python${MODPY_VERSION}/site-packages/botocore/data/pca-connector-ad/2018-05-10/endpoint-rule-set-1.json
 lib/python${MODPY_VERSION}/site-packages/botocore/data/pca-connector-ad/2018-05-10/paginators-1.json
 lib/python${MODPY_VERSION}/site-packages/botocore/data/pca-connector-ad/2018-05-10/service-2.json
+lib/python${MODPY_VERSION}/site-packages/botocore/data/pca-connector-ad/2018-05-10/waiters-2.json
 lib/python${MODPY_VERSION}/site-packages/botocore/data/pca-connector-scep/
 lib/python${MODPY_VERSION}/site-packages/botocore/data/pca-connector-scep/2018-05-10/
 lib/python${MODPY_VERSION}/site-packages/botocore/data/pca-connector-scep/2018-05-10/endpoint-rule-set-1.json
@@ -2860,6 +2861,11 @@ lib/python${MODPY_VERSION}/site-packages/botocore/data/sso/2019-06-10/endpoint-r
 lib/python${MODPY_VERSION}/site-packages/botocore/data/sso/2019-06-10/examples-1.json
 lib/python${MODPY_VERSION}/site-packages/botocore/data/sso/2019-06-10/paginators-1.json
 lib/python${MODPY_VERSION}/site-packages/botocore/data/sso/2019-06-10/service-2.json
+lib/python${MODPY_VERSION}/site-packages/botocore/data/startups/
+lib/python${MODPY_VERSION}/site-packages/botocore/data/startups/2026-05-15/
+lib/python${MODPY_VERSION}/site-packages/botocore/data/startups/2026-05-15/endpoint-rule-set-1.json
+lib/python${MODPY_VERSION}/site-packages/botocore/data/startups/2026-05-15/paginators-1.json
+lib/python${MODPY_VERSION}/site-packages/botocore/data/startups/2026-05-15/service-2.json
 lib/python${MODPY_VERSION}/site-packages/botocore/data/stepfunctions/
 lib/python${MODPY_VERSION}/site-packages/botocore/data/stepfunctions/2016-11-23/
 lib/python${MODPY_VERSION}/site-packages/botocore/data/stepfunctions/2016-11-23/endpoint-rule-set-1.json
