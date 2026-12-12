@@ -1,6 +1,7 @@
 COMMENT =	geospatial raster data API and CLI
 
 MODPY_DISTV =	1.5.2
+REVISION =	0
 DISTNAME =	rasterio-${MODPY_DISTV}
 PKGNAME =	py-${DISTNAME}
 
