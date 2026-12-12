@@ -1,7 +1,6 @@
 COMMENT =		Simple Revision Control
 
-DISTNAME =		src-1.28
-REVISION =		5
+DISTNAME =		src-1.46
 
 CATEGORIES =		devel
 
