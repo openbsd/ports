@@ -1,6 +1,6 @@
 COMMENT=	library for reading music meta data
 
-MODPY_DISTV=	2.3.2
+MODPY_DISTV=	2.3.3
 GH_ACCOUNT=	tinytag
 GH_PROJECT=	tinytag
 GH_TAGNAME=	${MODPY_DISTV}
