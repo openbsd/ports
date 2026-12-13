@@ -1,6 +1,6 @@
 COMMENT=	manipulate PDF and PostScript documents
 
-MODPY_DISTV=	3.3.17
+MODPY_DISTV=	3.3.18
 DISTNAME=	psutils-${MODPY_DISTV}
 
 CATEGORIES=	print
