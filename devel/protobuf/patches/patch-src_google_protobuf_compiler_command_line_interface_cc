@@ -1,7 +1,7 @@
 Index: src/google/protobuf/compiler/command_line_interface.cc
 --- src/google/protobuf/compiler/command_line_interface.cc.orig
 +++ src/google/protobuf/compiler/command_line_interface.cc
-@@ -235,6 +235,12 @@ bool GetProtocAbsolutePath(std::string* path) {
+@@ -236,6 +236,12 @@ bool GetProtocAbsolutePath(std::string* path) {
    if (sysctl(mib, 4, &buffer, &len, nullptr, 0) != 0) {
      len = 0;
    }

@@ -1,7 +1,7 @@
 COMMENT =		c++ protocol buffers
 
 CPPMAJOR =		7
-PROTOBUF_VERSION =	36.2
+PROTOBUF_VERSION =	37.0
 
 # Keep PROTOBUF_VERSION in devel/py-protobuf and devel/protobuf-java
 # in sync with this port.
@@ -15,9 +15,9 @@ DISTFILES =		protobuf-${PROTOBUF_VERSION}.tar.gz
 PROTOC_VERSION =	${PROTOBUF_VERSION}.0
 SUBST_VARS +=		PROTOC_VERSION
 
-SHARED_LIBS +=		protobuf-lite	36.0
-SHARED_LIBS +=		protobuf	40.0
-SHARED_LIBS +=		protoc		41.0
+SHARED_LIBS +=		protobuf-lite	37.0
+SHARED_LIBS +=		protobuf	41.0
+SHARED_LIBS +=		protoc		42.0
 SHARED_LIBS +=		utf8_range	1.0
 SHARED_LIBS +=		utf8_validity	2.0
 
