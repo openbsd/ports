@@ -1,6 +1,6 @@
 COMMENT=		curses based frontend for mpd
 
-VER=			0.55
+VER=			0.56
 DISTNAME=		ncmpc-${VER}
 CATEGORIES=		audio
 
