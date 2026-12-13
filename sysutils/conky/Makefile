@@ -5,6 +5,7 @@ COMMENT=	light-weight system monitor
 GH_ACCOUNT=	brndnmtthws
 GH_PROJECT=	conky
 GH_TAGNAME=	v1.27.1
+REVISION=	0
 
 CATEGORIES=	sysutils
 
@@ -55,7 +56,8 @@ CONFIGURE_ARGS=	-DBUILD_AUDACIOUS=OFF \
 		\
 		-DUSE_CCACHE=OFF \
 		-DBUILD_DOCS=ON \
-		-DBUILD_TESTING=ON
+		-DBUILD_TESTING=ON \
+		-DRELEASE=ON # disables looking for git
 
 .if ${FLAVOR:Mno_x11}
 CONFIGURE_ARGS +=	-DBUILD_X11=OFF
