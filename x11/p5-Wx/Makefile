@@ -2,7 +2,7 @@ COMMENT =		interface to the wxWidgets cross-platform GUI toolkit
 
 V =			0.9932
 DISTNAME =		Wx-${V}
-REVISION =		5
+REVISION =		6
 
 CATEGORIES =		x11 devel
 
@@ -12,6 +12,8 @@ PATCHFILES.p =		Wx-0.9932-Undefine-BOM_UTF8.patch \
 			gtk3.patch \
 			wxWidgets_3.2_MakeMaker.patch \
 			wxWidgets_3.2_port.patch
+SITES.d =	https://sources.debian.org/data/main/libw/libwx-perl/1%3A0.9932-11/debian/patches/
+PATCHFILES.d =	fix-header-includes-for-compatibility-wi.patch
 PATCH_DIST_STRIP =	-p1
 
 MAINTAINER =		Antoine Jacoutot <ajacoutot@openbsd.org>
@@ -29,6 +31,8 @@ WANTLIB += wx_baseu_xml-3.2 wx_gtk3u_aui-3.2 wx_gtk3u_core-3.2
 WANTLIB += wx_gtk3u_html-3.2 wx_gtk3u_media-3.2 wx_gtk3u_propgrid-3.2
 WANTLIB += wx_gtk3u_ribbon-3.2 wx_gtk3u_richtext-3.2 wx_gtk3u_stc-3.2
 WANTLIB += wx_gtk3u_xrc-3.2
+
+TEST_IS_INTERACTIVE =	X11
 
 BUILD_DEPENDS =		devel/p5-Alien-wxWidgets \
 			devel/p5-ExtUtils-XSpp
