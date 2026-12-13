@@ -1,12 +1,9 @@
 COMMENT =		interface with Tuya WiFi smart devices
 
-MODPY_DISTV =		1.21.1
 GH_ACCOUNT =		jasonacox
 GH_PROJECT =		tinytuya
-GH_TAGNAME =		v${MODPY_DISTV}
-
-DISTNAME =		tinytuya-${MODPY_DISTV}
-PKGNAME =		py-tinytuya-${MODPY_DISTV}
+GH_TAGNAME =		v1.21.2
+PKGNAME =		py-${DISTNAME}
 
 CATEGORIES =		net
 
@@ -20,14 +17,13 @@ PERMIT_PACKAGE =	Yes
 MODULES =		lang/python
 MODPY_PYBUILD =		setuptools
 
-RUN_DEPENDS =		devel/py-cffi \
-			devel/py-colorama \
-			security/py-cryptodome \
+RUN_DEPENDS =		devel/py-colorama \
 			security/py-cryptography \
 			www/py-requests
 BUILD_DEPENDS =		${RUN_DEPENDS}
 
-# tests require actual devices and editing the test file
-NO_TEST = 		Yes
+# tests.py and testcontrib.py use mocks; test.py needs a real device
+do-test:
+	cd ${WRKSRC} && ${MODPY_BIN} -m tests && ${MODPY_BIN} testcontrib.py
 
 .include <bsd.port.mk>
