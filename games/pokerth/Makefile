@@ -1,6 +1,6 @@
 COMMENT =	texas holdem poker client, local or internet games
 
-V =		2.1.11
+V =		2.1.12
 DIST_TUPLE =	github pokerth pokerth v${V} .
 PKGNAME =	pokerth-${V}
 
