@@ -18,6 +18,9 @@ PKGNAME-hpcups=		hpcups-${V}
 PKGNAME-hpijs=		hpijs-${V}
 PKGNAME-gui=		hplip-gui-${V}
 
+REVISION-main=		0
+REVISION-gui=		0
+
 SHARED_LIBS +=  hpdiscovery          0.0      # 0.1
 SHARED_LIBS +=  hpmud                2.0      # 0.6
 SHARED_LIBS +=  hpipp                0.0      # 0.1
@@ -125,9 +128,6 @@ RUN_DEPENDS-gui=	x11/py-qt5 \
 			devel/xdg-utils \
 			devel/desktop-file-utils \
 			sysutils/usbutils
-
-# hp-toolbox, Actions, Scan
-RUN_DEPENDS-gui +=	graphics/xsane
 
 LIB_DEPENDS-gui=	# empty
 

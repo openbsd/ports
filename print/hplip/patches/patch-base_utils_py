@@ -24,6 +24,25 @@ Index: base/utils.py
          except OSError:
              return lis
  
+@@ -598,14 +598,14 @@ class UserSettings(object): # Note: Deprecated after 2
+ 
+         # Scan
+         self.cmd_scan = ''
+-        path = which('xsane')
++        path = which('simple-scan')
+ 
+         if len(path) > 0:
+-            self.cmd_scan = 'xsane -V %SANE_URI%'
++            self.cmd_scan = 'simple-scan %SANE_URI%'
+         else:
+-            path = which('kooka')
++            path = which('xsane')
+             if len(path) > 0:
+-                self.cmd_scan = 'kooka'
++                self.cmd_scan = 'xsane -V %SANE_URI%'
+             else:
+                 path = which('xscanimage')
+                 if len(path) > 0:
 @@ -617,7 +617,7 @@ class UserSettings(object): # Note: Deprecated after 2
          if len(path):
              self.cmd_pcard = 'hp-unload -d %DEVICE_URI%'
