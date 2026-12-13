@@ -1,7 +1,7 @@
 L =	arg
 LANG =	Aragonese
 V =	0.2.0
-REVISION =	1
+REVISION =	2
 
 EXTRACT_SUFX =	.tar.bz2
 

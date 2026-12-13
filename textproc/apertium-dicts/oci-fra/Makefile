@@ -7,7 +7,7 @@ BROKEN =	broken with apertium >= 3.9.12
 L =	oci-fra
 LANG =	Occitan/French
 V =	1.0.0
-REVISION =	1
+REVISION =	2
 
 EXTRACT_SUFX =	.tar.bz2
 

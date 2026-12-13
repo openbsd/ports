@@ -3,7 +3,7 @@ COMMENT =	roman serif with blackletter elements
 V =		2.3
 DISTNAME =	prociono-$V
 LEAGUE_FONT =	prociono
-REVISION =	0
+REVISION =	1
 
 SITES =		https://crudfactory.com/
 EXTRACT_SUFX =	.zip

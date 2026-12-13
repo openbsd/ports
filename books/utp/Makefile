@@ -2,12 +2,13 @@ COMMENT =		comprehensive book on unix text processing
 
 V =			1.0
 DISTNAME =		utp-$V
+REVISION =		0
 
 CATEGORIES =		books
 
 HOMEPAGE =		http://home.windstream.net/kollar/utp/
 
-MAINTAINER =		Anthony J. Bentley <anthony@anjbe.name>
+MAINTAINER =		Anthony J. Bentley <bentley@openbsd.org>
 
 # CC-BY-1.0
 PERMIT_PACKAGE =	Yes

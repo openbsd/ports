@@ -3,13 +3,13 @@ COMMENT =	apertium stream format parser
 DISTNAME =	apertium-streamparser-${MODPY_DISTV}
 
 MODPY_DISTV =	5.0.2
-REVISION =		7
+REVISION =		8
 
 CATEGORIES =	textproc
 
 HOMEPAGE =	https://github.com/apertium/streamparser
 
-MAINTAINER =	Anthony J. Bentley <anthony@anjbe.name>
+MAINTAINER =	Anthony J. Bentley <bentley@openbsd.org>
 
 # GPLv3+
 PERMIT_PACKAGE =	Yes

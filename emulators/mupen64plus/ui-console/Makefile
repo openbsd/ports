@@ -3,7 +3,7 @@ COMMENT =		n64 emulator command-line ui plugin
 # GPLv2+
 PERMIT_PACKAGE =	Yes
 
-REVISION =		0
+REVISION =		1
 
 WANTLIB = 		SDL2 c pthread
 LIB_DEPENDS =		devel/sdl2

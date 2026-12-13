@@ -2,7 +2,7 @@ COMMENT =		rule-based machine translation platform
 
 V =			3.9.12
 DISTNAME =		apertium-$V
-REVISION =		0
+REVISION =		1
 
 SHARED_LIBS +=  apertium                 1.0 # 3.0
 
@@ -12,7 +12,7 @@ DEBUG_PACKAGES =	${BUILD_PACKAGES}
 
 HOMEPAGE =		https://www.apertium.org/
 
-MAINTAINER =		Anthony J. Bentley <anthony@anjbe.name>
+MAINTAINER =		Anthony J. Bentley <bentley@openbsd.org>
 
 USE_GMAKE =		Yes
 

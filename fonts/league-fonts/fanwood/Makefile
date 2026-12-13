@@ -3,7 +3,7 @@ COMMENT =	serif based on the work of Rudolph Ruzicka
 V =		1.1
 DISTNAME =	fanwood-$V
 LEAGUE_FONT =	fanwood
-REVISION =	0
+REVISION =	1
 
 SITES =		https://crudfactory.com/
 EXTRACT_SUFX =	.zip

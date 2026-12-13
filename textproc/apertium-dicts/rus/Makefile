@@ -1,7 +1,7 @@
 L =	rus
 LANG =	Russian
 V =	0.2.1
-REVISION =	3
+REVISION =	4
 
 SITES =		https://distfiles.roadrunner.page/
 

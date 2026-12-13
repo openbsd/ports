@@ -2,13 +2,13 @@ COMMENT =		modernized troff implementation
 
 V =			191015
 DISTNAME =		heirloom-doctools-$V
-REVISION =		1
+REVISION =		2
 
 CATEGORIES =		textproc print
 
 HOMEPAGE =		https://n-t-roff.github.io/heirloom/doctools.html
 
-MAINTAINER =		Anthony J. Bentley <anthony@anjbe.name>
+MAINTAINER =		Anthony J. Bentley <bentley@openbsd.org>
 
 # see LICENSE and LICENSE.d/
 PERMIT_PACKAGE =	Yes

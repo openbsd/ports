@@ -1,14 +1,14 @@
 COMMENT =		terminal-based nonogram solver
 
 V =			1.9.13
-REVISION =		0
+REVISION =		1
 DISTNAME =		nonogram-$V
 
 CATEGORIES =		math
 
 HOMEPAGE =		https://www.lancs.ac.uk/~simpsons/software/pkg-nonowimp
 
-MAINTAINER =		Anthony J. Bentley <anthony@anjbe.name>
+MAINTAINER =		Anthony J. Bentley <bentley@openbsd.org>
 
 # LGPLv2.1+
 PERMIT_PACKAGE =	Yes

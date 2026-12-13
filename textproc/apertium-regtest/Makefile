@@ -2,12 +2,13 @@ COMMENT =	regression testing system for apertium data and tools
 
 DISTNAME =	apertium-regtest-$V
 V =		0.9.2
+REVISION =	0
 
 CATEGORIES =	textproc
 
 HOMEPAGE =	https://wiki.apertium.org/wiki/Apertium-regtest
 
-MAINTAINER =		Anthony J. Bentley <anthony@anjbe.name>
+MAINTAINER =		Anthony J. Bentley <bentley@openbsd.org>
 
 # GPLv3 only
 PERMIT_PACKAGE =	Yes

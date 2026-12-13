@@ -5,10 +5,11 @@ GH_ACCOUNT =	lichray
 GH_PROJECT =	nvi2
 GH_TAGNAME =	v$V
 DISTNAME =	nvi-$V
+REVISION =	0
 
 CATEGORIES =	editors
 
-MAINTAINER =	Anthony J. Bentley <anthony@anjbe.name>
+MAINTAINER =	Anthony J. Bentley <bentley@openbsd.org>
 
 # BSD
 PERMIT_PACKAGE=	Yes

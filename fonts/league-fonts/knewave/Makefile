@@ -3,7 +3,7 @@ COMMENT =	bold, painted typeface for the rocker within
 V =		2.000pre1
 DISTNAME =	Knewave-$V
 LEAGUE_FONT =	knewave
-REVISION =	0
+REVISION =	1
 
 SITES =		https://distfiles.roadrunner.page/
 

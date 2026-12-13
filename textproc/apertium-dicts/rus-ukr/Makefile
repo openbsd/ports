@@ -1,7 +1,7 @@
 L =	rus-ukr
 LANG =	Russian/Ukrainian
 V =	0.2.1
-REVISION =	3
+REVISION =	4
 
 EXTRACT_SUFX =	.tar.bz2
 

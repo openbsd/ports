@@ -4,7 +4,7 @@ V =		2010.07.03
 DISTNAME =	gb1911-$V
 PKGNAME =	gb1911-$V
 LEAGUE_FONT =	goudy-bookletter-1911
-REVISION =	0
+REVISION =	1
 
 SITES =		https://crudfactory.com/
 EXTRACT_SUFX =	.zip

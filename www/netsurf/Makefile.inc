@@ -5,7 +5,7 @@ CATEGORIES +=	www
 PKGNAME ?=	${NETSURF_PROJECT}-${NETSURF_VERSION}
 DISTNAME ?=	${NETSURF_PROJECT}-${NETSURF_VERSION}-src
 
-MAINTAINER ?=	Anthony J. Bentley <anthony@anjbe.name>
+MAINTAINER ?=	Anthony J. Bentley <bentley@openbsd.org>
 HOMEPAGE ?=	https://www.netsurf-browser.org/projects/${NETSURF_PROJECT}/
 SITES ?=	https://download.netsurf-browser.org/libs/releases/
 

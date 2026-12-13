@@ -1,7 +1,7 @@
 L =	pol
 LANG =	Polish
 V =	0.1.2
-REVISION =	3
+REVISION =	4
 
 SITES =		https://distfiles.roadrunner.page/
 

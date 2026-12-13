@@ -1,7 +1,7 @@
 L =	hin
 LANG =	Hindu
 V =	0.1.0
-REVISION =	4
+REVISION =	5
 
 USE_GMAKE =		Yes
 

@@ -1,7 +1,7 @@
 L =	fra
 LANG =	French
 V =	1.12.0
-REVISION =	1
+REVISION =	2
 
 EXTRACT_SUFX =	.tar.bz2
 

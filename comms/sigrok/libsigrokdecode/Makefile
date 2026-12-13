@@ -1,5 +1,5 @@
 COMMENT =		sigrok protocol decoding library
-REVISION =		7
+REVISION =		8
 
 SIGROK_PROJECT =	libsigrokdecode
 SIGROK_VERSION =	0.5.3

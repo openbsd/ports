@@ -2,6 +2,7 @@ COMMENT =		W3C DOM implementation
 
 NETSURF_PROJECT =	libdom
 NETSURF_VERSION =	0.4.2
+REVISION =		0
 
 SHARED_LIBS =		dom 2.1 #0.4.2
 

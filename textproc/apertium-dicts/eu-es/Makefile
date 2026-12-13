@@ -1,7 +1,7 @@
 L =	eu-es
 LANG =	Basque/Spanish
 V =	0.3.4
-REVISION =	3
+REVISION =	4
 
 EXTRACT_SUFX =	.tar.bz2
 

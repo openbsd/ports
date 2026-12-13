@@ -1,7 +1,7 @@
 L =	isl-eng
 LANG =	Icelandic/English
 V =	0.1.2
-REVISION =	1
+REVISION =	2
 
 EXTRACT_SUFX =	.tar.bz2
 

@@ -3,13 +3,13 @@ COMMENT =	frenetic space shoot-em-up
 GH_ACCOUNT =	olofson
 GH_PROJECT =	koboredux
 GH_TAGNAME =	v0.7.5.1
-REVISION =	2
+REVISION =	3
 
 CATEGORIES =	games
 
 HOMEPAGE =	http://koboredux.com/
 
-MAINTAINER =	Anthony J. Bentley <anthony@anjbe.name>
+MAINTAINER =	Anthony J. Bentley <bentley@openbsd.org>
 
 # GPLv2+
 PERMIT_PACKAGE =	Yes

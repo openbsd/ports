@@ -3,7 +3,7 @@ COMMENT =	ultra-bold slab serif typeface
 V =		1.001pre1
 DISTNAME =	Chunk-$V
 LEAGUE_FONT =	chunk
-REVISION =	0
+REVISION =	1
 
 SITES =		https://distfiles.roadrunner.page/
 

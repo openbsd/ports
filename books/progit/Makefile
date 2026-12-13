@@ -4,12 +4,13 @@ V =		2.1.267
 EPOCH =		0
 DISTNAME =	progit
 PKGNAME =	progit-$V
+REVISION =	0
 
 CATEGORIES =	books
 
 HOMEPAGE =	https://git-scm.com/book/en/v2
 
-MAINTAINER =	Anthony J. Bentley <anthony@anjbe.name>
+MAINTAINER =	Anthony J. Bentley <bentley@openbsd.org>
 
 # CC-BY-NC-SA 3.0
 PERMIT_PACKAGE =	Yes

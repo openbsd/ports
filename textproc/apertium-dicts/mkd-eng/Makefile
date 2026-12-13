@@ -1,7 +1,7 @@
 L =	mkd-eng
 LANG =	Macedonian/English
 V =	0.1.3
-REVISION =	1
+REVISION =	2
 
 EXTRACT_SUFX =	.tar.bz2
 

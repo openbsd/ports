@@ -1,7 +1,7 @@
 L =	en-gl
 LANG =	English/Galician
 V =	0.5.4
-REVISION =	1
+REVISION =	2
 
 EXTRACT_SUFX =	.tar.bz2
 

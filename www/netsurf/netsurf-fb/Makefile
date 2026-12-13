@@ -2,7 +2,7 @@ COMMENT =		lightweight web browser, with SDL interface
 
 NETSURF_PROJECT =	netsurf-fb
 NETSURF_VERSION =	3.11
-REVISION =		1
+REVISION =		2
 DISTNAME =		netsurf-${NETSURF_VERSION}-src
 
 HOMEPAGE =		https://www.netsurf-browser.org/

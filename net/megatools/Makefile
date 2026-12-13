@@ -3,12 +3,13 @@ PORTROACH =		limit:[0-9]\.tar\.gz
 COMMENT =		command line client application for Mega
 
 DISTNAME =		megatools-1.11.5.20250706
+REVISION =		0
 
 CATEGORIES =		net
 
 HOMEPAGE =		https://xff.cz/megatools/
 
-MAINTAINER =		Anthony J. Bentley <anthony@anjbe.name>
+MAINTAINER =		Anthony J. Bentley <bentley@openbsd.org>
 
 # GPLv2+
 PERMIT_PACKAGE =	Yes

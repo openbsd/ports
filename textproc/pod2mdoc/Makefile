@@ -1,13 +1,13 @@
 COMMENT =		convert POD data to mdoc input
 
 DISTNAME =		pod2mdoc-0.2
-REVISION =		1
+REVISION =		2
 
 CATEGORIES =		textproc
 
 HOMEPAGE =		http://mandoc.bsd.lv/pod2mdoc/
 
-MAINTAINER =		Anthony J. Bentley <anthony@anjbe.name>
+MAINTAINER =		Anthony J. Bentley <bentley@openbsd.org>
 
 DEBUG_PACKAGES =	${BUILD_PACKAGES}
 

@@ -4,7 +4,7 @@ V =		3.1
 DISTNAME =	goudy-$V
 PKGNAME =	goudy-$V
 LEAGUE_FONT =	sorts-mill-goudy
-REVISION =	0
+REVISION =	1
 
 SITES =		https://crudfactory.com/
 EXTRACT_SUFX =	.zip

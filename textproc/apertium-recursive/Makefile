@@ -2,13 +2,13 @@ COMMENT =	recursive structural transfer module for apertium
 
 DISTNAME =	apertium-recursive-$V
 V =		1.2.1
-REVISION =	0
+REVISION =	1
 
 CATEGORIES =	textproc
 
 HOMEPAGE =	https://wiki.apertium.org/wiki/Apertium-recursive
 
-MAINTAINER =	Anthony J. Bentley <anthony@anjbe.name>
+MAINTAINER =	Anthony J. Bentley <bentley@openbsd.org>
 
 # GPLv3 only
 PERMIT_PACKAGE =	Yes

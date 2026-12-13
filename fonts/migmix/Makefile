@@ -2,13 +2,14 @@ COMMENT =	mixture of M+ and IPA Gothic fonts, focused on kanji
 
 V =		20200307
 PKGNAME =	migmix-$V
+REVISION =	0
 MODFONT_FAMILY =	migmix
 
 CATEGORIES =	fonts
 
 HOMEPAGE =	https://mix-mplus-ipa.osdn.jp/
 
-MAINTAINER =	Anthony J. Bentley <anthony@anjbe.name>
+MAINTAINER =	Anthony J. Bentley <bentley@openbsd.org>
 
 # IPA Font License Agreement v1.0
 PERMIT_PACKAGE =	Yes

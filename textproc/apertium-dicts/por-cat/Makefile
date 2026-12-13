@@ -1,7 +1,7 @@
 L =	por-cat
 LANG =	Portuguese/Catalan
 V =	0.10.1
-REVISION =	1
+REVISION =	2
 
 EXTRACT_SUFX =	.tar.bz2
 

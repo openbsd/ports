@@ -4,6 +4,7 @@ COMMENT =		music files for colobot
 
 DISTNAME =		colobot-music_ogg_$V-alpha
 PKGNAME =		colobot-music-$V
+REVISION =		0
 
 SITES =			https://colobot.info/files/music/
 

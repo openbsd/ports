@@ -3,7 +3,7 @@ COMMENT =	elegant variable sans-serif
 V =		4.101
 DISTNAME =	Raleway-$V
 LEAGUE_FONT =	raleway
-REVISION =	0
+REVISION =	1
 
 do-install:
 	${INSTALL_DATA_DIR} ${FONTDIR}

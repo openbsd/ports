@@ -1,7 +1,7 @@
 L =	hbs
 LANG =	Serbo-Croatian
 V =	0.5.0
-REVISION =	6
+REVISION =	7
 
 EXTRACT_SUFX =	.tar.bz2
 

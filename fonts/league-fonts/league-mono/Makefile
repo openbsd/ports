@@ -2,6 +2,7 @@ COMMENT =	mashup of beautiful monospace font forms
 
 V =		2.300
 DISTNAME =	LeagueMono-$V
+REVISION =	0
 LEAGUE_FONT =	league-mono
 
 do-install:

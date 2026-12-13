@@ -1,12 +1,13 @@
 COMMENT =	gnu collaborative international dictionary of english
 
 DISTNAME =	gcide-0.54
+REVISION =	0
 
 CATEGORIES =	books
 
 HOMEPAGE =	http://gcide.gnu.org.ua/
 
-MAINTAINER =	Anthony J. Bentley <anthony@anjbe.name>
+MAINTAINER =	Anthony J. Bentley <bentley@openbsd.org>
 
 # GPLv3+
 PERMIT_PACKAGE =	Yes

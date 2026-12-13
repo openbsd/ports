@@ -1,7 +1,7 @@
 L =	bel
 LANG =	Belarusian
 V =	0.1.1
-REVISION =	3
+REVISION =	4
 
 EXTRACT_SUFX =	.tar.bz2
 

@@ -1,7 +1,7 @@
 L =	eng
 LANG =	English
 V =	0.1.0
-REVISION =	3
+REVISION =	4
 
 BUILD_DEPENDS +=	textproc/vislcg3
 

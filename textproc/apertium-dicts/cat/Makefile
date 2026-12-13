@@ -1,7 +1,7 @@
 L =	cat
 LANG =	Catalan
 V =	2.12.0
-REVISION =	1
+REVISION =	2
 
 EXTRACT_SUFX =	.tar.bz2
 

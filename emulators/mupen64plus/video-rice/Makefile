@@ -1,4 +1,5 @@
 COMMENT =		n64 emulator opengl video plugin
+REVISION =		0
 
 # GPLv2+
 PERMIT_PACKAGE =	Yes

@@ -2,7 +2,7 @@ COMMENT =	GNU dictionary server
 
 V =		2.12
 DISTNAME =	dico-$V
-REVISION =	0
+REVISION =	1
 
 SHARED_LIBS +=  dico                      1.0 # 2.0
 
@@ -10,7 +10,7 @@ CATEGORIES =	net
 
 HOMEPAGE =	https://puszcza.gnu.org.ua/software/dico/
 
-MAINTAINER =	Anthony J. Bentley <anthony@anjbe.name>
+MAINTAINER =	Anthony J. Bentley <bentley@openbsd.org>
 
 # GPLv3+
 PERMIT_PACKAGE =	Yes

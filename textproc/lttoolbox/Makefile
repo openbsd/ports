@@ -2,7 +2,7 @@ COMMENT =		finite-state lexical processing toolkit
 
 V =			3.8.2
 DISTNAME =		lttoolbox-$V
-REVISION =		1
+REVISION =		2
 
 SHARED_LIBS +=		lttoolbox                2.0 # 3.0
 
@@ -10,7 +10,7 @@ CATEGORIES =		textproc
 
 HOMEPAGE =		https://wiki.apertium.org/wiki/Lttoolbox
 
-MAINTAINER =		Anthony J. Bentley <anthony@anjbe.name>
+MAINTAINER =		Anthony J. Bentley <bentley@openbsd.org>
 
 DEBUG_PACKAGES =	${BUILD_PACKAGES}
 

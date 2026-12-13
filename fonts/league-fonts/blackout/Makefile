@@ -3,7 +3,7 @@ COMMENT =	stencil sans-serif typeface without holes
 V =		2.002pre1
 DISTNAME =	Blackout-$V
 LEAGUE_FONT =	blackout
-REVISION =	0
+REVISION =	1
 
 SITES =		https://distfiles.roadrunner.page/
 

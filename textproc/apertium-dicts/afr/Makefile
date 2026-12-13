@@ -1,7 +1,7 @@
 L =	afr
 LANG =	Afrikaans
 V =	0.2.0
-REVISION =	3
+REVISION =	4
 
 USE_GMAKE =	Yes
 

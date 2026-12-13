@@ -2,7 +2,7 @@ COMMENT =		module for compiling and processing lexical rules
 
 V =			0.5.0
 DISTNAME =		apertium-lex-tools-$V
-REVISION =		0
+REVISION =		1
 
 SHARED_LIBS +=  apertium-lex-tools        0.0 # 1.0
 
@@ -10,7 +10,7 @@ CATEGORIES =		textproc
 
 HOMEPAGE =		http://wiki.apertium.org/wiki/Constraint-based_lexical_selection_module
 
-MAINTAINER =		Anthony J. Bentley <anthony@anjbe.name>
+MAINTAINER =		Anthony J. Bentley <bentley@openbsd.org>
 
 DEBUG_PACKAGES =	${BUILD_PACKAGES}
 

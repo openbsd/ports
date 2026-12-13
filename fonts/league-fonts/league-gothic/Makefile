@@ -3,7 +3,7 @@ COMMENT =	revival of classic gothic typeface
 V =		1.601
 DISTNAME =	LeagueGothic-$V
 LEAGUE_FONT =	league-gothic
-REVISION =	0
+REVISION =	1
 
 do-install:
 	${INSTALL_DATA_DIR} ${FONTDIR}

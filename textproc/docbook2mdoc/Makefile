@@ -1,12 +1,13 @@
 COMMENT =		DocBook to mdoc converter
 
 DISTNAME =		docbook2mdoc-1.1.0
+REVISION =		0
 
 CATEGORIES =		textproc
 
 HOMEPAGE =		https://mandoc.bsd.lv/docbook2mdoc/
 
-MAINTAINER =		Anthony J. Bentley <anthony@anjbe.name>
+MAINTAINER =		Anthony J. Bentley <bentley@openbsd.org>
 
 DEBUG_PACKAGES =	${BUILD_PACKAGES}
 

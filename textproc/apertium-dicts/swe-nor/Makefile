@@ -1,7 +1,7 @@
 L =	swe-nor
 LANG =	Swedish/Norwegian
 V =	0.4.0
-REVISION =	1
+REVISION =	2
 
 EXTRACT_SUFX =	.tar.bz2
 

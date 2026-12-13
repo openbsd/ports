@@ -1,7 +1,7 @@
 L =	szl
 LANG =	Silesian
 V =	0.1.1
-REVISION =	3
+REVISION =	4
 
 SITES =		https://distfiles.roadrunner.page/
 

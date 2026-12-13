@@ -3,7 +3,7 @@ COMMENT =	modern, coquettish script font
 V =		1.001pre1
 DISTNAME =	LeagueScriptNumberOne-$V
 LEAGUE_FONT =	league-script-number-one
-REVISION =	0
+REVISION =	1
 
 HOMEPAGE =	https://www.theleagueofmoveabletype.com/league-script
 

@@ -6,7 +6,7 @@ CATEGORIES ?=		textproc
 
 HOMEPAGE ?=		https://www.apertium.org/
 
-MAINTAINER ?=		Anthony J. Bentley <anthony@anjbe.name>
+MAINTAINER ?=		Anthony J. Bentley <bentley@openbsd.org>
 
 # GPLv2+
 PERMIT_PACKAGE ?=	Yes

@@ -3,13 +3,13 @@ COMMENT =		sidescrolling space shmup
 V =			2.4
 DISTNAME =		starfighter-$V-src
 PKGNAME =		starfighter-$V
-REVISION =		0
+REVISION =		1
 
 CATEGORIES =		games
 
 HOMEPAGE =		https://pr-starfighter.github.io/
 
-MAINTAINER =		Anthony J. Bentley <anthony@anjbe.name>
+MAINTAINER =		Anthony J. Bentley <bentley@openbsd.org>
 
 # GPLv3+
 PERMIT_PACKAGE =	Yes

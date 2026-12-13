@@ -1,11 +1,11 @@
 COMMENT=	fonts from the League of Moveable Type
 
 PKGNAME=	league-fonts-0.1
-REVISION=	3
+REVISION=	4
 
 HOMEPAGE=	https://www.theleagueofmoveabletype.com/
 
-MAINTAINER=	Anthony J. Bentley <anthony@anjbe.name>
+MAINTAINER=	Anthony J. Bentley <bentley@openbsd.org>
 
 RUN_DEPENDS=	fonts/league-fonts/blackout \
 		fonts/league-fonts/chunk \

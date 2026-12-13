@@ -3,7 +3,7 @@ COMMENT =	geometric sans-serif from the future
 V =		1.000pre1
 DISTNAME =	Orbitron-$V
 LEAGUE_FONT =	orbitron
-REVISION =	0
+REVISION =	1
 
 SITES =		https://distfiles.roadrunner.page/
 

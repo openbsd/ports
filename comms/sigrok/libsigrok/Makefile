@@ -3,7 +3,7 @@ COMMENT =		sigrok hardware driver library
 SIGROK_PROJECT =	libsigrok
 SIGROK_VERSION =	0.5.2
 MODPY_DISTV =		${SIGROK_VERSION}
-REVISION =		12
+REVISION =		13
 
 SHARED_LIBS +=  sigrok                    0.1 # 0.0
 SHARED_LIBS +=  sigrokcxx                 0.1 # 4.0

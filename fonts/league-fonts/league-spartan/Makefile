@@ -3,7 +3,7 @@ COMMENT =	revival of ATF's Spartan sans-serif
 V =		2.220
 DISTNAME =	LeagueSpartan-$V
 LEAGUE_FONT =	league-spartan
-REVISION =	0
+REVISION =	1
 
 do-install:
 	${INSTALL_DATA_DIR} ${FONTDIR}

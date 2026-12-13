@@ -4,7 +4,7 @@ V =		1.2
 DISTNAME =	lindenhill-$V
 PKGNAME =	lindenhill-$V
 LEAGUE_FONT =	linden-hill
-REVISION =	0
+REVISION =	1
 
 SITES =		https://crudfactory.com/
 EXTRACT_SUFX =	.zip

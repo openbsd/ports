@@ -2,7 +2,7 @@ COMMENT =		example signal/protocol dumps for sigrok
 
 SIGROK_PROJECT =	sigrok-dumps
 SIGROK_VERSION =	0.1.0
-REVISION =		0
+REVISION =		1
 
 CONFIGURE_STYLE =
 

@@ -1,7 +1,7 @@
 L =	oc-es
 LANG =	Occitan/Spanish
 V =	1.0.8
-REVISION =	1
+REVISION =	2
 
 EXTRACT_SUFX =	.tar.bz2
 

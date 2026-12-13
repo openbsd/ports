@@ -1,6 +1,6 @@
 CATEGORIES +=		comms/sigrok
 
-MAINTAINER ?=		Anthony J. Bentley <anthony@anjbe.name>
+MAINTAINER ?=		Anthony J. Bentley <bentley@openbsd.org>
 HOMEPAGE ?=		https://sigrok.org/
 SITES ?=		https://sigrok.org/download/source/${SIGROK_PROJECT}/
 DISTNAME ?=		${SIGROK_PROJECT}-${SIGROK_VERSION}

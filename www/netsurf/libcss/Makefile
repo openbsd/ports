@@ -2,6 +2,7 @@ COMMENT =		CSS parser and selection engine
 
 NETSURF_PROJECT =	libcss
 NETSURF_VERSION =	0.9.2
+REVISION =		0
 
 SHARED_LIBS =		css 6.1 #0.9.2
 

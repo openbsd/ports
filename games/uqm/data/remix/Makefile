@@ -5,6 +5,7 @@ V =		0.8.0
 UQM_ADDON =	Yes
 
 PKGNAME =	uqm-remix-$V
+REVISION =	0
 DISTFILES =	uqm-remix-disc1.uqm \
 		uqm-remix-disc2.uqm \
 		uqm-remix-disc3.uqm \

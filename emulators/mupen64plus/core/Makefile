@@ -1,5 +1,6 @@
 COMMENT =		n64 emulator core
 SHARED_LIBS =		mupen64plus 2.4 # 2.5.9
+REVISION =		0
 
 # GPLv2+
 PERMIT_PACKAGE =	Yes

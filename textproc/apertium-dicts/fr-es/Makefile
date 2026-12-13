@@ -1,7 +1,7 @@
 L =	fr-es
 LANG =	French/Spanish
 V =	0.9.4
-REVISION =	1
+REVISION =	2
 
 EXTRACT_SUFX =	.tar.bz2
 

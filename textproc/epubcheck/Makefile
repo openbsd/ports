@@ -4,12 +4,13 @@ COMMENT =	EPUB validator
 
 V =		5.4.0
 DISTNAME =	epubcheck-$V
+REVISION =	0
 
 CATEGORIES =	textproc
 
 HOMEPAGE =	https://github.com/w3c/epubcheck
 
-MAINTAINER =	Anthony J. Bentley <anthony@anjbe.name>
+MAINTAINER =	Anthony J. Bentley <bentley@openbsd.org>
 
 # BSD
 PERMIT_PACKAGE =	Yes

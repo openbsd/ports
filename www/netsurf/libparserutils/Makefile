@@ -2,6 +2,7 @@ COMMENT =		utility library for parser building
 
 NETSURF_PROJECT =	libparserutils
 NETSURF_VERSION =	0.2.5
+REVISION =		0
 
 CATEGORIES =		devel
 SHARED_LIBS =		parserutils 2.1 #0.2.5

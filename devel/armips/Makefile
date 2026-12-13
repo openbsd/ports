@@ -3,10 +3,11 @@ COMMENT =	assembler for various ARM and MIPS platforms
 GH_ACCOUNT =	Kingcom
 GH_PROJECT =	armips
 GH_TAGNAME =	v0.11.0
+REVISION =	0
 
 CATEGORIES =	devel
 
-MAINTAINER =	Anthony J. Bentley <anthony@anjbe.name>
+MAINTAINER =	Anthony J. Bentley <bentley@openbsd.org>
 
 # MIT
 PERMIT_PACKAGE =	Yes

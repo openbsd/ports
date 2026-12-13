@@ -1,7 +1,7 @@
 L =	es-ro
 LANG =	Spanish/Romanian
 V =	0.7.5
-REVISION =	1
+REVISION =	2
 
 EXTRACT_SUFX =	.tar.bz2
 

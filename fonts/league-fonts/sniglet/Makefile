@@ -3,7 +3,7 @@ COMMENT =	fun rounded display face that's great for headlines
 V =		1.000pre1
 DISTNAME =	Sniglet-$V
 LEAGUE_FONT =	sniglet
-REVISION =	0
+REVISION =	1
 
 SITES =		https://distfiles.roadrunner.page/
 

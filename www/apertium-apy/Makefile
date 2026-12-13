@@ -4,13 +4,13 @@ DISTNAME =	apertium_apy-${MODPY_DISTV}
 PKGNAME =	apertium-apy-${MODPY_DISTV}
 
 MODPY_DISTV =	0.13.0
-REVISION =	0
+REVISION =	1
 
 CATEGORIES =	www
 
 HOMEPAGE =	https://wiki.apertium.org/wiki/Apertium-apy
 
-MAINTAINER =	Anthony J. Bentley <anthony@anjbe.name>
+MAINTAINER =	Anthony J. Bentley <bentley@openbsd.org>
 
 # GPLv3 only
 PERMIT_PACKAGE =	Yes

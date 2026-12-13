@@ -7,7 +7,7 @@ HOMEPAGE ?=		https://colobot.info/
 # GPLv3+
 PERMIT_PACKAGE ?=	Yes
 
-MAINTAINER ?=		Anthony J. Bentley <anthony@anjbe.name>
+MAINTAINER ?=		Anthony J. Bentley <bentley@openbsd.org>
 
 GH_ACCOUNT ?=		colobot
 GH_TAGNAME ?=		colobot-gold-$V-alpha

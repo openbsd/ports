@@ -1,12 +1,13 @@
 COMMENT =		utility to flash EMS 64 Mbit USB Game Boy cartridge
 
 DISTNAME =		ems-flasher-0.03
+REVISION =		0
 
 CATEGORIES =		comms
 
 HOMEPAGE =		https://lacklustre.net/projects/ems-flasher/
 
-MAINTAINER =		Anthony J. Bentley <anthony@anjbe.name>
+MAINTAINER =		Anthony J. Bentley <bentley@openbsd.org>
 
 # MIT
 PERMIT_PACKAGE =	Yes

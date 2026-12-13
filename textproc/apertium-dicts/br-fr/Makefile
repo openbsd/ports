@@ -1,7 +1,7 @@
 L =	br-fr
 LANG =	Breton/French
 V =	0.5.1
-REVISION =	3
+REVISION =	4
 
 EXTRACT_SUFX =	.tar.bz2
 

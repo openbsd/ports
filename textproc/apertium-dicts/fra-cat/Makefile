@@ -1,7 +1,7 @@
 L =	fra-cat
 LANG =	French/Catalan
 V =	1.10.0
-REVISION =	1
+REVISION =	2
 
 EXTRACT_SUFX =	.tar.bz2
 

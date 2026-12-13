@@ -1,7 +1,7 @@
 L =	nob
 LANG =	Norwegian Bokmal
 V =	1.4.0
-REVISION =	1
+REVISION =	2
 
 EXTRACT_SUFX =	.tar.bz2
 

@@ -6,7 +6,7 @@ SITES ?=		${SITE_SOURCEFORGE:=sc2/}
 
 HOMEPAGE ?=		https://sc2.sourceforge.net/
 
-MAINTAINER ?=		Anthony J. Bentley <anthony@anjbe.name>
+MAINTAINER ?=		Anthony J. Bentley <bentley@openbsd.org>
 
 EXTRACT_ONLY ?=
 

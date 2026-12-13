@@ -1,13 +1,13 @@
 COMMENT =		vertical shoot-em-up with nontraditional elements
 
 DISTNAME =		garden-1.0.9
-REVISION =		5
+REVISION =		6
 
 CATEGORIES =		games
 
 HOMEPAGE =		https://garden.sourceforge.net
 
-MAINTAINER =		Anthony J. Bentley <anthony@anjbe.name>
+MAINTAINER =		Anthony J. Bentley <bentley@openbsd.org>
 
 # GPLv3+
 PERMIT_PACKAGE =	Yes

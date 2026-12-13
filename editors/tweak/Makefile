@@ -1,13 +1,13 @@
 COMMENT =	efficient hex editor
 
 DISTNAME =	tweak-3.02
-REVISION =	5
+REVISION =	6
 
 CATEGORIES =	editors
 
 HOMEPAGE =	https://www.chiark.greenend.org.uk/~sgtatham/tweak/
 
-MAINTAINER =	Anthony J. Bentley <anthony@anjbe.name>
+MAINTAINER =	Anthony J. Bentley <bentley@openbsd.org>
 
 # BSD
 PERMIT_PACKAGE =	Yes

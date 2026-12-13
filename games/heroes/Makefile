@@ -5,7 +5,7 @@ DATAVERSION=	1.5
 SOUNDVERSION=	1.0
 MUSICVERSION=	1.0
 DISTNAME=	heroes-${VERSION}
-REVISION =	10
+REVISION =	11
 CATEGORIES=	games x11
 
 DISTFILES=	${DISTNAME}${EXTRACT_SUFX} \
@@ -16,7 +16,7 @@ DIST_SUBDIR=	heroes
 
 HOMEPAGE=	https://heroes.sourceforge.net/
 
-MAINTAINER=	Anthony J. Bentley <anthony@anjbe.name>
+MAINTAINER=	Anthony J. Bentley <bentley@openbsd.org>
 
 PERMIT_PACKAGE=	Yes
 

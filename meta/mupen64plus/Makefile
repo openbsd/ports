@@ -3,13 +3,14 @@ COMMENT-extra=	n64 emulator (all plugins)
 
 V=		2.6.0
 PKGNAME=	mupen64plus-$V
+REVISION=	0
 
 PKGNAME-main=	mupen64plus-$V
 PKGNAME-extra=	mupen64plus-extra-$V
 
 HOMEPAGE=	https://mupen64plus.org/
 
-MAINTAINER=	Anthony J. Bentley <anthony@anjbe.name>
+MAINTAINER=	Anthony J. Bentley <bentley@openbsd.org>
 
 MULTI_PACKAGES=	-main -extra
 

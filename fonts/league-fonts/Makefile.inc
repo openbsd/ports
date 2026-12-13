@@ -4,7 +4,7 @@ CATEGORIES ?=	fonts
 
 HOMEPAGE ?=	https://www.theleagueofmoveabletype.com/${LEAGUE_FONT}
 
-MAINTAINER ?=	Anthony J. Bentley <anthony@anjbe.name>
+MAINTAINER ?=	Anthony J. Bentley <bentley@openbsd.org>
 
 # SIL OFL 1.1
 PERMIT_PACKAGE ?=	Yes

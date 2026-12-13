@@ -2,13 +2,13 @@ COMMENT =	apertium module implementing anaphora resolution
 
 DISTNAME =	apertium-anaphora-$V
 V =		1.1.1
-REVISION =	0
+REVISION =	1
 
 CATEGORIES =	textproc
 
 HOMEPAGE =	https://wiki.apertium.org/wiki/Anaphora_resolution_module
 
-MAINTAINER =		Anthony J. Bentley <anthony@anjbe.name>
+MAINTAINER =		Anthony J. Bentley <bentley@openbsd.org>
 
 # GPLv3+
 PERMIT_PACKAGE =	Yes
