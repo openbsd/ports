@@ -1,6 +1,6 @@
 COMMENT=		generic spell checking library
 
-V=			2.8.21
+V=			2.8.22
 DISTNAME=		enchant-${V}
 PKGNAME=		enchant2-${V}
 
