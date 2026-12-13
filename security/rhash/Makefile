@@ -2,8 +2,10 @@ COMMENT =	utility and library for computing hash sums
 
 GH_ACCOUNT =	rhash
 GH_PROJECT =	RHash
-GH_TAGNAME =	v1.4.6
-REVISION =	0
+#GH_TAGNAME =	v1.4.6
+GH_COMMIT =	425fc9aab588cc1933040a0a5b8939839e1ef878
+DISTNAME =	rhash-1.4.6pl20261210
+
 PKGNAME =	${DISTNAME:L}
 
 SHARED_LIBS =	rhash 1.1
@@ -12,10 +14,6 @@ CATEGORIES =	security
 
 # BSD
 PERMIT_PACKAGE =	Yes
-
-# base-gcc "size of array 'type name' is negative"
-COMPILER =		base-clang ports-gcc
-COMPILER_LANGS =	c
 
 WANTLIB =	c
 

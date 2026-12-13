@@ -1,7 +1,7 @@
 Index: librhash/Makefile
 --- librhash/Makefile.orig
 +++ librhash/Makefile
-@@ -27,18 +27,12 @@ install-lib-static: $(LIBRHASH_STATIC)
+@@ -28,18 +28,12 @@ install-lib-static: $(LIBRHASH_STATIC)
  install-lib-shared: $(LIBRHASH_SHARED) $(EXTRA_INSTALL_LIBSHARED)
  	$(INSTALL) -d $(SO_DIR)
  	$(INSTALL_SHARED) $(LIBRHASH_SHARED) $(SO_DIR)/

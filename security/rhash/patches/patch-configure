@@ -1,7 +1,7 @@
 Index: configure
 --- configure.orig
 +++ configure
-@@ -700,8 +700,8 @@ log_finish
+@@ -728,8 +728,8 @@ log_finish
  SHARED_PREFIX="lib"
  STATIC_PREFIX="lib"
  STATIC_EXT=".a"
@@ -12,7 +12,7 @@ Index: configure
  SOLINK_EXT=".so"
  EXEC_EXT=
  NEED_IMPLIB=no
-@@ -727,7 +727,7 @@ elif darwin; then
+@@ -755,7 +755,7 @@ elif darwin; then
    SOLINK_EXT=".dylib"
  elif linux || bsd || gnu; then
    # use the full library version for the library file extension
@@ -21,19 +21,3 @@ Index: configure
  fi
  
  #####################################################################
-@@ -831,7 +831,7 @@ elif darwin; then
-   LIBRHASH_SH_CFLAGS="-fpic"
-   LIBRHASH_SH_LDFLAGS='-dynamiclib -Wl,-install_name,$(LIBDIR)/$@'
- else
--  LIBRHASH_SH_CFLAGS="-fpic"
-+  LIBRHASH_SH_CFLAGS="${PICFLAG}"
-   LIBRHASH_SH_LDFLAGS="-shared -Wl${SHARED_VSCRIPT},-soname,\$(LIBRHASH_SO_MAJ)"
-   test -n "$SHARED_VSCRIPT" && LIBRHASH_EXPORTS_TARGET=$LIBRHASH_EXPORTS_FILE
- fi
-@@ -1058,4 +1058,4 @@ if test -f "${MAN_PATH}.in"; then
-   SED_SYSCONFDIR=$(echo $INSTALL_SYSCONFDIR | sed -e 's/\([|\\&]\)/\\\1/g')
-   echo "Writing ${MAN_PATH}"
-   sed -e "s|@SYSCONFDIR@|$SED_SYSCONFDIR|" ${MAN_PATH}.in > ${MAN_PATH}
--fi
-\ No newline at end of file
-+fi
