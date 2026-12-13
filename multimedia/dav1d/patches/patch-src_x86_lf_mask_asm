@@ -1,0 +1,71 @@
+Index: src/x86/lf_mask.asm
+--- src/x86/lf_mask.asm.orig
++++ src/x86/lf_mask.asm
+@@ -89,16 +89,19 @@ cglobal fill_levelcache_block, 4, 7, 5, lc_ptr, stride
+     LC_PTR_LOOP .scalar
+ 
+ .w1:
++    _CET_ENDBR
+     mov [lc_ptrq], v1w
+     LC_PTR_LOOP .w1
+ 
+ .w2:
++    _CET_ENDBR
+     imul              v1d, v1d, 0x10001
+ .w2_loop:
+     mov         [lc_ptrq], v1d
+     LC_PTR_LOOP .w2_loop
+ 
+ .w4:
++    _CET_ENDBR
+     mov              tmpq, 0x1000100010001
+     imul              v1q, tmpq
+ .w4_loop:
+@@ -106,6 +109,7 @@ cglobal fill_levelcache_block, 4, 7, 5, lc_ptr, stride
+     LC_PTR_LOOP .w4_loop
+ 
+ .w8:
++    _CET_ENDBR
+     movd               m0, v1d
+     pshuflw            m0, m0, q0000
+     punpcklqdq         m0, m0
+@@ -114,6 +118,7 @@ cglobal fill_levelcache_block, 4, 7, 5, lc_ptr, stride
+     LC_PTR_LOOP .w8_loop
+ 
+ .w16:
++    _CET_ENDBR
+     movd               m0, v1d
+     pshuflw            m0, m0, q0000
+     punpcklqdq         m0, m0
+@@ -123,6 +128,7 @@ cglobal fill_levelcache_block, 4, 7, 5, lc_ptr, stride
+     LC_PTR_LOOP .w16_loop
+ 
+ .w32:
++    _CET_ENDBR
+     movd               m0, v1d
+     pshuflw            m0, m0, q0000
+     punpcklqdq         m0, m0
+@@ -154,6 +160,7 @@ cglobal fill_levelcache_block, 4, 7, 5, lc_ptr, stride
+ ; (shared path with sse2 for scalar, w1, w2, w4)
+ 
+ .w8:
++    _CET_ENDBR
+     movd              xm0, v1d
+     vpbroadcastw      xm0, xm0
+ .w8_loop:
+@@ -161,6 +168,7 @@ cglobal fill_levelcache_block, 4, 7, 5, lc_ptr, stride
+     LC_PTR_LOOP .w8_loop
+ 
+ .w16:
++    _CET_ENDBR
+     movd              xm0, v1d
+     vpbroadcastw       m0, xm0
+ .w16_loop:
+@@ -168,6 +176,7 @@ cglobal fill_levelcache_block, 4, 7, 5, lc_ptr, stride
+     LC_PTR_LOOP .w16_loop
+ 
+ .w32:
++    _CET_ENDBR
+     movd              xm0, v1d
+     vpbroadcastw       m0, xm0
+ .w32_loop:

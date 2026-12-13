@@ -1,2 +1,4 @@
-SHA256 (dav1d-1.5.4.tar.xz) = aGYWt8aeuI1ERZORqyXKwTtmR6OyiINcV4TnHBUUpcU=
-SIZE (dav1d-1.5.4.tar.xz) = 1038852
+SHA256 (dav1d-1.5.5.tar.xz) = ypax0Lo/AfVd5yMdd1iStkmUugYaruqqT2YqOQs6v54=
+SHA256 (dav1d-test-data-1.5.5.tar.gz) = TGabYPj15OpKeAh4eh7jot6cwBpqTBEB19KmmKZsBv8=
+SIZE (dav1d-1.5.5.tar.xz) = 1051484
+SIZE (dav1d-test-data-1.5.5.tar.gz) = 54279317

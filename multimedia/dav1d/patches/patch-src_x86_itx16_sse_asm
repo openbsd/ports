@@ -1,7 +1,7 @@
 Index: src/x86/itx16_sse.asm
 --- src/x86/itx16_sse.asm.orig
 +++ src/x86/itx16_sse.asm
-@@ -434,6 +434,7 @@ cglobal idct_4x4_internal_16bpc, 0, 0, 0, dst, stride,
+@@ -441,6 +441,7 @@ cglobal idct_4x4_internal_16bpc, 0, 0, 0, dst, stride,
      IDCT4_1D              0, 1, 2, 3, 4, 6, 7, 5
      ret
  .pass2:
@@ -9,7 +9,7 @@ Index: src/x86/itx16_sse.asm
      ; m0 = in0 in1
      ; m1 = in2 in3
      ; m5 = pd_2048
-@@ -494,6 +495,7 @@ cglobal iadst_4x4_internal_16bpc, 0, 0, 0, dst, stride
+@@ -501,6 +502,7 @@ cglobal iadst_4x4_internal_16bpc, 0, 0, 0, dst, stride
      ; m5 = pd_2048
      jmp                tx2q
  .pass2:
@@ -17,7 +17,7 @@ Index: src/x86/itx16_sse.asm
      ; m0 = in0 in1
      ; m1 = in2 in3
  %if ARCH_X86_32
-@@ -528,6 +530,7 @@ cglobal iadst_4x4_internal_16bpc, 0, 0, 0, dst, stride
+@@ -535,6 +537,7 @@ cglobal iadst_4x4_internal_16bpc, 0, 0, 0, dst, stride
      RET
  ALIGN function_align
  .main:
@@ -25,7 +25,7 @@ Index: src/x86/itx16_sse.asm
      mova                 m1, [cq+16*2]
      mova                 m3, [cq+16*3]
      mova                 m5, [cq+16*0]
-@@ -581,6 +584,7 @@ cglobal iflipadst_4x4_internal_16bpc, 0, 0, 0, dst, st
+@@ -588,6 +591,7 @@ cglobal iflipadst_4x4_internal_16bpc, 0, 0, 0, dst, st
      ; m5 = pd_2048
      jmp                tx2q
  .pass2:
@@ -33,7 +33,7 @@ Index: src/x86/itx16_sse.asm
      ; m0 = in0 in1
      ; m1 = in2 in3
  %if ARCH_X86_32
-@@ -639,6 +643,7 @@ cglobal iidentity_4x4_internal_16bpc, 0, 0, 0, dst, st
+@@ -646,6 +650,7 @@ cglobal iidentity_4x4_internal_16bpc, 0, 0, 0, dst, st
      ; m5 = pd_2048
      jmp                tx2q
  .pass2:
@@ -41,7 +41,7 @@ Index: src/x86/itx16_sse.asm
      ; m0 = in0 in1
      ; m1 = in2 in3
      ; m5 = pd_2048
-@@ -735,6 +740,7 @@ cglobal idct_4x8_internal_16bpc, 0, 0, 0, dst, stride,
+@@ -742,6 +747,7 @@ cglobal idct_4x8_internal_16bpc, 0, 0, 0, dst, stride,
      ; m0-3 = packed & transposed output
      jmp                tx2q
  .pass2:
@@ -49,7 +49,7 @@ Index: src/x86/itx16_sse.asm
  %if ARCH_X86_32
      lea                  r5, [o(itx8_start)]
  %endif
-@@ -828,6 +834,7 @@ cglobal iadst_4x8_internal_16bpc, 0, 0, 0, dst, stride
+@@ -835,6 +841,7 @@ cglobal iadst_4x8_internal_16bpc, 0, 0, 0, dst, stride
  .end_pass1:
      ret
  .pass2:
@@ -57,7 +57,7 @@ Index: src/x86/itx16_sse.asm
      shufps               m0, m0, q1032
      shufps               m1, m1, q1032
  %if ARCH_X86_32
-@@ -857,6 +864,7 @@ cglobal iflipadst_4x8_internal_16bpc, 0, 0, 0, dst, st
+@@ -864,6 +871,7 @@ cglobal iflipadst_4x8_internal_16bpc, 0, 0, 0, dst, st
      ; m0-3 = packed & transposed output
      jmp                tx2q
  .pass2:
@@ -65,7 +65,7 @@ Index: src/x86/itx16_sse.asm
      shufps               m0, m0, q1032
      shufps               m1, m1, q1032
  %if ARCH_X86_32
-@@ -925,6 +933,7 @@ cglobal iidentity_4x8_internal_16bpc, 0, 0, 0, dst, st
+@@ -932,6 +940,7 @@ cglobal iidentity_4x8_internal_16bpc, 0, 0, 0, dst, st
      ; m0-3 = packed & transposed output
      jmp                tx2q
  .pass2:
@@ -73,7 +73,7 @@ Index: src/x86/itx16_sse.asm
      mova                 m4, [o(pw_4096)]
      jmp m(idct_4x8_internal_16bpc).end
  
-@@ -993,6 +1002,7 @@ cglobal idct_4x16_internal_16bpc, 0, 0, 0, dst, stride
+@@ -1000,6 +1009,7 @@ cglobal idct_4x16_internal_16bpc, 0, 0, 0, dst, stride
      ; m0-7 = packed & transposed output
      jmp                tx2q
  .pass2:
@@ -81,7 +81,7 @@ Index: src/x86/itx16_sse.asm
  %if ARCH_X86_32
      lea                  r5, [o(itx8_start)]
  %endif
-@@ -1092,6 +1102,7 @@ cglobal iadst_4x16_internal_16bpc, 0, 0, 0, dst, strid
+@@ -1099,6 +1109,7 @@ cglobal iadst_4x16_internal_16bpc, 0, 0, 0, dst, strid
      sub                 r5d, 16
      jmp .loop_pass1
  .pass2:
@@ -89,7 +89,7 @@ Index: src/x86/itx16_sse.asm
  %if ARCH_X86_32
      lea                  r5, [o(itx8_start)]
  %endif
-@@ -1165,6 +1176,7 @@ cglobal iflipadst_4x16_internal_16bpc, 0, 0, 0, dst, s
+@@ -1172,6 +1183,7 @@ cglobal iflipadst_4x16_internal_16bpc, 0, 0, 0, dst, s
      sub                 r5d, 16
      jmp .loop_pass1
  .pass2:
@@ -97,7 +97,7 @@ Index: src/x86/itx16_sse.asm
  %if ARCH_X86_32
      lea                  r5, [o(itx8_start)]
  %endif
-@@ -1238,6 +1250,7 @@ cglobal iidentity_4x16_internal_16bpc, 0, 0, 0, dst, s
+@@ -1245,6 +1257,7 @@ cglobal iidentity_4x16_internal_16bpc, 0, 0, 0, dst, s
      sub                 r5d, 16
      jmp .loop_pass1
  .pass2:
@@ -105,7 +105,7 @@ Index: src/x86/itx16_sse.asm
      mova          [cq+16*4], m0
      mova          [cq+16*5], m1
      mova          [cq+16*6], m2
-@@ -1361,6 +1374,7 @@ cglobal idct_8x4_internal_16bpc, 0, 0, 0, dst, stride,
+@@ -1368,6 +1381,7 @@ cglobal idct_8x4_internal_16bpc, 0, 0, 0, dst, stride,
      punpcklwd            m0, m6
      ret
  .main:
@@ -113,7 +113,7 @@ Index: src/x86/itx16_sse.asm
      call .main_pass1
      call .round
      packssdw             m0, m1
-@@ -1526,6 +1540,7 @@ cglobal idct_8x4_internal_16bpc, 0, 0, 0, dst, stride,
+@@ -1533,6 +1547,7 @@ cglobal idct_8x4_internal_16bpc, 0, 0, 0, dst, stride,
      ret
  
  .pass2:
@@ -121,7 +121,7 @@ Index: src/x86/itx16_sse.asm
  %if ARCH_X86_32
      lea                  r5, [o(itx8_start)]
  %endif
-@@ -1563,6 +1578,7 @@ cglobal iadst_8x4_internal_16bpc, 0, 0, 0, dst, stride
+@@ -1570,6 +1585,7 @@ cglobal iadst_8x4_internal_16bpc, 0, 0, 0, dst, stride
      lea                  r5, [o(.main)]
      jmp m(idct_8x4_internal_16bpc).pass1_entry
  .main:
@@ -129,7 +129,7 @@ Index: src/x86/itx16_sse.asm
      call .main_pass1
      call .round
      packssdw             m0, m1
-@@ -1700,6 +1716,7 @@ cglobal iadst_8x4_internal_16bpc, 0, 0, 0, dst, stride
+@@ -1707,6 +1723,7 @@ cglobal iadst_8x4_internal_16bpc, 0, 0, 0, dst, stride
      ret
  
  .pass2:
@@ -137,7 +137,7 @@ Index: src/x86/itx16_sse.asm
  %if ARCH_X86_32
      lea                  r5, [o(itx8_start)]
  %endif
-@@ -1715,6 +1732,7 @@ cglobal iflipadst_8x4_internal_16bpc, 0, 0, 0, dst, st
+@@ -1722,6 +1739,7 @@ cglobal iflipadst_8x4_internal_16bpc, 0, 0, 0, dst, st
      lea                  r5, [o(.main)]
      jmp m(idct_8x4_internal_16bpc).pass1_entry
  .main:
@@ -145,7 +145,7 @@ Index: src/x86/itx16_sse.asm
      call m(iadst_8x4_internal_16bpc).main_pass1
      call m(iadst_8x4_internal_16bpc).round
      packssdw             m7, m6
-@@ -1727,6 +1745,7 @@ cglobal iflipadst_8x4_internal_16bpc, 0, 0, 0, dst, st
+@@ -1734,6 +1752,7 @@ cglobal iflipadst_8x4_internal_16bpc, 0, 0, 0, dst, st
      mova                 m6, m1
      ret
  .pass2:
@@ -153,7 +153,7 @@ Index: src/x86/itx16_sse.asm
  %if ARCH_X86_32
      lea                  r5, [o(itx8_start)]
  %endif
-@@ -1745,6 +1764,7 @@ cglobal iidentity_8x4_internal_16bpc, 0, 0, 0, dst, st
+@@ -1752,6 +1771,7 @@ cglobal iidentity_8x4_internal_16bpc, 0, 0, 0, dst, st
      lea                  r5, [o(.main)]
      jmp m(idct_8x4_internal_16bpc).pass1_entry
  .main:
@@ -161,7 +161,7 @@ Index: src/x86/itx16_sse.asm
      REPX       {paddd x, x}, m0, m1, m2, m3, m4, m5, m6, m7
      packssdw             m0, m1
      packssdw             m2, m3
-@@ -1752,6 +1772,7 @@ cglobal iidentity_8x4_internal_16bpc, 0, 0, 0, dst, st
+@@ -1759,6 +1779,7 @@ cglobal iidentity_8x4_internal_16bpc, 0, 0, 0, dst, st
      packssdw             m6, m7
      ret
  .pass2:
@@ -169,7 +169,7 @@ Index: src/x86/itx16_sse.asm
      mova                 m7, [o(pw_1697x8)]
      pmulhrsw             m4, m7, m0
      pmulhrsw             m5, m7, m1
-@@ -1870,12 +1891,14 @@ cglobal idct_8x8_internal_16bpc, 0, 0, 0, dst, stride,
+@@ -1877,12 +1898,14 @@ cglobal idct_8x8_internal_16bpc, 0, 0, 0, dst, stride,
  %endif
      jmp                tx2q
  .pass1_main:
@@ -184,7 +184,7 @@ Index: src/x86/itx16_sse.asm
      packssdw             m2, m3
      packssdw             m6, m7
      packssdw             m0, m1
-@@ -1883,6 +1906,7 @@ cglobal idct_8x8_internal_16bpc, 0, 0, 0, dst, stride,
+@@ -1890,6 +1913,7 @@ cglobal idct_8x8_internal_16bpc, 0, 0, 0, dst, stride,
      jmp m(idct_8x4_internal_16bpc).transpose4x8packed
  
  .pass2:
@@ -192,7 +192,7 @@ Index: src/x86/itx16_sse.asm
  %if ARCH_X86_32
      lea                  r5, [o(itx8_start)]
  %endif
-@@ -1981,6 +2005,7 @@ cglobal iadst_8x8_internal_16bpc, 0, 0, 0, dst, stride
+@@ -1988,6 +2012,7 @@ cglobal iadst_8x8_internal_16bpc, 0, 0, 0, dst, stride
      lea                  t0, [o(.pass1_main)]
      jmp m(idct_8x8_internal_16bpc).pass1_full
  .pass1_main:
@@ -200,7 +200,7 @@ Index: src/x86/itx16_sse.asm
      call m(iadst_8x4_internal_16bpc).main_pass1
      call .round
      jmp m(idct_8x8_internal_16bpc).pack_and_transpose
-@@ -2014,6 +2039,7 @@ cglobal iadst_8x8_internal_16bpc, 0, 0, 0, dst, stride
+@@ -2021,6 +2046,7 @@ cglobal iadst_8x8_internal_16bpc, 0, 0, 0, dst, stride
      ret
  
  .pass2:
@@ -208,7 +208,7 @@ Index: src/x86/itx16_sse.asm
  %if ARCH_X86_32
      lea                  r5, [o(itx8_start)]
  %endif
-@@ -2065,6 +2091,7 @@ cglobal iflipadst_8x8_internal_16bpc, 0, 0, 0, dst, st
+@@ -2072,6 +2098,7 @@ cglobal iflipadst_8x8_internal_16bpc, 0, 0, 0, dst, st
      lea                  t0, [o(.pass1_main)]
      jmp m(idct_8x8_internal_16bpc).pass1_full
  .pass1_main:
@@ -216,7 +216,7 @@ Index: src/x86/itx16_sse.asm
      call m(iadst_8x4_internal_16bpc).main_pass1
      call m(iadst_8x8_internal_16bpc).round
      ; invert registers
-@@ -2079,6 +2106,7 @@ cglobal iflipadst_8x8_internal_16bpc, 0, 0, 0, dst, st
+@@ -2086,6 +2113,7 @@ cglobal iflipadst_8x8_internal_16bpc, 0, 0, 0, dst, st
      jmp m(idct_8x4_internal_16bpc).transpose4x8packed
  
  .pass2:
@@ -224,7 +224,7 @@ Index: src/x86/itx16_sse.asm
      lea                dstq, [dstq+strideq*8]
      sub                dstq, strideq
      neg             strideq
-@@ -2110,6 +2138,7 @@ cglobal iidentity_8x8_internal_16bpc, 0, 0, 0, dst, st
+@@ -2117,6 +2145,7 @@ cglobal iidentity_8x8_internal_16bpc, 0, 0, 0, dst, st
      jmp m_suffix(idct_8x8_internal_8bpc, _ssse3).pass1_end3
  
  .pass2:
@@ -232,7 +232,7 @@ Index: src/x86/itx16_sse.asm
  %if ARCH_X86_32
      lea                  r5, [o(itx8_start)]
  %endif
-@@ -2211,6 +2240,7 @@ cglobal idct_8x16_internal_16bpc, 0, 0, 0, dst, stride
+@@ -2218,6 +2247,7 @@ cglobal idct_8x16_internal_16bpc, 0, 0, 0, dst, stride
      jmp                tx2q
  
  .pass2:
@@ -240,7 +240,7 @@ Index: src/x86/itx16_sse.asm
  %if ARCH_X86_32
      lea                  r5, [o(itx8_start)]
  %endif
-@@ -2299,6 +2329,7 @@ cglobal iadst_8x16_internal_16bpc, 0, 0, 0, dst, strid
+@@ -2306,6 +2336,7 @@ cglobal iadst_8x16_internal_16bpc, 0, 0, 0, dst, strid
      jmp m(idct_8x16_internal_16bpc).pass1_full
  
  .pass2:
@@ -248,7 +248,7 @@ Index: src/x86/itx16_sse.asm
  %if ARCH_X86_32
      lea                  r5, [o(itx8_start)]
  %endif
-@@ -2380,6 +2411,7 @@ cglobal iflipadst_8x16_internal_16bpc, 0, 0, 0, dst, s
+@@ -2387,6 +2418,7 @@ cglobal iflipadst_8x16_internal_16bpc, 0, 0, 0, dst, s
      jmp m(idct_8x16_internal_16bpc).pass1_full
  
  .pass2:
@@ -256,7 +256,7 @@ Index: src/x86/itx16_sse.asm
      lea                  r3, [strideq*3]
      lea                  r3, [r3*5]
      add                dstq, r3
-@@ -2402,6 +2434,7 @@ cglobal iidentity_8x16_internal_16bpc, 0, 0, 0, dst, s
+@@ -2409,6 +2441,7 @@ cglobal iidentity_8x16_internal_16bpc, 0, 0, 0, dst, s
      jmp m(idct_8x16_internal_16bpc).pass1_full
  
  .pass2:
@@ -264,7 +264,7 @@ Index: src/x86/itx16_sse.asm
  %if ARCH_X86_64
      mova                 m4, [o(pw_2048)]
      mova                 m5, [o(pixel_10bpc_max)]
-@@ -2430,6 +2463,7 @@ cglobal iidentity_8x16_internal_16bpc, 0, 0, 0, dst, s
+@@ -2437,6 +2470,7 @@ cglobal iidentity_8x16_internal_16bpc, 0, 0, 0, dst, s
  .end:
      RET
  .main:
@@ -272,7 +272,7 @@ Index: src/x86/itx16_sse.asm
      ; y = pmulhrsw(x, pw_1697x16); x = paddsw(x, x); x = paddsw(x, y)
  %if ARCH_X86_32
      mova                 m7, [o(pw_1697x16)]
-@@ -2836,6 +2870,7 @@ cglobal idct_16x4_internal_16bpc, 0, 0, 0, dst, stride
+@@ -2843,6 +2877,7 @@ cglobal idct_16x4_internal_16bpc, 0, 0, 0, dst, stride
      ret
  
  .pass2:
@@ -280,7 +280,7 @@ Index: src/x86/itx16_sse.asm
      lea                  r4, [o(m_suffix(idct_8x4_internal_8bpc, _ssse3).main)]
  .pass2_loop:
      lea                  r3, [strideq*3]
-@@ -2890,6 +2925,7 @@ cglobal iadst_16x4_internal_16bpc, 0, 0, 0, dst, strid
+@@ -2897,6 +2932,7 @@ cglobal iadst_16x4_internal_16bpc, 0, 0, 0, dst, strid
  %endif
  
  .main:
@@ -288,7 +288,7 @@ Index: src/x86/itx16_sse.asm
  %if ARCH_X86_64
      mova                m11, [o(pd_2048)]
      mova                m12, [o(clip_18b_min)]
-@@ -3312,6 +3348,7 @@ cglobal iadst_16x4_internal_16bpc, 0, 0, 0, dst, strid
+@@ -3319,6 +3355,7 @@ cglobal iadst_16x4_internal_16bpc, 0, 0, 0, dst, strid
      ret
  
  .pass2:
@@ -296,7 +296,7 @@ Index: src/x86/itx16_sse.asm
      lea                  r4, [o(m_suffix(iadst_8x4_internal_8bpc, _ssse3).main)]
      jmp m(idct_16x4_internal_16bpc).pass2_loop
  
-@@ -3364,6 +3401,7 @@ cglobal iflipadst_16x4_internal_16bpc, 0, 0, 0, dst, s
+@@ -3371,6 +3408,7 @@ cglobal iflipadst_16x4_internal_16bpc, 0, 0, 0, dst, s
  %endif
  
  .pass2:
@@ -304,7 +304,7 @@ Index: src/x86/itx16_sse.asm
      lea                  r3, [strideq*3]
      lea                dstq, [dstq+r3]
      neg             strideq
-@@ -3438,12 +3476,14 @@ cglobal iidentity_16x4_internal_16bpc, 0, 0, 0, dst, s
+@@ -3445,12 +3483,14 @@ cglobal iidentity_16x4_internal_16bpc, 0, 0, 0, dst, s
  %endif
  
  .pass2:
@@ -319,7 +319,7 @@ Index: src/x86/itx16_sse.asm
  %if ARCH_X86_64
      pmulhrsw             m4, m0, m12
      pmulhrsw             m5, m1, m12
-@@ -3543,6 +3583,7 @@ cglobal idct_16x8_internal_16bpc, 0, 0, 0, dst, stride
+@@ -3550,6 +3590,7 @@ cglobal idct_16x8_internal_16bpc, 0, 0, 0, dst, stride
  
      jmp                tx2q
  .main:
@@ -327,7 +327,7 @@ Index: src/x86/itx16_sse.asm
  %if ARCH_X86_64
      mova                m11, [o(pd_2048)]
      mova                m12, [o(clip_18b_min)]
-@@ -3585,6 +3626,7 @@ cglobal idct_16x8_internal_16bpc, 0, 0, 0, dst, stride
+@@ -3592,6 +3633,7 @@ cglobal idct_16x8_internal_16bpc, 0, 0, 0, dst, stride
      ret
  
  .pass2:
@@ -335,7 +335,7 @@ Index: src/x86/itx16_sse.asm
  %if ARCH_X86_32
      mov             strideq, [rsp+gprsize+12*16]
  %endif
-@@ -3638,6 +3680,7 @@ cglobal iadst_16x8_internal_16bpc, 0, 0, 0, dst, strid
+@@ -3645,6 +3687,7 @@ cglobal iadst_16x8_internal_16bpc, 0, 0, 0, dst, strid
      jmp m(idct_16x8_internal_16bpc).loop_main
  
  .main:
@@ -343,7 +343,7 @@ Index: src/x86/itx16_sse.asm
  %if ARCH_X86_64
      mova                m11, [o(pd_2048)]
      mova                m12, [o(clip_18b_min)]
-@@ -3684,6 +3727,7 @@ cglobal iadst_16x8_internal_16bpc, 0, 0, 0, dst, strid
+@@ -3691,6 +3734,7 @@ cglobal iadst_16x8_internal_16bpc, 0, 0, 0, dst, strid
      ret
  
  .pass2:
@@ -351,7 +351,7 @@ Index: src/x86/itx16_sse.asm
  %if ARCH_X86_32
      mov             strideq, [rsp+gprsize+12*16]
  %endif
-@@ -3737,6 +3781,7 @@ cglobal iflipadst_16x8_internal_16bpc, 0, 0, 0, dst, s
+@@ -3744,6 +3788,7 @@ cglobal iflipadst_16x8_internal_16bpc, 0, 0, 0, dst, s
      lea                  t0, [o(.main)]
      jmp m(idct_16x8_internal_16bpc).loop_main
  .main:
@@ -359,7 +359,7 @@ Index: src/x86/itx16_sse.asm
      call m(iadst_16x8_internal_16bpc).main
  %if ARCH_X86_64
      pshufd               m1, m0, q1032
-@@ -3768,6 +3813,7 @@ cglobal iflipadst_16x8_internal_16bpc, 0, 0, 0, dst, s
+@@ -3775,6 +3820,7 @@ cglobal iflipadst_16x8_internal_16bpc, 0, 0, 0, dst, s
      ret
  
  .pass2:
@@ -367,7 +367,7 @@ Index: src/x86/itx16_sse.asm
  %if ARCH_X86_32
      mov             strideq, [rsp+gprsize+12*16]
  %endif
-@@ -3791,6 +3837,7 @@ cglobal iidentity_16x8_internal_16bpc, 0, 0, 0, dst, s
+@@ -3798,6 +3844,7 @@ cglobal iidentity_16x8_internal_16bpc, 0, 0, 0, dst, s
      lea                  t0, [o(.main)]
      jmp m(idct_16x8_internal_16bpc).loop_main
  .main:
@@ -375,7 +375,7 @@ Index: src/x86/itx16_sse.asm
  %if ARCH_X86_64
      mova                m15, [o(pd_2896)]
      pmulld               m0, m15, [cq+ 0*32+r5]
-@@ -3888,6 +3935,7 @@ cglobal iidentity_16x8_internal_16bpc, 0, 0, 0, dst, s
+@@ -3895,6 +3942,7 @@ cglobal iidentity_16x8_internal_16bpc, 0, 0, 0, dst, s
  %endif
      ret
  .pass2:
@@ -383,7 +383,7 @@ Index: src/x86/itx16_sse.asm
  %if ARCH_X86_32
      mov             strideq, [rsp+gprsize+12*16]
  %endif
-@@ -4013,6 +4061,7 @@ cglobal idct_16x16_internal_16bpc, 0, 0, 0, dst, strid
+@@ -4020,6 +4068,7 @@ cglobal idct_16x16_internal_16bpc, 0, 0, 0, dst, strid
  %endif
      jmp                tx2q
  .main:
@@ -391,7 +391,7 @@ Index: src/x86/itx16_sse.asm
  %if ARCH_X86_64
      mova                m11, [o(pd_2048)]
      mova                m12, [o(clip_18b_min)]
-@@ -4147,6 +4196,7 @@ cglobal idct_16x16_internal_16bpc, 0, 0, 0, dst, strid
+@@ -4154,6 +4203,7 @@ cglobal idct_16x16_internal_16bpc, 0, 0, 0, dst, strid
      ret
  
  .pass2:
@@ -399,7 +399,7 @@ Index: src/x86/itx16_sse.asm
  %if ARCH_X86_64
      mova                 m8, [o(pw_2048)]
      pxor                 m9, m9
-@@ -4246,6 +4296,7 @@ cglobal iadst_16x16_internal_16bpc, 0, 0, 0, dst, stri
+@@ -4253,6 +4303,7 @@ cglobal iadst_16x16_internal_16bpc, 0, 0, 0, dst, stri
      jmp m(idct_16x16_internal_16bpc).pass1_full
  
  .main:
@@ -407,7 +407,7 @@ Index: src/x86/itx16_sse.asm
  %if ARCH_X86_64
      mova                m11, [o(pd_2048)]
      mova                m12, [o(clip_18b_min)]
-@@ -4352,6 +4403,7 @@ cglobal iadst_16x16_internal_16bpc, 0, 0, 0, dst, stri
+@@ -4359,6 +4410,7 @@ cglobal iadst_16x16_internal_16bpc, 0, 0, 0, dst, stri
  %endif
      ret
  .pass2:
@@ -415,7 +415,7 @@ Index: src/x86/itx16_sse.asm
  %if ARCH_X86_64
      mova                 m8, [o(pw_2048)]
      mova                m11, [o(pw_m2048)]
-@@ -4452,6 +4504,7 @@ cglobal iflipadst_16x16_internal_16bpc, 0, 0, 0, dst, 
+@@ -4459,6 +4511,7 @@ cglobal iflipadst_16x16_internal_16bpc, 0, 0, 0, dst, 
      jmp m(idct_16x16_internal_16bpc).pass1_full
  
  .main:
@@ -423,7 +423,7 @@ Index: src/x86/itx16_sse.asm
      call m(iadst_16x16_internal_16bpc).main
  %if ARCH_X86_64
      mova                 m1, m0
-@@ -4483,6 +4536,7 @@ cglobal iflipadst_16x16_internal_16bpc, 0, 0, 0, dst, 
+@@ -4490,6 +4543,7 @@ cglobal iflipadst_16x16_internal_16bpc, 0, 0, 0, dst, 
      ret
  
  .pass2:
@@ -431,7 +431,7 @@ Index: src/x86/itx16_sse.asm
      lea                  r3, [strideq*3]
      lea                  r3, [r3*5]
      add                dstq, r3
-@@ -4503,6 +4557,7 @@ cglobal iidentity_16x16_internal_16bpc, 0, 0, 0, dst, 
+@@ -4510,6 +4564,7 @@ cglobal iidentity_16x16_internal_16bpc, 0, 0, 0, dst, 
      jmp m(idct_16x16_internal_16bpc).pass1_full
  
  .main:
@@ -439,7 +439,7 @@ Index: src/x86/itx16_sse.asm
  %if ARCH_X86_64
      mova                m15, [o(pd_11586)]
      pmulld               m0, m15, [cq+ 0*64+r5]
-@@ -4581,6 +4636,7 @@ cglobal iidentity_16x16_internal_16bpc, 0, 0, 0, dst, 
+@@ -4588,6 +4643,7 @@ cglobal iidentity_16x16_internal_16bpc, 0, 0, 0, dst, 
      ret
  
  .pass2:
@@ -447,7 +447,7 @@ Index: src/x86/itx16_sse.asm
  %if ARCH_X86_64
      mova                 m4, [o(pw_2048)]
      mova                 m5, [o(pixel_10bpc_max)]
-@@ -4659,6 +4715,7 @@ ALIGN function_align
+@@ -4666,6 +4722,7 @@ ALIGN function_align
  .main_zero:
      REPX {mova [cq+128*x], m6}, 0, 1, 2, 3, 4, 5, 6, 7
  .main:
@@ -455,7 +455,7 @@ Index: src/x86/itx16_sse.asm
      punpckhwd            m4, m0, m1
      punpcklwd            m0, m1
      punpckhwd            m1, m2, m3
-@@ -4770,6 +4827,7 @@ cglobal inv_txfm_add_identity_identity_16x32_16bpc, 4,
+@@ -4777,6 +4834,7 @@ cglobal inv_txfm_add_identity_identity_16x32_16bpc, 4,
      RET
  ALIGN function_align
  .main:
@@ -463,7 +463,7 @@ Index: src/x86/itx16_sse.asm
      mova                 m0, [cq+128*0]
      packssdw             m0, [cq+128*1]
      mova                 m1, [cq+128*2]
-@@ -4858,6 +4916,7 @@ cglobal inv_txfm_add_identity_identity_32x16_16bpc, 4,
+@@ -4865,6 +4923,7 @@ cglobal inv_txfm_add_identity_identity_32x16_16bpc, 4,
      RET
  ALIGN function_align
  .main:
@@ -471,7 +471,7 @@ Index: src/x86/itx16_sse.asm
      mova                 m0, [cq+64*0]
      packssdw             m0, [cq+64*1]
      mova                 m1, [cq+64*2]
-@@ -4970,6 +5029,7 @@ ALIGN function_align
+@@ -4977,6 +5036,7 @@ ALIGN function_align
      sub                  cq, 128*8
      sub                dstq, 16
  .main:
@@ -479,7 +479,7 @@ Index: src/x86/itx16_sse.asm
      mova                 m0, [cq+128*0]
      packssdw             m0, [cq+128*1]
      mova                 m1, [cq+128*2]
-@@ -5093,6 +5153,7 @@ cglobal inv_txfm_add_dct_dct_8x32_16bpc, 4, 7, 15, 0-3
+@@ -5100,6 +5160,7 @@ cglobal inv_txfm_add_dct_dct_8x32_16bpc, 4, 7, 15, 0-3
      RET
  
  .pass2:
@@ -487,7 +487,7 @@ Index: src/x86/itx16_sse.asm
  %if ARCH_X86_32
      lea                  r5, [o(itx8_start)]
  %endif
-@@ -6256,6 +6317,7 @@ cglobal inv_txfm_add_dct_dct_32x16_16bpc, 4, 7, 16, 0-
+@@ -6263,6 +6324,7 @@ cglobal inv_txfm_add_dct_dct_32x16_16bpc, 4, 7, 16, 0-
      RET
  
  .pass2:
@@ -495,7 +495,7 @@ Index: src/x86/itx16_sse.asm
  %if ARCH_X86_64
      mova                 m8, [o(pw_2048)]
      pxor                 m9, m9
-@@ -6770,6 +6832,7 @@ cglobal inv_txfm_add_dct_dct_16x64_16bpc, 4, 7, 16, \
+@@ -6777,6 +6839,7 @@ cglobal inv_txfm_add_dct_dct_16x64_16bpc, 4, 7, 16, \
      RET
  
  .pass2:
@@ -503,7 +503,7 @@ Index: src/x86/itx16_sse.asm
  %if ARCH_X86_32
      lea                  r5, [o(itx8_start)]
  %endif
-@@ -7220,6 +7283,7 @@ cglobal inv_txfm_add_dct_dct_64x16_16bpc, 4, 7, 16, 0-
+@@ -7227,6 +7290,7 @@ cglobal inv_txfm_add_dct_dct_64x16_16bpc, 4, 7, 16, 0-
      RET
  
  .pass2:

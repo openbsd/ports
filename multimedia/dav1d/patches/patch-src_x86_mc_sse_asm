@@ -927,7 +927,7 @@ Index: src/x86/mc_sse.asm
      mov    dword [rsp+0x90], 16
      movifprep   tmp_stridem, 256
  .dy2_w_start:
-@@ -8497,6 +8626,7 @@ ALIGN function_align
+@@ -8511,6 +8640,7 @@ ALIGN function_align
      ret
  ALIGN function_align
  .h:
@@ -935,7 +935,7 @@ Index: src/x86/mc_sse.asm
  %if ARCH_X86_32
   %define m8  m3
   %define m9  m4
-@@ -8577,6 +8707,7 @@ DECLARE_REG_TMP 6, 7
+@@ -8591,6 +8721,7 @@ DECLARE_REG_TMP 6, 7
      %1                    0
      lea                dstq, [dstq+strideq*4]
  .w4: ; tile 4x
@@ -943,7 +943,7 @@ Index: src/x86/mc_sse.asm
      movd   [dstq          ], m0      ; copy dw[0]
      pshuflw              m1, m0, q1032 ; swap dw[1] and dw[0]
      movd   [dstq+strideq*1], m1      ; copy dw[1]
-@@ -8592,6 +8723,7 @@ DECLARE_REG_TMP 6, 7
+@@ -8606,6 +8737,7 @@ DECLARE_REG_TMP 6, 7
      %1                    0
      lea                dstq, [dstq+strideq*2]
  .w8:
@@ -951,7 +951,7 @@ Index: src/x86/mc_sse.asm
      movq   [dstq          ], m0
      movhps [dstq+strideq*1], m0
      sub                  hd, 2
-@@ -8602,6 +8734,7 @@ DECLARE_REG_TMP 6, 7
+@@ -8616,6 +8748,7 @@ DECLARE_REG_TMP 6, 7
      %1                    0
      lea                dstq, [dstq+strideq]
  .w16:
@@ -959,7 +959,7 @@ Index: src/x86/mc_sse.asm
      mova   [dstq          ], m0
      dec                  hd
      jg .w16_loop
-@@ -8611,6 +8744,7 @@ DECLARE_REG_TMP 6, 7
+@@ -8625,6 +8758,7 @@ DECLARE_REG_TMP 6, 7
      %1                    0
      lea                dstq, [dstq+strideq]
  .w32:
@@ -967,7 +967,7 @@ Index: src/x86/mc_sse.asm
      mova   [dstq          ], m0
      %1                    2
      mova   [dstq + 16     ], m0
-@@ -8622,6 +8756,7 @@ DECLARE_REG_TMP 6, 7
+@@ -8636,6 +8770,7 @@ DECLARE_REG_TMP 6, 7
      %1                    0
      add                dstq, strideq
  .w64:
@@ -975,7 +975,7 @@ Index: src/x86/mc_sse.asm
      %assign i 0
      %rep 4
      mova   [dstq + i*16   ], m0
-@@ -8638,6 +8773,7 @@ DECLARE_REG_TMP 6, 7
+@@ -8652,6 +8787,7 @@ DECLARE_REG_TMP 6, 7
      %1                    0
      add                dstq, strideq
  .w128:
@@ -983,7 +983,7 @@ Index: src/x86/mc_sse.asm
      %assign i 0
      %rep 8
      mova   [dstq + i*16   ], m0
-@@ -8819,6 +8955,7 @@ cglobal w_mask_420_8bpc, 4, 7, 9, dst, stride, tmp1, t
+@@ -8831,6 +8967,7 @@ cglobal w_mask_420_8bpc, 4, 7, 9, dst, stride, tmp1, t
      add               maskq, 4
      lea                dstq, [dstq+strideq*2]
  .w4:
@@ -991,7 +991,7 @@ Index: src/x86/mc_sse.asm
      pshufd               m3, m2, q2020
      pshufd               m2, m2, q3131
      psubw                m1, m7, m3
-@@ -8842,6 +8979,7 @@ cglobal w_mask_420_8bpc, 4, 7, 9, dst, stride, tmp1, t
+@@ -8854,6 +8991,7 @@ cglobal w_mask_420_8bpc, 4, 7, 9, dst, stride, tmp1, t
      add               maskq, 4
      lea                dstq, [dstq+strideq*2]
  .w8:
@@ -999,7 +999,7 @@ Index: src/x86/mc_sse.asm
      movhlps              m3, m2
      psubw                m1, m7, m2
      psubw                m1, m3
-@@ -8858,6 +8996,7 @@ cglobal w_mask_420_8bpc, 4, 7, 9, dst, stride, tmp1, t
+@@ -8870,6 +9008,7 @@ cglobal w_mask_420_8bpc, 4, 7, 9, dst, stride, tmp1, t
      add               maskq, 8
      lea                dstq, [dstq+strideq*2]
  .w16:
@@ -1007,7 +1007,7 @@ Index: src/x86/mc_sse.asm
      mova   [dstq+strideq*1], m2
      mova   [dstq+strideq*0], m0
      call .main
-@@ -8875,6 +9014,7 @@ cglobal w_mask_420_8bpc, 4, 7, 9, dst, stride, tmp1, t
+@@ -8887,6 +9026,7 @@ cglobal w_mask_420_8bpc, 4, 7, 9, dst, stride, tmp1, t
      add               maskq, 16
      lea                dstq, [dstq+strideq*2]
  .w32:
@@ -1015,7 +1015,7 @@ Index: src/x86/mc_sse.asm
      mova            [maskq], m2
      mova [dstq+strideq*0+16*0], m0
      call .main
-@@ -8889,6 +9029,7 @@ cglobal w_mask_420_8bpc, 4, 7, 9, dst, stride, tmp1, t
+@@ -8901,6 +9041,7 @@ cglobal w_mask_420_8bpc, 4, 7, 9, dst, stride, tmp1, t
      add               maskq, 16*2
      lea                dstq, [dstq+strideq*2]
  .w64:
@@ -1023,7 +1023,7 @@ Index: src/x86/mc_sse.asm
      mova       [maskq+16*0], m2
      mova [dstq+strideq*0+16*0], m0
      call .main
-@@ -8909,6 +9050,7 @@ cglobal w_mask_420_8bpc, 4, 7, 9, dst, stride, tmp1, t
+@@ -8921,6 +9062,7 @@ cglobal w_mask_420_8bpc, 4, 7, 9, dst, stride, tmp1, t
      add               maskq, 16*4
      lea                dstq, [dstq+strideq*2]
  .w128:
@@ -1031,7 +1031,7 @@ Index: src/x86/mc_sse.asm
      mova       [maskq+16*0], m2
      mova [dstq+strideq*0+16*0], m0
      call .main
-@@ -9012,6 +9154,7 @@ cglobal w_mask_422_8bpc, 4, 7, 11, dst, stride, tmp1, 
+@@ -9024,6 +9166,7 @@ cglobal w_mask_422_8bpc, 4, 7, 11, dst, stride, tmp1, 
      add               maskq, 8
      lea                dstq, [dstq+strideq*2]
  .w4:
@@ -1039,7 +1039,7 @@ Index: src/x86/mc_sse.asm
      packuswb             m2, m2
      psubb                m1, m7, m2
  %if ARCH_X86_64
-@@ -9037,6 +9180,7 @@ cglobal w_mask_422_8bpc, 4, 7, 11, dst, stride, tmp1, 
+@@ -9049,6 +9192,7 @@ cglobal w_mask_422_8bpc, 4, 7, 11, dst, stride, tmp1, 
      add               maskq, 16
      lea                dstq, [dstq+strideq*2]
  .w8:
@@ -1047,7 +1047,7 @@ Index: src/x86/mc_sse.asm
      W_MASK_422_BACKUP     0
      movq   [dstq+strideq*0], m0
      movhps [dstq+strideq*1], m0
-@@ -9053,6 +9197,7 @@ cglobal w_mask_422_8bpc, 4, 7, 11, dst, stride, tmp1, 
+@@ -9065,6 +9209,7 @@ cglobal w_mask_422_8bpc, 4, 7, 11, dst, stride, tmp1, 
      add               maskq, 16
      lea                dstq, [dstq+strideq*2]
  .w16:
@@ -1055,7 +1055,7 @@ Index: src/x86/mc_sse.asm
      W_MASK_422_BACKUP     0
      mova   [dstq+strideq*0], m0
      call mangle(private_prefix %+ _w_mask_420_8bpc_ssse3).main
-@@ -9066,6 +9211,7 @@ cglobal w_mask_422_8bpc, 4, 7, 11, dst, stride, tmp1, 
+@@ -9078,6 +9223,7 @@ cglobal w_mask_422_8bpc, 4, 7, 11, dst, stride, tmp1, 
      add               maskq, 16
      add                dstq, strideq
  .w32:
@@ -1063,7 +1063,7 @@ Index: src/x86/mc_sse.asm
      W_MASK_422_BACKUP     0
      mova        [dstq+16*0], m0
      call mangle(private_prefix %+ _w_mask_420_8bpc_ssse3).main
-@@ -9079,6 +9225,7 @@ cglobal w_mask_422_8bpc, 4, 7, 11, dst, stride, tmp1, 
+@@ -9091,6 +9237,7 @@ cglobal w_mask_422_8bpc, 4, 7, 11, dst, stride, tmp1, 
      add               maskq, 16*2
      add                dstq, strideq
  .w64:
@@ -1071,7 +1071,7 @@ Index: src/x86/mc_sse.asm
      W_MASK_422_BACKUP     0
      mova        [dstq+16*0], m0
      call mangle(private_prefix %+ _w_mask_420_8bpc_ssse3).main
-@@ -9098,6 +9245,7 @@ cglobal w_mask_422_8bpc, 4, 7, 11, dst, stride, tmp1, 
+@@ -9110,6 +9257,7 @@ cglobal w_mask_422_8bpc, 4, 7, 11, dst, stride, tmp1, 
      add               maskq, 16*4
      add                dstq, strideq
  .w128:
@@ -1079,7 +1079,7 @@ Index: src/x86/mc_sse.asm
      W_MASK_422_BACKUP     0
      mova        [dstq+16*0], m0
      call mangle(private_prefix %+ _w_mask_420_8bpc_ssse3).main
-@@ -9148,6 +9296,7 @@ cglobal w_mask_444_8bpc, 4, 7, 9, dst, stride, tmp1, t
+@@ -9160,6 +9308,7 @@ cglobal w_mask_444_8bpc, 4, 7, 9, dst, stride, tmp1, t
      call .main
      lea                dstq, [dstq+strideq*2]
  .w4:
@@ -1087,7 +1087,7 @@ Index: src/x86/mc_sse.asm
      movd   [dstq+strideq*0], m0
      pshuflw              m1, m0, q1032
      movd   [dstq+strideq*1], m1
-@@ -9163,6 +9312,7 @@ cglobal w_mask_444_8bpc, 4, 7, 9, dst, stride, tmp1, t
+@@ -9175,6 +9324,7 @@ cglobal w_mask_444_8bpc, 4, 7, 9, dst, stride, tmp1, t
      call .main
      lea                dstq, [dstq+strideq*2]
  .w8:
@@ -1095,7 +1095,7 @@ Index: src/x86/mc_sse.asm
      movq   [dstq+strideq*0], m0
      movhps [dstq+strideq*1], m0
      sub                  hd, 2
-@@ -9172,6 +9322,7 @@ cglobal w_mask_444_8bpc, 4, 7, 9, dst, stride, tmp1, t
+@@ -9184,6 +9334,7 @@ cglobal w_mask_444_8bpc, 4, 7, 9, dst, stride, tmp1, t
      call .main
      lea                dstq, [dstq+strideq*2]
  .w16:
@@ -1103,7 +1103,7 @@ Index: src/x86/mc_sse.asm
      mova   [dstq+strideq*0], m0
      call .main
      mova   [dstq+strideq*1], m0
-@@ -9182,6 +9333,7 @@ cglobal w_mask_444_8bpc, 4, 7, 9, dst, stride, tmp1, t
+@@ -9194,6 +9345,7 @@ cglobal w_mask_444_8bpc, 4, 7, 9, dst, stride, tmp1, t
      call .main
      add                dstq, strideq
  .w32:
@@ -1111,7 +1111,7 @@ Index: src/x86/mc_sse.asm
      mova        [dstq+16*0], m0
      call .main
      mova        [dstq+16*1], m0
-@@ -9192,6 +9344,7 @@ cglobal w_mask_444_8bpc, 4, 7, 9, dst, stride, tmp1, t
+@@ -9204,6 +9356,7 @@ cglobal w_mask_444_8bpc, 4, 7, 9, dst, stride, tmp1, t
      call .main
      add                dstq, strideq
  .w64:
@@ -1119,7 +1119,7 @@ Index: src/x86/mc_sse.asm
      mova        [dstq+16*0], m0
      call .main
      mova        [dstq+16*1], m0
-@@ -9206,6 +9359,7 @@ cglobal w_mask_444_8bpc, 4, 7, 9, dst, stride, tmp1, t
+@@ -9218,6 +9371,7 @@ cglobal w_mask_444_8bpc, 4, 7, 9, dst, stride, tmp1, t
      call .main
      add                dstq, strideq
  .w128:
@@ -1127,7 +1127,7 @@ Index: src/x86/mc_sse.asm
      mova        [dstq+16*0], m0
      call .main
      mova        [dstq+16*1], m0
-@@ -9284,6 +9438,7 @@ cglobal blend_8bpc, 3, 7, 7, dst, ds, tmp, w, h, mask
+@@ -9296,6 +9450,7 @@ cglobal blend_8bpc, 3, 7, 7, dst, ds, tmp, w, h, mask
      lea                  r6, [dsq*3]
      jmp                  wq
  .w4:
@@ -1135,7 +1135,7 @@ Index: src/x86/mc_sse.asm
      movq                 m0, [maskq]; m
      movd                 m1, [dstq+dsq*0] ; a
      movd                 m6, [dstq+dsq*1]
-@@ -9305,6 +9460,7 @@ cglobal blend_8bpc, 3, 7, 7, dst, ds, tmp, w, h, mask
+@@ -9317,6 +9472,7 @@ cglobal blend_8bpc, 3, 7, 7, dst, ds, tmp, w, h, mask
      jg .w4
      RET
  .w8:
@@ -1143,7 +1143,7 @@ Index: src/x86/mc_sse.asm
      mova                 m0, [maskq]; m
      movq                 m1, [dstq+dsq*0] ; a
      movhps               m1, [dstq+dsq*1]
-@@ -9319,6 +9475,7 @@ cglobal blend_8bpc, 3, 7, 7, dst, ds, tmp, w, h, mask
+@@ -9331,6 +9487,7 @@ cglobal blend_8bpc, 3, 7, 7, dst, ds, tmp, w, h, mask
      jg .w8
      RET
  .w16:
@@ -1151,7 +1151,7 @@ Index: src/x86/mc_sse.asm
      mova                 m0, [maskq]; m
      mova                 m1, [dstq] ; a
      mova                 m6, [tmpq] ; b
-@@ -9331,6 +9488,7 @@ cglobal blend_8bpc, 3, 7, 7, dst, ds, tmp, w, h, mask
+@@ -9343,6 +9500,7 @@ cglobal blend_8bpc, 3, 7, 7, dst, ds, tmp, w, h, mask
      jg .w16
      RET
  .w32:
@@ -1159,7 +1159,7 @@ Index: src/x86/mc_sse.asm
      %assign i 0
      %rep 2
      mova                 m0, [maskq+16*i]; m
-@@ -9358,6 +9516,7 @@ cglobal blend_v_8bpc, 3, 6, 6, dst, ds, tmp, w, h, mas
+@@ -9370,6 +9528,7 @@ cglobal blend_v_8bpc, 3, 6, 6, dst, ds, tmp, w, h, mas
      add               maskq, obmc_masks-blend_v_ssse3_table
      jmp                  wq
  .w2:
@@ -1167,7 +1167,7 @@ Index: src/x86/mc_sse.asm
      movd                 m3, [maskq+4]
      punpckldq            m3, m3
      ; 2 mask blend is provided for 4 pixels / 2 lines
-@@ -9379,6 +9538,7 @@ cglobal blend_v_8bpc, 3, 6, 6, dst, ds, tmp, w, h, mas
+@@ -9391,6 +9550,7 @@ cglobal blend_v_8bpc, 3, 6, 6, dst, ds, tmp, w, h, mas
      jg .w2_loop
      RET
  .w4:
@@ -1175,7 +1175,7 @@ Index: src/x86/mc_sse.asm
      movddup              m3, [maskq+8]
      ; 4 mask blend is provided for 8 pixels / 2 lines
  .w4_loop:
-@@ -9399,6 +9559,7 @@ cglobal blend_v_8bpc, 3, 6, 6, dst, ds, tmp, w, h, mas
+@@ -9411,6 +9571,7 @@ cglobal blend_v_8bpc, 3, 6, 6, dst, ds, tmp, w, h, mas
      jg .w4_loop
      RET
  .w8:
@@ -1183,7 +1183,7 @@ Index: src/x86/mc_sse.asm
      mova                 m3, [maskq+16]
      ; 8 mask blend is provided for 16 pixels
  .w8_loop:
-@@ -9414,6 +9575,7 @@ cglobal blend_v_8bpc, 3, 6, 6, dst, ds, tmp, w, h, mas
+@@ -9426,6 +9587,7 @@ cglobal blend_v_8bpc, 3, 6, 6, dst, ds, tmp, w, h, mas
      jg .w8_loop
      RET
  .w16:
@@ -1191,7 +1191,7 @@ Index: src/x86/mc_sse.asm
      ; 16 mask blend is provided for 32 pixels
      mova                  m3, [maskq+32] ; obmc_masks_16[0] (64-m[0])
      mova                  m4, [maskq+48] ; obmc_masks_16[1] (64-m[1])
-@@ -9428,6 +9590,7 @@ cglobal blend_v_8bpc, 3, 6, 6, dst, ds, tmp, w, h, mas
+@@ -9440,6 +9602,7 @@ cglobal blend_v_8bpc, 3, 6, 6, dst, ds, tmp, w, h, mas
      jg .w16_loop
      RET
  .w32:
@@ -1199,7 +1199,7 @@ Index: src/x86/mc_sse.asm
  %if WIN64
      mova            [rsp+8], xmm6
  %endif
-@@ -9477,6 +9640,7 @@ cglobal blend_h_8bpc, 3, 7, 6, dst, ds, tmp, w, h, mas
+@@ -9489,6 +9652,7 @@ cglobal blend_h_8bpc, 3, 7, 6, dst, ds, tmp, w, h, mas
      neg                  hq
      jmp                  wq
  .w2:
@@ -1207,7 +1207,7 @@ Index: src/x86/mc_sse.asm
      movd                 m0, [dstq+dsq*0]
      pinsrw               m0, [dstq+dsq*1], 1
      movd                 m2, [maskq+hq*2]
-@@ -9496,6 +9660,7 @@ cglobal blend_h_8bpc, 3, 7, 6, dst, ds, tmp, w, h, mas
+@@ -9508,6 +9672,7 @@ cglobal blend_h_8bpc, 3, 7, 6, dst, ds, tmp, w, h, mas
      jl .w2
      RET
  .w4:
@@ -1215,7 +1215,7 @@ Index: src/x86/mc_sse.asm
  %if ARCH_X86_32
      mova                 m3, [base+blend_shuf]
  %else
-@@ -9521,6 +9686,7 @@ cglobal blend_h_8bpc, 3, 7, 6, dst, ds, tmp, w, h, mas
+@@ -9533,6 +9698,7 @@ cglobal blend_h_8bpc, 3, 7, 6, dst, ds, tmp, w, h, mas
      jl .w4_loop
      RET
  .w8:
@@ -1223,7 +1223,7 @@ Index: src/x86/mc_sse.asm
      movd                 m4, [maskq+hq*2]
      punpcklwd            m4, m4
      pshufd               m3, m4, q0000
-@@ -9538,6 +9704,7 @@ cglobal blend_h_8bpc, 3, 7, 6, dst, ds, tmp, w, h, mas
+@@ -9550,6 +9716,7 @@ cglobal blend_h_8bpc, 3, 7, 6, dst, ds, tmp, w, h, mas
      RET
  ; w16/w32/w64/w128
  .w16:
