@@ -2,6 +2,7 @@ COMMENT =	terminal file manager
 
 MODGO_MODNAME = github.com/antonmedv/walk
 MODGO_VERSION = v1.13.0
+REVISION =	0
 
 DISTNAME =	walk-${MODGO_VERSION}
 
@@ -9,7 +10,7 @@ CATEGORIES =	sysutils
 
 HOMEPAGE =	https://github.com/antonmedv/walk
 
-MAINTAINER =	Gonzalo L. Rodriguez <gonzalo@openbsd.org>
+MAINTAINER =	Gonzalo L. R. <gonzalo@openbsd.org>
 
 # MIT
 PERMIT_PACKAGE =	Yes

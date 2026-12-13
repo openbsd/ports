@@ -1,7 +1,7 @@
 COMMENT =		high-performance HTTP accelerator
 
 DISTNAME =		varnish-8.0.0
-REVISION =		0
+REVISION =		1
 
 CATEGORIES =		www
 
@@ -9,7 +9,7 @@ SHARED_LIBS =		varnishapi      5.0     # 8.0
 
 HOMEPAGE =		https://www.vinyl-cache.org/
 
-MAINTAINER =		Gonzalo L. Rodriguez <gonzalo@openbsd.org>
+MAINTAINER =		Gonzalo L. R. <gonzalo@openbsd.org>
 
 # BSD
 PERMIT_PACKAGE =	Yes
