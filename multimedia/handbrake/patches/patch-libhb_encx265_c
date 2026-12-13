@@ -1,7 +1,23 @@
+- libhb: fix include conflicts between x264 and x265
+- libhb: disable x265 MCSTF filter by default
+
 Index: libhb/encx265.c
 --- libhb/encx265.c.orig
 +++ libhb/encx265.c
-@@ -269,6 +269,7 @@ int encx265Init(hb_work_object_t *w, hb_job_t *job)
+@@ -180,6 +180,12 @@ int encx265Init(hb_work_object_t *w, hb_job_t *job)
+     }
+ 
+     /*
++     * Disable MCSTF to mantain more sane preset defaults
++     */
++    param->bEnableTemporalFilter = 0;
++    param->bSelectiveMCSTF = 0;
++
++    /*
+      * Some HandBrake-specific defaults; users can override them
+      * using the encoder_options string.
+      */
+@@ -269,6 +275,7 @@ int encx265Init(hb_work_object_t *w, hb_job_t *job)
          }
      }
  
@@ -9,7 +25,7 @@ Index: libhb/encx265.c
      if (job->ambient.ambient_illuminance.num && job->ambient.ambient_illuminance.den)
      {
          param->ambientIlluminance = hb_rescale_rational(job->ambient.ambient_illuminance, 10000);
-@@ -276,6 +277,7 @@ int encx265Init(hb_work_object_t *w, hb_job_t *job)
+@@ -276,6 +283,7 @@ int encx265Init(hb_work_object_t *w, hb_job_t *job)
          param->ambientLightY = hb_rescale_rational(job->ambient.ambient_light_y, 50000);
          param->bEmitAmbientViewingEnvironment = 1;
      }
@@ -17,3 +33,22 @@ Index: libhb/encx265.c
  
      if (job->chroma_location != AVCHROMA_LOC_UNSPECIFIED)
      {
+@@ -833,6 +841,18 @@ const char* hb_x265_encopt_name(const char *name)
+         if (!strcmp(name, hb_x265_encopt_synonyms[i][1]))
+             return hb_x265_encopt_synonyms[i][0];
+     return name;
++}
++
++int hb_x265_is_encoder_available(int bit_depth)
++{
++    const x265_api *api;
++    api = x265_api_query(bit_depth, X265_BUILD, NULL);
++    return (api != NULL);
++}
++
++const char * const * hb_x265_preset_get_names(void)
++{
++    return x265_preset_names;
+ }
+ 
+ #endif
