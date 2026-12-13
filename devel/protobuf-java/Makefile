@@ -1,7 +1,7 @@
 COMMENT =	Google data interchange format (protocol buffers)
 
 JAVAMAJOR=		4
-PROTOBUF_VERSION=	36.2
+PROTOBUF_VERSION=	37.0
 
 V=		${JAVAMAJOR}.${PROTOBUF_VERSION}
 
