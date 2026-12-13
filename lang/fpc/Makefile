@@ -1,16 +1,12 @@
-BROKEN-amd64 =		EAccessViolation in ppc1 following move to LLVM 16
-
 ONLY_FOR_ARCHS =	amd64 i386
 
 COMMENT =		open source compiler for Pascal/Object Pascal
-
-V =			3.2.2
-DISTNAME =		fpcbuild-${V}
+V =			3.2.4
+DISTNAME =		fpcbuild-${V}.source
 PKGNAME =		fpc-${V}
-REVISION =		0
 
-FPCBOOT-amd64 =		fpcboot-openbsd-amd64-$V-2.tar.gz
-FPCBOOT-i386 =		fpcboot-openbsd-i386-$V-1.tar.gz
+FPCBOOT-amd64 =		fpcboot-openbsd-amd64-$V-0.tar.gz
+FPCBOOT-i386 =		fpcboot-openbsd-i386-$V-0.tar.gz
 
 CATEGORIES =		lang
 
@@ -25,7 +21,7 @@ WANTLIB += c iconv pthread
 
 LIB_DEPENDS =		converters/libiconv
 
-SITES =			${SITE_SOURCEFORGE:=freepascal/}
+SITES =			https://downloads.freepascal.org/fpc/dist/${V}/source/
 SITES.boot =		https://distfiles.stumpf.co/
 DIST_SUBDIR =		fpc
 
@@ -51,7 +47,7 @@ SUBST_VARS +=		V CONFIG
 
 TEST_DEPENDS =		devel/nasm
 
-MAKE_FLAGS =		NOGDB=1
+MAKE_FLAGS =		NOGDB=1 OPT='-n -Aas'
 COMMON_ENV =		MKDIRPROG=/bin/mkdir ECHO=/bin/echo \
 			GINSTALL=/usr/bin/install DATE=/bin/date \
 			TARPROG=/bin/tar
@@ -70,6 +66,8 @@ TEST_FLAGS =		TEST_FPC="${WRKSRC}/fpcsrc/compiler/${COMPNAME}" \
 			FPCMAKE="${WRKSRC}/fpcsrc/utils/fpcm/bin/${CONFIG}/fpcmake"
 
 USE_GMAKE =		Yes
+
+WRKDIST =		${WRKDIR}/fpcbuild-${V}
 
 post-extract:
 	chmod 644 ${WRKDIR}/bootstrap/lib/libc.so*

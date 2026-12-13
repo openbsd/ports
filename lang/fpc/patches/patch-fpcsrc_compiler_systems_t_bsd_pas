@@ -1,7 +1,7 @@
 Index: fpcsrc/compiler/systems/t_bsd.pas
 --- fpcsrc/compiler/systems/t_bsd.pas.orig
 +++ fpcsrc/compiler/systems/t_bsd.pas
-@@ -497,6 +497,10 @@ begin
+@@ -515,6 +515,10 @@ begin
       not(cs_create_pic in current_settings.moduleswitches) then
      Info.ExtraOptions:=Info.ExtraOptions+' -nopie';
  
