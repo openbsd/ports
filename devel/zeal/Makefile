@@ -4,6 +4,7 @@ COMMENT =	simple offline API documentation browser
 
 V =		0.9.2
 DISTNAME =	zeal-${V}
+REVISION =	0
 
 CATEGORIES =	devel
 
@@ -26,7 +27,8 @@ EXTRACT_SUFX =	.tar.xz
 
 MODULES =	x11/qt6 devel/cmake
 
-BUILD_DEPENDS =	devel/kf6/extra-cmake-modules
+BUILD_DEPENDS =	devel/kf6/extra-cmake-modules \
+		textproc/tomlplusplus
 
 RUN_DEPENDS =	devel/desktop-file-utils \
 		x11/gtk+4,-guic
