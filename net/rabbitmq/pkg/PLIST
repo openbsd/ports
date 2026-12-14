@@ -947,6 +947,7 @@ lib/rabbitmq/plugins/rabbit_common-${V}/ebin/rabbit_framing.beam
 lib/rabbitmq/plugins/rabbit_common-${V}/ebin/rabbit_framing_amqp_0_9_1.beam
 lib/rabbitmq/plugins/rabbit_common-${V}/ebin/rabbit_heartbeat.beam
 lib/rabbitmq/plugins/rabbit_common-${V}/ebin/rabbit_http_util.beam
+lib/rabbitmq/plugins/rabbit_common-${V}/ebin/rabbit_httpc.beam
 lib/rabbitmq/plugins/rabbit_common-${V}/ebin/rabbit_json.beam
 lib/rabbitmq/plugins/rabbit_common-${V}/ebin/rabbit_log.beam
 lib/rabbitmq/plugins/rabbit_common-${V}/ebin/rabbit_misc.beam
