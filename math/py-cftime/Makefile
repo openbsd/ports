@@ -1,31 +1,29 @@
-COMMENT=	time and date handling utility functions from netcdf4-python
+COMMENT=        date and time handling functions from netcdf4-python
 
-MODPY_DISTV=	1.6.5
-DISTNAME=	cftime-${MODPY_DISTV}
-PKGNAME=	py-${DISTNAME}
+MODPY_DISTV=    1.6.6.1
+DISTNAME=       cftime-${MODPY_DISTV}
+PKGNAME=        py-${DISTNAME}
 
-CATEGORIES=	math
+CATEGORIES=     math
 
-HOMEPAGE=	https://unidata.github.io/cftime/
+HOMEPAGE=       https://unidata.github.io/cftime/
 
-MAINTAINER=	Martin Reindl <martin@catai.org>
+MAINTAINER=     Martin Reindl <martin@catai.org>
 
 # MIT
-PERMIT_PACKAGE=	Yes
+PERMIT_PACKAGE= Yes
 
-MODULES=	lang/python
-MODPY_PYBUILD=	setuptools
-MODPY_PI=	Yes
+WANTLIB +=      ${MODPY_WANTLIB} pthread
 
-BUILD_DEPENDS=	lang/cython \
-		math/py-numpy
+MODULES=        lang/python
+MODPY_PYBUILD=  setuptools
+MODPY_PI=       Yes
 
-RUN_DEPENDS=	lang/cython \
-		math/netcdf
+BUILD_DEPENDS=  lang/cython \
+                math/py-numpy
 
-TEST_DEPENDS=	devel/py-test \
-		devel/py-test-cov \
-		security/py-cryptography \
-		security/py-openssl
+RUN_DEPENDS=    math/py-numpy
+
+TEST_DEPENDS=   devel/py-test
 
 .include <bsd.port.mk>
