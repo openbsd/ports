@@ -157,6 +157,7 @@ ${P5SITE}/Image/ExifTool/MacOS.pm
 ${P5SITE}/Image/ExifTool/MakerNotes.pm
 ${P5SITE}/Image/ExifTool/Matroska.pm
 ${P5SITE}/Image/ExifTool/Microsoft.pm
+${P5SITE}/Image/ExifTool/Mini.pm
 ${P5SITE}/Image/ExifTool/Minolta.pm
 ${P5SITE}/Image/ExifTool/MinoltaRaw.pm
 ${P5SITE}/Image/ExifTool/Motorola.pm
@@ -228,6 +229,7 @@ ${P5SITE}/Image/ExifTool/Trailer.pm
 ${P5SITE}/Image/ExifTool/Unknown.pm
 ${P5SITE}/Image/ExifTool/VCard.pm
 ${P5SITE}/Image/ExifTool/Validate.pm
+${P5SITE}/Image/ExifTool/Vivo.pm
 ${P5SITE}/Image/ExifTool/Vorbis.pm
 ${P5SITE}/Image/ExifTool/WPG.pm
 ${P5SITE}/Image/ExifTool/WTV.pm
@@ -368,6 +370,7 @@ ${P5SITE}/Image/ExifTool/iWork.pm
 @man man/man3p/Image::ExifTool::MakerNotes.3p
 @man man/man3p/Image::ExifTool::Matroska.3p
 @man man/man3p/Image::ExifTool::Microsoft.3p
+@man man/man3p/Image::ExifTool::Mini.3p
 @man man/man3p/Image::ExifTool::Minolta.3p
 @man man/man3p/Image::ExifTool::MinoltaRaw.3p
 @man man/man3p/Image::ExifTool::Motorola.3p
@@ -438,6 +441,7 @@ ${P5SITE}/Image/ExifTool/iWork.pm
 @man man/man3p/Image::ExifTool::Unknown.3p
 @man man/man3p/Image::ExifTool::VCard.3p
 @man man/man3p/Image::ExifTool::Validate.3p
+@man man/man3p/Image::ExifTool::Vivo.3p
 @man man/man3p/Image::ExifTool::Vorbis.3p
 @man man/man3p/Image::ExifTool::WPG.3p
 @man man/man3p/Image::ExifTool::WTV.3p
