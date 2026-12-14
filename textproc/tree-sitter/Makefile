@@ -5,7 +5,7 @@ COMMENT =	parser generator tool and incremental parsing library
 
 GH_ACCOUNT =		tree-sitter
 GH_PROJECT =		tree-sitter
-GH_TAGNAME =		v0.27.0
+GH_TAGNAME =		v0.27.2
 
 SHARED_LIBS +=		tree-sitter	6.1 # 0.27.0
 
