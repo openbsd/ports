@@ -3,19 +3,7 @@ GNUism.
 Index: bookman
 --- bookman.orig
 +++ bookman
-@@ -83,9 +83,9 @@ done
- shift $(($OPTIND - 1))
- date=${date:-$(date +'%d %B %Y')}
- 
--[[ $1 ]] || set -- $(while read; do echo $REPLY; done)
-+[[ -n $1 ]] || set -- $(while read; do echo $REPLY; done)
- 
--[[ $outfile ]] && post="$post >$outfile"
-+[[ -n $outfile ]] && post="$post >$outfile"
- 
- {
- 	# Compute table of content from postscript output.
-@@ -127,7 +127,7 @@ date=${date:-$(date +'%d %B %Y')}
+@@ -152,7 +152,7 @@ date=${date:-$(LC_ALL=C date -u +'%d %B %Y')}
  			name = $0
  		}
  		END {print ".XE"; print ".PX"}'

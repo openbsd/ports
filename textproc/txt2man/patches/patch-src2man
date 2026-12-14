@@ -1,8 +1,9 @@
 Fix awk(1) limitation.
 
---- src2man.orig	Thu Mar 17 00:01:38 2011
-+++ src2man	Wed Mar 25 10:43:25 2015
-@@ -100,7 +100,7 @@ date=${date:-$(date +'%d %B %Y')}
+Index: src2man
+--- src2man.orig
++++ src2man
+@@ -114,7 +114,7 @@ date=${date:-$(LC_ALL=C date -u +'%d %B %Y')}
  # Extract manpages from source files. Man page content is enclosed in
  # commment blocks starting by "/** sectnum"
  #
