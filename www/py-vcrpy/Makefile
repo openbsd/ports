@@ -1,9 +1,8 @@
 COMMENT =		automatically mock HTTP interactions to speed testing
 
-MODPY_DISTV =	6.0.2
+MODPY_DISTV =		9.4.2
 DISTNAME =		vcrpy-${MODPY_DISTV}
 PKGNAME =		py-vcrpy-${MODPY_DISTV}
-REVISION =		1
 
 CATEGORIES =		www
 
@@ -19,12 +18,13 @@ MODPY_PYBUILD =		setuptools
 MODPY_PI =		Yes
 
 RUN_DEPENDS =		devel/py-wrapt \
-			textproc/py-yaml \
-			www/py-urllib3 \
-			www/py-yarl
+			textproc/py-yaml
 
-# these fail with ssl errors
-MODPY_PYTEST_ARGS =	-k 'not https'
+# online tests need network access; test_post_file needs .editorconfig,
+# which is not in the sdist
+MODPY_PYTEST_ARGS =	-m 'not online' -k 'not test_post_file'
+# trust the self-signed cert of the pytest-httpbin test server
+TEST_ENV =		REQUESTS_CA_BUNDLE=${MODPY_SITEPKG}/pytest_httpbin/certs/client.pem
 
 TEST_DEPENDS =		devel/py-mock \
 			devel/py-test-aiohttp \
