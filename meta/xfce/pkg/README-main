@@ -87,3 +87,17 @@ the compositor.
 the 'startxfce4' script now has a --wayland option.
 
 see https://wiki.xfce.org/releng/wayland_roadmap#testing for more details.
+
+Vulkan Graphics Driver
+======================
+
+The 'startxfce4' script defines the environment variable XDG_DATA_DIRS
+incorrectly for using Vulkan drivers in Xenocara if it is not manually
+set before the script is run.
+
+To load the Xenocara Vulkan drivers when Xfce starts, install the
+vulkan-loader package and add:
+
+export XDG_DATA_DIRS=/usr/X11R6/share:/usr/share:/usr/local/share
+
+to your .xsession or .xinitrc file above the startxfce4 command.

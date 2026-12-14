@@ -3,7 +3,7 @@ COMMENT-extras =	Xfce desktop meta-package (full installation)
 
 V =		4.20.0
 PKGNAME=	xfce-${V}
-REVISION-main =	0
+REVISION-main =	1
 
 PKGNAME-main =		xfce-${V}
 PKGNAME-extras =	xfce-extras-${V}
