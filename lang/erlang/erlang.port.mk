@@ -78,7 +78,7 @@ MODERL_USE_REBAR3 =	Yes
 .endif
 
 .if ${MODERL_USE_REBAR3:L} == yes
-MODERL_BUILD_DEPENDS +=	devel/rebar3,${_MODERL_FLAVOR}
+MODERL_BUILD_DEPENDS +=	devel/rebar3
 REBAR_BIN ?=		${LOCALBASE}/bin/rebar3-${MODERL_VERSION}
 # Make sure rebar gets called as 'rebar3', otherwise escript tries to call the
 # binary name (e.g. rebar3-28) as the script entrypoint.
