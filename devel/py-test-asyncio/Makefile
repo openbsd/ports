@@ -1,6 +1,6 @@
 COMMENT=	test asyncio code with pytest
 
-MODPY_DISTV=	1.4.0
+MODPY_DISTV=	1.5.0
 DISTNAME=	pytest_asyncio-${MODPY_DISTV}
 PKGNAME=	py-test-asyncio-${MODPY_DISTV}
 
