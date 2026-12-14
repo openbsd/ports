@@ -5,6 +5,7 @@ lib/python${MODPY_VERSION}/site-packages/Crypto/Cipher/AEGIS.py
 lib/python${MODPY_VERSION}/site-packages/Crypto/Cipher/AES.py
 lib/python${MODPY_VERSION}/site-packages/Crypto/Cipher/ARC2.py
 lib/python${MODPY_VERSION}/site-packages/Crypto/Cipher/ARC4.py
+lib/python${MODPY_VERSION}/site-packages/Crypto/Cipher/Ascon.py
 lib/python${MODPY_VERSION}/site-packages/Crypto/Cipher/Blowfish.py
 lib/python${MODPY_VERSION}/site-packages/Crypto/Cipher/CAST.py
 lib/python${MODPY_VERSION}/site-packages/Crypto/Cipher/ChaCha20.py
@@ -28,6 +29,8 @@ lib/python${MODPY_VERSION}/site-packages/Crypto/Cipher/${MODPY_PYCACHE}ARC2.${MO
 lib/python${MODPY_VERSION}/site-packages/Crypto/Cipher/${MODPY_PYCACHE}ARC2.${MODPY_PYC_MAGIC_TAG}pyc
 lib/python${MODPY_VERSION}/site-packages/Crypto/Cipher/${MODPY_PYCACHE}ARC4.${MODPY_PYC_MAGIC_TAG}${MODPY_PYOEXTENSION}
 lib/python${MODPY_VERSION}/site-packages/Crypto/Cipher/${MODPY_PYCACHE}ARC4.${MODPY_PYC_MAGIC_TAG}pyc
+lib/python${MODPY_VERSION}/site-packages/Crypto/Cipher/${MODPY_PYCACHE}Ascon.${MODPY_PYC_MAGIC_TAG}${MODPY_PYOEXTENSION}
+lib/python${MODPY_VERSION}/site-packages/Crypto/Cipher/${MODPY_PYCACHE}Ascon.${MODPY_PYC_MAGIC_TAG}pyc
 lib/python${MODPY_VERSION}/site-packages/Crypto/Cipher/${MODPY_PYCACHE}Blowfish.${MODPY_PYC_MAGIC_TAG}${MODPY_PYOEXTENSION}
 lib/python${MODPY_VERSION}/site-packages/Crypto/Cipher/${MODPY_PYCACHE}Blowfish.${MODPY_PYC_MAGIC_TAG}pyc
 lib/python${MODPY_VERSION}/site-packages/Crypto/Cipher/${MODPY_PYCACHE}CAST.${MODPY_PYC_MAGIC_TAG}${MODPY_PYOEXTENSION}
@@ -112,6 +115,7 @@ ${ARMv8}@so lib/python${MODPY_VERSION}/site-packages/Crypto/Cipher/_raw_aegis_ar
 ${AESNI}@so lib/python${MODPY_VERSION}/site-packages/Crypto/Cipher/_raw_aesni${MODPY_ABI3SO}.so
 ${ARMv8}@so lib/python${MODPY_VERSION}/site-packages/Crypto/Cipher/_raw_aes_armv8${MODPY_ABI3SO}.so
 @so lib/python${MODPY_VERSION}/site-packages/Crypto/Cipher/_raw_arc2${MODPY_ABI3SO}.so
+@so lib/python${MODPY_VERSION}/site-packages/Crypto/Cipher/_raw_ascon${MODPY_ABI3SO}.so
 @so lib/python${MODPY_VERSION}/site-packages/Crypto/Cipher/_raw_blowfish${MODPY_ABI3SO}.so
 @so lib/python${MODPY_VERSION}/site-packages/Crypto/Cipher/_raw_cast${MODPY_ABI3SO}.so
 @so lib/python${MODPY_VERSION}/site-packages/Crypto/Cipher/_raw_cbc${MODPY_ABI3SO}.so
@@ -127,6 +131,9 @@ ${ARMv8}@so lib/python${MODPY_VERSION}/site-packages/Crypto/Cipher/_raw_aes_armv
 lib/python${MODPY_VERSION}/site-packages/Crypto/Cipher/_state_machine.py
 lib/python${MODPY_VERSION}/site-packages/Crypto/Cipher/oaep.py
 lib/python${MODPY_VERSION}/site-packages/Crypto/Hash/
+lib/python${MODPY_VERSION}/site-packages/Crypto/Hash/AsconCXOF128.py
+lib/python${MODPY_VERSION}/site-packages/Crypto/Hash/AsconHash256.py
+lib/python${MODPY_VERSION}/site-packages/Crypto/Hash/AsconXOF128.py
 lib/python${MODPY_VERSION}/site-packages/Crypto/Hash/BLAKE2b.py
 lib/python${MODPY_VERSION}/site-packages/Crypto/Hash/BLAKE2s.py
 lib/python${MODPY_VERSION}/site-packages/Crypto/Hash/CMAC.py
@@ -175,6 +182,12 @@ ${ARMv8}@so lib/python${MODPY_VERSION}/site-packages/Crypto/Hash/_SHA384_armv8${
 ${ARMv8}@so lib/python${MODPY_VERSION}/site-packages/Crypto/Hash/_SHA512_armv8${MODPY_ABI3SO}.so
 lib/python${MODPY_VERSION}/site-packages/Crypto/Hash/__init__.py
 lib/python${MODPY_VERSION}/site-packages/Crypto/Hash/${MODPY_PYCACHE}/
+lib/python${MODPY_VERSION}/site-packages/Crypto/Hash/${MODPY_PYCACHE}AsconCXOF128.${MODPY_PYC_MAGIC_TAG}${MODPY_PYOEXTENSION}
+lib/python${MODPY_VERSION}/site-packages/Crypto/Hash/${MODPY_PYCACHE}AsconCXOF128.${MODPY_PYC_MAGIC_TAG}pyc
+lib/python${MODPY_VERSION}/site-packages/Crypto/Hash/${MODPY_PYCACHE}AsconHash256.${MODPY_PYC_MAGIC_TAG}${MODPY_PYOEXTENSION}
+lib/python${MODPY_VERSION}/site-packages/Crypto/Hash/${MODPY_PYCACHE}AsconHash256.${MODPY_PYC_MAGIC_TAG}pyc
+lib/python${MODPY_VERSION}/site-packages/Crypto/Hash/${MODPY_PYCACHE}AsconXOF128.${MODPY_PYC_MAGIC_TAG}${MODPY_PYOEXTENSION}
+lib/python${MODPY_VERSION}/site-packages/Crypto/Hash/${MODPY_PYCACHE}AsconXOF128.${MODPY_PYC_MAGIC_TAG}pyc
 lib/python${MODPY_VERSION}/site-packages/Crypto/Hash/${MODPY_PYCACHE}BLAKE2b.${MODPY_PYC_MAGIC_TAG}${MODPY_PYOEXTENSION}
 lib/python${MODPY_VERSION}/site-packages/Crypto/Hash/${MODPY_PYCACHE}BLAKE2b.${MODPY_PYC_MAGIC_TAG}pyc
 lib/python${MODPY_VERSION}/site-packages/Crypto/Hash/${MODPY_PYCACHE}BLAKE2s.${MODPY_PYC_MAGIC_TAG}${MODPY_PYOEXTENSION}
@@ -241,6 +254,7 @@ lib/python${MODPY_VERSION}/site-packages/Crypto/Hash/${MODPY_PYCACHE}cSHAKE256.$
 lib/python${MODPY_VERSION}/site-packages/Crypto/Hash/${MODPY_PYCACHE}cSHAKE256.${MODPY_PYC_MAGIC_TAG}pyc
 lib/python${MODPY_VERSION}/site-packages/Crypto/Hash/${MODPY_PYCACHE}keccak.${MODPY_PYC_MAGIC_TAG}${MODPY_PYOEXTENSION}
 lib/python${MODPY_VERSION}/site-packages/Crypto/Hash/${MODPY_PYCACHE}keccak.${MODPY_PYC_MAGIC_TAG}pyc
+@so lib/python${MODPY_VERSION}/site-packages/Crypto/Hash/_ascon${MODPY_ABI3SO}.so
 ${AESNI}@so lib/python${MODPY_VERSION}/site-packages/Crypto/Hash/_ghash_clmul${MODPY_ABI3SO}.so
 ${ARMv8}@so lib/python${MODPY_VERSION}/site-packages/Crypto/Hash/_ghash_pmull${MODPY_ABI3SO}.so
 @so lib/python${MODPY_VERSION}/site-packages/Crypto/Hash/_ghash_portable${MODPY_ABI3SO}.so
@@ -400,6 +414,8 @@ lib/python${MODPY_VERSION}/site-packages/Crypto/SelfTest/Cipher/${MODPY_PYCACHE}
 lib/python${MODPY_VERSION}/site-packages/Crypto/SelfTest/Cipher/${MODPY_PYCACHE}test_ARC2.${MODPY_PYC_MAGIC_TAG}pyc
 lib/python${MODPY_VERSION}/site-packages/Crypto/SelfTest/Cipher/${MODPY_PYCACHE}test_ARC4.${MODPY_PYC_MAGIC_TAG}${MODPY_PYOEXTENSION}
 lib/python${MODPY_VERSION}/site-packages/Crypto/SelfTest/Cipher/${MODPY_PYCACHE}test_ARC4.${MODPY_PYC_MAGIC_TAG}pyc
+lib/python${MODPY_VERSION}/site-packages/Crypto/SelfTest/Cipher/${MODPY_PYCACHE}test_Ascon.${MODPY_PYC_MAGIC_TAG}${MODPY_PYOEXTENSION}
+lib/python${MODPY_VERSION}/site-packages/Crypto/SelfTest/Cipher/${MODPY_PYCACHE}test_Ascon.${MODPY_PYC_MAGIC_TAG}pyc
 lib/python${MODPY_VERSION}/site-packages/Crypto/SelfTest/Cipher/${MODPY_PYCACHE}test_Blowfish.${MODPY_PYC_MAGIC_TAG}${MODPY_PYOEXTENSION}
 lib/python${MODPY_VERSION}/site-packages/Crypto/SelfTest/Cipher/${MODPY_PYCACHE}test_Blowfish.${MODPY_PYC_MAGIC_TAG}pyc
 lib/python${MODPY_VERSION}/site-packages/Crypto/SelfTest/Cipher/${MODPY_PYCACHE}test_CAST.${MODPY_PYC_MAGIC_TAG}${MODPY_PYOEXTENSION}
@@ -453,6 +469,7 @@ lib/python${MODPY_VERSION}/site-packages/Crypto/SelfTest/Cipher/test_AEGIS.py
 lib/python${MODPY_VERSION}/site-packages/Crypto/SelfTest/Cipher/test_AES.py
 lib/python${MODPY_VERSION}/site-packages/Crypto/SelfTest/Cipher/test_ARC2.py
 lib/python${MODPY_VERSION}/site-packages/Crypto/SelfTest/Cipher/test_ARC4.py
+lib/python${MODPY_VERSION}/site-packages/Crypto/SelfTest/Cipher/test_Ascon.py
 lib/python${MODPY_VERSION}/site-packages/Crypto/SelfTest/Cipher/test_Blowfish.py
 lib/python${MODPY_VERSION}/site-packages/Crypto/SelfTest/Cipher/test_CAST.py
 lib/python${MODPY_VERSION}/site-packages/Crypto/SelfTest/Cipher/test_CBC.py
@@ -484,6 +501,8 @@ lib/python${MODPY_VERSION}/site-packages/Crypto/SelfTest/Hash/${MODPY_PYCACHE}__
 lib/python${MODPY_VERSION}/site-packages/Crypto/SelfTest/Hash/${MODPY_PYCACHE}__init__.${MODPY_PYC_MAGIC_TAG}pyc
 lib/python${MODPY_VERSION}/site-packages/Crypto/SelfTest/Hash/${MODPY_PYCACHE}common.${MODPY_PYC_MAGIC_TAG}${MODPY_PYOEXTENSION}
 lib/python${MODPY_VERSION}/site-packages/Crypto/SelfTest/Hash/${MODPY_PYCACHE}common.${MODPY_PYC_MAGIC_TAG}pyc
+lib/python${MODPY_VERSION}/site-packages/Crypto/SelfTest/Hash/${MODPY_PYCACHE}test_Ascon.${MODPY_PYC_MAGIC_TAG}${MODPY_PYOEXTENSION}
+lib/python${MODPY_VERSION}/site-packages/Crypto/SelfTest/Hash/${MODPY_PYCACHE}test_Ascon.${MODPY_PYC_MAGIC_TAG}pyc
 lib/python${MODPY_VERSION}/site-packages/Crypto/SelfTest/Hash/${MODPY_PYCACHE}test_BLAKE2.${MODPY_PYC_MAGIC_TAG}${MODPY_PYOEXTENSION}
 lib/python${MODPY_VERSION}/site-packages/Crypto/SelfTest/Hash/${MODPY_PYCACHE}test_BLAKE2.${MODPY_PYC_MAGIC_TAG}pyc
 lib/python${MODPY_VERSION}/site-packages/Crypto/SelfTest/Hash/${MODPY_PYCACHE}test_CMAC.${MODPY_PYC_MAGIC_TAG}${MODPY_PYOEXTENSION}
@@ -537,6 +556,7 @@ lib/python${MODPY_VERSION}/site-packages/Crypto/SelfTest/Hash/${MODPY_PYCACHE}te
 lib/python${MODPY_VERSION}/site-packages/Crypto/SelfTest/Hash/${MODPY_PYCACHE}test_shared_objects.${MODPY_PYC_MAGIC_TAG}${MODPY_PYOEXTENSION}
 lib/python${MODPY_VERSION}/site-packages/Crypto/SelfTest/Hash/${MODPY_PYCACHE}test_shared_objects.${MODPY_PYC_MAGIC_TAG}pyc
 lib/python${MODPY_VERSION}/site-packages/Crypto/SelfTest/Hash/common.py
+lib/python${MODPY_VERSION}/site-packages/Crypto/SelfTest/Hash/test_Ascon.py
 lib/python${MODPY_VERSION}/site-packages/Crypto/SelfTest/Hash/test_BLAKE2.py
 lib/python${MODPY_VERSION}/site-packages/Crypto/SelfTest/Hash/test_CMAC.py
 lib/python${MODPY_VERSION}/site-packages/Crypto/SelfTest/Hash/test_HMAC.py
@@ -645,6 +665,8 @@ lib/python${MODPY_VERSION}/site-packages/Crypto/SelfTest/PublicKey/${MODPY_PYCAC
 lib/python${MODPY_VERSION}/site-packages/Crypto/SelfTest/PublicKey/${MODPY_PYCACHE}test_RSA.${MODPY_PYC_MAGIC_TAG}pyc
 lib/python${MODPY_VERSION}/site-packages/Crypto/SelfTest/PublicKey/${MODPY_PYCACHE}test_SLHDSA.${MODPY_PYC_MAGIC_TAG}${MODPY_PYOEXTENSION}
 lib/python${MODPY_VERSION}/site-packages/Crypto/SelfTest/PublicKey/${MODPY_PYCACHE}test_SLHDSA.${MODPY_PYC_MAGIC_TAG}pyc
+lib/python${MODPY_VERSION}/site-packages/Crypto/SelfTest/PublicKey/${MODPY_PYCACHE}test_export_openssh.${MODPY_PYC_MAGIC_TAG}${MODPY_PYOEXTENSION}
+lib/python${MODPY_VERSION}/site-packages/Crypto/SelfTest/PublicKey/${MODPY_PYCACHE}test_export_openssh.${MODPY_PYC_MAGIC_TAG}pyc
 lib/python${MODPY_VERSION}/site-packages/Crypto/SelfTest/PublicKey/${MODPY_PYCACHE}test_import_Curve25519.${MODPY_PYC_MAGIC_TAG}${MODPY_PYOEXTENSION}
 lib/python${MODPY_VERSION}/site-packages/Crypto/SelfTest/PublicKey/${MODPY_PYCACHE}test_import_Curve25519.${MODPY_PYC_MAGIC_TAG}pyc
 lib/python${MODPY_VERSION}/site-packages/Crypto/SelfTest/PublicKey/${MODPY_PYCACHE}test_import_Curve448.${MODPY_PYC_MAGIC_TAG}${MODPY_PYOEXTENSION}
@@ -653,6 +675,8 @@ lib/python${MODPY_VERSION}/site-packages/Crypto/SelfTest/PublicKey/${MODPY_PYCAC
 lib/python${MODPY_VERSION}/site-packages/Crypto/SelfTest/PublicKey/${MODPY_PYCACHE}test_import_DSA.${MODPY_PYC_MAGIC_TAG}pyc
 lib/python${MODPY_VERSION}/site-packages/Crypto/SelfTest/PublicKey/${MODPY_PYCACHE}test_import_ECC.${MODPY_PYC_MAGIC_TAG}${MODPY_PYOEXTENSION}
 lib/python${MODPY_VERSION}/site-packages/Crypto/SelfTest/PublicKey/${MODPY_PYCACHE}test_import_ECC.${MODPY_PYC_MAGIC_TAG}pyc
+lib/python${MODPY_VERSION}/site-packages/Crypto/SelfTest/PublicKey/${MODPY_PYCACHE}test_import_Hybrid.${MODPY_PYC_MAGIC_TAG}${MODPY_PYOEXTENSION}
+lib/python${MODPY_VERSION}/site-packages/Crypto/SelfTest/PublicKey/${MODPY_PYCACHE}test_import_Hybrid.${MODPY_PYC_MAGIC_TAG}pyc
 lib/python${MODPY_VERSION}/site-packages/Crypto/SelfTest/PublicKey/${MODPY_PYCACHE}test_import_MLDSA.${MODPY_PYC_MAGIC_TAG}${MODPY_PYOEXTENSION}
 lib/python${MODPY_VERSION}/site-packages/Crypto/SelfTest/PublicKey/${MODPY_PYCACHE}test_import_MLDSA.${MODPY_PYC_MAGIC_TAG}pyc
 lib/python${MODPY_VERSION}/site-packages/Crypto/SelfTest/PublicKey/${MODPY_PYCACHE}test_import_MLKEM.${MODPY_PYC_MAGIC_TAG}${MODPY_PYOEXTENSION}
@@ -678,10 +702,12 @@ lib/python${MODPY_VERSION}/site-packages/Crypto/SelfTest/PublicKey/test_MLDSA.py
 lib/python${MODPY_VERSION}/site-packages/Crypto/SelfTest/PublicKey/test_MLKEM.py
 lib/python${MODPY_VERSION}/site-packages/Crypto/SelfTest/PublicKey/test_RSA.py
 lib/python${MODPY_VERSION}/site-packages/Crypto/SelfTest/PublicKey/test_SLHDSA.py
+lib/python${MODPY_VERSION}/site-packages/Crypto/SelfTest/PublicKey/test_export_openssh.py
 lib/python${MODPY_VERSION}/site-packages/Crypto/SelfTest/PublicKey/test_import_Curve25519.py
 lib/python${MODPY_VERSION}/site-packages/Crypto/SelfTest/PublicKey/test_import_Curve448.py
 lib/python${MODPY_VERSION}/site-packages/Crypto/SelfTest/PublicKey/test_import_DSA.py
 lib/python${MODPY_VERSION}/site-packages/Crypto/SelfTest/PublicKey/test_import_ECC.py
+lib/python${MODPY_VERSION}/site-packages/Crypto/SelfTest/PublicKey/test_import_Hybrid.py
 lib/python${MODPY_VERSION}/site-packages/Crypto/SelfTest/PublicKey/test_import_MLDSA.py
 lib/python${MODPY_VERSION}/site-packages/Crypto/SelfTest/PublicKey/test_import_MLKEM.py
 lib/python${MODPY_VERSION}/site-packages/Crypto/SelfTest/PublicKey/test_import_RSA.py
@@ -701,6 +727,8 @@ lib/python${MODPY_VERSION}/site-packages/Crypto/SelfTest/Signature/__init__.py
 lib/python${MODPY_VERSION}/site-packages/Crypto/SelfTest/Signature/${MODPY_PYCACHE}/
 lib/python${MODPY_VERSION}/site-packages/Crypto/SelfTest/Signature/${MODPY_PYCACHE}__init__.${MODPY_PYC_MAGIC_TAG}${MODPY_PYOEXTENSION}
 lib/python${MODPY_VERSION}/site-packages/Crypto/SelfTest/Signature/${MODPY_PYCACHE}__init__.${MODPY_PYC_MAGIC_TAG}pyc
+lib/python${MODPY_VERSION}/site-packages/Crypto/SelfTest/Signature/${MODPY_PYCACHE}test_composite.${MODPY_PYC_MAGIC_TAG}${MODPY_PYOEXTENSION}
+lib/python${MODPY_VERSION}/site-packages/Crypto/SelfTest/Signature/${MODPY_PYCACHE}test_composite.${MODPY_PYC_MAGIC_TAG}pyc
 lib/python${MODPY_VERSION}/site-packages/Crypto/SelfTest/Signature/${MODPY_PYCACHE}test_dss.${MODPY_PYC_MAGIC_TAG}${MODPY_PYOEXTENSION}
 lib/python${MODPY_VERSION}/site-packages/Crypto/SelfTest/Signature/${MODPY_PYCACHE}test_dss.${MODPY_PYC_MAGIC_TAG}pyc
 lib/python${MODPY_VERSION}/site-packages/Crypto/SelfTest/Signature/${MODPY_PYCACHE}test_eddsa.${MODPY_PYC_MAGIC_TAG}${MODPY_PYOEXTENSION}
@@ -713,6 +741,7 @@ lib/python${MODPY_VERSION}/site-packages/Crypto/SelfTest/Signature/${MODPY_PYCAC
 lib/python${MODPY_VERSION}/site-packages/Crypto/SelfTest/Signature/${MODPY_PYCACHE}test_pss.${MODPY_PYC_MAGIC_TAG}pyc
 lib/python${MODPY_VERSION}/site-packages/Crypto/SelfTest/Signature/${MODPY_PYCACHE}test_slhdsa.${MODPY_PYC_MAGIC_TAG}${MODPY_PYOEXTENSION}
 lib/python${MODPY_VERSION}/site-packages/Crypto/SelfTest/Signature/${MODPY_PYCACHE}test_slhdsa.${MODPY_PYC_MAGIC_TAG}pyc
+lib/python${MODPY_VERSION}/site-packages/Crypto/SelfTest/Signature/test_composite.py
 lib/python${MODPY_VERSION}/site-packages/Crypto/SelfTest/Signature/test_dss.py
 lib/python${MODPY_VERSION}/site-packages/Crypto/SelfTest/Signature/test_eddsa.py
 lib/python${MODPY_VERSION}/site-packages/Crypto/SelfTest/Signature/test_mldsa.py
@@ -784,6 +813,8 @@ lib/python${MODPY_VERSION}/site-packages/Crypto/Signature/${MODPY_PYCACHE}PKCS1_
 lib/python${MODPY_VERSION}/site-packages/Crypto/Signature/${MODPY_PYCACHE}PKCS1_v1_5.${MODPY_PYC_MAGIC_TAG}pyc
 lib/python${MODPY_VERSION}/site-packages/Crypto/Signature/${MODPY_PYCACHE}__init__.${MODPY_PYC_MAGIC_TAG}${MODPY_PYOEXTENSION}
 lib/python${MODPY_VERSION}/site-packages/Crypto/Signature/${MODPY_PYCACHE}__init__.${MODPY_PYC_MAGIC_TAG}pyc
+lib/python${MODPY_VERSION}/site-packages/Crypto/Signature/${MODPY_PYCACHE}composite.${MODPY_PYC_MAGIC_TAG}${MODPY_PYOEXTENSION}
+lib/python${MODPY_VERSION}/site-packages/Crypto/Signature/${MODPY_PYCACHE}composite.${MODPY_PYC_MAGIC_TAG}pyc
 lib/python${MODPY_VERSION}/site-packages/Crypto/Signature/${MODPY_PYCACHE}eddsa.${MODPY_PYC_MAGIC_TAG}${MODPY_PYOEXTENSION}
 lib/python${MODPY_VERSION}/site-packages/Crypto/Signature/${MODPY_PYCACHE}eddsa.${MODPY_PYC_MAGIC_TAG}pyc
 lib/python${MODPY_VERSION}/site-packages/Crypto/Signature/${MODPY_PYCACHE}mldsa.${MODPY_PYC_MAGIC_TAG}${MODPY_PYOEXTENSION}
@@ -794,6 +825,7 @@ lib/python${MODPY_VERSION}/site-packages/Crypto/Signature/${MODPY_PYCACHE}pss.${
 lib/python${MODPY_VERSION}/site-packages/Crypto/Signature/${MODPY_PYCACHE}pss.${MODPY_PYC_MAGIC_TAG}pyc
 lib/python${MODPY_VERSION}/site-packages/Crypto/Signature/${MODPY_PYCACHE}slhdsa.${MODPY_PYC_MAGIC_TAG}${MODPY_PYOEXTENSION}
 lib/python${MODPY_VERSION}/site-packages/Crypto/Signature/${MODPY_PYCACHE}slhdsa.${MODPY_PYC_MAGIC_TAG}pyc
+lib/python${MODPY_VERSION}/site-packages/Crypto/Signature/composite.py
 lib/python${MODPY_VERSION}/site-packages/Crypto/Signature/eddsa.py
 lib/python${MODPY_VERSION}/site-packages/Crypto/Signature/mldsa.py
 lib/python${MODPY_VERSION}/site-packages/Crypto/Signature/pkcs1_15.py
