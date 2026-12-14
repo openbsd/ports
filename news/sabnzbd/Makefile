@@ -1,6 +1,6 @@
 COMMENT =			retrieve and process nzb-files via web interface
 
-VERSION =			5.1.3
+VERSION =			5.2.0
 DISTNAME =			SABnzbd-${VERSION}
 PKGNAME =			sabnzbd-${VERSION}
 
@@ -24,33 +24,33 @@ RUN_DEPENDS =			archivers/par2cmdline \
 				archivers/unzip \
 				devel/py-cffi \
 				devel/py-cheetah \
+				devel/py-click \
 				devel/py-configobj \
 				devel/py-cparser \
 				devel/py-dateutil \
 				devel/py-hachoir \
-				devel/py-jaraco-classes \
-				devel/py-jaraco-collections \
-				devel/py-jaraco-context \
-				devel/py-jaraco-functools \
 				devel/py-more-itertools \
 				devel/py-puremagic \
 				devel/py-six \
-				devel/py-tempora \
-				devel/py-tz \
-				devel/py-zc-lockfile \
+				devel/py-sniffio \
+				devel/py-typing-extensions \
 				misc/py-babelfish \
 				multimedia/py-guessit \
+				net/py-anyio \
 				net/py-apprise \
-				net/py-portend \
 				net/py-socks \
-				news/py-sabctools>=9.6.3v0 \
+				news/py-sabctools>=10.5.0v0 \
 				security/py-cryptography \
 				textproc/py-chardet \
 				textproc/py-feedparser \
-				textproc/py-jaraco-text \
+				textproc/py-feedparser-sgmllib \
 				textproc/py-rebulk \
-				www/py-CherryPy \
-				www/py-cheroot
+				www/py-h11 \
+				www/py-httptools \
+				www/py-itsdangerous \
+				www/py-python-multipart \
+				www/py-starlette \
+				www/py-uvicorn
 
 # XXX broken, needs pyfakefs, pytest-httpserver, tavern and tavalidate (not in
 # ports)
