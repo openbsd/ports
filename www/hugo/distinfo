@@ -1567,7 +1567,7 @@ SHA256 (go_modules/rsc.io/sampler/@v/v1.3.0.zip) = 2iArDagDqyZhq5imgLuk9kEjoyblQ
 SHA256 (go_modules/software.sslmate.com/src/go-pkcs12/@v/v0.7.0.mod) = +/Vbaah9WjkQgv2brl5MdYEEH+Cbi7k7D+Fs3f6FzpU=
 SHA256 (go_modules/software.sslmate.com/src/go-pkcs12/@v/v0.7.2.mod) = +/Vbaah9WjkQgv2brl5MdYEEH+Cbi7k7D+Fs3f6FzpU=
 SHA256 (go_modules/software.sslmate.com/src/go-pkcs12/@v/v0.7.2.zip) = JmKC/enFjMv/atAfT1mH/eqSAWx5s9MRvfirs0p6X+U=
-SHA256 (hugo-v0.172.0.zip) = dRT+KRppd1I1demvhG2PMcaDMpUzuAEKfysQG/ci9gg=
+SHA256 (hugo-v0.172.3.zip) = HynW7bbVlT3DihA130vx8bKUnt8Qm7RB1g5ZMEEAZsc=
 SIZE (go_modules/cel.dev/expr/@v/v0.24.0.mod) = 231
 SIZE (go_modules/cel.dev/expr/@v/v0.25.1.mod) = 96
 SIZE (go_modules/cel.dev/expr/@v/v0.25.2.mod) = 96
@@ -3137,4 +3137,4 @@ SIZE (go_modules/rsc.io/sampler/@v/v1.3.0.zip) = 14308
 SIZE (go_modules/software.sslmate.com/src/go-pkcs12/@v/v0.7.0.mod) = 100
 SIZE (go_modules/software.sslmate.com/src/go-pkcs12/@v/v0.7.2.mod) = 100
 SIZE (go_modules/software.sslmate.com/src/go-pkcs12/@v/v0.7.2.zip) = 69321
-SIZE (hugo-v0.172.0.zip) = 10686369
+SIZE (hugo-v0.172.3.zip) = 10692389
