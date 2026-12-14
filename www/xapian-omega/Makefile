@@ -5,6 +5,7 @@ COMMENT-epub=	xapian-omega indexer: epub
 COMMENT-tesseract=xapian-omega indexer: tesseract OCR
 
 V=		2.2.1
+REVISION-epub=	0
 PORTROACH=	limitw:1,even
 DISTNAME=	xapian-omega-${V}
 EXTRACT_SUFX=	.tar.xz
@@ -41,12 +42,13 @@ WANTLIB-main += lzma m magic pcre2-8 xapian z zstd
 LIB_DEPENDS-epub= ${LIB_DEPENDS} \
 		databases/xapian-core>=${V} \
 		x11/gnome/libgepub
+# + drm_intel but only on some archs...
 WANTLIB-epub += ${WANTLIB}
 WANTLIB-epub += EGL GL LLVM X11 X11-xcb XRes Xau Xcomposite Xcursor
 WANTLIB-epub += Xdamage Xdmcp Xext Xfixes Xi Xinerama Xrandr Xrender
 WANTLIB-epub += Xxf86vm aom archive atk-1.0 atk-bridge-2.0 atspi avif
 WANTLIB-epub += b2 brotlicommon brotlidec brotlienc bz2 c cairo cairo-gobject
-WANTLIB-epub += crypto dav1d dbus-1 drm drm_amdgpu drm_intel elf enchant-2
+WANTLIB-epub += crypto dav1d dbus-1 drm drm_amdgpu elf enchant-2
 WANTLIB-epub += epoll-shim epoxy execinfo expat ffi fontconfig freetype
 WANTLIB-epub += fribidi gbm gcrypt gdk-3 gdk_pixbuf-2.0 gepub-0.7 gio-2.0
 WANTLIB-epub += glapi glib-2.0 gmodule-2.0 gobject-2.0 gpg-error graphite2
