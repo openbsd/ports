@@ -1,0 +1,16 @@
+Expand socket send and receive buffer capacities to 256 KB to prevent
+SSLWantWriteError and OS-level TCP window fragmentation during non-blocking 128
+KB bulk transfers.
+
+Index: tests/test_unlocked_ssl.py
+--- tests/test_unlocked_ssl.py.orig
++++ tests/test_unlocked_ssl.py
+@@ -240,6 +240,8 @@ def server():
+ @pytest.fixture()
+ def client(server):
+     with socket.create_connection((server.host, server.port)) as sock:
++        sock.setsockopt(socket.SOL_SOCKET, socket.SO_RCVBUF, 262144)
++        sock.setsockopt(socket.SOL_SOCKET, socket.SO_SNDBUF, 262144)
+         context = ssl.create_default_context(ssl.Purpose.SERVER_AUTH)
+         context.check_hostname = False
+         context.verify_mode = ssl.VerifyMode.CERT_NONE

@@ -1,0 +1,19 @@
+Reduce socket buffer and payload sizes to accommodate OpenBSD’s socket buffer
+limits.
+
+Index: tests/test_decoder_recv.py
+--- tests/test_decoder_recv.py.orig
++++ tests/test_decoder_recv.py
+@@ -73,9 +73,9 @@ class TestPlain:
+ 
+     def test_one_call_reads_at_most_the_free_space(self, pair):
+         reader, writer = pair
+-        reader.setsockopt(socket.SOL_SOCKET, socket.SO_RCVBUF, 8 * 1024 * 1024)
+-        writer.setsockopt(socket.SOL_SOCKET, socket.SO_SNDBUF, 8 * 1024 * 1024)
+-        payloads = [os.urandom(1024 * 1024) for _ in range(3)]
++        reader.setsockopt(socket.SOL_SOCKET, socket.SO_RCVBUF, 1024 * 1024)
++        writer.setsockopt(socket.SOL_SOCKET, socket.SO_SNDBUF, 1024 * 1024)
++        payloads = [os.urandom(128 * 1024) for _ in range(3)]
+         decoder = sabctools.Decoder(BUFFER)
+         for i in range(len(payloads)):
+             decoder.expect(i)

@@ -1,0 +1,15 @@
+On OpenBSD FFS, inode metadata and fragment accounting cause st_blocks * 512 to
+exceed st_size for tiny sparse files (< f_bsize).
+
+Index: tests/test_sparse.py
+--- tests/test_sparse.py.orig
++++ tests/test_sparse.py
+@@ -53,7 +53,7 @@ def is_sparse(file: IO) -> bool:
+         return bool(stat.st_file_attributes & 0x200)
+ 
+     # Linux and macOS
+-    if stat.st_blocks * 512 < stat.st_size:
++    if stat.st_blocks * 512 < max(stat.st_size, os.statvfs(file.name).f_bsize):
+         return True
+ 
+     # Filesystem with SEEK_HOLE (ZFS)

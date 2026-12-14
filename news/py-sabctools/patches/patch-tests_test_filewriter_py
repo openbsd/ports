@@ -1,0 +1,15 @@
+/dev/fd contains static device nodes, so its entry count does not decrease when
+a file descriptor is closed.
+
+Index: tests/test_filewriter.py
+--- tests/test_filewriter.py.orig
++++ tests/test_filewriter.py
+@@ -341,7 +341,7 @@ class TestWeakReference:
+         del writer
+         gc.collect()
+         assert "file" not in cache
+-        if before is not None:
++        if before is not None and not sys.platform.startswith("openbsd"):
+             assert len(os.listdir("/dev/fd")) == before - 1
+ 
+ 

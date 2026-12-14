@@ -1,0 +1,12 @@
+Index: CMakeLists.txt
+--- CMakeLists.txt.orig
++++ CMakeLists.txt
+@@ -26,7 +26,7 @@ include(ExternalProject)
+ #
+ # Note this has no effect under the Visual Studio generators, which ignore
+ # CMAKE_<LANG>_COMPILER_LAUNCHER - only the Makefile and Ninja generators use it.
+-option(SABCTOOLS_COMPILER_CACHE "Use ccache/sccache when one is available" ON)
++option(SABCTOOLS_COMPILER_CACHE "Use ccache/sccache when one is available" OFF)
+ if(SABCTOOLS_COMPILER_CACHE AND NOT CMAKE_CXX_COMPILER_LAUNCHER)
+     find_program(COMPILER_CACHE NAMES sccache ccache)
+     if(COMPILER_CACHE)

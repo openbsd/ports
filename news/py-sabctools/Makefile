@@ -1,6 +1,6 @@
 COMMENT =		C implementations of functions for use within SABnzbd
 
-MODPY_DISTV =		9.6.3
+MODPY_DISTV =		10.5.0
 EPOCH =			0
 DISTNAME =		sabctools-${MODPY_DISTV}
 PKGNAME =		py-sabctools-${MODPY_DISTV}
@@ -16,14 +16,14 @@ PERMIT_PACKAGE =	Yes
 
 WANTLIB =		${COMPILER_LIBCXX} m
 
-# C++11
+# C++17
 COMPILER =		base-clang ports-gcc
 
 MODULES =		lang/python
 MODPY_PI =		Yes
-MODPY_PYBUILD =		setuptools
+MODPY_PYBUILD =		scikit-build-core
 
-# No test suites in pypi tarball
-NO_TEST =	Yes
+TEST_DEPENDS =		net/py-portend \
+			textproc/py-chardet
 
 .include <bsd.port.mk>
