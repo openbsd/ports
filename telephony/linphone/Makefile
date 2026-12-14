@@ -1,6 +1,7 @@
 COMMENT =	graphical audio and video SIP phone
 
 V =		6.2.4
+REVISION =	0
 PKGNAME =	linphone-${V}
 
 CATEGORIES =	telephony
@@ -33,6 +34,7 @@ MODULES +=	x11/qt6
 
 LIB_DEPENDS =	audio/gsm \
 		audio/opus \
+		audio/rnnoise \
 		audio/speex \
 		audio/speexdsp \
 		databases/openldap \
@@ -56,7 +58,7 @@ WANTLIB += ${COMPILER_LIBCXX} GL GLEW Qt6Concurrent Qt6Core Qt6DBus
 WANTLIB += Qt6Gui Qt6Network Qt6NetworkAuth Qt6OpenGL Qt6Qml Qt6Quick
 WANTLIB += Qt6Svg Qt6Test Qt6Widgets X11 Xext Xfixes Xinerama
 WANTLIB += Xv ZXing aom bcg729 c dav1d gsm iconv jsoncpp lber ldap m
-WANTLIB += mbedcrypto mbedtls mbedx509 openh264 opus sndio speex speexdsp
+WANTLIB += mbedcrypto mbedtls mbedx509 openh264 opus rnnoise sndio speex speexdsp
 WANTLIB += sqlite3 srtp2 turbojpeg v4l2 v4lconvert vpx xerces-c xml2 z
 
 # -DENABLE_DOC=NO isnt enough to disable the doxygen dep,
