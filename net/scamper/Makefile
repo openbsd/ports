@@ -1,7 +1,7 @@
 COMMENT=	parallel internet measurement utility
 
 # https://mailman.caida.org/pipermail/scamper-announce/
-V=		20261019
+V=		20261214
 DISTNAME=	scamper-cvs-$V
 PKGNAME=	scamper-$V
 
