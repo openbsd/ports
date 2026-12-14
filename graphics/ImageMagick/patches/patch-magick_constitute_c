@@ -7,7 +7,7 @@ not seem to be a security issue".
 Index: magick/constitute.c
 --- magick/constitute.c.orig
 +++ magick/constitute.c
-@@ -1243,8 +1243,7 @@ MagickExport MagickBooleanType WriteImage(const ImageI
+@@ -1254,8 +1254,7 @@ MagickExport MagickBooleanType WriteImage(const ImageI
    if ((image->ping != MagickFalse) &&
        (SyncImagePixelCache(image,exception) == MagickFalse))
      return(MagickFalse);
