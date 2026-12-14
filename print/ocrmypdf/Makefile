@@ -1,6 +1,6 @@
 COMMENT=	add an OCR text layer to scanned PDF files
 
-MODPY_DISTV=	17.14.2
+MODPY_DISTV=	17.15.1
 DISTNAME=	ocrmypdf-${MODPY_DISTV}
 
 CATEGORIES=	print
