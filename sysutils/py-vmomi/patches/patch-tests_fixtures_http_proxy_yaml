@@ -1,0 +1,12 @@
+Index: tests/fixtures/http_proxy.yaml
+--- tests/fixtures/http_proxy.yaml.orig
++++ tests/fixtures/http_proxy.yaml
+@@ -3,7 +3,7 @@ interactions:
+     body: null
+     headers: {}
+     method: GET
+-    uri: https://my-http-proxy:8080/
++    uri: https://vcenter.test/
+   response:
+     body:
+       string: "bla"

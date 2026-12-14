@@ -2,7 +2,7 @@ COMMENT =		python SDK for the VMware vSphere API
 
 GH_ACCOUNT =		vmware
 GH_PROJECT =		pyvmomi
-MODPY_DISTV =		9.0.0.0
+MODPY_DISTV =		9.1.2.0
 GH_TAGNAME =		v${MODPY_DISTV}
 
 DISTNAME =		pyvmomi-${MODPY_DISTV}
