@@ -1,0 +1,16 @@
+https://github.com/mariadb-corporation/mariadb-connector-c/pull/342
+
+Index: libmariadb/plugins/pvio/pvio_socket.c
+--- libmariadb/plugins/pvio/pvio_socket.c.orig
++++ libmariadb/plugins/pvio/pvio_socket.c
+@@ -594,6 +594,10 @@ int pvio_socket_fast_send(MARIADB_PVIO *pvio)
+   if (!pvio || !pvio->data)
+     return 1;
+ 
++  /* IP_TOS and TCP_NODELAY do not apply to Unix domain sockets */
++  if (pvio->type == PVIO_TYPE_UNIXSOCKET)
++    return 0;
++
+   csock= (struct st_pvio_socket *)pvio->data;
+ 
+ /* Setting IP_TOS is not recommended on Windows. See 
