@@ -47,7 +47,6 @@ share/doc/librenms/Alerting/Transports/Flowtriq.md
 share/doc/librenms/Alerting/Transports/GLPI.md
 share/doc/librenms/Alerting/Transports/Gitlab.md
 share/doc/librenms/Alerting/Transports/Grafana-OnCall.md
-share/doc/librenms/Alerting/Transports/HipChat.md
 share/doc/librenms/Alerting/Transports/IBM-On-Call-Manager.md
 share/doc/librenms/Alerting/Transports/IRC.md
 share/doc/librenms/Alerting/Transports/Ilert.md
@@ -55,13 +54,13 @@ share/doc/librenms/Alerting/Transports/Jira-Service-Management.md
 share/doc/librenms/Alerting/Transports/Jira.md
 share/doc/librenms/Alerting/Transports/Kayako-Classic.md
 share/doc/librenms/Alerting/Transports/LINE-API.md
-share/doc/librenms/Alerting/Transports/LINE-Notify.md
 share/doc/librenms/Alerting/Transports/Mail.md
 share/doc/librenms/Alerting/Transports/Matrix.md
 share/doc/librenms/Alerting/Transports/Messagebird-Voice.md
 share/doc/librenms/Alerting/Transports/Messagebird.md
 share/doc/librenms/Alerting/Transports/Microsoft-Teams.md
 share/doc/librenms/Alerting/Transports/Nagios-Compatible.md
+share/doc/librenms/Alerting/Transports/Notifly.md
 share/doc/librenms/Alerting/Transports/OS-Ticket.md
 share/doc/librenms/Alerting/Transports/Ops-Genie.md
 share/doc/librenms/Alerting/Transports/PagerDuty.md
@@ -97,7 +96,9 @@ share/doc/librenms/Alerting/img/unack.png
 share/doc/librenms/Alerting/index.md
 share/doc/librenms/CNAME
 share/doc/librenms/Developing/
+share/doc/librenms/Developing/API-v1.md
 share/doc/librenms/Developing/Application-Notes.md
+share/doc/librenms/Developing/Code-Guidelines.md
 share/doc/librenms/Developing/Code-Structure.md
 share/doc/librenms/Developing/Creating-Documentation.md
 share/doc/librenms/Developing/Creating-Release.md
@@ -220,6 +221,7 @@ share/doc/librenms/Extensions/Authorization.md
 share/doc/librenms/Extensions/Auto-Discovery.md
 share/doc/librenms/Extensions/Availability-Map.md
 share/doc/librenms/Extensions/Billing-Module.md
+share/doc/librenms/Extensions/CVE-Matching.md
 share/doc/librenms/Extensions/Component.md
 share/doc/librenms/Extensions/Custom-Map.md
 share/doc/librenms/Extensions/Customizing-the-Web-UI.md

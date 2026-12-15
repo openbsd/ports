@@ -5,7 +5,7 @@ COMMENT-doc=	documentation for LibreNMS
 # https://docs.librenms.org/General/Changelog/
 GH_ACCOUNT=	librenms
 GH_PROJECT=	librenms
-GH_TAGNAME=	26.11.0
+GH_TAGNAME=	26.12.0
 
 # strip off last component, don't normally rebuild vendor file for minor
 DISTFILES.dep=	librenms-${GH_TAGNAME:R}-vendor.tar.xz
@@ -92,9 +92,9 @@ do-install:
 	mkdir -p ${FINSTDIR}/{rrd,logs}
 	sed -i 's,%LNMS_VERSION%,${DISTNAME:S/librenms-//},' ${FINSTDIR}/includes/common.php
 	cp /usr/share/snmp/mibs/OPENBSD-* ${FINSTDIR}/mibs/
-	rm -rf ${FINSTDIR}/tests \
-	    ${FINSTDIR}/vendor/tecnickcom/tcpdf/examples \
-	    ${FINSTDIR}/vendor/easybook/geshi/docs
+	cd ${FINSTDIR} && rm -rf .agents .ai tests \
+	    vendor/tecnickcom/tcpdf/examples \
+	    vendor/easybook/geshi/docs
 	mv ${FINSTDIR}/doc ${WRKINST}/${LOCALBASE}/share/doc/librenms
 	find ${FINSTDIR} -type f -and \( -name '.git*' -or -name '*.beforesubst' \) -delete
 	find ${FINSTDIR} -type d -and -name '.github' -exec rm -rf {} +
