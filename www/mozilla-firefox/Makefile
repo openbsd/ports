@@ -2,12 +2,13 @@ COMMENT =	Firefox web browser
 ONLY_FOR_ARCHS =	amd64 aarch64 riscv64
 
 # Don't forget to bump www/firefox-i18n after updates.
-
-MOZILLA_VERSION =	162.0
+# keep above -stable
+REVISION =	0
+MOZILLA_VERSION =	162.0.1
 MOZILLA_BRANCH =	release
 MOZILLA_PROJECT =	firefox
 MOZILLA_CODENAME =	browser
-MOZILLA_PROFDATA_TASKID =	ZCmFQ2cvRsmPkkvi-KE5Og
+MOZILLA_PROFDATA_TASKID =	eZaG4D_ES8C6928QF5FohA
 
 WRKDIST =	${WRKDIR}/${MOZILLA_DIST}-${MOZILLA_DIST_VERSION:C/b[0-9]*//}
 HOMEPAGE =	https://www.mozilla.org/firefox/
