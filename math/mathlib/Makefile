@@ -1,7 +1,7 @@
 COMMENT =		mathematical library for Lean 4
 
 # keep it synced with math/lean
-V =			4.36.0
+V =			4.37.0
 DISTNAME =		mathlib-${V}-cache
 PKGNAME =		mathlib-${V}
 EXTRACT_SUFX =		.tar.xz
