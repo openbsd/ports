@@ -1,6 +1,6 @@
 COMMENT=	markdown parsing for Python, port of markdown-it
 
-MODPY_DISTV=	4.2.0
+MODPY_DISTV=	4.3.0
 DISTNAME=	markdown_it_py-${MODPY_DISTV}
 PKGNAME=	py-markdown-it-${MODPY_DISTV}
 CATEGORIES=	textproc
