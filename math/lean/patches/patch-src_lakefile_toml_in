@@ -1,7 +1,7 @@
 Index: src/lakefile.toml.in
 --- src/lakefile.toml.in.orig
 +++ src/lakefile.toml.in
-@@ -94,7 +94,7 @@ globs = ["Lake.*"]
+@@ -93,7 +93,7 @@ globs = ["Lake.*"]
  defaultFacets = ["static", "static.export"]
  # Load the previous stage's lake native code into lake's build process in order to prevent ABI
  # breakages from affecting bootstrapping.

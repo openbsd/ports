@@ -27,7 +27,7 @@ Index: src/CMakeLists.txt
    message(WARNING "Disabling LLVM support")
  endif()
  
-+foreach(name Init_shared Lake_shared leanshared leanshared_1 leanshared_2)
++foreach(name Init_shared Lake_shared leanshared leanshared_1 leanshared_2 leanshared_3)
 +  set(${name}_FILENAME "lib${name}${CMAKE_SHARED_LIBRARY_SUFFIX}")
 +  if(CMAKE_SYSTEM_NAME STREQUAL "OpenBSD" AND NOT "$ENV{LIB${name}_VERSION}" STREQUAL "")
 +    string(APPEND ${name}_FILENAME ".$ENV{LIB${name}_VERSION}")
@@ -49,7 +49,7 @@ Index: src/CMakeLists.txt
    string(APPEND TOOLCHAIN_STATIC_LINKER_FLAGS " -lcadical")
    string(APPEND TOOLCHAIN_SHARED_LINKER_FLAGS " -lcadical")
  endif()
-@@ -621,6 +637,23 @@ elseif(CMAKE_SYSTEM_NAME MATCHES "Darwin")
+@@ -623,6 +639,24 @@ elseif(CMAKE_SYSTEM_NAME MATCHES "Darwin")
      " -Wl,-force_load,${CMAKE_BINARY_DIR}/lib/lean/libLake.a.export ${CMAKE_BINARY_DIR}/lib/lean/libLeanExport.a.export -install_name @rpath/libLake_shared.dylib"
    )
    string(APPEND CMAKE_EXE_LINKER_FLAGS " -Wl,-rpath,@executable_path/../lib -Wl,-rpath,@executable_path/../lib/lean")
@@ -60,6 +60,7 @@ Index: src/CMakeLists.txt
 +  string(APPEND INIT_SHARED_LINKER_FLAGS " -Wl,-soname=${Init_shared_FILENAME}")
 +  string(APPEND LEANSHARED_1_LINKER_FLAGS " -Wl,-soname=${leanshared_1_FILENAME}")
 +  string(APPEND LEANSHARED_2_LINKER_FLAGS " -Wl,-soname=${leanshared_2_FILENAME}")
++  string(APPEND LEANSHARED_3_LINKER_FLAGS " -Wl,-soname=${leanshared_3_FILENAME}")
 +  string(APPEND LEANSHARED_LINKER_FLAGS " -Wl,-soname=${leanshared_FILENAME}")
 +  string(
 +    APPEND LAKESHARED_LINKER_FLAGS
@@ -67,13 +68,13 @@ Index: src/CMakeLists.txt
 +  )
 +  string(
 +    APPEND LEANC_SHARED_LINKER_FLAGS
-+    " -lInit_shared -lleanshared_2 -lleanshared_1 -lleanshared -Wl,-rpath=${CMAKE_INSTALL_PREFIX}/lib:${CMAKE_INSTALL_PREFIX}/lib/lean"
++    " -lInit_shared -lleanshared_3 -lleanshared_2 -lleanshared_1 -lleanshared -Wl,-rpath=${CMAKE_INSTALL_PREFIX}/lib:${CMAKE_INSTALL_PREFIX}/lib/lean"
 +  )
 +  string(APPEND CMAKE_EXE_LINKER_FLAGS " -Wl,-rpath=$ORIGIN/../lib:$ORIGIN/../lib/lean")
  elseif(CMAKE_SYSTEM_NAME MATCHES "Emscripten")
    string(APPEND CMAKE_CXX_FLAGS " -fPIC")
    string(APPEND LEANC_EXTRA_CC_FLAGS " -fPIC")
-@@ -1213,6 +1246,10 @@ if(USE_LAKE_CACHE)
+@@ -1216,6 +1250,10 @@ if(USE_LAKE_CACHE)
    )
  endif()
  
@@ -84,7 +85,7 @@ Index: src/CMakeLists.txt
  install(
    DIRECTORY "${CMAKE_BINARY_DIR}/lib/"
    DESTINATION lib
-@@ -1222,6 +1259,7 @@ install(
+@@ -1225,6 +1263,7 @@ install(
    PATTERN "*.trace" EXCLUDE
    PATTERN "*.rsp" EXCLUDE
    PATTERN "*.filelist" EXCLUDE

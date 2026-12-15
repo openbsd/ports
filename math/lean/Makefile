@@ -3,8 +3,7 @@ COMMENT =		interactive and automated theorem prover
 DPB_PROPERTIES =	parallel
 
 # keep it synced with math/mathlib
-V =			4.36.0
-REVISION =		2
+V =			4.37.0
 GH_ACCOUNT =		leanprover
 GH_PROJECT =		lean4
 GH_TAGNAME =		v${V}

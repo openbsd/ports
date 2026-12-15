@@ -1,19 +1,28 @@
 Index: tests/elab/openssl.lean
 --- tests/elab/openssl.lean.orig
 +++ tests/elab/openssl.lean
-@@ -1,6 +1,12 @@
+@@ -1,15 +1,19 @@
  import Lean.Runtime
  
---- Non-emscripten build: expect the major version of OpenSSL (3)
--/-- info: 3 -/
-+-- OpenBSD may use LibreSSL; other native platforms require OpenSSL 3.
-+/-- info: true -/
+ /-!
+-Checks that Lean is compiled against OpenSSL 3 or newer, the minimum required by `src/CMakeLists.txt`,
+-and that the headers it is compiled against have the same major version as the library it is linked
+-against.
++Checks that Lean is compiled against OpenSSL 3 or newer, or LibreSSL on OpenBSD, and that the
++headers it is compiled against have the same major version as the library it is linked against.
+ -/
+ 
+--- Non-emscripten build: expect OpenSSL 3 or newer
+ /-- info: true -/
  #guard_msgs in
--#eval if !System.Platform.isEmscripten then Lean.openSSLVersion >>> 28 else 3
+-#eval if !System.Platform.isEmscripten then decide (Lean.openSSLVersion >>> 28 ≥ 3) else true
 +#eval
 +  if System.Platform.isEmscripten then
 +    true
 +  else
 +    let major := Lean.openSSLVersion >>> 28
 +    let isOpenBSD := (System.Platform.target.splitOn "-").any (·.startsWith "openbsd")
-+    major == 3 || (isOpenBSD && major == 2)
++    decide (major ≥ 3) || (isOpenBSD && major == 2)
+ 
+ /-- info: true -/
+ #guard_msgs in

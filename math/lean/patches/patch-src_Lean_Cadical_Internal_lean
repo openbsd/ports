@@ -1,7 +1,7 @@
 Index: src/Lean/Cadical/Internal.lean
 --- src/Lean/Cadical/Internal.lean.orig
 +++ src/Lean/Cadical/Internal.lean
-@@ -85,9 +85,6 @@ public opaque lookahead (s : @& Solver) : BaseIO Int32
+@@ -88,9 +88,6 @@ public opaque lookahead (s : @& Solver) : BaseIO Int32
  @[extern "lean_cadical_solver_reset_assumptions"]
  public opaque resetAssumptions (s : @& Solver) : BaseIO Unit
  

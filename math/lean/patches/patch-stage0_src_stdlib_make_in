@@ -1,7 +1,7 @@
 Index: stage0/src/stdlib.make.in
 --- stage0/src/stdlib.make.in.orig
 +++ stage0/src/stdlib.make.in
-@@ -17,7 +17,11 @@ export LEAN_ABORT_ON_PANIC=1
+@@ -17,7 +17,12 @@ export LEAN_ABORT_ON_PANIC=1
  OUTLIB   := ${CMAKE_LIBRARY_OUTPUT_DIRECTORY}
  OUTBIN   := ${CMAKE_BINARY_DIR}/bin
  OUTARC   := ${CMAKE_ARCHIVE_OUTPUT_DIRECTORY}
@@ -11,10 +11,11 @@ Index: stage0/src/stdlib.make.in
 +LEAN_SHARED   := ${leanshared_FILENAME}
 +LEAN_SHARED_1 := ${leanshared_1_FILENAME}
 +LEAN_SHARED_2 := ${leanshared_2_FILENAME}
++LEAN_SHARED_3 := ${leanshared_3_FILENAME}
  EXE      := ${CMAKE_EXECUTABLE_SUFFIX}
  LEANC_SH := "${CMAKE_BINARY_DIR}/leanc.sh"
  
-@@ -102,9 +106,9 @@ ${LIB}/temp/empty.c:
+@@ -111,9 +116,9 @@ ${LIB}/temp/empty.c:
  
  # Lake archive timestamps may be stale due to caching; use .trace files for rebuild decisions
  ifeq "${USE_LAKE}" "ON"
@@ -27,7 +28,7 @@ Index: stage0/src/stdlib.make.in
  $(OUTBIN)/lake$(EXE): ${LIB}/temp/LakeMain.c.o.export.trace
  $(OUTBIN)/leanc$(EXE): $(OUTARC)/libLeanc.a.trace
  $(OUTBIN)/leanir$(EXE): $(OUTARC)/libLeanIR.a.trace
-@@ -114,7 +118,7 @@ $(OUTBIN)/leanexport$(EXE): $(OUTARC)/libLeanExport.a.
+@@ -123,7 +128,7 @@ $(OUTBIN)/leanexport$(EXE): $(OUTARC)/libLeanExport.a.
  endif
  
  # we specify the precise file names here to avoid rebuilds
@@ -36,49 +37,58 @@ Index: stage0/src/stdlib.make.in
  	$(link-preamble)
  ifeq "${CMAKE_SYSTEM_NAME}" "Windows"
  	$(LEANC_SH) -shared -o $@ \
-@@ -125,18 +129,18 @@ else
+@@ -134,49 +139,52 @@ else
  	$(LEANC_SH) -shared -o $@ ${LIB}/temp/empty.c ${INIT_SHARED_LINKER_FLAGS} ${TOOLCHAIN_SHARED_LINKER_FLAGS} ${LEANC_OPTS}
  endif
  
 -Init_shared: $(OUTLIB)/libInit_shared$(SO)
 +Init_shared: $(OUTLIB)/$(INIT_SHARED)
  
+ # the `libleanshared_*` side outputs have no rules of their own, so relink whenever the recipe changes
+-$(OUTLIB)/libleanshared$(SO): ${CMAKE_BINARY_DIR}/stdlib.make
 -$(OUTLIB)/libleanshared$(SO): $(OUTLIB)/libInit_shared$(SO) ${LIB}/lean/libLean.a.export ${LIB}/lean/libleancpp.a ${CADICAL_LIB_DEP} ${LIB}/temp/libleanshell.a ${LIB}/temp/libleaninitialize.a
++$(OUTLIB)/$(LEAN_SHARED): ${CMAKE_BINARY_DIR}/stdlib.make
 +$(OUTLIB)/$(LEAN_SHARED): $(OUTLIB)/$(INIT_SHARED) ${LIB}/lean/libLean.a.export ${LIB}/lean/libleancpp.a ${CADICAL_LIB_DEP} ${LIB}/temp/libleanshell.a ${LIB}/temp/libleaninitialize.a
  	$(link-preamble)
  ifeq "${CMAKE_SYSTEM_NAME}" "Windows"
 -	@rm -f $(OUTLIB)/libleanshared_1$(SO)
 -	@rm -f $(OUTLIB)/libleanshared_2$(SO)
+-	@rm -f $(OUTLIB)/libleanshared_3$(SO)
 +	@rm -f $(OUTLIB)/$(LEAN_SHARED_1)
 +	@rm -f $(OUTLIB)/$(LEAN_SHARED_2)
- # initial DLL to avoid symbol limit: include leancpp except for `initialize.cpp`
++	@rm -f $(OUTLIB)/$(LEAN_SHARED_3)
+ # initial DLL to avoid symbol limit: include leancpp except for `initialize.cpp`, the Lean code it
+ # depends on, and `Lean.Elab.Term`
 -	$(LEANC_SH) -shared -o $(OUTLIB)/libleanshared_1$(SO) \
 +	$(LEANC_SH) -shared -o $(OUTLIB)/$(LEAN_SHARED_1) \
- 	  -Wl,--start-group ${LIB}/lean/libLean.a.export -Wl,--whole-archive ${LIB}/temp/libleancpp_1.a -Wl,--no-whole-archive -Wl,--end-group -lInit_shared -Wl,--out-implib,${LIB}/lean/libleanshared_1.dll.a ${LEANSHARED_LINKER_FLAGS} ${TOOLCHAIN_SHARED_LINKER_FLAGS} ${LEANC_OPTS} -Wl,-Map=${LIB}/temp/libleanshared_1.map
+ 	  -Wl,-u,initialize_Lean_Elab_Term -Wl,--start-group ${LIB}/lean/libLean.a.export -Wl,--whole-archive ${LIB}/temp/libleancpp_1.a -Wl,--no-whole-archive -Wl,--end-group -lInit_shared -Wl,--out-implib,${LIB}/lean/libleanshared_1.dll.a ${LEANSHARED_LINKER_FLAGS} ${TOOLCHAIN_SHARED_LINKER_FLAGS} ${LEANC_OPTS} -Wl,-Map=${LIB}/temp/libleanshared_1.map
 -	echo -n "$(OUTLIB)/libleanshared_1$(SO) symbols: "
 -	nm $(OUTLIB)/libleanshared_1$(SO) --extern-only | wc -l
 +	echo -n "$(OUTLIB)/$(LEAN_SHARED_1) symbols: "
 +	nm $(OUTLIB)/$(LEAN_SHARED_1) --extern-only | wc -l
- # now delete included symbols from libLean.a
  	cp ${LIB}/lean/libLean.a.export ${LIB}/lean/diff.a
- 	sed -En 's/.*\s(\S*\.o\.export):.*/\1/p' ${LIB}/temp/libleanshared_1.map > ${LIB}/temp/diff.a.in
-@@ -145,25 +149,28 @@ ifeq "${CMAKE_SYSTEM_NAME}" "Windows"
- 	#"${CMAKE_AR}" tP ${LIB}/lean/diff.a
- # now again up to `Lean.Meta` and `Lean.Elab.Tactic.Conv`; the roots should be import-only modules
- # as they are not deleted from `diff.a` below and so end up in `leanshared` as well
+ 	$(call leanshared-remove-linked,1)
+ # now the remainder of `Lean.Meta.Tactic.Grind`
 -	$(LEANC_SH) -shared -o $(OUTLIB)/libleanshared_2$(SO) \
 +	$(LEANC_SH) -shared -o $(OUTLIB)/$(LEAN_SHARED_2) \
- 	  ${LIB}/lean/../temp/Lean/Meta.*o.export ${LIB}/lean/../temp/Lean/Elab/Tactic/Conv.*o.export ${LIB}/lean/diff.a -Wl,--no-whole-archive -lleanshared_1 -lInit_shared -Wl,--out-implib,${LIB}/lean/libleanshared_2.dll.a ${LEANSHARED_LINKER_FLAGS} ${TOOLCHAIN_SHARED_LINKER_FLAGS} ${LEANC_OPTS} -Wl,-Map=${LIB}/temp/libleanshared_2.map
+ 	  -Wl,-u,initialize_Lean_Meta_Tactic_Grind ${LIB}/lean/diff.a -lleanshared_1 -lInit_shared -Wl,--out-implib,${LIB}/lean/libleanshared_2.dll.a ${LEANSHARED_LINKER_FLAGS} ${TOOLCHAIN_SHARED_LINKER_FLAGS} ${LEANC_OPTS} -Wl,-Map=${LIB}/temp/libleanshared_2.map
 -	echo -n "$(OUTLIB)/libleanshared_2$(SO) symbols: "
 -	nm $(OUTLIB)/libleanshared_2$(SO) --extern-only | wc -l
 +	echo -n "$(OUTLIB)/$(LEAN_SHARED_2) symbols: "
 +	nm $(OUTLIB)/$(LEAN_SHARED_2) --extern-only | wc -l
- 	sed -En 's/.*\s(\S*\.o\.export):.*/\1/p' ${LIB}/temp/libleanshared_2.map > ${LIB}/temp/diff.a.in
- 	ar dP ${LIB}/lean/diff.a @${LIB}/temp/diff.a.in
- 	#"${CMAKE_AR}" tP ${LIB}/lean/diff.a
- # now include `Lean` and the diff library in `leanshared`
+ 	$(call leanshared-remove-linked,2)
+ # now the remainder of `Lean.Elab.Tactic`
+-	$(LEANC_SH) -shared -o $(OUTLIB)/libleanshared_3$(SO) \
++	$(LEANC_SH) -shared -o $(OUTLIB)/$(LEAN_SHARED_3) \
+ 	  -Wl,-u,initialize_Lean_Elab_Tactic ${LIB}/lean/diff.a -lleanshared_2 -lleanshared_1 -lInit_shared -Wl,--out-implib,${LIB}/lean/libleanshared_3.dll.a ${LEANSHARED_LINKER_FLAGS} ${TOOLCHAIN_SHARED_LINKER_FLAGS} ${LEANC_OPTS} -Wl,-Map=${LIB}/temp/libleanshared_3.map
+-	echo -n "$(OUTLIB)/libleanshared_3$(SO) symbols: "
+-	nm $(OUTLIB)/libleanshared_3$(SO) --extern-only | wc -l
++	echo -n "$(OUTLIB)/$(LEAN_SHARED_3) symbols: "
++	nm $(OUTLIB)/$(LEAN_SHARED_3) --extern-only | wc -l
+ 	$(call leanshared-remove-linked,3)
+ # now include the rest of `Lean` in `leanshared`
  	$(LEANC_SH) -shared -o $@ \
- 	  -Wl,--whole-archive ${LIB}/lean/diff.a ${LIB}/temp/libleanshell.a ${LIB}/temp/libleaninitialize.a -Wl,--no-whole-archive -lleanshared_2 -lleanshared_1 -lInit_shared -Wl,--out-implib,${LIB}/lean/libleanshared.dll.a ${LEANSHARED_LINKER_FLAGS} ${TOOLCHAIN_SHARED_LINKER_FLAGS} ${LEANC_OPTS}
+ 	  -Wl,--whole-archive ${LIB}/lean/diff.a ${LIB}/temp/libleanshell.a ${LIB}/temp/libleaninitialize.a -Wl,--no-whole-archive -lleanshared_3 -lleanshared_2 -lleanshared_1 -lInit_shared -Wl,--out-implib,${LIB}/lean/libleanshared.dll.a ${LEANSHARED_LINKER_FLAGS} ${TOOLCHAIN_SHARED_LINKER_FLAGS} ${LEANC_OPTS}
 -	echo -n "$(OUTLIB)/libleanshared$(SO) symbols: "
 -	nm $(OUTLIB)/libleanshared$(SO) --extern-only | wc -l
 +	echo -n "$(OUTLIB)/$(LEAN_SHARED) symbols: "
@@ -88,9 +98,11 @@ Index: stage0/src/stdlib.make.in
  # create empty library on platforms without restrictive symbol limits; avoids costly indirections and troubles with cross-library exceptions
 -	$(LEANC_SH) -shared -o $(OUTLIB)/libleanshared_1$(SO) ${LIB}/temp/empty.c ${LEANSHARED_1_LINKER_FLAGS} ${TOOLCHAIN_SHARED_LINKER_FLAGS} ${LEANC_OPTS}
 -	$(LEANC_SH) -shared -o $(OUTLIB)/libleanshared_2$(SO) ${LIB}/temp/empty.c ${LEANSHARED_2_LINKER_FLAGS} ${TOOLCHAIN_SHARED_LINKER_FLAGS} ${LEANC_OPTS}
+-	$(LEANC_SH) -shared -o $(OUTLIB)/libleanshared_3$(SO) ${LIB}/temp/empty.c ${LEANSHARED_3_LINKER_FLAGS} ${TOOLCHAIN_SHARED_LINKER_FLAGS} ${LEANC_OPTS}
 -ifeq "${CMAKE_SYSTEM_NAME}" "Darwin"
 +	$(LEANC_SH) -shared -o $(OUTLIB)/$(LEAN_SHARED_1) ${LIB}/temp/empty.c ${LEANSHARED_1_LINKER_FLAGS} ${TOOLCHAIN_SHARED_LINKER_FLAGS} ${LEANC_OPTS}
 +	$(LEANC_SH) -shared -o $(OUTLIB)/$(LEAN_SHARED_2) ${LIB}/temp/empty.c ${LEANSHARED_2_LINKER_FLAGS} ${TOOLCHAIN_SHARED_LINKER_FLAGS} ${LEANC_OPTS}
++	$(LEANC_SH) -shared -o $(OUTLIB)/$(LEAN_SHARED_3) ${LIB}/temp/empty.c ${LEANSHARED_3_LINKER_FLAGS} ${TOOLCHAIN_SHARED_LINKER_FLAGS} ${LEANC_OPTS}
 +ifeq "${CMAKE_SYSTEM_NAME}" "OpenBSD"
  	$(LEANC_SH) -shared -o $@ \
 +	  -Wl,--whole-archive ${LIB}/lean/libInit.a.export ${LIB}/lean/libStd.a.export ${LIB}/lean/libLean.a.export ${LIB}/lean/libleancpp.a ${LIB}/temp/libleanshell.a ${CMAKE_BINARY_DIR}/runtime/libleanrt_initial-exec.a -Wl,--no-whole-archive ${LEANSHARED_LINKER_FLAGS} ${TOOLCHAIN_SHARED_LINKER_FLAGS} ${LEANC_OPTS}
@@ -99,18 +111,18 @@ Index: stage0/src/stdlib.make.in
  	  ${LIB}/temp/Lean.*o.export -Wl,-force_load,${LIB}/temp/libleanshell.a -lInit -lStd -lLean -lleancpp ${CMAKE_BINARY_DIR}/runtime/libleanrt_initial-exec.a ${LEANSHARED_LINKER_FLAGS} ${TOOLCHAIN_SHARED_LINKER_FLAGS} ${LEANC_OPTS}
  else
  	$(LEANC_SH) -shared -o $@ \
-@@ -178,22 +185,22 @@ ifeq "${CMAKE_SYSTEM_NAME}" "Linux"
+@@ -191,22 +199,22 @@ ifeq "${CMAKE_SYSTEM_NAME}" "Linux"
  endif
  endif
  
 -leanshared: $(OUTLIB)/libleanshared$(SO)
 +leanshared: $(OUTLIB)/$(LEAN_SHARED)
  
--$(OUTLIB)/libLake_shared$(SO): $(OUTLIB)/libInit_shared$(SO) $(OUTLIB)/libleanshared_2$(SO) $(OUTLIB)/libleanshared_1$(SO) $(OUTLIB)/libleanshared$(SO) ${LIB}/lean/libLean.a.export ${LIB}/lean/libLake.a.export ${LIB}/lean/libLeanExport.a.export
-+$(OUTLIB)/$(LAKE_SHARED): $(OUTLIB)/$(INIT_SHARED) $(OUTLIB)/$(LEAN_SHARED_2) $(OUTLIB)/$(LEAN_SHARED_1) $(OUTLIB)/$(LEAN_SHARED) ${LIB}/lean/libLean.a.export ${LIB}/lean/libLake.a.export ${LIB}/lean/libLeanExport.a.export
+-$(OUTLIB)/libLake_shared$(SO): $(OUTLIB)/libInit_shared$(SO) $(OUTLIB)/libleanshared_3$(SO) $(OUTLIB)/libleanshared_2$(SO) $(OUTLIB)/libleanshared_1$(SO) $(OUTLIB)/libleanshared$(SO) ${LIB}/lean/libLean.a.export ${LIB}/lean/libLake.a.export ${LIB}/lean/libLeanExport.a.export
++$(OUTLIB)/$(LAKE_SHARED): $(OUTLIB)/$(INIT_SHARED) $(OUTLIB)/$(LEAN_SHARED_3) $(OUTLIB)/$(LEAN_SHARED_2) $(OUTLIB)/$(LEAN_SHARED_1) $(OUTLIB)/$(LEAN_SHARED) ${LIB}/lean/libLean.a.export ${LIB}/lean/libLake.a.export ${LIB}/lean/libLeanExport.a.export
  	$(link-preamble)
  	$(LEANC_SH) -shared -o $@ \
- 	  ${LAKESHARED_LINKER_FLAGS} -lleanshared -lleanshared_2 -lleanshared_1 -lInit_shared ${TOOLCHAIN_SHARED_LINKER_FLAGS} ${LEANC_OPTS}
+ 	  ${LAKESHARED_LINKER_FLAGS} -lleanshared -lleanshared_3 -lleanshared_2 -lleanshared_1 -lInit_shared ${TOOLCHAIN_SHARED_LINKER_FLAGS} ${LEANC_OPTS}
  
 -libLake_shared: $(OUTLIB)/libLake_shared$(SO)
 +libLake_shared: $(OUTLIB)/$(LAKE_SHARED)
@@ -122,12 +134,12 @@ Index: stage0/src/stdlib.make.in
  
  lake: $(OUTBIN)/lake$(EXE)
  
--$(OUTBIN)/lean$(EXE): $(OUTLIB)/libInit_shared$(SO) $(OUTLIB)/libleanshared_2$(SO) $(OUTLIB)/libleanshared_1$(SO) $(OUTLIB)/libleanshared$(SO) ${LIB}/temp/libleanmain.a
-+$(OUTBIN)/lean$(EXE): $(OUTLIB)/$(INIT_SHARED) $(OUTLIB)/$(LEAN_SHARED_2) $(OUTLIB)/$(LEAN_SHARED_1) $(OUTLIB)/$(LEAN_SHARED) ${LIB}/temp/libleanmain.a
+-$(OUTBIN)/lean$(EXE): $(OUTLIB)/libInit_shared$(SO) $(OUTLIB)/libleanshared_3$(SO) $(OUTLIB)/libleanshared_2$(SO) $(OUTLIB)/libleanshared_1$(SO) $(OUTLIB)/libleanshared$(SO) ${LIB}/temp/libleanmain.a
++$(OUTBIN)/lean$(EXE): $(OUTLIB)/$(INIT_SHARED) $(OUTLIB)/$(LEAN_SHARED_3) $(OUTLIB)/$(LEAN_SHARED_2) $(OUTLIB)/$(LEAN_SHARED_1) $(OUTLIB)/$(LEAN_SHARED) ${LIB}/temp/libleanmain.a
  	$(link-preamble)
  	$(LEANC_SH) ${LIB}/temp/libleanmain.a ${CMAKE_EXE_LINKER_FLAGS_MAKE} ${CMAKE_DYN_EXE_LINKER_FLAGS_MAKE} ${LEAN_EXE_LINKER_FLAGS} ${LEANC_OPTS} -o $@
  
-@@ -222,7 +229,7 @@ $(OUTBIN)/leanexport$(EXE): $(OUTARC)/libLeanExport.a
+@@ -235,7 +243,7 @@ $(OUTBIN)/leanexport$(EXE): $(OUTARC)/libLeanExport.a
  
  leanexport: $(OUTBIN)/leanexport$(EXE)
  
