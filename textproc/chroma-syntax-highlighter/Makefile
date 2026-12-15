@@ -1,11 +1,13 @@
 COMMENT =	general purpose syntax highlighter in pure Go
 
-V =	2.27.0
+V =	3.1.1
 DISTNAME =	chroma-syntax-highlighter-${V}
 
 CATEGORIES =	textproc
 
 HOMEPAGE =	https://github.com/alecthomas/chroma
+
+MAINTAINER =	Igor Zornik <mocheryl@mocheryl.org>
 
 # MIT
 PERMIT_PACKAGE =	Yes
@@ -18,9 +20,9 @@ SITES =	https://ports.mocheryl.org/releases/
 
 MODULES =	lang/go
 
-MODGO_LDFLAGS +=	-X 'main.version=${V}'
-MODGO_LDFLAGS +=	-X 'main.commit=a6d00fe2cdfc88da0b91396e577da16c75c9c7fb'
-MODGO_LDFLAGS +=	-X 'main.date=2026-06-17T02:11:19Z'
+MODGO_LDFLAGS +=	-X main.version=${V}
+MODGO_LDFLAGS +=	-X main.commit=1b1f6fc62189a73350b1040bb76fa979b90b6908
+MODGO_LDFLAGS +=	-X main.date=`date -u +%FT%TZ`
 
 # Cannot find package "test"
 NO_TEST =	Yes
