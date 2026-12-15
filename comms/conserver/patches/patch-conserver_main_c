@@ -3,7 +3,7 @@
 Index: conserver/main.c
 --- conserver/main.c.orig
 +++ conserver/main.c
-@@ -79,7 +79,7 @@ CONFIG defConfig = {(STRING *)0,
+@@ -80,7 +80,7 @@ CONFIG defConfig = {(STRING *)0,
                      0
  #if HAVE_SETPROCTITLE
                      ,

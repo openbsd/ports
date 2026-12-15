@@ -1,7 +1,7 @@
 Index: conserver/group.c
 --- conserver/group.c.orig
 +++ conserver/group.c
-@@ -712,9 +712,9 @@ int CheckPass(char *pcUser, char *pcWord, FLAG empty_c
+@@ -715,9 +715,9 @@ int CheckPass(char *pcUser, const char *pcWord, FLAG e
      struct spwd *spwd;
  #endif
  
@@ -13,3 +13,31 @@ Index: conserver/group.c
          retval = AUTH_NOUSER;
          goto finished_pass;
      }
+@@ -2310,8 +2310,8 @@ void CommandInfo(GRPENT *pGE, CONSCLIENT *pCLServing, 
+             break;
+         }
+         if (pCE->pCLwr) {
+-            FilePrint(pCLServing->fd, FLAGTRUE, "w@%s@%ld",
+-                      pCE->pCLwr->acid->string, tyme - pCE->pCLwr->typetym);
++            FilePrint(pCLServing->fd, FLAGTRUE, "w@%s@%lld",
++                      pCE->pCLwr->acid->string, (long long)tyme - pCE->pCLwr->typetym);
+             comma = 1;
+         }
+ 
+@@ -2321,12 +2321,12 @@ void CommandInfo(GRPENT *pGE, CONSCLIENT *pCLServing, 
+             if (comma)
+                 FilePrint(pCLServing->fd, FLAGTRUE, ",");
+             if (pCL->fcon)
+-                FilePrint(pCLServing->fd, FLAGTRUE, "r@%s@%ld@%s",
+-                          pCL->acid->string, tyme - pCL->typetym,
++                FilePrint(pCLServing->fd, FLAGTRUE, "r@%s@%lld@%s",
++                          pCL->acid->string, (long long)tyme - pCL->typetym,
+                           (pCL->fwantwr && !pCL->fro) ? "rw" : "ro");
+             else
+-                FilePrint(pCLServing->fd, FLAGTRUE, "s@%s@%ld@%s",
+-                          pCL->acid->string, tyme - pCL->typetym,
++                FilePrint(pCLServing->fd, FLAGTRUE, "s@%s@%lld@%s",
++                          pCL->acid->string, (long long)tyme - pCL->typetym,
+                           (pCL->fwantwr && !pCL->fro) ? "rw" : "ro");
+             comma = 1;
+         }

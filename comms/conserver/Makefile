@@ -1,6 +1,6 @@
 COMMENT=	manage remote serial consoles via TCP/IP
 
-V=		8.4.0
+V=		8.4.1
 DISTNAME=	conserver-$V
 CATEGORIES=	comms
 

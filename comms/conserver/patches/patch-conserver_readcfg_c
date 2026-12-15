@@ -11,7 +11,7 @@ Index: conserver/readcfg.c
  
  /* 'task' handling (plus) */
  void ProcessYesNo(char *id, FLAG *flag) {
-@@ -2348,6 +2349,7 @@ int CheckSubst(char *label, char *subst) {
+@@ -2348,6 +2349,7 @@ int CheckSubst(const char *label, char *subst) {
  }
  
  void ConsoleEnd(void) {
@@ -34,7 +34,7 @@ Index: conserver/readcfg.c
          break;
  #if HAVE_FREEIPMI
      case IPMI:
-@@ -4740,7 +4750,10 @@ void ReadCfg(char *filename, FILE *fp) {
+@@ -4770,7 +4780,10 @@ void ReadCfg(char *filename, FILE *fp) {
      InitSubstCallback();
  
      /* ready to read in the data */
