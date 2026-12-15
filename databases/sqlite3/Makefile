@@ -1,12 +1,11 @@
 COMMENT=	embedded SQL implementation
 
-DISTNAME=	sqlite-src-3540100
-PKGNAME=	sqlite3-3.54.1
-REVISION=	0
+DISTNAME=	sqlite-src-3550000
+PKGNAME=	sqlite3-3.55.0
 EXTRACT_SUFX=	.zip
 
 # XXX needs bumps every time :-/
-SHARED_LIBS +=  sqlite3                   37.40
+SHARED_LIBS +=  sqlite3                   37.41
 # sqlite suggests that users might like to assert() that library and header
 # versions match, so bumps are needed even if function signatures don't change.
 # ... at the current time the only one noticed is a < check (in subversion)
@@ -66,7 +65,13 @@ post-install:
 		# fix the .pc file
 		sed -i -e 's/^Libs.private:.*/Libs.private: -lz -lm -lpthread/' ${PREFIX}/lib/pkgconfig/sqlite3.pc
 		# dump compile options for comparison in logs
-		echo pragma compile_options | ${WRKBUILD}/sqlite3
+		echo pragma compile_options | ${WRKBUILD}/sqlite3 -list
+
+diff-options: build
+		@t=`mktemp -d /tmp/sqlite-options.XXXXXX`; cd $$t; \
+		    echo pragma compile_options | ${TRUEPREFIX}/bin/sqlite3 -list > old; \
+		    echo pragma compile_options | ${WRKBUILD}/sqlite3 -list > new; \
+		    diff -u0 old new; cd -; rm -r $$t
 
 NO_TEST=	Yes
 
