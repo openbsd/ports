@@ -1,0 +1,12 @@
+Index: visidata/settings.py
+--- visidata/settings.py.orig
++++ visidata/settings.py
+@@ -571,7 +571,7 @@ def importExternal(vd, modname, pipmodname=''):
+         vd.addGlobals({modname:m})
+         return m
+     except ModuleNotFoundError:
+-        vd.fail(f'package `{modname}` not installed; run: `pip install {pipmodname}`')
++        vd.fail(f'package `{modname}` not installed; review pkg-readme and maybe: `pkg_add py3-{pipmodname}`')
+ 
+ 
+ @VisiData.api

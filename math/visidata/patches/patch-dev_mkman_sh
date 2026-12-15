@@ -7,7 +7,7 @@ Index: dev/mkman.sh
  
  # Usage: $0
  #    builds vd(1) man page in src repo (run via `make man`)
-@@ -28,6 +28,8 @@ $MAN/parse_options.py $BUILD/vd-cli.inc $BUILD/vd-opts
+@@ -29,6 +29,8 @@ $MAN/parse_options.py $BUILD/vd-cli.inc $BUILD/vd-opts
  soelim -rt -I $BUILD $BUILD/vd.inc > $BUILD/vd-pre.1
  preconv -r -e utf8 $BUILD/vd-pre.1 > $MAN/vd.1
  preconv -r -e utf8 $BUILD/vd-pre.1 > $MAN/visidata.1
@@ -15,4 +15,4 @@ Index: dev/mkman.sh
 +exit 0
  MANWIDTH=80 man $MAN/vd.1 > $MAN/vd.txt
  
- # build docs/man.md
+ echo "Man pages written to $MAN"

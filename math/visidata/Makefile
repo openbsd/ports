@@ -1,15 +1,7 @@
 COMMENT=	console-based multitool to explore and arrange tabular data
 
-MODPY_DISTV=	3.4
+MODPY_DISTV=	3.5.1
 DISTNAME=	visidata-${MODPY_DISTV}
-
-# use github distfile for tests
-GH_ACCOUNT=	saulpw
-GH_PROJECT=	visidata
-GH_TAGNAME=	v${MODPY_DISTV}
-
-DISTFILES=	visidata-3.4pl1{visidata-3.4}.tar.gz
-PKGNAME=	visidata-3.4pl1
 
 CATEGORIES=	math textproc
 
@@ -22,15 +14,13 @@ PERMIT_PACKAGE=	Yes
 
 MODULES=	lang/python
 MODPY_PYBUILD=	setuptools
+MODPY_PI=	Yes
 
 RUN_DEPENDS=	devel/desktop-file-utils \
 		devel/py-dateutil \
 		x11/gtk+4,-guic
 
-PORTHOME=	${WRKDIR}
-
-BUILD_DEPENDS=	textproc/groff
-do-configure:
-	cd ${WRKSRC}; make man
+# pypi sdist lacks tests, github tar lacks manuals
+NO_TEST=	Yes
 
 .include <bsd.port.mk>

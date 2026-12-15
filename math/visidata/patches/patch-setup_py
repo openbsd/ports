@@ -1,12 +1,12 @@
 Index: setup.py
 --- setup.py.orig
 +++ setup.py
-@@ -71,7 +71,7 @@ setup(
+@@ -99,7 +99,7 @@ setup(
          "visidata.desktop",
      ],
      data_files=[
--        ("share/man/man1", [f for f in ["visidata/man/vd.1", "visidata/man/visidata.1"] if os.path.exists(f)]),
-+        ("man/man1", [f for f in ["visidata/man/vd.1", "visidata/man/visidata.1"] if os.path.exists(f)]),
+-        ("share/man/man1", ["visidata/man/vd.1", "visidata/man/visidata.1"] if has_man else []),
++        ("man/man1", ["visidata/man/vd.1", "visidata/man/visidata.1"] if has_man else []),
          ("share/applications", ["visidata/desktop/visidata.desktop"]),
          ("share/metainfo", ["visidata/desktop/org.visidata.VisiData.metainfo.xml"]),
          ("share/icons/hicolor/48x48/apps", ["visidata/desktop/icons/48x48/visidata.png"]),
