@@ -1133,6 +1133,7 @@ webapps/docs/api/org/apache/coyote/http11/Http11Processor.html
 webapps/docs/api/org/apache/coyote/http11/HttpOutputBuffer.html
 webapps/docs/api/org/apache/coyote/http11/InputFilter.html
 webapps/docs/api/org/apache/coyote/http11/OutputFilter.html
+webapps/docs/api/org/apache/coyote/http11/RequestTargetTooLongException.html
 webapps/docs/api/org/apache/coyote/http11/filters/
 webapps/docs/api/org/apache/coyote/http11/filters/BufferedInputFilter.html
 webapps/docs/api/org/apache/coyote/http11/filters/ChunkedInputFilter.html
@@ -1784,6 +1785,7 @@ webapps/docs/api/org/apache/tomcat/util/buf/CharsetUtil.html
 webapps/docs/api/org/apache/tomcat/util/buf/CloseableURLConnection.html
 webapps/docs/api/org/apache/tomcat/util/buf/EncodedSolidusHandling.html
 webapps/docs/api/org/apache/tomcat/util/buf/HexUtils.html
+webapps/docs/api/org/apache/tomcat/util/buf/IOTools.html
 webapps/docs/api/org/apache/tomcat/util/buf/MessageBytes.html
 webapps/docs/api/org/apache/tomcat/util/buf/StringCache.ByteEntry.html
 webapps/docs/api/org/apache/tomcat/util/buf/StringCache.CharEntry.html
@@ -1817,10 +1819,12 @@ webapps/docs/api/org/apache/tomcat/util/collections/package-tree.html
 webapps/docs/api/org/apache/tomcat/util/compat/
 webapps/docs/api/org/apache/tomcat/util/compat/Jre11Compat.html
 webapps/docs/api/org/apache/tomcat/util/compat/Jre12Compat.html
+webapps/docs/api/org/apache/tomcat/util/compat/Jre17Compat.html
 webapps/docs/api/org/apache/tomcat/util/compat/Jre19Compat.html
 webapps/docs/api/org/apache/tomcat/util/compat/Jre20Compat.html
 webapps/docs/api/org/apache/tomcat/util/compat/Jre21Compat.html
 webapps/docs/api/org/apache/tomcat/util/compat/Jre22Compat.html
+webapps/docs/api/org/apache/tomcat/util/compat/Jre25Compat.html
 webapps/docs/api/org/apache/tomcat/util/compat/JreCompat.html
 webapps/docs/api/org/apache/tomcat/util/compat/JrePlatform.html
 webapps/docs/api/org/apache/tomcat/util/compat/JreVendor.html
