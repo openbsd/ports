@@ -2,10 +2,7 @@ COMMENT =	utility and library for computing hash sums
 
 GH_ACCOUNT =	rhash
 GH_PROJECT =	RHash
-#GH_TAGNAME =	v1.4.6
-GH_COMMIT =	425fc9aab588cc1933040a0a5b8939839e1ef878
-DISTNAME =	rhash-1.4.6pl20261210
-
+GH_TAGNAME =	v1.4.7
 PKGNAME =	${DISTNAME:L}
 
 SHARED_LIBS =	rhash 1.1
