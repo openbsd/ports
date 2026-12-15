@@ -12,6 +12,7 @@ PACKAGE_VER=	${BASE_VER}.${BUILD_VER}.${BSD_PORT_REL}
 PKGNAME=	jdk-${PACKAGE_VER}
 PKGSTEM=	jdk-11
 EPOCH=		0
+REVISION=	0
 
 DIST_SUBDIR=	jdk
 DISTNAME=	jdk-${VERSION_STR}
@@ -99,7 +100,7 @@ CONFIGURE_ARGS=	DOT="" FLOCK="" GIT="" HG="" PANDOC="" \
 		DIFF=diff GZIP=gzip MAKE=${GMAKE} MKDIR=mkdir NAWK=awk \
 		OBJCOPY=objcopy OBJDUMP=objdump PATCH=patch \
 		READELF=readelf READLINK=readlink \
-		--with-jvm-features=shenandoahgc \
+		--with-jvm-features=shenandoahgc,-jvmci \
 		--with-boot-jdk=${BOOT_JDK} \
 		--with-jobs=${MAKE_JOBS} \
 		--with-debug-level=release \
@@ -138,14 +139,6 @@ MODGNU_CONFIG_GUESS_DIRS=${WRKSRC}/make/autoconf/build-aux
 
 MAKE_FLAGS+=	LOG=debug
 ALL_TARGET=	images
-
-.if ${MACHINE_ARCH} == "amd64"
-PKG_ARGS+=	-Daot=1
-.else
-# aot is not working yet on aarch64 and not supported on i386
-CONFIGURE_ARGS+=--enable-aot=no
-PKG_ARGS+=	-Daot=0
-.endif
 
 .if ${MACHINE_ARCH} != "i386"
 PKG_ARGS+=	-Dci=1

@@ -459,7 +459,6 @@ jdk-11/legal/jdk.internal.opt/ADDITIONAL_LICENSE_INFO
 jdk-11/legal/jdk.internal.opt/ASSEMBLY_EXCEPTION
 jdk-11/legal/jdk.internal.opt/LICENSE
 jdk-11/legal/jdk.internal.opt/jopt-simple.md
-%%ci%%
 jdk-11/legal/jdk.jartool/
 jdk-11/legal/jdk.jartool/ADDITIONAL_LICENSE_INFO
 jdk-11/legal/jdk.jartool/ASSEMBLY_EXCEPTION
@@ -680,4 +679,3 @@ jdk-11/man/man1/
 @man jdk-11/man/man1/unpack200.1
 jdk-11/release
 share/doc/pkg-readmes/${PKGSTEM}
-%%aot%%
