@@ -1,18 +1,7 @@
-OpenBSD also needs the _XOPEN_SOURCE_EXTENDED define.
-
 Index: ttyplot.c
 --- ttyplot.c.orig
 +++ ttyplot.c
-@@ -8,7 +8,7 @@
- 
- // This is needed on FreeBSD and macOS to get the ncurses widechar API,
- // and pkg-config fails to define it.
--#if defined(__APPLE__) || defined(__FreeBSD__)
-+#if defined(__APPLE__) || defined(__FreeBSD__) || defined(__OpenBSD__)
- #define _XOPEN_SOURCE_EXTENDED
- #else
- // This is needed for musl libc
-@@ -1238,10 +1238,6 @@ int main(int argc, char *argv[]) {
+@@ -1342,10 +1342,6 @@ int main(int argc, char *argv[]) {
          exit(1);
      }
  
@@ -23,7 +12,7 @@ Index: ttyplot.c
  
      // Check if any colors are defined
      bool has_colors = false;
-@@ -1310,6 +1306,11 @@ int main(int argc, char *argv[]) {
+@@ -1416,6 +1412,11 @@ int main(int argc, char *argv[]) {
  
      signal(SIGWINCH, signal_handler);
      signal(SIGINT, signal_handler);
