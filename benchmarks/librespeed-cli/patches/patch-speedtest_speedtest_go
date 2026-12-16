@@ -1,7 +1,7 @@
 Index: speedtest/speedtest.go
 --- speedtest/speedtest.go.orig
 +++ speedtest/speedtest.go
-@@ -15,6 +15,8 @@ import (
+@@ -16,6 +16,8 @@ import (
  	"sync"
  	"time"
  
@@ -10,18 +10,7 @@ Index: speedtest/speedtest.go
  	"github.com/gocarina/gocsv"
  	"github.com/urfave/cli/v2"
  
-@@ -33,8 +35,8 @@ const (
- 	defaultTelemetryShare  = "/results/"
- 
- 	forceNothing = 0
--	forceHttps = 1
--	forceHttp = 2
-+	forceHttps   = 1
-+	forceHttp    = 2
- )
- 
- type PingJob struct {
-@@ -169,7 +171,24 @@ func SpeedTest(c *cli.Context) error {
+@@ -189,7 +191,24 @@ func SpeedTest(c *cli.Context) error {
  	transport.MaxIdleConnsPerHost = concurrent + 2
  	transport.MaxConnsPerHost = concurrent + 2
  

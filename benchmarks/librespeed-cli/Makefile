@@ -3,8 +3,7 @@ ONLY_FOR_ARCHS =	${GO_ARCHS}
 COMMENT =		command line client for LibreSpeed
 
 MODGO_MODNAME =		github.com/librespeed/speedtest-cli
-MODGO_VERSION =		v1.0.13
-REVISION =		0
+MODGO_VERSION =		v1.0.15
 
 DISTNAME =		librespeed-cli-${MODGO_VERSION}
 
