@@ -1,6 +1,6 @@
 COMMENT=	HTTP library for Python
 
-MODPY_DISTV=	2.8.0
+MODPY_DISTV=	2.8.1
 DISTNAME=	urllib3-${MODPY_DISTV}
 PKGNAME=	py-urllib3-${MODPY_DISTV}
 
