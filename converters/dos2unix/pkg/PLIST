@@ -26,6 +26,12 @@ man/ko/man1/
 @man man/ko/man1/mac2unix.1
 @man man/ko/man1/unix2dos.1
 @man man/ko/man1/unix2mac.1
+man/lv/
+man/lv/man1/
+@man man/lv/man1/dos2unix.1
+@man man/lv/man1/mac2unix.1
+@man man/lv/man1/unix2dos.1
+@man man/lv/man1/unix2mac.1
 @man man/man1/dos2unix.1
 @man man/man1/mac2unix.1
 @man man/man1/unix2dos.1
@@ -78,6 +84,12 @@ man/zh_CN/man1/
 @man man/zh_CN/man1/mac2unix.1
 @man man/zh_CN/man1/unix2dos.1
 @man man/zh_CN/man1/unix2mac.1
+man/zh_TW/
+man/zh_TW/man1/
+@man man/zh_TW/man1/dos2unix.1
+@man man/zh_TW/man1/mac2unix.1
+@man man/zh_TW/man1/unix2dos.1
+@man man/zh_TW/man1/unix2mac.1
 share/doc/dos2unix/
 share/doc/dos2unix/BUGS.txt
 share/doc/dos2unix/COPYING.txt
@@ -100,6 +112,9 @@ share/doc/dos2unix/fr/dos2unix.txt
 share/doc/dos2unix/ko/
 share/doc/dos2unix/ko/dos2unix.htm
 share/doc/dos2unix/ko/dos2unix.txt
+share/doc/dos2unix/lv/
+share/doc/dos2unix/lv/dos2unix.htm
+share/doc/dos2unix/lv/dos2unix.txt
 share/doc/dos2unix/nl/
 share/doc/dos2unix/nl/dos2unix.htm
 share/doc/dos2unix/nl/dos2unix.txt
@@ -124,6 +139,9 @@ share/doc/dos2unix/uk/dos2unix.txt
 share/doc/dos2unix/zh_CN/
 share/doc/dos2unix/zh_CN/dos2unix.htm
 share/doc/dos2unix/zh_CN/dos2unix.txt
+share/doc/dos2unix/zh_TW/
+share/doc/dos2unix/zh_TW/dos2unix.htm
+share/doc/dos2unix/zh_TW/dos2unix.txt
 share/locale/ca/LC_MESSAGES/dos2unix.mo
 share/locale/da/LC_MESSAGES/dos2unix.mo
 share/locale/de/LC_MESSAGES/dos2unix.mo
@@ -137,6 +155,7 @@ share/locale/hu/LC_MESSAGES/dos2unix.mo
 share/locale/ja/LC_MESSAGES/dos2unix.mo
 share/locale/ka/LC_MESSAGES/dos2unix.mo
 share/locale/ko/LC_MESSAGES/dos2unix.mo
+share/locale/lv/LC_MESSAGES/dos2unix.mo
 share/locale/nb/LC_MESSAGES/dos2unix.mo
 share/locale/nl/LC_MESSAGES/dos2unix.mo
 share/locale/pl/LC_MESSAGES/dos2unix.mo
