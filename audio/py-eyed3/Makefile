@@ -1,7 +1,7 @@
 COMMENT=	module and program for processing ID3 tags
 
 # standalone software - intentionally no py-* prefix
-MODPY_DISTV=	0.9.10
+MODPY_DISTV=	0.9.11
 DISTNAME=	eyed3-${MODPY_DISTV}
 PKGNAME=	eyeD3-${MODPY_DISTV}
 
