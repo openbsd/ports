@@ -1,6 +1,6 @@
 COMMENT=	Javascript Object Signing and Encryption (JOSE)
 
-MODPY_DISTV=	2.3.0
+MODPY_DISTV=	2.4.0
 DISTNAME=	josepy-${MODPY_DISTV}
 PKGNAME=	py-${DISTNAME}
 
