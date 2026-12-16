@@ -3,13 +3,15 @@
 ONLY_FOR_ARCHS =	amd64
 
 # XXX there are some problems with this port which seem to be related to
-# removing direct syscalls; to replicate: "step base64"; makeRaw from
-# golang.org/x/term fails. however, enough features do work that this
-# is probably still worth shipping.
+# removing direct syscalls; to replicate: "step base64"; makeRaw (which
+# seems to come from chzyer/readline) fails. however, enough features do
+# work that this is probably still worth shipping.
+# https://github.com/smallstep/cli/issues/1280
+# https://github.com/chzyer/readline/pull/232
 
 COMMENT =	swiss army knife for working with X509, OAuth, JWT, OATH OTP
 
-V =		0.30.3
+V =		0.31.1
 MODGO_MODNAME =	github.com/smallstep/cli
 MODGO_VERSION =	v${V}
 DISTNAME =	step-cli-${V}
