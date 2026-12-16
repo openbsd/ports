@@ -1,9 +1,8 @@
 COMMENT=	QR Code image generator
 
-MODPY_DISTV=	8.2
+MODPY_DISTV=	8.3
 DISTNAME=	qrcode-${MODPY_DISTV}
 PKGNAME=	py-${DISTNAME}
-REVISION=	1
 
 CATEGORIES=	graphics textproc
 
