@@ -1,6 +1,6 @@
 COMMENT=	Python library for one-time passwords
 
-MODPY_DISTV=	2.12.4
+MODPY_DISTV=	2.12.5
 DISTNAME=	pyotp-${MODPY_DISTV}
 PKGNAME=	py-${DISTNAME}
 
