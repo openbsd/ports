@@ -1,6 +1,6 @@
 MODULES =	lang/python
 MODPY_DISTV =	1.4.5
-REVISION =	0
+REVISION =	1
 
 WANTLIB =	crypto xxhash zstd
 
