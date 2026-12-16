@@ -1,6 +1,7 @@
---- tests/test_tifffile.py.orig.port	Wed Feb 25 10:06:15 2026
-+++ tests/test_tifffile.py	Wed Feb 25 10:08:03 2026
-@@ -218,7 +218,7 @@
+Index: tests/test_tifffile.py
+--- tests/test_tifffile.py.orig
++++ tests/test_tifffile.py
+@@ -229,7 +229,7 @@ def skip(key: str, default: bool) -> bool:  # noqa: FB
  
  
  # skip tests requiring large memory
