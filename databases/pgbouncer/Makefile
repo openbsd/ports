@@ -1,8 +1,7 @@
 COMMENT =	lightweight connection pooler for PostgreSQL
 
-V =		1.26.1
-REVISION =	0
-DISTNAME =	pgbouncer-${V}
+V = 		1.26.2
+DISTNAME = 	pgbouncer-${V}
 
 CATEGORIES =	databases
 
