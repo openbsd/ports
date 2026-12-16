@@ -5,6 +5,7 @@ COMMENT=	image viewer and browser for GNOME
 
 GNOME_PROJECT=	gthumb
 GNOME_VERSION=	4.0.3
+REVISION=	0
 
 CATEGORIES=	graphics
 
@@ -16,7 +17,7 @@ PERMIT_PACKAGE=	Yes
 WANTLIB += ${COMPILER_LIBCXX} adwaita-1 c cairo exiv2 gdk_pixbuf-2.0
 WANTLIB += gif gio-2.0 glib-2.0 gobject-2.0 graphene-1.0 gstreamer-1.0
 WANTLIB += gtk-4 heif intl jpeg jxl jxl_threads lcms2 m pango-1.0
-WANTLIB += png portal portal-gtk4 rsvg-2 tiff webp webpdemux z
+WANTLIB += png portal portal-gtk4 raw rsvg-2 tiff webp webpdemux z
 
 COMPILER=	base-clang ports-gcc base-gcc
 
@@ -32,6 +33,7 @@ BUILD_DEPENDS=		devel/appstream \
 
 LIB_DEPENDS=	graphics/exiv2 \
 		graphics/libjxl \
+		graphics/libraw \
 		graphics/libwebp \
 		multimedia/gstreamer1/core \
 		multimedia/libheif \
