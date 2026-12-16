@@ -1,8 +1,7 @@
 COMMENT=	monitor webpages for updates
 
-MODPY_DISTV=	2.29
+MODPY_DISTV=	2.30
 DISTNAME=	urlwatch-${MODPY_DISTV}
-REVISION=	1
 
 CATEGORIES=	www
 
@@ -14,12 +13,10 @@ MAINTAINER=	Stuart Henderson <stu.ports@spacehopper.org>
 PERMIT_PACKAGE=	Yes
 
 MODULES=	lang/python
-
+MODPY_PYBUILD=	hatchling
 MODPY_PI=	Yes
-MODPY_PYBUILD=	setuptools
 
 BUILD_DEPENDS=	${RUN_DEPENDS}
-m['install_requires'] = ['minidb>=2.0.8', 'PyYAML', 'requests', 'keyring', 'platformdirs', 'lxml', 'cssselect']
 
 RUN_DEPENDS=	databases/py-minidb \
 		textproc/py-yaml \
@@ -39,5 +36,6 @@ post-install:
 	mv ${PREFIX}/share/man/* ${PREFIX}/man/
 	mv ${PREFIX}/share/urlwatch/examples ${PREFIX}/share/examples/urlwatch
 	rmdir ${PREFIX}/share/{man,urlwatch}
+	rm -r ${WRKINST}/${MODPY_SITEPKG}/urlwatch/tests
 
 .include <bsd.port.mk>
