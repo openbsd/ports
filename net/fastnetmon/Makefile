@@ -2,8 +2,7 @@ COMMENT=	DDoS detector with multiple packet capture engines
 
 GH_ACCOUNT=	pavel-odintsov
 GH_PROJECT=	fastnetmon
-GH_TAGNAME=	v1.2.9
-REVISION=	0
+GH_TAGNAME=	v1.2.10
 WRKSRC=		${WRKDIST}/src
 
 HOMEPAGE=	https://fastnetmon.com/guides/
@@ -63,7 +62,17 @@ LIB_DEPENDS=	devel/abseil-cpp \
 CONFIGURE_ARGS=	-DENABLE_DPI_SUPPORT=Off \
 		-DENABLE_MONGODB_SUPPORT=Off \
 		-DENABLE_NETMAP_SUPPORT=Off \
-		-DSET_ABSOLUTE_INSTALL_PATH=Off
+		-DSET_ABSOLUTE_INSTALL_PATH=Off \
+		-DFASTNETMON_PID_PATH=/var/run/fastnetmon/fastnetmon.pid \
+		-DFASTNETMON_CONFIGURATION_PATH=${SYSCONFDIR}/fastnetmon/fastnetmon.conf \
+		-DFASTNETMON_LOG_FILE_PATH=/var/log/fastnetmon/fastnetmon.log \
+		-DFASTNETMON_NOTIFY_SCRIPT_PATH_DEFAULT=${SYSCONFDIR}/fastnetmon/notify_about_attack.sh \
+		-DFASTNETMON_NETWORK_WHITELIST_PATH=${SYSCONFDIR}/fastnetmon/networks_whitelist \
+		-DFASTNETMON_NETWORKS_LIST_PATH=${SYSCONFDIR}/fastnetmon/networks_list \
+		-DFASTNETMON_BACKTRACE_PATH=/var/log/fastnetmon/fastnetmon_backtrace.dump \
+		-DFASTNETMON_WHITELIST_RULES_PATH=${SYSCONFDIR}/fastnetmon/whitelist_rules \
+		-DCMAKE_INSTALL_SYSCONFDIR=${PREFIX}/share/examples/fastnetmon
+
 DEBUG_PACKAGES=	${BUILD_PACKAGES}
 CXXFLAGS +=	-DBOOST_STACKTRACE_GNU_SOURCE_NOT_REQUIRED
 
