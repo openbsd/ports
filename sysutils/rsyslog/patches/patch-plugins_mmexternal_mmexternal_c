@@ -1,0 +1,12 @@
+Index: plugins/mmexternal/mmexternal.c
+--- plugins/mmexternal/mmexternal.c.orig
++++ plugins/mmexternal/mmexternal.c
+@@ -660,7 +660,7 @@ static void writeSkipRecord(instanceData *__restrict__
+ 
+     pthread_mutex_lock(&pData->mutErrFile);
+     if (pData->fdErrFile == -1) {
+-        pData->fdErrFile = open((char *)pData->errorFile, O_WRONLY | O_CREAT | O_APPEND | O_LARGEFILE | O_CLOEXEC,
++        pData->fdErrFile = open((char *)pData->errorFile, O_WRONLY | O_CREAT | O_APPEND | O_CLOEXEC,
+                                 S_IRUSR | S_IWUSR | S_IRGRP | S_IWGRP);
+         if (pData->fdErrFile == -1) {
+             LogError(errno, RS_RET_ERR, "mmexternal: error opening error file %s", pData->errorFile);
