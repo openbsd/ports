@@ -3,6 +3,8 @@ COMMENT=	mail purpose library
 GH_ACCOUNT=	dinhviethoa
 GH_PROJECT=	libetpan
 GH_TAGNAME=	2.0.1
+REVISION=	0
+
 CATEGORIES=	mail devel
 
 SHARED_LIBS +=  etpan                19.0     # 24.0
@@ -33,7 +35,8 @@ LIB_DEPENDS=	converters/libiconv \
 
 CONFIGURE_ARGS=	--with-curl=auto \
 		--with-sasl="${LOCALBASE}" \
-		--without-gnutls
+		--without-gnutls \
+		--without-rnp
 
 CONFIGURE_ENV=	CPPFLAGS="-I${LOCALBASE}/include" \
 		LDFLAGS="-L${LOCALBASE}/lib"
