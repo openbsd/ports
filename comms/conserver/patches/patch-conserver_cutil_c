@@ -1,6 +1,4 @@
-ifr-related hunks: fix unaligned access on strict-alignment 64-bit
-
-first+last hunks: handle usb serial devices via ucomnames
+handle usb serial devices via ucomnames
 
 Index: conserver/cutil.c
 --- conserver/cutil.c.orig
@@ -13,79 +11,7 @@ Index: conserver/cutil.c
  
  #include <cutil.h>
  #include <time.h>
-@@ -1736,7 +1737,7 @@ char *PruneSpace(char *string) {
- void ProbeInterfaces(in_addr_t bindAddr) {
- #ifdef SIOCGIFCONF
-     struct ifconf ifc;
--    struct ifreq *ifr;
-+    struct ifreq ifr;
- #ifdef SIOCGIFFLAGS
-     struct ifreq ifrcopy;
- #endif
-@@ -1804,7 +1805,7 @@ void ProbeInterfaces(in_addr_t bindAddr) {
-      * than loop through looking for valid interfaces that are up
-      * twice, huh?
-      */
--    count = ifc.ifc_len / sizeof(*ifr);
-+    count = ifc.ifc_len / sizeof(ifr);
-     CONDDEBUG((1, "ProbeInterfaces(): ifc_len==%d max_count==%d", ifc.ifc_len,
-                count));
- 
-@@ -1823,21 +1824,21 @@ void ProbeInterfaces(in_addr_t bindAddr) {
- 
-     for (m = r = 0; r < ifc.ifc_len;) {
-         struct sockaddr *sa;
--        ifr = (struct ifreq *)&ifc.ifc_buf[r];
--        sa = (struct sockaddr *)&ifr->ifr_addr;
-+        memcpy(&ifr, &ifc.ifc_buf[r], sizeof(ifr));
-+        sa = (struct sockaddr *)&ifr.ifr_addr;
-         /* don't use less than a ifreq sized chunk */
--        if ((ifc.ifc_len - r) < (int)sizeof(*ifr))
-+        if ((ifc.ifc_len - r) < (int)sizeof(ifr))
-             break;
- #ifdef HAVE_SA_LEN
- #ifdef __FreeBSD__
--        if (sa->sa_len > sizeof(ifr->ifr_addr))
-+        if (sa->sa_len > sizeof(ifr.ifr_addr))
- #else
--        if (sa->sa_len > sizeof(ifr->ifr_ifru))
-+        if (sa->sa_len > sizeof(ifr.ifr_ifru))
- #endif
--            r += sizeof(ifr->ifr_name) + sa->sa_len;
-+            r += sizeof(ifr.ifr_name) + sa->sa_len;
-         else
- #endif
--            r += sizeof(*ifr);
-+            r += sizeof(ifr);
- 
-         if (sa->sa_family == AF_INET) {
-             struct sockaddr_in *sin = (struct sockaddr_in *)sa;
-@@ -1856,13 +1857,13 @@ void ProbeInterfaces(in_addr_t bindAddr) {
- 
- #ifdef SIOCGIFFLAGS
-             /* make sure the interface is up */
--            ifrcopy = *ifr;
-+            memcpy(&ifrcopy, &ifr, sizeof(ifrcopy));
-             if ((ioctl(sock, SIOCGIFFLAGS, &ifrcopy) == 0) &&
-                 ((ifrcopy.ifr_flags & IFF_UP) == 0))
-                 continue;
- #endif
- 
--            CONDDEBUG((1, "ProbeInterfaces(): name=%s addr=%s", ifr->ifr_name,
-+            CONDDEBUG((1, "ProbeInterfaces(): name=%s addr=%s", ifr.ifr_name,
-                        inet_ntoa(sin->sin_addr)));
- 
- #if HAVE_MEMCPY
-@@ -1872,7 +1873,7 @@ void ProbeInterfaces(in_addr_t bindAddr) {
- #endif
- 
-             Verbose("interface address %s (%s)", inet_ntoa(myAddrs[m]),
--                    ifr->ifr_name);
-+                    ifr.ifr_name);
-             m++;
-         }
-     }
-@@ -3032,4 +3033,74 @@ void Sleep(useconds_t usec) {
+@@ -3093,4 +3094,74 @@ void Sleep(useconds_t usec) {
  #else
      usleep(usec);
  #endif

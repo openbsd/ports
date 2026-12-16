@@ -1,7 +1,7 @@
 Index: conserver/group.c
 --- conserver/group.c.orig
 +++ conserver/group.c
-@@ -715,9 +715,9 @@ int CheckPass(char *pcUser, const char *pcWord, FLAG e
+@@ -725,9 +725,9 @@ int CheckPass(char *pcUser, const char *pcWord, FLAG e
      struct spwd *spwd;
  #endif
  
@@ -13,7 +13,7 @@ Index: conserver/group.c
          retval = AUTH_NOUSER;
          goto finished_pass;
      }
-@@ -2310,8 +2310,8 @@ void CommandInfo(GRPENT *pGE, CONSCLIENT *pCLServing, 
+@@ -2320,8 +2320,8 @@ void CommandInfo(GRPENT *pGE, CONSCLIENT *pCLServing, 
              break;
          }
          if (pCE->pCLwr) {
@@ -24,7 +24,7 @@ Index: conserver/group.c
              comma = 1;
          }
  
-@@ -2321,12 +2321,12 @@ void CommandInfo(GRPENT *pGE, CONSCLIENT *pCLServing, 
+@@ -2331,12 +2331,12 @@ void CommandInfo(GRPENT *pGE, CONSCLIENT *pCLServing, 
              if (comma)
                  FilePrint(pCLServing->fd, FLAGTRUE, ",");
              if (pCL->fcon)
