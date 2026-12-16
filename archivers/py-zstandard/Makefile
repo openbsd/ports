@@ -1,9 +1,8 @@
 COMMENT=	Python bindings to the Zstandard compression library
 
-MODPY_DISTV=	0.25.0
+MODPY_DISTV=	0.26.0
 DISTNAME=	zstandard-${MODPY_DISTV}
 PKGNAME=	py-zstandard-${MODPY_DISTV}
-REVISION=	0
 
 CATEGORIES=	archivers
 
@@ -17,7 +16,7 @@ MODPY_PI=	Yes
 BUILD_DEPENDS=	devel/py-cffi \
 		sysutils/py-packaging
 
-CFLAGS += -DZDICT_QSORT=ZDICT_QSORT_C90
+CFLAGS +=	-DZDICT_QSORT=ZDICT_QSORT_C90
 
 MODPY_TEST_LINK_SO= Yes
 
