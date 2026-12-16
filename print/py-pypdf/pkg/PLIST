@@ -54,6 +54,8 @@ lib/python${MODPY_VERSION}/site-packages/pypdf/_codecs/${MODPY_PYCACHE}__init__.
 lib/python${MODPY_VERSION}/site-packages/pypdf/_codecs/${MODPY_PYCACHE}__init__.${MODPY_PYC_MAGIC_TAG}pyc
 lib/python${MODPY_VERSION}/site-packages/pypdf/_codecs/${MODPY_PYCACHE}_codecs.${MODPY_PYC_MAGIC_TAG}${MODPY_PYOEXTENSION}
 lib/python${MODPY_VERSION}/site-packages/pypdf/_codecs/${MODPY_PYCACHE}_codecs.${MODPY_PYC_MAGIC_TAG}pyc
+lib/python${MODPY_VERSION}/site-packages/pypdf/_codecs/${MODPY_PYCACHE}_predictors.${MODPY_PYC_MAGIC_TAG}${MODPY_PYOEXTENSION}
+lib/python${MODPY_VERSION}/site-packages/pypdf/_codecs/${MODPY_PYCACHE}_predictors.${MODPY_PYC_MAGIC_TAG}pyc
 lib/python${MODPY_VERSION}/site-packages/pypdf/_codecs/${MODPY_PYCACHE}adobe_glyphs.${MODPY_PYC_MAGIC_TAG}${MODPY_PYOEXTENSION}
 lib/python${MODPY_VERSION}/site-packages/pypdf/_codecs/${MODPY_PYCACHE}adobe_glyphs.${MODPY_PYC_MAGIC_TAG}pyc
 lib/python${MODPY_VERSION}/site-packages/pypdf/_codecs/${MODPY_PYCACHE}core_font_metrics.${MODPY_PYC_MAGIC_TAG}${MODPY_PYOEXTENSION}
@@ -67,6 +69,7 @@ lib/python${MODPY_VERSION}/site-packages/pypdf/_codecs/${MODPY_PYCACHE}symbol.${
 lib/python${MODPY_VERSION}/site-packages/pypdf/_codecs/${MODPY_PYCACHE}zapfding.${MODPY_PYC_MAGIC_TAG}${MODPY_PYOEXTENSION}
 lib/python${MODPY_VERSION}/site-packages/pypdf/_codecs/${MODPY_PYCACHE}zapfding.${MODPY_PYC_MAGIC_TAG}pyc
 lib/python${MODPY_VERSION}/site-packages/pypdf/_codecs/_codecs.py
+lib/python${MODPY_VERSION}/site-packages/pypdf/_codecs/_predictors.py
 lib/python${MODPY_VERSION}/site-packages/pypdf/_codecs/adobe_glyphs.py
 lib/python${MODPY_VERSION}/site-packages/pypdf/_codecs/core_font_metrics.py
 lib/python${MODPY_VERSION}/site-packages/pypdf/_codecs/pdfdoc.py
