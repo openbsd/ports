@@ -4,7 +4,7 @@ Set the GError before returning NULL: callers dereference error->message.
 Index: src/xdp-documents.c
 --- src/xdp-documents.c.orig
 +++ src/xdp-documents.c
-@@ -76,6 +76,12 @@ xdp_register_document (const char        *uri,
+@@ -77,6 +77,12 @@ xdp_register_document (const char        *uri,
                         XdpDocumentFlags   flags,
                         GError           **error)
  {
@@ -17,9 +17,9 @@ Index: src/xdp-documents.c
    g_autofree char *doc_id = NULL;
    g_auto(GStrv) doc_ids = NULL;
    g_autofree char *path = NULL;
-@@ -222,6 +228,7 @@ xdp_register_document (const char        *uri,
+@@ -226,6 +232,7 @@ xdp_register_document (const char        *uri,
+   doc_path = g_build_filename (fuse_path, doc_id, basename, NULL);
  
-   doc_path = g_build_filename (documents_mountpoint, doc_id, basename, NULL);
    return g_filename_to_uri (doc_path, NULL, error);
 +#endif
  }

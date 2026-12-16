@@ -2,7 +2,7 @@ PORTROACH ?=		limitw:1,even
 
 COMMENT=		portal frontend service for desktop containment frameworks
 
-V=			1.22.1
+V=			1.22.2
 DISTNAME=		xdg-desktop-portal-${V}
 
 CATEGORIES=		x11

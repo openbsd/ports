@@ -29,7 +29,7 @@ Index: src/xdp-utils.c
  }
  #endif
  
-@@ -1478,12 +1487,16 @@ xdp_generate_key (GError **error)
+@@ -1518,12 +1527,16 @@ xdp_generate_key (GError **error)
  {
    uint8_t key[16];
  
