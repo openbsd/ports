@@ -2,7 +2,7 @@ COMMENT=	Python package for parsing and building CSS
 
 CATEGORIES=	textproc
 
-MODPY_DISTV=	1.1.1
+MODPY_DISTV=	1.1.2
 DISTNAME=	css_parser-${MODPY_DISTV}
 PKGNAME=	py-css-parser-${MODPY_DISTV}
 
