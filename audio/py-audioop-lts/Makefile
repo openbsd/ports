@@ -1,6 +1,6 @@
 COMMENT=	manipulate raw audio data
 
-MODPY_DISTV=	0.2.2
+MODPY_DISTV=	0.3.1
 DISTNAME=	audioop_lts-${MODPY_DISTV}
 PKGNAME=	py-audioop-lts-${MODPY_DISTV}
 CATEGORIES=	audio
