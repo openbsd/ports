@@ -1,4 +1,8 @@
-https://github.com/mariadb-corporation/mariadb-connector-c/pull/342
+From 80e7879d2bf5c8f0665b68bd6fe1c14d16f1e21b Mon Sep 17 00:00:00 2001
+From: Brad Smith <brad@comstyle.com>
+Date: Tue, 15 Dec 2026 23:21:25 -0500
+Subject: [PATCH] CONC-905: Do not set IP_TOS and TCP_NODELAY on Unix domain
+ sockets (#342)
 
 Index: libmariadb/plugins/pvio/pvio_socket.c
 --- libmariadb/plugins/pvio/pvio_socket.c.orig
