@@ -1,6 +1,6 @@
 COMMENT=	parser for multipart/form-data
 
-MODPY_DISTV=	2.0.1
+MODPY_DISTV=	2.0.2
 DISTNAME=	multipart-${MODPY_DISTV}
 PKGNAME=	py-multipart-${MODPY_DISTV}
 
