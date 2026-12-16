@@ -1,7 +1,6 @@
 COMMENT=	smartcard package for Python
 
-MODPY_DISTV=	2.3.1
-REVISION=	0
+MODPY_DISTV=	2.3.2
 DISTNAME=	pyscard-${MODPY_DISTV}
 PKGNAME=	py-${DISTNAME}
 
@@ -21,5 +20,10 @@ MODPY_PYTEST_ARGS= test
 BUILD_DEPENDS=	devel/swig \
 		security/pcsc-lite
 RUN_DEPENDS=	security/pcsc-lite
+
+post-install:
+	${INSTALL_DATA_DIR} ${PREFIX}/share/examples/py-pyscard
+	cp -R ${WRKSRC}/src/smartcard/Examples/* \
+	    ${PREFIX}/share/examples/py-pyscard
 
 .include <bsd.port.mk>
