@@ -16,8 +16,9 @@ MODPY_PYTEST=	Yes
 
 MODPY_PYBUILD=	hatchling
 
-# if the setuptools_scm RDEP is dropped, adjust setuptools_scm
-# check in python.port.mk
+# if the setuptools_scm RDEP is dropped, adjust the setuptools_scm
+# check in python.port.mk (and make sure BDEPs are added to other
+# ports if needed)
 RUN_DEPENDS=	devel/py-setuptools_scm \
 		devel/py-hatchling
 
