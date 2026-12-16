@@ -223,6 +223,7 @@ lib/python${MODPY_VERSION}/site-packages/certbot/_internal/plugins/apache/parser
 lib/python${MODPY_VERSION}/site-packages/certbot/_internal/plugins/apache/parsernode_util.py
 lib/python${MODPY_VERSION}/site-packages/certbot/_internal/plugins/apache/tls_configs/
 lib/python${MODPY_VERSION}/site-packages/certbot/_internal/plugins/apache/tls_configs/current-options-ssl-apache.conf
+lib/python${MODPY_VERSION}/site-packages/certbot/_internal/plugins/apache/tls_configs/no-mlkem-options-ssl-apache.conf
 lib/python${MODPY_VERSION}/site-packages/certbot/_internal/plugins/apache/tls_configs/old-options-ssl-apache.conf
 lib/python${MODPY_VERSION}/site-packages/certbot/_internal/plugins/disco.py
 lib/python${MODPY_VERSION}/site-packages/certbot/_internal/plugins/manual.py
