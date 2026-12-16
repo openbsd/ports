@@ -1,6 +1,6 @@
 COMMENT=	port of Google's libphonenumber library
 
-MODPY_DISTV=	9.0.39
+MODPY_DISTV=	9.0.45
 DISTNAME=	phonenumbers-${MODPY_DISTV}
 PKGNAME=	py-${DISTNAME}
 
@@ -12,10 +12,10 @@ HOMEPAGE=	https://github.com/daviddrysdale/python-phonenumbers
 PERMIT_PACKAGE=	Yes
 
 MODULES=	lang/python
-MODPY_PI=	Yes
 MODPY_PYBUILD=	setuptools
+MODPY_PI=	Yes
 
-MODPY_PYTEST_ARGS= tests/*.py
+MODPY_PYTEST_ARGS= -v
 
 MAKE_ENV=	LC_CTYPE=C.UTF-8
 
