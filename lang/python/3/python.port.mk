@@ -316,7 +316,7 @@ _MODPY_PRE_BUILD_STEPS += ; if [ -e ${WRKSRC}/pyproject.toml ] && \
 		${WRKSRC}/pyproject.toml; echo ) >> ${WRKDIR}/.modpy-warn; \
 	fi
 .  endif
-.  if ! ${MODPY_PYBUILD:Msetuptools_scm} && ! ${BUILD_DEPENDS:Mdevel/py-setuptools_scm}
+.  if ! ${MODPY_PYBUILD:Msetuptools_scm} && ! ${BUILD_DEPENDS:Mdevel/py-setuptools_scm} && ! ${BUILD_DEPENDS:Mdevel/py-hatch-vcs}
 _MODPY_PRE_BUILD_STEPS += ; if [ -e ${WRKSRC}/pyproject.toml ] && \
 	(grep -A8 '^requires' ${WRKSRC}/pyproject.toml | \
 	grep -q 'setuptools[-_]scm'); then \
