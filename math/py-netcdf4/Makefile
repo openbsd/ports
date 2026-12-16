@@ -1,6 +1,7 @@
 COMMENT=	Python interface to the netCDF C library
 
 MODPY_DISTV=	1.7.4
+REVISION=	0
 DISTNAME=	netcdf4-${MODPY_DISTV}
 PKGNAME=	py-${DISTNAME:L}
 CATEGORIES=	math
@@ -26,10 +27,12 @@ BUILD_DEPENDS=	archivers/blosc \
 		archivers/snappy \
 		lang/cython \
 		math/hdf5 \
-		math/netcdf \
 		math/py-numpy
 
-RUN_DEPENDS+=	lang/cython \
+LIB_DEPENDS=	math/netcdf
+
+# XXX cython doesn't seem to be used at runtime, can it be dropped?
+RUN_DEPENDS=	lang/cython \
 		math/hdf5 \
 		math/py-numpy \
 		devel/py-certifi \
