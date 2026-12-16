@@ -1,14 +1,19 @@
-rrd offset in pixels between left margin of image and start time of the graph
+rrd offset in pixels between left margin of image and start time of the graph;
+the regexp used to try to figure out the version doesn't work for us
+
+my ( $major, $minor ) = $rrd_version =~ /^(\d+)\.(\d+?)\d{3}$/;
 
 Index: libexec/NfSenRRD.pm
 --- libexec/NfSenRRD.pm.orig
 +++ libexec/NfSenRRD.pm
-@@ -70,7 +70,7 @@ sub GetRRDoffset {
- 	if ( $rrd_version < 1.1 ) { # it's RRD 1.0.x
- 		$RRDoffset = 77;
- 	}
--	if ( $rrd_version >= 1.2 && $rrd_version < 1.9 ) {
-+	if ( $rrd_version >= 1.2 && $rrd_version < 2.0 ) {
- 		$RRDoffset = 67;
- 	}
+@@ -57,7 +57,10 @@ our @RRD_DS = (
+ );
  
+ sub GetRRDoffset {
++	return 67;
++}
+ 
++sub GetRRDoffset_disabled {
+ 	$Log::ERROR = undef;
+ 
+ 	my $rrd_version = $RRDs::VERSION;

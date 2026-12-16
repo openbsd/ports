@@ -1,9 +1,8 @@
-COMMENT=	web-based front end for the nfdump netflow tools
+COMMENT=	legacy web-based front end for the nfdump netflow tools
 
 GH_ACCOUNT=	phaag
 GH_PROJECT=	nfsen
-GH_TAGNAME=	v.1.3.11
-REVISION=	3
+GH_TAGNAME=	v1.3.12
 CATEGORIES=	net www
 HOMEPAGE=	https://nfsen.sourceforge.net/
 

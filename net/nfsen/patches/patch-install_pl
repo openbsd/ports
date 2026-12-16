@@ -68,7 +68,7 @@ Index: install.pl
  # Load the required NfSen modules 
  unshift @INC, "libexec";
  print "Check for required Perl modules: ";
-@@ -645,7 +649,7 @@ if ( $@ ) {
+@@ -646,7 +650,7 @@ if ( $@ ) {
  
  # need to run as root
  if ( !NfSen::root_process() ) {
@@ -77,7 +77,7 @@ Index: install.pl
  }
  
  # need a config file
-@@ -695,7 +699,8 @@ print "Version: $nfsen_version: $VERSION\n\n";
+@@ -696,7 +700,8 @@ print "Version: $nfsen_version: $VERSION\n\n";
  
  # Get Perl
  # Put this into a NfConf variable, so we can use the standard Patch Procedure
@@ -87,7 +87,7 @@ Index: install.pl
  $NfConf::INSTPREFIX = $ENV{'INSTPREFIX'};
  if ( defined $NfConf::INSTPREFIX ) {
  	if ( ! $NfConf::INSTPREFIX =~ /\/$/ ) {
-@@ -711,7 +716,10 @@ my ($nfsen_uid, $www_gid, $nfdump_version ) = VerifyCo
+@@ -712,7 +717,10 @@ my ($nfsen_uid, $www_gid, $nfdump_version ) = VerifyCo
  $$$hints{'nfdump'} = $nfdump_version;
  
  my $nfsen_run = 0;
@@ -98,7 +98,7 @@ Index: install.pl
  # test for two files of old layout
  my $need_rrdlayout_upgrade = -f "$NfConf::PROFILESTATDIR/live/flows.rrd" && -f "$NfConf::PROFILESTATDIR/live/packets_other.rrd";
  
-@@ -761,10 +769,14 @@ if ( -f "$NfConf::PIDDIR/$pid_name" ) {
+@@ -762,10 +770,14 @@ if ( -f "$NfConf::PIDDIR/$pid_name" ) {
  		}
  	}
  }
@@ -113,7 +113,7 @@ Index: install.pl
  Cleanup();
  SetupEnv($nfsen_uid, $www_gid);
  
-@@ -805,14 +817,17 @@ $$$hints{'version'} 		= $nfsen_version;
+@@ -806,14 +818,17 @@ $$$hints{'version'} 		= $nfsen_version;
  $$$hints{'installed'} 		= time();
  NfSen::StoreHints();
  chown $nfsen_uid, $www_gid, "$NfConf::INSTPREFIX$NfConf::PROFILESTATDIR/hints" || die "Can't chown hints db: $!\n";
