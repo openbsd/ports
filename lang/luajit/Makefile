@@ -1,10 +1,12 @@
+V =		2.1.1795877850
+GH_COMMIT =	b82d612fe6d4d9901e63cb9fb9d7ddd201b03180
+# epoch time of the commit; easiest found in ${WRKSRC}/.relver of the
+# git-archive tar. "make patch" will show it if not matching.
+
 # keep arch-defines.mk LUAJIT_ARCHS in sync
 # bump ports which use PROPERTIES:Mluajit if changing
 ONLY_FOR_ARCHS = aarch64 arm amd64 i386 powerpc
-#
 # games/tome4 is using embedded copy of luajit
-
-SHARED_LIBS +=	luajit-5.1 1.0 # 2.0.5
 
 # "LuaJIT uses rolling releases. There are no release tarballs available
 # for download."
@@ -12,10 +14,11 @@ SHARED_LIBS +=	luajit-5.1 1.0 # 2.0.5
 # should do frequent snapshots of a branch. Do not attempt to cherry-pick
 # or backport individual changes, no matter how self-standing individual
 # changes look (because they often are not)."
-DIST_TUPLE =	github LuaJIT LuaJIT c6ffc141a8762b41703f9287d63d93622a13dd8f .
-# epoch time of the commit; easiest found in ${WRKSRC}/.relver of the
-# git-archive tar
-V =		2.1.1788856981
+GH_ACCOUNT =	LuaJIT
+GH_PROJECT =	LuaJIT
+DISTNAME =	luajit
+
+SHARED_LIBS +=	luajit-5.1 1.0 # 2.0.5
 
 COMMENT =	just-in-time compiler for Lua
 PKGNAME =	luajit-$V
@@ -55,12 +58,14 @@ DEBUG_PACKAGES = ${BUILD_PACKAGES}
 
 SUBST_VARS =	V
 
+post-patch:
+	@if [[ `cat ${WRKSRC}/.relver` != ${V:E} ]]; then \
+		echo "*** update Makefile to V=2.1.`cat ${WRKSRC}/.relver`"; fi
+
 pre-configure:
 	${SUBST_CMD} ${WRKDIST}/Makefile \
 		${WRKDIST}/etc/luajit.pc \
 		${WRKDIST}/src/luaconf.h
-	@if [[ `cat ${WRKSRC}/.relver` != ${V:E} ]]; then \
-		echo update V in Makefile - ${WRKSRC}/.relver does not match ${V:E}; exit 1; fi
 
 post-install:
 	rm ${PREFIX}/lib/libluajit-${MODLUA_VERSION}.so{,.?}
