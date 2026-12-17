@@ -1,4 +1,4 @@
-VERSION =		4.25.3
+VERSION =		4.25.4
 DISTNAME =		samba-${VERSION}
 EPOCH =			0
 
@@ -81,7 +81,7 @@ LIB_DEPENDS-main =	archivers/libarchive \
 			databases/tdb>=1.4.15 \
 			devel/jansson \
 			devel/libinotify \
-			devel/libtalloc>=2.5.0 \
+			devel/libtalloc>=2.6.0 \
 			devel/libtalloc,-python \
 			devel/popt \
 			net/avahi,-libs \
