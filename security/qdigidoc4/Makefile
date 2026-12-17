@@ -1,10 +1,9 @@
 COMMENT =		DigiDoc4 GUI client for signing and encrypting documents
 
-PORTROACH =		skipv:4.6.1	# Windows-only
 V =			4.7.0
 DISTNAME =		qdigidoc4-${V}
 CATEGORIES =		security x11
-REVISION =		1
+REVISION =		2
 
 DEBUG_PACKAGES =	${BUILD_PACKAGES}
 
