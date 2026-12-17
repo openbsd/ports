@@ -1,8 +1,7 @@
 COMMENT =	LastPass command line interface tool
 
-V =		1.6.1
+V =		1.6.2
 DISTNAME =	lastpass-cli-${V}
-REVISION =	0
 
 CATEGORIES =	security
 
@@ -29,6 +28,6 @@ MODCMAKE_POLICY_VERSION_OVERRIDE = Yes
 do-test:
 	sed -i 's,#!/bin/bash,#!${LOCALBASE}/bin/bash,' ${WRKSRC}/test/*
 	chmod +x ${WRKSRC}/test/tests ${WRKSRC}/test/*.sh
-	cd ${WRKSRC} && make test
+	cd ${WRKSRC} && env CMAKE_POLICY_VERSION_MINIMUM=3.5 make test
 
 .include <bsd.port.mk>
