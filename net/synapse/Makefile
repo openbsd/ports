@@ -1,7 +1,6 @@
 COMMENT =	open network for secure, decentralized communication
 
-MODPY_DISTV =	1.161.0
-REVISION =	0
+MODPY_DISTV =	1.167.1
 
 GH_ACCOUNT =	element-hq
 GH_PROJECT =	synapse

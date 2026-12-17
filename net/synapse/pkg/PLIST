@@ -270,6 +270,8 @@ lib/python${MODPY_VERSION}/site-packages/synapse/config/${MODPY_PYCACHE}saml2.${
 lib/python${MODPY_VERSION}/site-packages/synapse/config/${MODPY_PYCACHE}saml2.${MODPY_PYC_MAGIC_TAG}pyc
 lib/python${MODPY_VERSION}/site-packages/synapse/config/${MODPY_PYCACHE}server.${MODPY_PYC_MAGIC_TAG}${MODPY_PYOEXTENSION}
 lib/python${MODPY_VERSION}/site-packages/synapse/config/${MODPY_PYCACHE}server.${MODPY_PYC_MAGIC_TAG}pyc
+lib/python${MODPY_VERSION}/site-packages/synapse/config/${MODPY_PYCACHE}server_announcements.${MODPY_PYC_MAGIC_TAG}${MODPY_PYOEXTENSION}
+lib/python${MODPY_VERSION}/site-packages/synapse/config/${MODPY_PYCACHE}server_announcements.${MODPY_PYC_MAGIC_TAG}pyc
 lib/python${MODPY_VERSION}/site-packages/synapse/config/${MODPY_PYCACHE}server_notices.${MODPY_PYC_MAGIC_TAG}${MODPY_PYOEXTENSION}
 lib/python${MODPY_VERSION}/site-packages/synapse/config/${MODPY_PYCACHE}server_notices.${MODPY_PYC_MAGIC_TAG}pyc
 lib/python${MODPY_VERSION}/site-packages/synapse/config/${MODPY_PYCACHE}spam_checker.${MODPY_PYC_MAGIC_TAG}${MODPY_PYOEXTENSION}
@@ -278,6 +280,8 @@ lib/python${MODPY_VERSION}/site-packages/synapse/config/${MODPY_PYCACHE}sso.${MO
 lib/python${MODPY_VERSION}/site-packages/synapse/config/${MODPY_PYCACHE}sso.${MODPY_PYC_MAGIC_TAG}pyc
 lib/python${MODPY_VERSION}/site-packages/synapse/config/${MODPY_PYCACHE}stats.${MODPY_PYC_MAGIC_TAG}${MODPY_PYOEXTENSION}
 lib/python${MODPY_VERSION}/site-packages/synapse/config/${MODPY_PYCACHE}stats.${MODPY_PYC_MAGIC_TAG}pyc
+lib/python${MODPY_VERSION}/site-packages/synapse/config/${MODPY_PYCACHE}task_scheduler.${MODPY_PYC_MAGIC_TAG}${MODPY_PYOEXTENSION}
+lib/python${MODPY_VERSION}/site-packages/synapse/config/${MODPY_PYCACHE}task_scheduler.${MODPY_PYC_MAGIC_TAG}pyc
 lib/python${MODPY_VERSION}/site-packages/synapse/config/${MODPY_PYCACHE}third_party_event_rules.${MODPY_PYC_MAGIC_TAG}${MODPY_PYOEXTENSION}
 lib/python${MODPY_VERSION}/site-packages/synapse/config/${MODPY_PYCACHE}third_party_event_rules.${MODPY_PYC_MAGIC_TAG}pyc
 lib/python${MODPY_VERSION}/site-packages/synapse/config/${MODPY_PYCACHE}tls.${MODPY_PYC_MAGIC_TAG}${MODPY_PYOEXTENSION}
@@ -331,10 +335,12 @@ lib/python${MODPY_VERSION}/site-packages/synapse/config/room.py
 lib/python${MODPY_VERSION}/site-packages/synapse/config/room_directory.py
 lib/python${MODPY_VERSION}/site-packages/synapse/config/saml2.py
 lib/python${MODPY_VERSION}/site-packages/synapse/config/server.py
+lib/python${MODPY_VERSION}/site-packages/synapse/config/server_announcements.py
 lib/python${MODPY_VERSION}/site-packages/synapse/config/server_notices.py
 lib/python${MODPY_VERSION}/site-packages/synapse/config/spam_checker.py
 lib/python${MODPY_VERSION}/site-packages/synapse/config/sso.py
 lib/python${MODPY_VERSION}/site-packages/synapse/config/stats.py
+lib/python${MODPY_VERSION}/site-packages/synapse/config/task_scheduler.py
 lib/python${MODPY_VERSION}/site-packages/synapse/config/third_party_event_rules.py
 lib/python${MODPY_VERSION}/site-packages/synapse/config/tls.py
 lib/python${MODPY_VERSION}/site-packages/synapse/config/tracer.py
@@ -486,6 +492,8 @@ lib/python${MODPY_VERSION}/site-packages/synapse/handlers/${MODPY_PYCACHE}initia
 lib/python${MODPY_VERSION}/site-packages/synapse/handlers/${MODPY_PYCACHE}initial_sync.${MODPY_PYC_MAGIC_TAG}pyc
 lib/python${MODPY_VERSION}/site-packages/synapse/handlers/${MODPY_PYCACHE}jwt.${MODPY_PYC_MAGIC_TAG}${MODPY_PYOEXTENSION}
 lib/python${MODPY_VERSION}/site-packages/synapse/handlers/${MODPY_PYCACHE}jwt.${MODPY_PYC_MAGIC_TAG}pyc
+lib/python${MODPY_VERSION}/site-packages/synapse/handlers/${MODPY_PYCACHE}matrixrtc_livekit.${MODPY_PYC_MAGIC_TAG}${MODPY_PYOEXTENSION}
+lib/python${MODPY_VERSION}/site-packages/synapse/handlers/${MODPY_PYCACHE}matrixrtc_livekit.${MODPY_PYC_MAGIC_TAG}pyc
 lib/python${MODPY_VERSION}/site-packages/synapse/handlers/${MODPY_PYCACHE}message.${MODPY_PYC_MAGIC_TAG}${MODPY_PYOEXTENSION}
 lib/python${MODPY_VERSION}/site-packages/synapse/handlers/${MODPY_PYCACHE}message.${MODPY_PYC_MAGIC_TAG}pyc
 lib/python${MODPY_VERSION}/site-packages/synapse/handlers/${MODPY_PYCACHE}oidc.${MODPY_PYC_MAGIC_TAG}${MODPY_PYOEXTENSION}
@@ -528,6 +536,8 @@ lib/python${MODPY_VERSION}/site-packages/synapse/handlers/${MODPY_PYCACHE}search
 lib/python${MODPY_VERSION}/site-packages/synapse/handlers/${MODPY_PYCACHE}search.${MODPY_PYC_MAGIC_TAG}pyc
 lib/python${MODPY_VERSION}/site-packages/synapse/handlers/${MODPY_PYCACHE}send_email.${MODPY_PYC_MAGIC_TAG}${MODPY_PYOEXTENSION}
 lib/python${MODPY_VERSION}/site-packages/synapse/handlers/${MODPY_PYCACHE}send_email.${MODPY_PYC_MAGIC_TAG}pyc
+lib/python${MODPY_VERSION}/site-packages/synapse/handlers/${MODPY_PYCACHE}server_announcements.${MODPY_PYC_MAGIC_TAG}${MODPY_PYOEXTENSION}
+lib/python${MODPY_VERSION}/site-packages/synapse/handlers/${MODPY_PYCACHE}server_announcements.${MODPY_PYC_MAGIC_TAG}pyc
 lib/python${MODPY_VERSION}/site-packages/synapse/handlers/${MODPY_PYCACHE}set_password.${MODPY_PYC_MAGIC_TAG}${MODPY_PYOEXTENSION}
 lib/python${MODPY_VERSION}/site-packages/synapse/handlers/${MODPY_PYCACHE}set_password.${MODPY_PYC_MAGIC_TAG}pyc
 lib/python${MODPY_VERSION}/site-packages/synapse/handlers/${MODPY_PYCACHE}sso.${MODPY_PYC_MAGIC_TAG}${MODPY_PYOEXTENSION}
@@ -567,6 +577,7 @@ lib/python${MODPY_VERSION}/site-packages/synapse/handlers/federation_event.py
 lib/python${MODPY_VERSION}/site-packages/synapse/handlers/identity.py
 lib/python${MODPY_VERSION}/site-packages/synapse/handlers/initial_sync.py
 lib/python${MODPY_VERSION}/site-packages/synapse/handlers/jwt.py
+lib/python${MODPY_VERSION}/site-packages/synapse/handlers/matrixrtc_livekit.py
 lib/python${MODPY_VERSION}/site-packages/synapse/handlers/message.py
 lib/python${MODPY_VERSION}/site-packages/synapse/handlers/oidc.py
 lib/python${MODPY_VERSION}/site-packages/synapse/handlers/pagination.py
@@ -588,6 +599,7 @@ lib/python${MODPY_VERSION}/site-packages/synapse/handlers/room_summary.py
 lib/python${MODPY_VERSION}/site-packages/synapse/handlers/saml.py
 lib/python${MODPY_VERSION}/site-packages/synapse/handlers/search.py
 lib/python${MODPY_VERSION}/site-packages/synapse/handlers/send_email.py
+lib/python${MODPY_VERSION}/site-packages/synapse/handlers/server_announcements.py
 lib/python${MODPY_VERSION}/site-packages/synapse/handlers/set_password.py
 lib/python${MODPY_VERSION}/site-packages/synapse/handlers/sliding_sync/
 lib/python${MODPY_VERSION}/site-packages/synapse/handlers/sliding_sync/__init__.py
@@ -752,12 +764,15 @@ lib/python${MODPY_VERSION}/site-packages/synapse/metrics/${MODPY_PYCACHE}common_
 lib/python${MODPY_VERSION}/site-packages/synapse/metrics/${MODPY_PYCACHE}common_usage_metrics.${MODPY_PYC_MAGIC_TAG}pyc
 lib/python${MODPY_VERSION}/site-packages/synapse/metrics/${MODPY_PYCACHE}jemalloc.${MODPY_PYC_MAGIC_TAG}${MODPY_PYOEXTENSION}
 lib/python${MODPY_VERSION}/site-packages/synapse/metrics/${MODPY_PYCACHE}jemalloc.${MODPY_PYC_MAGIC_TAG}pyc
+lib/python${MODPY_VERSION}/site-packages/synapse/metrics/${MODPY_PYCACHE}thread_cpu.${MODPY_PYC_MAGIC_TAG}${MODPY_PYOEXTENSION}
+lib/python${MODPY_VERSION}/site-packages/synapse/metrics/${MODPY_PYCACHE}thread_cpu.${MODPY_PYC_MAGIC_TAG}pyc
 lib/python${MODPY_VERSION}/site-packages/synapse/metrics/_gc.py
 lib/python${MODPY_VERSION}/site-packages/synapse/metrics/_reactor_metrics.py
 lib/python${MODPY_VERSION}/site-packages/synapse/metrics/_types.py
 lib/python${MODPY_VERSION}/site-packages/synapse/metrics/background_process_metrics.py
 lib/python${MODPY_VERSION}/site-packages/synapse/metrics/common_usage_metrics.py
 lib/python${MODPY_VERSION}/site-packages/synapse/metrics/jemalloc.py
+lib/python${MODPY_VERSION}/site-packages/synapse/metrics/thread_cpu.py
 lib/python${MODPY_VERSION}/site-packages/synapse/module_api/
 lib/python${MODPY_VERSION}/site-packages/synapse/module_api/__init__.py
 lib/python${MODPY_VERSION}/site-packages/synapse/module_api/${MODPY_PYCACHE}/
@@ -1019,6 +1034,8 @@ lib/python${MODPY_VERSION}/site-packages/synapse/rest/admin/${MODPY_PYCACHE}room
 lib/python${MODPY_VERSION}/site-packages/synapse/rest/admin/${MODPY_PYCACHE}rooms.${MODPY_PYC_MAGIC_TAG}pyc
 lib/python${MODPY_VERSION}/site-packages/synapse/rest/admin/${MODPY_PYCACHE}scheduled_tasks.${MODPY_PYC_MAGIC_TAG}${MODPY_PYOEXTENSION}
 lib/python${MODPY_VERSION}/site-packages/synapse/rest/admin/${MODPY_PYCACHE}scheduled_tasks.${MODPY_PYC_MAGIC_TAG}pyc
+lib/python${MODPY_VERSION}/site-packages/synapse/rest/admin/${MODPY_PYCACHE}server_announcements.${MODPY_PYC_MAGIC_TAG}${MODPY_PYOEXTENSION}
+lib/python${MODPY_VERSION}/site-packages/synapse/rest/admin/${MODPY_PYCACHE}server_announcements.${MODPY_PYC_MAGIC_TAG}pyc
 lib/python${MODPY_VERSION}/site-packages/synapse/rest/admin/${MODPY_PYCACHE}server_notice_servlet.${MODPY_PYC_MAGIC_TAG}${MODPY_PYOEXTENSION}
 lib/python${MODPY_VERSION}/site-packages/synapse/rest/admin/${MODPY_PYCACHE}server_notice_servlet.${MODPY_PYC_MAGIC_TAG}pyc
 lib/python${MODPY_VERSION}/site-packages/synapse/rest/admin/${MODPY_PYCACHE}statistics.${MODPY_PYC_MAGIC_TAG}${MODPY_PYOEXTENSION}
@@ -1040,6 +1057,7 @@ lib/python${MODPY_VERSION}/site-packages/synapse/rest/admin/media.py
 lib/python${MODPY_VERSION}/site-packages/synapse/rest/admin/registration_tokens.py
 lib/python${MODPY_VERSION}/site-packages/synapse/rest/admin/rooms.py
 lib/python${MODPY_VERSION}/site-packages/synapse/rest/admin/scheduled_tasks.py
+lib/python${MODPY_VERSION}/site-packages/synapse/rest/admin/server_announcements.py
 lib/python${MODPY_VERSION}/site-packages/synapse/rest/admin/server_notice_servlet.py
 lib/python${MODPY_VERSION}/site-packages/synapse/rest/admin/statistics.py
 lib/python${MODPY_VERSION}/site-packages/synapse/rest/admin/user_reports.py
@@ -1522,6 +1540,8 @@ lib/python${MODPY_VERSION}/site-packages/synapse/storage/databases/main/${MODPY_
 lib/python${MODPY_VERSION}/site-packages/synapse/storage/databases/main/${MODPY_PYCACHE}roommember.${MODPY_PYC_MAGIC_TAG}pyc
 lib/python${MODPY_VERSION}/site-packages/synapse/storage/databases/main/${MODPY_PYCACHE}search.${MODPY_PYC_MAGIC_TAG}${MODPY_PYOEXTENSION}
 lib/python${MODPY_VERSION}/site-packages/synapse/storage/databases/main/${MODPY_PYCACHE}search.${MODPY_PYC_MAGIC_TAG}pyc
+lib/python${MODPY_VERSION}/site-packages/synapse/storage/databases/main/${MODPY_PYCACHE}server_announcements.${MODPY_PYC_MAGIC_TAG}${MODPY_PYOEXTENSION}
+lib/python${MODPY_VERSION}/site-packages/synapse/storage/databases/main/${MODPY_PYCACHE}server_announcements.${MODPY_PYC_MAGIC_TAG}pyc
 lib/python${MODPY_VERSION}/site-packages/synapse/storage/databases/main/${MODPY_PYCACHE}session.${MODPY_PYC_MAGIC_TAG}${MODPY_PYOEXTENSION}
 lib/python${MODPY_VERSION}/site-packages/synapse/storage/databases/main/${MODPY_PYCACHE}session.${MODPY_PYC_MAGIC_TAG}pyc
 lib/python${MODPY_VERSION}/site-packages/synapse/storage/databases/main/${MODPY_PYCACHE}signatures.${MODPY_PYC_MAGIC_TAG}${MODPY_PYOEXTENSION}
@@ -1589,6 +1609,7 @@ lib/python${MODPY_VERSION}/site-packages/synapse/storage/databases/main/relation
 lib/python${MODPY_VERSION}/site-packages/synapse/storage/databases/main/room.py
 lib/python${MODPY_VERSION}/site-packages/synapse/storage/databases/main/roommember.py
 lib/python${MODPY_VERSION}/site-packages/synapse/storage/databases/main/search.py
+lib/python${MODPY_VERSION}/site-packages/synapse/storage/databases/main/server_announcements.py
 lib/python${MODPY_VERSION}/site-packages/synapse/storage/databases/main/session.py
 lib/python${MODPY_VERSION}/site-packages/synapse/storage/databases/main/signatures.py
 lib/python${MODPY_VERSION}/site-packages/synapse/storage/databases/main/sliding_sync.py
@@ -2272,6 +2293,15 @@ lib/python${MODPY_VERSION}/site-packages/synapse/storage/schema/main/delta/94/07
 lib/python${MODPY_VERSION}/site-packages/synapse/storage/schema/main/delta/94/08_device_lists_changes_in_room_unconverted_idx.sql
 lib/python${MODPY_VERSION}/site-packages/synapse/storage/schema/main/delta/94/09_e2e_cross_signing_signatures_index.sql
 lib/python${MODPY_VERSION}/site-packages/synapse/storage/schema/main/delta/94/10_e2e_cross_signing_signatures_add_key_id_to_index.sql
+lib/python${MODPY_VERSION}/site-packages/synapse/storage/schema/main/delta/94/11_destination_room_sticky_events.sql
+lib/python${MODPY_VERSION}/site-packages/synapse/storage/schema/main/delta/95/
+lib/python${MODPY_VERSION}/site-packages/synapse/storage/schema/main/delta/95/01_foreground_event_edges_state_cleanup.py
+lib/python${MODPY_VERSION}/site-packages/synapse/storage/schema/main/delta/95/02_server_announcements.sql
+lib/python${MODPY_VERSION}/site-packages/synapse/storage/schema/main/delta/95/02_users_lower_name_index.sql
+lib/python${MODPY_VERSION}/site-packages/synapse/storage/schema/main/delta/95/03_device_lists_changes_in_room_stats.sql.postgres
+lib/python${MODPY_VERSION}/site-packages/synapse/storage/schema/main/delta/95/${MODPY_PYCACHE}/
+lib/python${MODPY_VERSION}/site-packages/synapse/storage/schema/main/delta/95/${MODPY_PYCACHE}01_foreground_event_edges_state_cleanup.${MODPY_PYC_MAGIC_TAG}${MODPY_PYOEXTENSION}
+lib/python${MODPY_VERSION}/site-packages/synapse/storage/schema/main/delta/95/${MODPY_PYCACHE}01_foreground_event_edges_state_cleanup.${MODPY_PYC_MAGIC_TAG}pyc
 lib/python${MODPY_VERSION}/site-packages/synapse/storage/schema/main/full_schemas/
 lib/python${MODPY_VERSION}/site-packages/synapse/storage/schema/main/full_schemas/72/
 lib/python${MODPY_VERSION}/site-packages/synapse/storage/schema/main/full_schemas/72/full.sql.postgres
@@ -2339,13 +2369,19 @@ lib/python${MODPY_VERSION}/site-packages/synapse/synapse_rust/
 @so lib/python${MODPY_VERSION}/site-packages/synapse/synapse_rust${MODPY_ABI3SO}.so
 lib/python${MODPY_VERSION}/site-packages/synapse/synapse_rust/__init__.pyi
 lib/python${MODPY_VERSION}/site-packages/synapse/synapse_rust/acl.pyi
+lib/python${MODPY_VERSION}/site-packages/synapse/synapse_rust/database/
+lib/python${MODPY_VERSION}/site-packages/synapse/synapse_rust/database/__init__.pyi
+lib/python${MODPY_VERSION}/site-packages/synapse/synapse_rust/database/postgres.pyi
 lib/python${MODPY_VERSION}/site-packages/synapse/synapse_rust/events.pyi
+lib/python${MODPY_VERSION}/site-packages/synapse/synapse_rust/federation_client.pyi
 lib/python${MODPY_VERSION}/site-packages/synapse/synapse_rust/handlers.pyi
 lib/python${MODPY_VERSION}/site-packages/synapse/synapse_rust/http_client.pyi
+lib/python${MODPY_VERSION}/site-packages/synapse/synapse_rust/logcontext.pyi
 lib/python${MODPY_VERSION}/site-packages/synapse/synapse_rust/msc4388_rendezvous.pyi
 lib/python${MODPY_VERSION}/site-packages/synapse/synapse_rust/push.pyi
 lib/python${MODPY_VERSION}/site-packages/synapse/synapse_rust/rendezvous.pyi
 lib/python${MODPY_VERSION}/site-packages/synapse/synapse_rust/room_versions.pyi
+lib/python${MODPY_VERSION}/site-packages/synapse/synapse_rust/runtime.pyi
 lib/python${MODPY_VERSION}/site-packages/synapse/synapse_rust/segmenter.pyi
 lib/python${MODPY_VERSION}/site-packages/synapse/synapse_rust/types.pyi
 lib/python${MODPY_VERSION}/site-packages/synapse/types/
