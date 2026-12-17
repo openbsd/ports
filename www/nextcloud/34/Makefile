@@ -1,4 +1,4 @@
-NC_VERSION=	34.0.6
+NC_VERSION=	34.0.7
 
 # keep above 8.0-stable
 REVISION=	1
