@@ -2,143 +2,142 @@ MODGO_MODULES =	\
 	4d63.com/gocheckcompilerdirectives								 v1.4.0 \
 	4d63.com/gochecknoglobals									 v0.2.2 \
 	atomicgo.dev/cursor										 v0.2.0 \
-	atomicgo.dev/keyboard										 v0.2.9 \
+	atomicgo.dev/keyboard										 v0.2.10 \
 	atomicgo.dev/schedule										 v0.1.0 \
 	bazil.org/fuse											 v0.0.0-20230120002735-62a210ff1fd5 \
 	bitbucket.org/creachadair/stringset								 v0.0.14 \
 	cel.dev/expr											 v0.25.3 \
 	charm.land/lipgloss/v2										 v2.0.6 \
 	cloud.google.com/go										 v0.123.0 \
-	cloud.google.com/go/accessapproval								 v1.13.0 \
-	cloud.google.com/go/accesscontextmanager							 v1.15.0 \
-	cloud.google.com/go/aiplatform									 v1.126.0 \
-	cloud.google.com/go/analytics									 v0.35.0 \
-	cloud.google.com/go/apigateway									 v1.13.0 \
-	cloud.google.com/go/apigeeconnect								 v1.12.0 \
-	cloud.google.com/go/apigeeregistry								 v1.1.0 \
+	cloud.google.com/go/accessapproval								 v1.6.0 \
+	cloud.google.com/go/accesscontextmanager							 v1.7.0 \
+	cloud.google.com/go/aiplatform									 v1.127.0 \
+	cloud.google.com/go/analytics									 v0.19.0 \
+	cloud.google.com/go/apigateway									 v1.5.0 \
+	cloud.google.com/go/apigeeconnect								 v1.5.0 \
+	cloud.google.com/go/apigeeregistry								 v0.6.0 \
 	cloud.google.com/go/apikeys									 v0.6.0 \
-	cloud.google.com/go/appengine									 v1.15.0 \
-	cloud.google.com/go/area120									 v0.15.0 \
-	cloud.google.com/go/artifactregistry								 v1.26.0 \
-	cloud.google.com/go/asset									 v1.28.0 \
-	cloud.google.com/go/assuredworkloads								 v1.19.0 \
-	cloud.google.com/go/auth									 v0.24.1 \
-	cloud.google.com/go/auth/oauth2adapt								 v0.3.0 \
-	cloud.google.com/go/automl									 v1.21.0 \
-	cloud.google.com/go/baremetalsolution								 v1.10.0 \
-	cloud.google.com/go/batch									 v1.20.0 \
-	cloud.google.com/go/beyondcorp									 v1.8.0 \
-	cloud.google.com/go/bigquery									 v1.86.0 \
-	cloud.google.com/go/bigtable									 v1.47.0 \
-	cloud.google.com/go/billing									 v1.26.0 \
-	cloud.google.com/go/binaryauthorization								 v1.16.0 \
-	cloud.google.com/go/certificatemanager								 v1.15.0 \
-	cloud.google.com/go/channel									 v1.27.0 \
-	cloud.google.com/go/cloudbuild									 v1.32.0 \
-	cloud.google.com/go/clouddms									 v1.14.0 \
-	cloud.google.com/go/cloudtasks									 v1.18.0 \
-	cloud.google.com/go/compute									 v1.62.0 \
+	cloud.google.com/go/appengine									 v1.16.0 \
+	cloud.google.com/go/area120									 v0.7.1 \
+	cloud.google.com/go/artifactregistry								 v1.13.0 \
+	cloud.google.com/go/asset									 v1.13.0 \
+	cloud.google.com/go/assuredworkloads								 v1.10.0 \
+	cloud.google.com/go/auth									 v0.24.5 \
+	cloud.google.com/go/auth/oauth2adapt								 v0.3.1 \
+	cloud.google.com/go/automl									 v1.12.0 \
+	cloud.google.com/go/baremetalsolution								 v0.5.0 \
+	cloud.google.com/go/batch									 v0.7.0 \
+	cloud.google.com/go/beyondcorp									 v0.5.0 \
+	cloud.google.com/go/bigquery									 v1.86.4 \
+	cloud.google.com/go/billing									 v1.13.0 \
+	cloud.google.com/go/binaryauthorization								 v1.5.0 \
+	cloud.google.com/go/certificatemanager								 v1.6.0 \
+	cloud.google.com/go/channel									 v1.12.0 \
+	cloud.google.com/go/cloudbuild									 v1.9.0 \
+	cloud.google.com/go/clouddms									 v1.5.0 \
+	cloud.google.com/go/cloudtasks									 v1.20.0 \
+	cloud.google.com/go/compute									 v1.19.1 \
 	cloud.google.com/go/compute/metadata								 v0.10.0 \
-	cloud.google.com/go/contactcenterinsights							 v1.23.0 \
-	cloud.google.com/go/container									 v1.51.0 \
-	cloud.google.com/go/containeranalysis								 v0.19.0 \
-	cloud.google.com/go/datacatalog									 v1.33.0 \
-	cloud.google.com/go/dataflow									 v0.16.0 \
-	cloud.google.com/go/dataform									 v1.2.0 \
-	cloud.google.com/go/datafusion									 v1.14.0 \
-	cloud.google.com/go/datalabeling								 v0.15.0 \
-	cloud.google.com/go/dataplex									 v1.36.0 \
+	cloud.google.com/go/contactcenterinsights							 v1.6.0 \
+	cloud.google.com/go/container									 v1.55.0 \
+	cloud.google.com/go/containeranalysis								 v0.20.0 \
+	cloud.google.com/go/datacatalog									 v1.35.1 \
+	cloud.google.com/go/dataflow									 v0.17.0 \
+	cloud.google.com/go/dataform									 v0.7.0 \
+	cloud.google.com/go/datafusion									 v1.6.0 \
+	cloud.google.com/go/datalabeling								 v0.7.0 \
+	cloud.google.com/go/dataplex									 v1.6.0 \
 	cloud.google.com/go/dataproc									 v1.12.0 \
-	cloud.google.com/go/dataproc/v2									 v2.25.0 \
-	cloud.google.com/go/dataqna									 v0.13.0 \
-	cloud.google.com/go/datastore									 v1.25.0 \
-	cloud.google.com/go/datastream									 v1.21.0 \
-	cloud.google.com/go/deploy									 v1.33.0 \
-	cloud.google.com/go/dialogflow									 v1.84.0 \
-	cloud.google.com/go/dlp										 v1.34.0 \
-	cloud.google.com/go/documentai									 v1.49.0 \
-	cloud.google.com/go/domains									 v0.16.0 \
-	cloud.google.com/go/edgecontainer								 v1.10.0 \
-	cloud.google.com/go/errorreporting								 v0.9.0 \
-	cloud.google.com/go/essentialcontacts								 v1.12.0 \
-	cloud.google.com/go/eventarc									 v1.25.0 \
-	cloud.google.com/go/filestore									 v1.16.0 \
-	cloud.google.com/go/firestore									 v1.24.0 \
-	cloud.google.com/go/functions									 v1.25.0 \
+	cloud.google.com/go/dataproc/v2									 v2.26.0 \
+	cloud.google.com/go/dataqna									 v0.7.0 \
+	cloud.google.com/go/datastore									 v1.11.0 \
+	cloud.google.com/go/datastream									 v1.7.0 \
+	cloud.google.com/go/deploy									 v1.8.0 \
+	cloud.google.com/go/dialogflow									 v1.32.0 \
+	cloud.google.com/go/dlp										 v1.9.0 \
+	cloud.google.com/go/documentai									 v1.50.0 \
+	cloud.google.com/go/domains									 v0.17.0 \
+	cloud.google.com/go/edgecontainer								 v1.0.0 \
+	cloud.google.com/go/errorreporting								 v0.3.0 \
+	cloud.google.com/go/essentialcontacts								 v1.5.0 \
+	cloud.google.com/go/eventarc									 v1.11.0 \
+	cloud.google.com/go/filestore									 v1.6.0 \
+	cloud.google.com/go/firestore									 v1.9.0 \
+	cloud.google.com/go/functions									 v1.13.0 \
 	cloud.google.com/go/gaming									 v1.9.0 \
-	cloud.google.com/go/gkebackup									 v1.14.0 \
-	cloud.google.com/go/gkeconnect									 v1.0.0 \
-	cloud.google.com/go/gkehub									 v0.22.0 \
-	cloud.google.com/go/gkemulticloud								 v1.12.0 \
+	cloud.google.com/go/gkebackup									 v0.4.0 \
+	cloud.google.com/go/gkeconnect									 v0.7.0 \
+	cloud.google.com/go/gkehub									 v0.12.0 \
+	cloud.google.com/go/gkemulticloud								 v0.5.0 \
 	cloud.google.com/go/grafeas									 v0.2.0 \
-	cloud.google.com/go/gsuiteaddons								 v1.12.0 \
-	cloud.google.com/go/iam										 v1.12.0 \
-	cloud.google.com/go/iap										 v1.17.0 \
-	cloud.google.com/go/ids										 v1.11.0 \
-	cloud.google.com/go/iot										 v1.13.0 \
-	cloud.google.com/go/kms										 v1.33.0 \
-	cloud.google.com/go/language									 v1.18.0 \
-	cloud.google.com/go/lifesciences								 v0.16.0 \
-	cloud.google.com/go/logging									 v1.19.0 \
-	cloud.google.com/go/longrunning									 v1.2.0 \
-	cloud.google.com/go/managedidentities								 v1.13.0 \
-	cloud.google.com/go/maps									 v1.37.0 \
-	cloud.google.com/go/mediatranslation								 v0.13.0 \
-	cloud.google.com/go/memcache									 v1.17.0 \
-	cloud.google.com/go/metastore									 v1.20.0 \
-	cloud.google.com/go/monitoring									 v1.32.0 \
-	cloud.google.com/go/networkconnectivity								 v1.27.0 \
-	cloud.google.com/go/networkmanagement								 v1.30.0 \
-	cloud.google.com/go/networksecurity								 v0.19.0 \
-	cloud.google.com/go/notebooks									 v1.18.0 \
-	cloud.google.com/go/optimization								 v1.12.0 \
-	cloud.google.com/go/orchestration								 v1.17.0 \
-	cloud.google.com/go/orgpolicy									 v1.20.0 \
-	cloud.google.com/go/osconfig									 v1.22.0 \
-	cloud.google.com/go/oslogin									 v1.18.0 \
-	cloud.google.com/go/phishingprotection								 v0.13.0 \
-	cloud.google.com/go/policytroubleshooter							 v1.16.0 \
-	cloud.google.com/go/privatecatalog								 v0.16.0 \
+	cloud.google.com/go/gsuiteaddons								 v1.5.0 \
+	cloud.google.com/go/iam										 v1.15.1 \
+	cloud.google.com/go/iap										 v1.7.1 \
+	cloud.google.com/go/ids										 v1.3.0 \
+	cloud.google.com/go/iot										 v1.6.0 \
+	cloud.google.com/go/kms										 v1.37.0 \
+	cloud.google.com/go/language									 v1.19.0 \
+	cloud.google.com/go/lifesciences								 v0.8.0 \
+	cloud.google.com/go/logging									 v1.20.0 \
+	cloud.google.com/go/longrunning									 v1.5.0 \
+	cloud.google.com/go/managedidentities								 v1.5.0 \
+	cloud.google.com/go/maps									 v0.7.0 \
+	cloud.google.com/go/mediatranslation								 v0.7.0 \
+	cloud.google.com/go/memcache									 v1.9.0 \
+	cloud.google.com/go/metastore									 v1.10.0 \
+	cloud.google.com/go/monitoring									 v1.32.1 \
+	cloud.google.com/go/networkconnectivity								 v1.11.0 \
+	cloud.google.com/go/networkmanagement								 v1.6.0 \
+	cloud.google.com/go/networksecurity								 v0.8.0 \
+	cloud.google.com/go/notebooks									 v1.8.0 \
+	cloud.google.com/go/optimization								 v1.3.1 \
+	cloud.google.com/go/orchestration								 v1.6.0 \
+	cloud.google.com/go/orgpolicy									 v1.10.0 \
+	cloud.google.com/go/osconfig									 v1.11.0 \
+	cloud.google.com/go/oslogin									 v1.9.0 \
+	cloud.google.com/go/phishingprotection								 v0.7.0 \
+	cloud.google.com/go/policytroubleshooter							 v1.6.0 \
+	cloud.google.com/go/privatecatalog								 v0.8.0 \
 	cloud.google.com/go/pubsub									 v1.51.0 \
-	cloud.google.com/go/pubsub/v2									 v2.8.0 \
-	cloud.google.com/go/pubsublite									 v1.10.0 \
+	cloud.google.com/go/pubsub/v2									 v2.9.0 \
+	cloud.google.com/go/pubsublite									 v1.7.0 \
 	cloud.google.com/go/recaptchaenterprise								 v1.3.1 \
-	cloud.google.com/go/recaptchaenterprise/v2							 v2.26.0 \
-	cloud.google.com/go/recommendationengine							 v0.15.0 \
-	cloud.google.com/go/recommender									 v1.19.0 \
-	cloud.google.com/go/redis									 v1.24.0 \
-	cloud.google.com/go/resourcemanager								 v1.16.0 \
-	cloud.google.com/go/resourcesettings								 v1.8.3 \
-	cloud.google.com/go/retail									 v1.32.0 \
-	cloud.google.com/go/run										 v1.22.0 \
-	cloud.google.com/go/scheduler									 v1.16.0 \
-	cloud.google.com/go/secretmanager								 v1.20.0 \
-	cloud.google.com/go/security									 v1.26.0 \
-	cloud.google.com/go/securitycenter								 v1.45.0 \
+	cloud.google.com/go/recaptchaenterprise/v2							 v2.7.0 \
+	cloud.google.com/go/recommendationengine							 v0.7.0 \
+	cloud.google.com/go/recommender									 v1.20.0 \
+	cloud.google.com/go/redis									 v1.11.0 \
+	cloud.google.com/go/resourcemanager								 v1.7.0 \
+	cloud.google.com/go/resourcesettings								 v1.5.0 \
+	cloud.google.com/go/retail									 v1.12.0 \
+	cloud.google.com/go/run										 v0.9.0 \
+	cloud.google.com/go/scheduler									 v1.9.0 \
+	cloud.google.com/go/secretmanager								 v1.10.0 \
+	cloud.google.com/go/security									 v1.13.0 \
+	cloud.google.com/go/securitycenter								 v1.47.0 \
 	cloud.google.com/go/servicecontrol								 v1.11.1 \
-	cloud.google.com/go/servicedirectory								 v1.17.0 \
+	cloud.google.com/go/servicedirectory								 v1.18.0 \
 	cloud.google.com/go/servicemanagement								 v1.8.0 \
 	cloud.google.com/go/serviceusage								 v1.6.0 \
-	cloud.google.com/go/shell									 v1.13.0 \
-	cloud.google.com/go/spanner									 v1.91.0 \
-	cloud.google.com/go/speech									 v1.36.0 \
-	cloud.google.com/go/storage									 v1.70.0 \
-	cloud.google.com/go/storagetransfer								 v1.19.0 \
-	cloud.google.com/go/talent									 v1.14.0 \
-	cloud.google.com/go/texttospeech								 v1.22.0 \
-	cloud.google.com/go/tpu										 v1.14.0 \
-	cloud.google.com/go/trace									 v1.16.0 \
-	cloud.google.com/go/translate									 v1.18.0 \
-	cloud.google.com/go/video									 v1.33.0 \
-	cloud.google.com/go/videointelligence								 v1.17.0 \
+	cloud.google.com/go/shell									 v1.6.0 \
+	cloud.google.com/go/spanner									 v1.96.1 \
+	cloud.google.com/go/speech									 v1.15.0 \
+	cloud.google.com/go/storage									 v1.71.1 \
+	cloud.google.com/go/storagetransfer								 v1.8.0 \
+	cloud.google.com/go/talent									 v1.5.0 \
+	cloud.google.com/go/texttospeech								 v1.6.0 \
+	cloud.google.com/go/tpu										 v1.5.0 \
+	cloud.google.com/go/trace									 v1.17.0 \
+	cloud.google.com/go/translate									 v1.10.3 \
+	cloud.google.com/go/video									 v1.34.0 \
+	cloud.google.com/go/videointelligence								 v1.18.0 \
 	cloud.google.com/go/vision									 v1.2.0 \
-	cloud.google.com/go/vision/v2									 v2.15.0 \
-	cloud.google.com/go/vmmigration									 v1.16.0 \
-	cloud.google.com/go/vmwareengine								 v1.9.0 \
-	cloud.google.com/go/vpcaccess									 v1.14.0 \
-	cloud.google.com/go/webrisk									 v1.17.0 \
-	cloud.google.com/go/websecurityscanner								 v1.12.0 \
-	cloud.google.com/go/workflows									 v1.20.0 \
+	cloud.google.com/go/vision/v2									 v2.7.0 \
+	cloud.google.com/go/vmmigration									 v1.6.0 \
+	cloud.google.com/go/vmwareengine								 v0.3.0 \
+	cloud.google.com/go/vpcaccess									 v1.6.0 \
+	cloud.google.com/go/webrisk									 v1.8.0 \
+	cloud.google.com/go/websecurityscanner								 v1.5.0 \
+	cloud.google.com/go/workflows									 v1.10.0 \
 	code.cloudfoundry.org/clock									 v1.2.0 \
 	codeberg.org/chavacava/garif									 v0.2.0 \
 	codeberg.org/go-fonts/liberation								 v0.5.0 \
@@ -166,37 +165,33 @@ MODGO_MODULES =	\
 	github.com/!azure!a!d/microsoft-authentication-library-for-go					 v1.10.1 \
 	github.com/!azure/azure-amqp-common-go/v4							 v4.2.0 \
 	github.com/!azure/azure-event-hubs-go/v3							 v3.6.2 \
-	github.com/!azure/azure-kusto-go/azkustodata							 v1.2.2 \
-	github.com/!azure/azure-kusto-go/azkustoingest							 v1.2.2 \
+	github.com/!azure/azure-kusto-go/azkustodata							 v1.2.4 \
+	github.com/!azure/azure-kusto-go/azkustoingest							 v1.2.4 \
 	github.com/!azure/azure-pipeline-go								 v0.2.3 \
 	github.com/!azure/azure-sdk-for-go								 v68.0.0+incompatible \
-	github.com/!azure/azure-sdk-for-go/sdk/azcore							 v1.23.3 \
+	github.com/!azure/azure-sdk-for-go/sdk/azcore							 v1.24.0 \
 	github.com/!azure/azure-sdk-for-go/sdk/azidentity						 v1.15.0 \
 	github.com/!azure/azure-sdk-for-go/sdk/azidentity/cache						 v0.4.0 \
-	github.com/!azure/azure-sdk-for-go/sdk/data/azcosmos						 v1.5.0 \
 	github.com/!azure/azure-sdk-for-go/sdk/data/aztables						 v1.4.1 \
 	github.com/!azure/azure-sdk-for-go/sdk/internal							 v1.13.0 \
-	github.com/!azure/azure-sdk-for-go/sdk/messaging/azeventhubs					 v1.3.0 \
 	github.com/!azure/azure-sdk-for-go/sdk/messaging/azeventhubs/v2					 v2.0.2 \
-	github.com/!azure/azure-sdk-for-go/sdk/messaging/azservicebus					 v1.8.0 \
-	github.com/!azure/azure-sdk-for-go/sdk/resourcemanager/compute/armcompute/v8			 v8.3.0 \
+	github.com/!azure/azure-sdk-for-go/sdk/resourcemanager/compute/armcompute/v8			 v8.4.0 \
 	github.com/!azure/azure-sdk-for-go/sdk/resourcemanager/eventhub/armeventhub			 v1.3.0 \
 	github.com/!azure/azure-sdk-for-go/sdk/resourcemanager/internal/v2				 v2.0.0 \
 	github.com/!azure/azure-sdk-for-go/sdk/resourcemanager/internal/v3				 v3.2.0 \
 	github.com/!azure/azure-sdk-for-go/sdk/resourcemanager/managementgroups/armmanagementgroups	 v1.0.0 \
-	github.com/!azure/azure-sdk-for-go/sdk/resourcemanager/monitor/armmonitor			 v0.13.0 \
+	github.com/!azure/azure-sdk-for-go/sdk/resourcemanager/monitor/armmonitor			 v0.14.0 \
 	github.com/!azure/azure-sdk-for-go/sdk/resourcemanager/network/armnetwork/v8			 v8.0.0 \
 	github.com/!azure/azure-sdk-for-go/sdk/resourcemanager/resources/armdeployments			 v1.0.0 \
 	github.com/!azure/azure-sdk-for-go/sdk/resourcemanager/resources/armresources			 v1.2.0 \
 	github.com/!azure/azure-sdk-for-go/sdk/resourcemanager/resources/armresources/v3		 v3.0.1 \
 	github.com/!azure/azure-sdk-for-go/sdk/resourcemanager/storage/armstorage			 v1.8.1 \
-	github.com/!azure/azure-sdk-for-go/sdk/security/keyvault/azcertificates				 v1.4.0 \
 	github.com/!azure/azure-sdk-for-go/sdk/security/keyvault/azkeys					 v1.5.0 \
-	github.com/!azure/azure-sdk-for-go/sdk/security/keyvault/azsecrets				 v1.5.0 \
 	github.com/!azure/azure-sdk-for-go/sdk/security/keyvault/internal				 v1.2.0 \
-	github.com/!azure/azure-sdk-for-go/sdk/storage/azblob						 v1.8.1 \
-	github.com/!azure/azure-sdk-for-go/sdk/storage/azfile						 v1.7.0 \
+	github.com/!azure/azure-sdk-for-go/sdk/storage/azblob						 v1.8.2 \
+	github.com/!azure/azure-sdk-for-go/sdk/storage/azfile						 v1.7.1 \
 	github.com/!azure/azure-sdk-for-go/sdk/storage/azqueue						 v1.0.1 \
+	github.com/!azure/azure-sdk-for-go/sdk/storage/internal						 v0.1.0 \
 	github.com/!azure/azure-storage-blob-go								 v0.15.0 \
 	github.com/!azure/go-amqp									 v1.5.0 \
 	github.com/!azure/go-ansiterm									 v0.0.0-20261006220739-8c912ac31dd4 \
@@ -215,9 +210,9 @@ MODGO_MODULES =	\
 	github.com/!burnt!sushi/toml									 v1.6.0 \
 	github.com/!burnt!sushi/xgb									 v0.0.0-20160522181843-27f122750802 \
 	github.com/!chris!trenkamp/goxpath								 v0.0.0-20210404020558-97928f7e12b6 \
-	github.com/!click!house/ch-go									 v0.74.0 \
+	github.com/!click!house/ch-go									 v0.76.0 \
 	github.com/!click!house/clickhouse-go-linter							 v1.2.1 \
-	github.com/!click!house/clickhouse-go/v2							 v2.49.0 \
+	github.com/!click!house/clickhouse-go/v2							 v2.52.0 \
 	github.com/!cloudy!kit/fastprinter								 v0.0.0-20200109182630-33d98a066a53 \
 	github.com/!cloudy!kit/jet/v6									 v6.2.0 \
 	github.com/!code-!hex/go-generics-cache								 v1.5.1 \
@@ -226,21 +221,21 @@ MODGO_MODULES =	\
 	github.com/!djarvur/go-err113									 v0.1.1 \
 	github.com/!filen!cloud!dienste/filen-sdk-go							 v0.0.39 \
 	github.com/!files-com/files-sdk-go/v3								 v3.3.194 \
-	github.com/!futur!fusion/openfga-sync								 v0.0.0-20260917022851-ea6c912630c1 \
+	github.com/!futur!fusion/openfga-sync								 v0.0.0-20261116230700-666b1d67c54a \
 	github.com/!futur!fusion/vsock									 v0.0.0-20260219213046-d78a7104f821 \
 	github.com/!google!cloud!platform/opentelemetry-operations-go/detectors/gcp			 v1.35.0 \
-	github.com/!google!cloud!platform/opentelemetry-operations-go/exporter/metric			 v0.57.0 \
-	github.com/!google!cloud!platform/opentelemetry-operations-go/internal/cloudmock		 v0.57.0 \
-	github.com/!google!cloud!platform/opentelemetry-operations-go/internal/resourcemapping		 v0.57.0 \
+	github.com/!google!cloud!platform/opentelemetry-operations-go/exporter/metric			 v0.63.0 \
+	github.com/!google!cloud!platform/opentelemetry-operations-go/internal/cloudmock		 v0.63.0 \
+	github.com/!google!cloud!platform/opentelemetry-operations-go/internal/resourcemapping		 v0.63.0 \
 	github.com/!hdr!histogram/hdrhistogram-go							 v1.1.2 \
-	github.com/!i!b!m/go-sdk-core/v5								 v5.23.1 \
-	github.com/!i!b!m/nzgo/v12									 v12.0.13 \
-	github.com/!i!b!m/sarama									 v1.61.1 \
+	github.com/!i!b!m/go-sdk-core/v5								 v5.25.1 \
+	github.com/!i!b!m/nzgo/v12									 v12.0.14 \
+	github.com/!i!b!m/sarama									 v1.62.0 \
 	github.com/!john!c!griffin/overflow								 v0.0.0-20211019200055-46fa312c352c \
 	github.com/!joker/jade										 v1.1.3 \
-	github.com/!kim!machine!gun/automemlimit							 v0.7.5 \
+	github.com/!kim!machine!gun/automemlimit							 v1.0.0 \
 	github.com/!knetic/govaluate									 v3.0.0+incompatible \
-	github.com/!l!i!n!b!i!t/golinstor								 v0.65.2 \
+	github.com/!l!i!n!b!i!t/golinstor								 v0.65.4 \
 	github.com/!masterminds/goutils									 v1.1.1 \
 	github.com/!masterminds/semver									 v1.5.0 \
 	github.com/!masterminds/semver/v3								 v3.5.0 \
@@ -248,7 +243,7 @@ MODGO_MODULES =	\
 	github.com/!masterminds/sprig/v3								 v3.3.0 \
 	github.com/!max-!sum/base32768									 v0.0.0-20230304063302-18e6ce5945fd \
 	github.com/!mellanox/rdmamap									 v1.2.0 \
-	github.com/!microsoft/go-winio									 v0.6.2 \
+	github.com/!microsoft/go-winio									 v0.6.3 \
 	github.com/!mirrex!one/unqueryvet								 v1.5.4 \
 	github.com/!n!y!times/gziphandler								 v1.1.1 \
 	github.com/!one!of!one/xxhash									 v1.2.2 \
@@ -257,13 +252,13 @@ MODGO_MODULES =	\
 	github.com/!paessler!a!g/jsonpath								 v0.1.0 \
 	github.com/!proton!mail/bcrypt									 v0.0.0-20211005172633-e235017c1baf \
 	github.com/!proton!mail/gluon									 v0.17.1-0.20230724134000-308be39be96e \
-	github.com/!proton!mail/go-crypto								 v1.4.1 \
+	github.com/!proton!mail/go-crypto								 v1.5.2 \
 	github.com/!proton!mail/go-srp									 v0.0.7 \
 	github.com/!proton!mail/gopenpgp/v3								 v3.4.1 \
 	github.com/!puerkito!bio/goquery								 v1.12.0 \
 	github.com/!rave!no!x/go-jsoncommentstrip							 v1.0.0 \
 	github.com/!rican7/retry									 v0.3.1 \
-	github.com/!s!a!p/go-hdb									 v1.19.3 \
+	github.com/!s!a!p/go-hdb									 v1.23.2 \
 	github.com/!s!t!a!r!r!y-!s/zip									 v0.2.3 \
 	github.com/!shopify/goreferrer									 v0.0.0-20220729165902-8cddb4f5de06 \
 	github.com/!shopify/sarama									 v1.38.1 \
@@ -275,8 +270,7 @@ MODGO_MODULES =	\
 	github.com/a1ex3/zstd-seekable-format-go/pkg							 v0.10.0 \
 	github.com/a8m/tree										 v0.0.0-20240104212747-2c8764a5f17e \
 	github.com/aalpar/deheap									 v1.1.2 \
-	github.com/abbot/go-http-auth									 v0.4.0 \
-	github.com/adhocore/gronx									 v1.20.4 \
+	github.com/adhocore/gronx									 v1.20.10 \
 	github.com/adrg/xdg										 v0.5.3 \
 	github.com/agext/levenshtein									 v1.2.3 \
 	github.com/ajstarks/deck									 v0.0.0-20200831202436-30c9fc6549a9 \
@@ -289,7 +283,6 @@ MODGO_MODULES =	\
 	github.com/alecthomas/kingpin/v2								 v2.4.0 \
 	github.com/alecthomas/kong									 v1.15.0 \
 	github.com/alecthomas/participle								 v0.4.1 \
-	github.com/alecthomas/participle/v2								 v2.1.0 \
 	github.com/alecthomas/repr									 v0.0.0-20210301060118-828286944d6a \
 	github.com/alecthomas/template									 v0.0.0-20190718012654-fb15b899a751 \
 	github.com/alecthomas/units									 v0.0.0-20240927000941-0f3dac36c52b \
@@ -303,23 +296,20 @@ MODGO_MODULES =	\
 	github.com/alitto/pond/v2									 v2.7.3 \
 	github.com/aliyun/alibaba-cloud-sdk-go								 v1.63.107 \
 	github.com/amir/raidman										 v0.0.0-20170415203553-1ccc43bfb9c9 \
-	github.com/anacrolix/dms									 v1.7.2 \
-	github.com/anacrolix/generics									 v0.2.0 \
-	github.com/anacrolix/log									 v0.17.0 \
+	github.com/anacrolix/dms									 v1.8.0 \
 	github.com/anchore/go-lzo									 v0.1.1 \
-	github.com/andybalholm/brotli									 v1.2.7 \
+	github.com/andybalholm/brotli									 v1.3.0 \
 	github.com/andybalholm/cascadia									 v1.3.4 \
 	github.com/antchfx/jsonquery									 v1.3.8 \
 	github.com/antchfx/xmlquery									 v1.5.2 \
 	github.com/antchfx/xpath									 v1.3.9 \
 	github.com/antchfx/xquery									 v0.0.0-20180515051857-ad5b8c7a47b0 \
 	github.com/antihax/optional									 v1.0.0 \
-	github.com/antithesishq/antithesis-sdk-go							 v0.8.0-default-no-op \
+	github.com/antithesishq/antithesis-sdk-go							 v0.9.0-default-no-op \
 	github.com/antlr4-go/antlr/v4									 v4.13.1 \
-	github.com/apache/arrow-go/v18									 v18.8.0 \
+	github.com/apache/arrow-go/v18									 v18.9.0 \
 	github.com/apache/arrow/go/v10									 v10.0.1 \
 	github.com/apache/arrow/go/v11									 v11.0.0 \
-	github.com/apache/arrow/go/v15									 v15.0.2 \
 	github.com/apache/inlong/inlong-sdk/dataproxy-sdk-twins/dataproxy-sdk-golang			 v1.0.8 \
 	github.com/apache/iotdb-client-go								 v1.3.7 \
 	github.com/apache/thrift									 v0.25.0 \
@@ -344,40 +334,40 @@ MODGO_MODULES =	\
 	github.com/awnumar/memguard									 v0.23.0 \
 	github.com/aws/aws-msk-iam-sasl-signer-go							 v1.0.4 \
 	github.com/aws/aws-sdk-go									 v1.55.8 \
-	github.com/aws/aws-sdk-go-v2									 v1.47.4 \
-	github.com/aws/aws-sdk-go-v2/aws/protocol/eventstream						 v1.7.24 \
-	github.com/aws/aws-sdk-go-v2/config								 v1.33.10 \
-	github.com/aws/aws-sdk-go-v2/credentials							 v1.20.10 \
-	github.com/aws/aws-sdk-go-v2/feature/ec2/imds							 v1.20.4 \
-	github.com/aws/aws-sdk-go-v2/feature/s3/manager							 v1.22.34 \
-	github.com/aws/aws-sdk-go-v2/feature/s3/transfermanager						 v0.4.9 \
-	github.com/aws/aws-sdk-go-v2/internal/configsources						 v1.5.7 \
-	github.com/aws/aws-sdk-go-v2/internal/endpoints/v2						 v2.8.7 \
+	github.com/aws/aws-sdk-go-v2									 v1.49.0 \
+	github.com/aws/aws-sdk-go-v2/aws/protocol/eventstream						 v1.7.29 \
+	github.com/aws/aws-sdk-go-v2/config								 v1.33.26 \
+	github.com/aws/aws-sdk-go-v2/credentials							 v1.21.7 \
+	github.com/aws/aws-sdk-go-v2/feature/ec2/imds							 v1.20.12 \
+	github.com/aws/aws-sdk-go-v2/feature/s3/manager							 v1.23.14 \
+	github.com/aws/aws-sdk-go-v2/feature/s3/transfermanager						 v0.5.13 \
+	github.com/aws/aws-sdk-go-v2/internal/configsources						 v1.5.15 \
+	github.com/aws/aws-sdk-go-v2/internal/endpoints/v2						 v2.8.15 \
 	github.com/aws/aws-sdk-go-v2/internal/ini							 v1.8.1 \
-	github.com/aws/aws-sdk-go-v2/internal/v4a							 v1.5.7 \
-	github.com/aws/aws-sdk-go-v2/service/cloudwatch							 v1.75.1 \
-	github.com/aws/aws-sdk-go-v2/service/cloudwatchlogs						 v1.90.2 \
-	github.com/aws/aws-sdk-go-v2/service/dynamodb							 v1.72.1 \
-	github.com/aws/aws-sdk-go-v2/service/ec2							 v1.341.0 \
-	github.com/aws/aws-sdk-go-v2/service/ecs							 v1.96.0 \
-	github.com/aws/aws-sdk-go-v2/service/elasticache						 v1.60.0 \
-	github.com/aws/aws-sdk-go-v2/service/internal/accept-encoding					 v1.13.22 \
-	github.com/aws/aws-sdk-go-v2/service/internal/checksum						 v1.11.4 \
-	github.com/aws/aws-sdk-go-v2/service/internal/endpoint-discovery				 v1.13.7 \
-	github.com/aws/aws-sdk-go-v2/service/internal/presigned-url					 v1.14.7 \
-	github.com/aws/aws-sdk-go-v2/service/internal/s3shared						 v1.20.3 \
-	github.com/aws/aws-sdk-go-v2/service/kafka							 v1.63.0 \
-	github.com/aws/aws-sdk-go-v2/service/kinesis							 v1.56.7 \
-	github.com/aws/aws-sdk-go-v2/service/kms							 v1.60.0 \
-	github.com/aws/aws-sdk-go-v2/service/lightsail							 v1.64.0 \
-	github.com/aws/aws-sdk-go-v2/service/rds							 v1.128.0 \
-	github.com/aws/aws-sdk-go-v2/service/s3								 v1.113.3 \
-	github.com/aws/aws-sdk-go-v2/service/signin							 v1.10.5 \
-	github.com/aws/aws-sdk-go-v2/service/sso							 v1.38.5 \
-	github.com/aws/aws-sdk-go-v2/service/ssooidc							 v1.43.5 \
-	github.com/aws/aws-sdk-go-v2/service/sts							 v1.51.5 \
-	github.com/aws/aws-sdk-go-v2/service/timestreamwrite						 v1.45.0 \
-	github.com/aws/smithy-go									 v1.28.6 \
+	github.com/aws/aws-sdk-go-v2/internal/v4a							 v1.5.15 \
+	github.com/aws/aws-sdk-go-v2/service/cloudwatch							 v1.77.1 \
+	github.com/aws/aws-sdk-go-v2/service/cloudwatchlogs						 v1.92.5 \
+	github.com/aws/aws-sdk-go-v2/service/dynamodb							 v1.74.4 \
+	github.com/aws/aws-sdk-go-v2/service/ec2							 v1.352.0 \
+	github.com/aws/aws-sdk-go-v2/service/ecs							 v1.101.0 \
+	github.com/aws/aws-sdk-go-v2/service/elasticache						 v1.63.3 \
+	github.com/aws/aws-sdk-go-v2/service/internal/accept-encoding					 v1.13.27 \
+	github.com/aws/aws-sdk-go-v2/service/internal/checksum						 v1.11.14 \
+	github.com/aws/aws-sdk-go-v2/service/internal/endpoint-discovery				 v1.13.15 \
+	github.com/aws/aws-sdk-go-v2/service/internal/presigned-url					 v1.14.15 \
+	github.com/aws/aws-sdk-go-v2/service/internal/s3shared						 v1.20.13 \
+	github.com/aws/aws-sdk-go-v2/service/kafka							 v1.65.5 \
+	github.com/aws/aws-sdk-go-v2/service/kinesis							 v1.58.3 \
+	github.com/aws/aws-sdk-go-v2/service/kms							 v1.62.6 \
+	github.com/aws/aws-sdk-go-v2/service/lightsail							 v1.66.5 \
+	github.com/aws/aws-sdk-go-v2/service/rds							 v1.130.3 \
+	github.com/aws/aws-sdk-go-v2/service/s3								 v1.116.1 \
+	github.com/aws/aws-sdk-go-v2/service/signin							 v1.14.3 \
+	github.com/aws/aws-sdk-go-v2/service/sso							 v1.39.8 \
+	github.com/aws/aws-sdk-go-v2/service/ssooidc							 v1.44.8 \
+	github.com/aws/aws-sdk-go-v2/service/sts							 v1.54.0 \
+	github.com/aws/aws-sdk-go-v2/service/timestreamwrite						 v1.45.9 \
+	github.com/aws/smithy-go									 v1.28.13 \
 	github.com/aybabtme/rgbterm									 v0.0.0-20170906152045-cc83f3b3ce59 \
 	github.com/aymerick/douceur									 v0.2.0 \
 	github.com/bahlo/generic-list-go								 v0.2.0 \
@@ -397,7 +387,7 @@ MODGO_MODULES =	\
 	github.com/blues/jsonata-go									 v1.5.4 \
 	github.com/bmatcuk/doublestar									 v1.1.1 \
 	github.com/bmatcuk/doublestar/v3								 v3.0.0 \
-	github.com/bmatcuk/doublestar/v4								 v4.10.2 \
+	github.com/bmatcuk/doublestar/v4								 v4.10.7 \
 	github.com/bmizerany/assert									 v0.0.0-20160611221934-b7ed37b82869 \
 	github.com/bodgit/plumbing									 v1.3.0 \
 	github.com/bodgit/sevenzip									 v1.6.5 \
@@ -431,9 +421,9 @@ MODGO_MODULES =	\
 	github.com/cenkalti/backoff/v3									 v3.2.2 \
 	github.com/cenkalti/backoff/v4									 v4.3.0 \
 	github.com/cenkalti/backoff/v5									 v5.0.3 \
-	github.com/cenkalti/backoff/v7									 v7.0.0 \
+	github.com/cenkalti/backoff/v7									 v7.0.3 \
 	github.com/cenkalti/hub										 v1.0.2 \
-	github.com/cenkalti/rpc2									 v1.0.5 \
+	github.com/cenkalti/rpc2									 v1.0.8 \
 	github.com/census-instrumentation/opencensus-proto						 v0.4.1 \
 	github.com/cespare/xxhash									 v1.1.0 \
 	github.com/cespare/xxhash/v2									 v2.3.0 \
@@ -444,7 +434,7 @@ MODGO_MODULES =	\
 	github.com/charmbracelet/x/term									 v0.2.2 \
 	github.com/charmbracelet/x/termios								 v0.1.1 \
 	github.com/charmbracelet/x/windows								 v0.2.2 \
-	github.com/checkpoint-restore/go-criu/v8							 v8.4.0 \
+	github.com/checkpoint-restore/go-criu/v8							 v8.5.0 \
 	github.com/chelnak/ysmrr									 v0.6.0 \
 	github.com/chilts/sid										 v0.0.0-20190607042430-660e94789ec9 \
 	github.com/chzyer/logex										 v1.1.10 \
@@ -461,8 +451,8 @@ MODGO_MODULES =	\
 	github.com/clipperhouse/uax29/v2								 v2.7.0 \
 	github.com/cloudevents/sdk-go/v2								 v2.16.2 \
 	github.com/cloudflare/circl									 v1.6.4 \
-	github.com/cloudinary/cloudinary-go/v2								 v2.16.0 \
-	github.com/cloudsoda/go-smb2									 v0.0.0-20260701064823-d8c5600d73b8 \
+	github.com/cloudinary/cloudinary-go/v2								 v2.16.1 \
+	github.com/cloudsoda/go-smb2									 v0.0.0-20260918041005-0c5d69b69701 \
 	github.com/cloudsoda/sddl									 v0.0.0-20250224235906-926454e91efc \
 	github.com/cloudwego/base64x									 v0.1.4 \
 	github.com/cloudwego/iasm									 v0.2.0 \
@@ -483,12 +473,12 @@ MODGO_MODULES =	\
 	github.com/coreos/etcd										 v3.3.13+incompatible \
 	github.com/coreos/go-semver									 v0.3.1 \
 	github.com/coreos/go-systemd									 v0.0.0-20191104093116-d3cd4ed1dbcf \
-	github.com/coreos/go-systemd/v22								 v22.7.0 \
+	github.com/coreos/go-systemd/v22								 v22.8.0 \
 	github.com/coreos/pkg										 v0.0.0-20180928190104-399ea9e2e55f \
 	github.com/couchbase/go-couchbase								 v0.1.1 \
 	github.com/couchbase/gomemcached								 v0.1.3 \
 	github.com/couchbase/goutils									 v0.1.0 \
-	github.com/cowsql/go-cowsql									 v1.22.1-0.20260810140515-ae0d26981bfc \
+	github.com/cowsql/go-cowsql									 v1.22.1-0.20261107003926-0a717107e2cc \
 	github.com/cpuguy83/dockercfg									 v0.3.2 \
 	github.com/cpuguy83/go-md2man/v2								 v2.0.7 \
 	github.com/creack/goselect									 v0.1.2 \
@@ -515,13 +505,13 @@ MODGO_MODULES =	\
 	github.com/dgryski/go-sip13									 v0.0.0-20181026042036-e10d5fee7954 \
 	github.com/digitalocean/go-libvirt								 v0.0.0-20250417173424-a6a66ef779d6 \
 	github.com/digitalocean/go-smbios								 v0.0.0-20180907143718-390a4f403a8e \
-	github.com/digitalocean/godo									 v1.206.0 \
+	github.com/digitalocean/godo									 v1.229.0 \
 	github.com/dimchansky/utfbom									 v1.2.0 \
 	github.com/diskfs/go-diskfs									 v1.9.4 \
 	github.com/distribution/reference								 v0.6.0 \
 	github.com/djherbis/times									 v1.6.0 \
 	github.com/dlclark/regexp2/v2									 v2.2.1 \
-	github.com/dmarkham/enumer									 v1.6.3 \
+	github.com/dmarkham/enumer									 v1.7.2 \
 	github.com/dnaeon/go-vcr									 v1.2.0 \
 	github.com/dnephin/pflag									 v1.0.7 \
 	github.com/docker/distribution									 v2.7.1+incompatible \
@@ -534,12 +524,12 @@ MODGO_MODULES =	\
 	github.com/dougm/pretty										 v0.0.0-20160325215624-add1dbc86daf \
 	github.com/dprotaso/go-yit									 v0.0.0-20240618133044-5a0af90af097 \
 	github.com/dromara/dongle									 v1.0.1 \
-	github.com/dropbox/dropbox-sdk-go-unofficial/v6							 v6.4.0 \
+	github.com/dropbox/dropbox-sdk-go-unofficial/v6							 v6.6.2 \
 	github.com/dropbox/godropbox									 v0.0.0-20180512210157-31879d3884b9 \
 	github.com/dsnet/compress									 v0.0.2-0.20230904184137-39efe44ab707 \
 	github.com/dsnet/golib										 v0.0.0-20171103203638-1ea166775780 \
 	github.com/dustin/go-humanize									 v1.1.0 \
-	github.com/dustinkirkland/golang-petname							 v0.0.0-20260215035315-f0c533e9ce9b \
+	github.com/dustinkirkland/golang-petname							 v0.0.0-20261016130456-fdd95a3d0543 \
 	github.com/dvsekhvalnov/jose2go									 v1.7.0 \
 	github.com/dylanmei/iso8601									 v0.1.0 \
 	github.com/dylanmei/winrmtest									 v0.0.0-20170819153634-c2fbb09e6c08 \
@@ -548,28 +538,28 @@ MODGO_MODULES =	\
 	github.com/eapache/go-resiliency								 v1.7.0 \
 	github.com/eapache/go-xerial-snappy								 v0.0.0-20230731223053-c322873962e3 \
 	github.com/eapache/queue									 v1.1.0 \
-	github.com/ebitengine/purego									 v0.11.1 \
+	github.com/ebitengine/purego									 v0.11.3 \
 	github.com/echlebek/crock									 v1.0.1 \
 	github.com/echlebek/timeproxy									 v1.0.0 \
 	github.com/eclesh/welford									 v0.0.0-20150116075914-eec62615b1f0 \
-	github.com/eclipse/paho.golang									 v0.23.0 \
-	github.com/eclipse/paho.mqtt.golang								 v1.5.1 \
+	github.com/eclipse/paho.golang									 v0.24.0 \
+	github.com/eclipse/paho.mqtt.golang								 v1.5.2 \
 	github.com/edsrzf/mmap-go									 v1.2.1-0.20241212181136-fad1cd13edbd \
 	github.com/elastic/elastic-transport-go/v8							 v8.11.0 \
 	github.com/elastic/go-elasticsearch/v5								 v5.6.1 \
 	github.com/elastic/go-elasticsearch/v6								 v6.8.10 \
 	github.com/elastic/go-elasticsearch/v7								 v7.17.10 \
 	github.com/elastic/go-elasticsearch/v8								 v8.19.7 \
-	github.com/elastic/go-elasticsearch/v9								 v9.5.2 \
+	github.com/elastic/go-elasticsearch/v9								 v9.5.3 \
 	github.com/elastic/go-sysinfo									 v1.8.1 \
 	github.com/elastic/go-windows									 v1.0.0 \
 	github.com/emersion/go-message									 v0.18.2 \
 	github.com/emersion/go-vcard									 v0.0.0-20260618161152-d854b7e0e2d3 \
-	github.com/emiago/sipgo										 v1.6.0 \
+	github.com/emiago/sipgo										 v1.7.4 \
 	github.com/emicklei/go-restful/v3								 v3.13.0 \
 	github.com/emirpasic/gods									 v1.18.1 \
 	github.com/envoyproxy/go-control-plane								 v0.14.0 \
-	github.com/envoyproxy/go-control-plane/envoy							 v1.39.0 \
+	github.com/envoyproxy/go-control-plane/envoy							 v1.40.0 \
 	github.com/envoyproxy/go-control-plane/ratelimit						 v0.1.0 \
 	github.com/envoyproxy/protoc-gen-validate							 v1.3.3 \
 	github.com/ettle/strcase									 v0.2.0 \
@@ -592,13 +582,13 @@ MODGO_MODULES =	\
 	github.com/fortytw2/leaktest									 v1.3.0 \
 	github.com/frankban/quicktest									 v1.14.6 \
 	github.com/fsnotify/fsnotify									 v1.10.1 \
-	github.com/fvbommel/sortorder									 v1.2.0 \
-	github.com/fxamacker/cbor/v2									 v2.9.1 \
+	github.com/fvbommel/sortorder									 v1.2.1 \
+	github.com/fxamacker/cbor/v2									 v2.10.0 \
 	github.com/fzipp/gocyclo									 v0.6.0 \
-	github.com/gabriel-vasile/mimetype								 v1.4.15 \
+	github.com/gabriel-vasile/mimetype								 v1.4.16 \
 	github.com/gaissmai/bart									 v0.30.0 \
 	github.com/gdamore/encoding									 v1.0.1 \
-	github.com/gdamore/tcell/v2									 v2.9.0 \
+	github.com/gdamore/tcell/v3									 v3.6.0 \
 	github.com/geoffgarside/ber									 v1.2.0 \
 	github.com/getkin/kin-openapi									 v0.149.0 \
 	github.com/ghodss/yaml										 v1.0.0 \
@@ -606,23 +596,25 @@ MODGO_MODULES =	\
 	github.com/gin-contrib/sse									 v0.1.0 \
 	github.com/gin-gonic/gin									 v1.10.1 \
 	github.com/go-asn1-ber/asn1-ber									 v1.5.8 \
-	github.com/go-chi/chi/v5									 v5.4.0 \
+	github.com/go-chi/chi/v5									 v5.5.0 \
 	github.com/go-critic/go-critic									 v0.14.4 \
+	github.com/go-crypt/x										 v0.4.12 \
 	github.com/go-darwin/apfs									 v0.0.0-20211011131704-f84b94dbf348 \
 	github.com/go-faster/city									 v1.0.1 \
-	github.com/go-faster/errors									 v0.7.1 \
+	github.com/go-faster/errors									 v0.8.0 \
 	github.com/go-fonts/dejavu									 v0.1.0 \
 	github.com/go-fonts/latin-modern								 v0.2.0 \
 	github.com/go-fonts/liberation									 v0.2.0 \
 	github.com/go-fonts/stix									 v0.1.0 \
-	github.com/go-git/go-billy/v5									 v5.9.0 \
+	github.com/go-git/go-billy/v5									 v5.9.2 \
 	github.com/go-gl/glfw										 v0.0.0-20190409004039-e6da0acd62b1 \
 	github.com/go-gl/glfw/v3.3/glfw									 v0.0.0-20200222043503-6f7a984d4dc4 \
 	github.com/go-ini/ini										 v1.66.4 \
-	github.com/go-jose/go-jose/v3									 v3.0.5 \
-	github.com/go-jose/go-jose/v4									 v4.1.6 \
+	github.com/go-jose/go-jose/v4									 v4.1.9 \
 	github.com/go-kit/kit										 v0.12.0 \
 	github.com/go-kit/log										 v0.2.0 \
+	github.com/go-krb5/krb5										 v0.1.0 \
+	github.com/go-krb5/x										 v0.3.2 \
 	github.com/go-latex/latex									 v0.0.0-20210823091927-c0d11ff05a81 \
 	github.com/go-ldap/ldap/v3									 v3.4.15 \
 	github.com/go-logfmt/logfmt									 v0.6.1 \
@@ -632,13 +624,13 @@ MODGO_MODULES =	\
 	github.com/go-ole/go-ole									 v1.3.0 \
 	github.com/go-openapi/analysis									 v1.0.0 \
 	github.com/go-openapi/errors									 v0.22.9 \
-	github.com/go-openapi/jsonpointer								 v1.0.1 \
-	github.com/go-openapi/jsonreference								 v1.0.1 \
-	github.com/go-openapi/loads									 v0.25.2 \
-	github.com/go-openapi/runtime									 v0.33.2 \
-	github.com/go-openapi/runtime/server-middleware							 v0.33.2 \
-	github.com/go-openapi/spec									 v1.0.0 \
-	github.com/go-openapi/strfmt									 v0.27.2 \
+	github.com/go-openapi/jsonpointer								 v1.0.2 \
+	github.com/go-openapi/jsonreference								 v1.0.2 \
+	github.com/go-openapi/loads									 v0.25.3 \
+	github.com/go-openapi/runtime									 v0.33.3 \
+	github.com/go-openapi/runtime/server-middleware							 v0.33.3 \
+	github.com/go-openapi/spec									 v1.0.1 \
+	github.com/go-openapi/strfmt									 v0.27.4 \
 	github.com/go-openapi/swag									 v0.29.2 \
 	github.com/go-openapi/swag/cmdutils								 v0.29.2 \
 	github.com/go-openapi/swag/conv									 v0.29.2 \
@@ -658,14 +650,14 @@ MODGO_MODULES =	\
 	github.com/go-pdf/fpdf										 v0.6.0 \
 	github.com/go-piv/piv-go/v2									 v2.6.0 \
 	github.com/go-playground/assert/v2								 v2.2.0 \
-	github.com/go-playground/locales								 v0.14.1 \
+	github.com/go-playground/locales								 v0.14.2 \
 	github.com/go-playground/universal-translator							 v0.18.2 \
-	github.com/go-playground/validator/v10								 v10.30.5 \
+	github.com/go-playground/validator/v10								 v10.30.6 \
 	github.com/go-quicktest/qt									 v1.101.0 \
 	github.com/go-redis/redis/v7									 v7.4.1 \
 	github.com/go-redis/redis/v8									 v8.11.5 \
 	github.com/go-resty/resty/v2									 v2.17.2 \
-	github.com/go-sql-driver/mysql									 v1.10.1 \
+	github.com/go-sql-driver/mysql									 v1.11.0 \
 	github.com/go-stack/stack									 v1.8.1 \
 	github.com/go-stomp/stomp									 v2.1.4+incompatible \
 	github.com/go-task/slim-sprig									 v0.0.0-20230315185526-52ccab3ef572 \
@@ -683,26 +675,26 @@ MODGO_MODULES =	\
 	github.com/go-zookeeper/zk									 v1.0.4 \
 	github.com/goburrow/modbus									 v0.1.0 \
 	github.com/goburrow/serial									 v0.1.1-0.20211022031912-bfb69110f8dd \
-	github.com/gobwas/glob										 v1.0.0 \
+	github.com/gobwas/glob										 v1.1.0 \
 	github.com/gobwas/httphead									 v0.1.0 \
 	github.com/gobwas/pool										 v0.2.1 \
 	github.com/gobwas/ws										 v1.3.2 \
 	github.com/goccmack/gocc									 v1.0.2 \
-	github.com/goccy/go-json									 v0.10.6 \
+	github.com/goccy/go-json									 v0.12.0 \
 	github.com/goccy/go-yaml									 v1.19.2 \
 	github.com/gocql/gocql										 v1.3.2 \
 	github.com/godbus/dbus										 v0.0.0-20190726142602-4481cbc300e2 \
-	github.com/godbus/dbus/v5									 v5.1.0 \
+	github.com/godbus/dbus/v5									 v5.2.4 \
 	github.com/godoc-lint/godoc-lint								 v0.11.2 \
 	github.com/godoes/gorm-oracle									 v1.6.11 \
-	github.com/gofrs/flock										 v0.13.0 \
+	github.com/gofrs/flock										 v0.13.1 \
 	github.com/gofrs/uuid										 v4.4.0+incompatible \
 	github.com/gofrs/uuid/v5									 v5.5.1 \
 	github.com/gogo/googleapis									 v1.4.1 \
 	github.com/gogo/protobuf									 v1.3.2 \
 	github.com/goji/httpauth									 v0.0.0-20160601135302-2da839ab0f4d \
 	github.com/golang-jwt/jwt/v4									 v4.5.2 \
-	github.com/golang-jwt/jwt/v5									 v5.3.1 \
+	github.com/golang-jwt/jwt/v5									 v5.4.0 \
 	github.com/golang-sql/civil									 v0.0.0-20220223132316-b832511892a9 \
 	github.com/golang-sql/sqlexp									 v0.1.0 \
 	github.com/golang/freetype									 v0.0.0-20170609003504-e2365dfdc4a0 \
@@ -734,11 +726,11 @@ MODGO_MODULES =	\
 	github.com/google/gnxi										 v0.0.0-20231026134436-d82d9936af15 \
 	github.com/google/go-cmp									 v0.7.0 \
 	github.com/google/go-github/v31									 v31.0.0 \
-	github.com/google/go-github/v32									 v32.1.0 \
+	github.com/google/go-github/v93									 v93.0.0 \
 	github.com/google/go-pkcs11									 v0.3.0 \
 	github.com/google/go-querystring								 v1.2.0 \
 	github.com/google/go-tpm									 v0.9.8 \
-	github.com/google/go-tpm-tools									 v0.4.9 \
+	github.com/google/go-tpm-tools									 v0.4.11 \
 	github.com/google/go-tspi									 v0.3.0 \
 	github.com/google/gofuzz									 v1.2.0 \
 	github.com/google/gopacket									 v1.1.19 \
@@ -747,18 +739,18 @@ MODGO_MODULES =	\
 	github.com/google/martian/v3									 v3.3.3 \
 	github.com/google/pprof										 v0.0.0-20261016150608-1facf8f91b50 \
 	github.com/google/protobuf									 v3.11.4+incompatible \
-	github.com/google/renameio									 v1.0.1 \
+	github.com/google/renameio									 v0.1.0 \
+	github.com/google/renameio/v2									 v2.0.2 \
 	github.com/google/s2a-go									 v0.1.11 \
 	github.com/google/shlex										 v0.0.0-20191202100458-e7afc7fbc510 \
 	github.com/google/uuid										 v1.6.0 \
-	github.com/googleapis/enterprise-certificate-proxy						 v0.3.23 \
-	github.com/googleapis/gax-go/v2									 v2.26.2 \
+	github.com/googleapis/enterprise-certificate-proxy						 v0.3.25 \
+	github.com/googleapis/gax-go/v2									 v2.27.0 \
 	github.com/googleapis/go-type-adapters								 v1.0.0 \
 	github.com/googleapis/google-cloud-go-testing							 v0.0.0-20200911160855-bcd43fbb19e8 \
-	github.com/gookit/color										 v1.6.0 \
-	github.com/gopacket/gopacket									 v1.7.4 \
-	github.com/gopcua/opcua										 v0.9.1 \
-	github.com/gophercloud/gophercloud/v2								 v2.15.0 \
+	github.com/gopacket/gopacket									 v1.8.1 \
+	github.com/gopcua/opcua										 v0.9.4 \
+	github.com/gophercloud/gophercloud/v2								 v2.16.0 \
 	github.com/gopherjs/gopherjs									 v0.0.0-20200217142428-fce0ec30dd00 \
 	github.com/gorcon/rcon										 v1.4.0 \
 	github.com/gordonklaus/ineffassign								 v0.2.0 \
@@ -767,7 +759,7 @@ MODGO_MODULES =	\
 	github.com/gorilla/mux										 v1.8.1 \
 	github.com/gorilla/schema									 v1.4.1 \
 	github.com/gorilla/securecookie									 v1.1.2 \
-	github.com/gorilla/sessions									 v1.2.1 \
+	github.com/gorilla/sessions									 v1.4.0 \
 	github.com/gorilla/websocket									 v1.5.4-0.20250319132907-e064f32e3674 \
 	github.com/gosexy/gettext									 v0.0.0-20160830220431-74466a0a0c4a \
 	github.com/gosnmp/gosnmp									 v1.47.0 \
@@ -781,16 +773,16 @@ MODGO_MODULES =	\
 	github.com/grpc-ecosystem/go-grpc-middleware							 v1.4.0 \
 	github.com/grpc-ecosystem/go-grpc-prometheus							 v1.2.0 \
 	github.com/grpc-ecosystem/grpc-gateway								 v1.16.0 \
-	github.com/grpc-ecosystem/grpc-gateway/v2							 v2.31.0 \
+	github.com/grpc-ecosystem/grpc-gateway/v2							 v2.32.0 \
 	github.com/grpc-ecosystem/grpc-opentracing							 v0.0.0-20180507213350-8e809c8a8645 \
 	github.com/gsterjov/go-libsecret								 v0.0.0-20161001094733-a6f4afe4910c \
 	github.com/gwos/tcg/sdk										 v0.0.0-20240830123415-f8a34bba6358 \
 	github.com/hailocab/go-hostpool									 v0.0.0-20160125115350-e80d13ce29ed \
 	github.com/hamba/avro/v2									 v2.31.0 \
-	github.com/hanwen/go-fuse/v2									 v2.10.1 \
+	github.com/hanwen/go-fuse/v2									 v2.11.0 \
 	github.com/hashicorp/cli									 v1.1.7 \
-	github.com/hashicorp/consul/api									 v1.35.0 \
-	github.com/hashicorp/consul/sdk									 v0.19.0 \
+	github.com/hashicorp/consul/api									 v1.35.1 \
+	github.com/hashicorp/consul/sdk									 v0.19.1 \
 	github.com/hashicorp/cronexpr									 v1.1.3 \
 	github.com/hashicorp/errwrap									 v1.1.0 \
 	github.com/hashicorp/go-cleanhttp								 v0.5.2 \
@@ -822,20 +814,20 @@ MODGO_MODULES =	\
 	github.com/hashicorp/logutils									 v1.0.0 \
 	github.com/hashicorp/mdns									 v1.0.7 \
 	github.com/hashicorp/memberlist									 v0.6.0 \
-	github.com/hashicorp/nomad/api									 v0.0.0-20260907080526-08ef8f3d26da \
+	github.com/hashicorp/nomad/api									 v0.0.0-20261016150620-df630b26e78a \
 	github.com/hashicorp/packer-plugin-sdk								 v0.3.2 \
 	github.com/hashicorp/serf									 v0.10.4 \
 	github.com/hashicorp/vault/api									 v1.23.0 \
 	github.com/hashicorp/vault/api/auth/approle							 v0.12.0 \
 	github.com/hashicorp/vault/sdk									 v0.2.1 \
 	github.com/hashicorp/yamux									 v0.0.0-20210826001029-26ff87cf9493 \
-	github.com/hetznercloud/hcloud-go/v2								 v2.47.0 \
+	github.com/hetznercloud/hcloud-go/v2								 v2.52.0 \
 	github.com/hexops/gotextdiff									 v1.0.3 \
 	github.com/hpcloud/tail										 v1.0.0 \
 	github.com/huandu/xstrings									 v1.5.0 \
 	github.com/iancoleman/strcase									 v0.3.0 \
 	github.com/ianlancetaylor/demangle								 v0.0.0-20200824232613-28f6c0f3b639 \
-	github.com/icholy/digest									 v1.1.0 \
+	github.com/icholy/digest									 v1.2.0 \
 	github.com/imdario/mergo									 v0.3.16 \
 	github.com/inconshreveable/mousetrap								 v1.1.0 \
 	github.com/influxdata/influxdb-observability/common						 v0.5.12 \
@@ -845,19 +837,19 @@ MODGO_MODULES =	\
 	github.com/influxdata/line-protocol/v2								 v2.2.1 \
 	github.com/influxdata/tail									 v1.0.1-0.20241014115250-3e0015cb677a \
 	github.com/influxdata/toml									 v0.0.0-20251106153700-c381e153d076 \
-	github.com/insomniacslk/dhcp									 v0.0.0-20260901064844-234b97448fae \
+	github.com/insomniacslk/dhcp									 v0.0.0-20261014062924-c6bb46ad3f3a \
 	github.com/intel/iaevents									 v1.1.0 \
 	github.com/intel/powertelemetry									 v1.0.2 \
-	github.com/internxt/rclone-adapter								 v0.0.0-20260904121407-404a75f3d031 \
+	github.com/internxt/rclone-adapter								 v0.1.0 \
 	github.com/ionos-cloud/sdk-go/v6								 v6.3.11 \
 	github.com/iris-contrib/schema									 v0.0.6 \
 	github.com/jackc/pgio										 v1.0.0 \
 	github.com/jackc/pgpassfile									 v1.0.0 \
 	github.com/jackc/pgservicefile									 v0.0.0-20240606120523-5a60cdf6a761 \
-	github.com/jackc/pgx/v5										 v5.11.0 \
-	github.com/jackc/puddle/v2									 v2.2.2 \
+	github.com/jackc/pgx/v5										 v5.13.0 \
+	github.com/jackc/puddle/v2									 v2.2.3 \
 	github.com/jaegertracing/jaeger									 v1.47.0 \
-	github.com/jaypipes/ghw										 v0.26.0 \
+	github.com/jaypipes/ghw										 v0.27.0 \
 	github.com/jaypipes/pcidb									 v1.1.1 \
 	github.com/jcmturner/aescts/v2									 v2.0.0 \
 	github.com/jcmturner/dnsutils/v2								 v2.0.0 \
@@ -865,7 +857,7 @@ MODGO_MODULES =	\
 	github.com/jcmturner/goidentity/v6								 v6.0.1 \
 	github.com/jcmturner/gokrb5/v8									 v8.4.4 \
 	github.com/jcmturner/rpc/v2									 v2.0.3 \
-	github.com/jedib0t/go-pretty/v6									 v6.8.3 \
+	github.com/jedib0t/go-pretty/v6									 v6.9.4 \
 	github.com/jehiah/go-strftime									 v0.0.0-20171201141054-1d33003b3869 \
 	github.com/jeremija/gosubmit									 v0.2.8 \
 	github.com/jeremywohl/flatten/v2								 v2.0.0-20211013061545-07e4a09fb8e4 \
@@ -875,7 +867,7 @@ MODGO_MODULES =	\
 	github.com/jinzhu/now										 v1.1.5 \
 	github.com/jjti/go-spancheck									 v0.6.5 \
 	github.com/jkeiser/iter										 v0.0.0-20200628201005-c8aa0ae784d1 \
-	github.com/jlaffaye/ftp										 v0.2.1-0.20251026020404-6602e981a1bb \
+	github.com/jlaffaye/ftp										 v0.2.4 \
 	github.com/jmespath/go-jmespath									 v0.4.0 \
 	github.com/jmespath/go-jmespath/internal/testify						 v1.5.1 \
 	github.com/jmhodges/clock									 v1.2.0 \
@@ -913,15 +905,15 @@ MODGO_MODULES =	\
 	github.com/kisielk/sqlstruct									 v0.0.0-20201105191214-5f3e10d3ab46 \
 	github.com/kk!h!a!i!k!e/contextcheck								 v1.1.6 \
 	github.com/klauspost/asmfmt									 v1.3.2 \
-	github.com/klauspost/compress									 v1.20.3 \
+	github.com/klauspost/compress									 v1.20.5 \
 	github.com/klauspost/cpuid									 v1.2.0 \
-	github.com/klauspost/cpuid/v2									 v2.4.0 \
+	github.com/klauspost/cpuid/v2									 v2.4.2 \
 	github.com/klauspost/crc32									 v1.3.0 \
 	github.com/klauspost/pgzip									 v1.3.0 \
 	github.com/knadh/koanf										 v1.5.0 \
 	github.com/knadh/koanf/maps									 v0.1.3 \
 	github.com/knadh/koanf/providers/confmap							 v1.0.1 \
-	github.com/knadh/koanf/v2									 v2.3.6 \
+	github.com/knadh/koanf/v2									 v2.3.8 \
 	github.com/kolo/xmlrpc										 v0.0.0-20220921171641-a4b6fa1dd06b \
 	github.com/konsorten/go-windows-terminal-sequences						 v1.0.3 \
 	github.com/koofr/go-httpclient									 v0.0.0-20240520111329-e20f8f203988 \
@@ -936,7 +928,7 @@ MODGO_MODULES =	\
 	github.com/kylelemons/godebug									 v1.1.0 \
 	github.com/labstack/echo/v4									 v4.15.1 \
 	github.com/labstack/gommon									 v0.4.2 \
-	github.com/lanrat/extsort									 v1.4.2 \
+	github.com/lanrat/extsort									 v1.5.0 \
 	github.com/ldez/exptostd									 v0.4.5 \
 	github.com/ldez/gomoddirectives									 v0.9.0 \
 	github.com/ldez/grignotin									 v0.10.1 \
@@ -960,14 +952,14 @@ MODGO_MODULES =	\
 	github.com/loov/plot										 v0.0.0-20200413101321-e09a6f01d2f5 \
 	github.com/lpar/calendar									 v0.2.0 \
 	github.com/lucasb-eyer/go-colorful								 v1.4.1 \
-	github.com/lufia/plan9stats									 v0.0.0-20260802145828-341c2f0c90b5 \
+	github.com/lufia/plan9stats									 v0.0.0-20261101121723-be84dd9509a0 \
 	github.com/lxc/go-lxc										 v0.0.0-20260316180011-3af4ce000ed7 \
-	github.com/lxc/incus-os/incus-osd								 v0.0.0-20260923151442-79a67679a7bf \
-	github.com/lxc/incus/v7										 v7.5.1 \
+	github.com/lxc/incus-os/incus-osd								 v0.0.0-20261125202137-9b650146373b \
+	github.com/lxc/incus/v7										 v7.7.0 \
 	github.com/lyft/protoc-gen-star									 v0.6.1 \
 	github.com/lyft/protoc-gen-star/v2								 v2.0.4 \
 	github.com/macabu/inamedparam									 v0.2.0 \
-	github.com/magiconair/properties								 v1.8.10 \
+	github.com/magiconair/properties								 v1.18.12 \
 	github.com/mailgun/raymond/v2									 v2.0.48 \
 	github.com/mailru/easyjson									 v0.9.2 \
 	github.com/manuelarte/embeddedstructfieldcheck							 v0.4.0 \
@@ -977,13 +969,15 @@ MODGO_MODULES =	\
 	github.com/masterzen/simplexml									 v0.0.0-20190410153822-31eea3082786 \
 	github.com/masterzen/winrm									 v0.0.0-20210623064412-3b76017826b0 \
 	github.com/matoous/godox									 v1.1.0 \
-	github.com/mattn/go-colorable									 v0.1.15 \
+	github.com/mattn/go-colorable									 v0.1.16 \
 	github.com/mattn/go-ieproxy									 v0.0.1 \
 	github.com/mattn/go-isatty									 v0.0.24 \
-	github.com/mattn/go-runewidth									 v0.0.30 \
+	github.com/mattn/go-runewidth									 v0.0.31 \
 	github.com/mattn/go-shellwords									 v1.0.12 \
-	github.com/mattn/go-sqlite3									 v1.14.52 \
+	github.com/mattn/go-sqlite3									 v1.14.53 \
 	github.com/matttproud/golang_protobuf_extensions						 v1.0.4 \
+	github.com/maxatome/go-testdeep									 v1.14.0 \
+	github.com/mdelapenya/tlscert									 v0.2.0 \
 	github.com/mdlayher/apcupsd									 v0.0.0-20220319200143-473c7b5f3c6a \
 	github.com/mdlayher/arp										 v0.0.0-20260923112748-e9ee4960293e \
 	github.com/mdlayher/ethernet									 v0.0.0-20220221185849-529eae5b6118 \
@@ -993,16 +987,16 @@ MODGO_MODULES =	\
 	github.com/mdlayher/netlink									 v1.7.2 \
 	github.com/mdlayher/netx									 v0.0.0-20230430222610-7e21880baee8 \
 	github.com/mdlayher/packet									 v1.2.0 \
-	github.com/mdlayher/socket									 v0.7.0 \
-	github.com/mdlayher/vsock									 v1.3.0 \
+	github.com/mdlayher/socket									 v0.8.0 \
+	github.com/mdlayher/vsock									 v1.4.0 \
 	github.com/mgechev/revive									 v1.15.0 \
 	github.com/mgutz/ansi										 v0.0.0-20170206155736-9520e82c474b \
 	github.com/mholt/archiver/v3									 v3.5.0 \
 	github.com/mholt/archives									 v0.1.5 \
 	github.com/microcosm-cc/bluemonday								 v1.0.26 \
 	github.com/microsoft/!application!insights-!go							 v0.4.4 \
-	github.com/microsoft/go-mssqldb									 v1.11.2 \
-	github.com/miekg/dns										 v1.1.73 \
+	github.com/microsoft/go-mssqldb									 v1.12.0 \
+	github.com/miekg/dns										 v1.1.74 \
 	github.com/miekg/pkcs11										 v1.1.2 \
 	github.com/mikelolasagasti/xz									 v1.0.1 \
 	github.com/mikioh/ipaddr									 v0.0.0-20190404000644-d465c8ab6721 \
@@ -1011,7 +1005,7 @@ MODGO_MODULES =	\
 	github.com/minio/crc64nvme									 v1.1.1 \
 	github.com/minio/highwayhash									 v1.0.4 \
 	github.com/minio/md5-simd									 v1.1.2 \
-	github.com/minio/minio-go/v7									 v7.2.1 \
+	github.com/minio/minio-go/v7									 v7.4.1 \
 	github.com/minio/minlz										 v1.2.0 \
 	github.com/minio/xxml										 v0.0.3 \
 	github.com/mitchellh/cli									 v1.1.5 \
@@ -1025,18 +1019,18 @@ MODGO_MODULES =	\
 	github.com/mitchellh/mapstructure								 v1.5.1-0.20220423185008-bf980b35cac4 \
 	github.com/mitchellh/reflectwalk								 v1.0.2 \
 	github.com/moby/docker-image-spec								 v1.3.1 \
-	github.com/moby/go-archive									 v0.3.0 \
+	github.com/moby/go-archive									 v0.3.3 \
 	github.com/moby/ipvs										 v1.1.0 \
 	github.com/moby/moby										 v24.0.6+incompatible \
-	github.com/moby/moby/api									 v1.56.1 \
-	github.com/moby/moby/client									 v0.6.2 \
+	github.com/moby/moby/api									 v1.57.0 \
+	github.com/moby/moby/client									 v0.6.3 \
 	github.com/moby/patternmatcher									 v0.6.1 \
 	github.com/moby/spdystream									 v0.5.1 \
 	github.com/moby/sys/mount									 v0.3.5 \
 	github.com/moby/sys/mountinfo									 v0.7.2 \
 	github.com/moby/sys/reexec									 v0.1.0 \
 	github.com/moby/sys/sequential									 v0.7.0 \
-	github.com/moby/sys/user									 v0.4.1 \
+	github.com/moby/sys/user									 v0.5.1 \
 	github.com/moby/sys/userns									 v0.2.1 \
 	github.com/moby/term										 v0.5.2 \
 	github.com/modern-go/concurrent									 v0.0.0-20180306012644-bacd9c7ef1dd \
@@ -1051,17 +1045,17 @@ MODGO_MODULES =	\
 	github.com/muesli/reflow									 v0.3.0 \
 	github.com/muhlemmer/gu										 v0.3.1 \
 	github.com/muhlemmer/httpforwarded								 v0.1.0 \
-	github.com/multiplay/go-ts3									 v1.2.0 \
+	github.com/multiplay/go-ts3									 v1.3.0 \
 	github.com/munnerz/goautoneg									 v0.0.0-20191010083416-a7dc8b61c822 \
 	github.com/mwitkow/go-conntrack									 v0.0.0-20190716064945-2f068394615f \
 	github.com/mxk/go-flowrate									 v0.0.0-20140419014527-cca7078d478f \
 	github.com/nakabonne/nestif									 v0.3.1 \
 	github.com/naoina/go-stringutil									 v0.1.0 \
 	github.com/natefinch/atomic									 v1.0.1 \
-	github.com/nats-io/jwt/v2									 v2.8.2 \
-	github.com/nats-io/nats-server/v2								 v2.15.1 \
-	github.com/nats-io/nats.go									 v1.55.0 \
-	github.com/nats-io/nkeys									 v0.4.16 \
+	github.com/nats-io/jwt/v2									 v2.8.3 \
+	github.com/nats-io/nats-server/v2								 v2.15.3 \
+	github.com/nats-io/nats.go									 v1.56.0 \
+	github.com/nats-io/nkeys									 v0.4.17 \
 	github.com/nats-io/nuid										 v1.0.1 \
 	github.com/ncruces/go-strftime									 v1.1.0 \
 	github.com/ncw/swift/v2										 v2.0.5 \
@@ -1080,7 +1074,7 @@ MODGO_MODULES =	\
 	github.com/nxadm/tail										 v1.4.8 \
 	github.com/oapi-codegen/nullable								 v1.1.0 \
 	github.com/oapi-codegen/oapi-codegen/v2								 v2.8.0 \
-	github.com/oapi-codegen/runtime									 v1.7.0 \
+	github.com/oapi-codegen/runtime									 v1.8.0 \
 	github.com/oasdiff/yaml										 v0.1.1 \
 	github.com/oasdiff/yaml3									 v0.0.14 \
 	github.com/oklog/run										 v1.2.0 \
@@ -1088,19 +1082,19 @@ MODGO_MODULES =	\
 	github.com/oklog/ulid/v2									 v2.1.2 \
 	github.com/olekukonko/cat									 v0.0.0-20250911104152-50322a0618f6 \
 	github.com/olekukonko/errors									 v1.3.0 \
-	github.com/olekukonko/ll									 v0.1.8 \
+	github.com/olekukonko/ll									 v0.1.9 \
 	github.com/olekukonko/tablewriter								 v1.1.5 \
 	github.com/oliveagle/jsonpath									 v0.0.0-20180606110733-2e52cf6e6852 \
 	github.com/olivere/elastic									 v6.2.37+incompatible \
 	github.com/onsi/ginkgo										 v1.16.5 \
-	github.com/onsi/ginkgo/v2									 v2.19.0 \
-	github.com/onsi/gomega										 v1.37.0 \
+	github.com/onsi/ginkgo/v2									 v2.33.1 \
+	github.com/onsi/gomega										 v1.44.0 \
 	github.com/open-telemetry/opentelemetry-collector-contrib/internal/coreinternal			 v0.81.0 \
-	github.com/open-telemetry/opentelemetry-collector-contrib/internal/exp/metrics			 v0.160.0 \
+	github.com/open-telemetry/opentelemetry-collector-contrib/internal/exp/metrics			 v0.163.0 \
 	github.com/open-telemetry/opentelemetry-collector-contrib/pkg/pdatatest				 v0.101.0 \
 	github.com/open-telemetry/opentelemetry-collector-contrib/pkg/pdatautil				 v0.160.0 \
 	github.com/open-telemetry/opentelemetry-collector-contrib/pkg/translator/jaeger			 v0.81.0 \
-	github.com/open-telemetry/opentelemetry-collector-contrib/processor/deltatocumulativeprocessor	 v0.160.0 \
+	github.com/open-telemetry/opentelemetry-collector-contrib/processor/deltatocumulativeprocessor	 v0.163.0 \
 	github.com/openconfig/gnmi									 v0.14.1 \
 	github.com/openconfig/goyang									 v1.6.3 \
 	github.com/openconfig/gribi									 v0.1.1-0.20210423184541-ce37eb4ba92f \
@@ -1111,7 +1105,7 @@ MODGO_MODULES =	\
 	github.com/opencontainers/runtime-spec								 v1.3.0 \
 	github.com/opencontainers/selinux								 v1.15.1 \
 	github.com/opencontainers/umoci									 v0.6.1-0.20251213054154-70fc5ee1f4df \
-	github.com/openfga/go-sdk									 v0.8.3 \
+	github.com/openfga/go-sdk									 v0.8.4 \
 	github.com/opensearch-project/opensearch-go/v2							 v2.3.0 \
 	github.com/opentracing-contrib/go-grpc								 v0.0.0-20230205024533-5ced129e5996 \
 	github.com/opentracing-contrib/go-observer							 v0.0.0-20170622124052-a52f23424492 \
@@ -1119,29 +1113,32 @@ MODGO_MODULES =	\
 	github.com/opentracing/opentracing-go								 v1.2.1-0.20220228012449-10b1cf09e00b \
 	github.com/openzipkin-contrib/zipkin-go-opentracing						 v0.5.0 \
 	github.com/openzipkin/zipkin-go									 v0.4.3 \
-	github.com/oracle/oci-go-sdk/v65								 v65.124.1 \
+	github.com/oracle/oci-go-sdk/v65								 v65.127.0 \
 	github.com/orcaman/concurrent-map/v2								 v2.0.1 \
 	github.com/oschwald/geoip2-golang								 v1.13.0 \
 	github.com/oschwald/maxminddb-golang								 v1.13.0 \
-	github.com/osrg/gobgp/v4									 v4.9.0 \
+	github.com/osrg/gobgp/v4									 v4.11.0 \
 	github.com/outscale/osc-sdk-go/v2								 v2.35.0 \
 	github.com/ovh/go-ovh										 v1.9.0 \
-	github.com/ovn-kubernetes/libovsdb								 v0.8.1 \
+	github.com/ovn-kubernetes/libovsdb								 v0.9.1 \
 	github.com/oxtoacart/bpool									 v0.0.0-20190530202638-03653db5a59c \
 	github.com/p4lang/p4runtime									 v1.6.0 \
 	github.com/packer-community/winrmcp								 v0.0.0-20180921211025-c76d91c1e7db \
+	github.com/pandatix/go-abnf									 v0.5.5 \
 	github.com/panjf2000/ants/v2									 v2.12.1 \
 	github.com/panjf2000/gnet/v2									 v2.9.7 \
 	github.com/pascaldekloe/goe									 v0.1.0 \
 	github.com/pascaldekloe/name									 v1.0.1 \
 	github.com/patrickmn/go-cache									 v2.1.0+incompatible \
-	github.com/paulmach/orb										 v0.13.0 \
+	github.com/paulmach/orb										 v0.14.0 \
 	github.com/paulmach/protoscan									 v0.2.1 \
-	github.com/pavlo-v-chernykh/keystore-go/v4							 v4.5.0 \
-	github.com/pb33f/jsonpath									 v0.8.2 \
-	github.com/pb33f/libopenapi									 v0.38.7 \
-	github.com/pb33f/libopenapi-validator								 v0.14.0 \
-	github.com/pb33f/ordered-map/v2									 v2.3.1 \
+	github.com/pavlo-v-chernykh/keystore-go/v4							 v4.6.0 \
+	github.com/pb33f/go-yaml									 v0.1.1 \
+	github.com/pb33f/jsonpath									 v0.8.4 \
+	github.com/pb33f/jsonschema/v6									 v6.0.3 \
+	github.com/pb33f/libopenapi									 v0.41.6 \
+	github.com/pb33f/libopenapi-validator								 v0.16.1 \
+	github.com/pb33f/ordered-map/v2									 v2.3.2 \
 	github.com/pbnjay/memory									 v0.0.0-20210728143218-7b4eea64cf58 \
 	github.com/pborman/ansi										 v1.3.0 \
 	github.com/pborman/getopt									 v1.1.0 \
@@ -1153,23 +1150,23 @@ MODGO_MODULES =	\
 	github.com/peterbourgon/diskv/v3								 v3.0.1 \
 	github.com/peterbourgon/ff/v3									 v3.3.1 \
 	github.com/peterbourgon/unixtransport								 v0.0.7 \
-	github.com/peterh/liner										 v1.2.2 \
+	github.com/peterh/liner										 v1.2.3 \
 	github.com/philhofer/fwd									 v1.2.0 \
 	github.com/phpdave11/gofpdf									 v1.4.2 \
 	github.com/phpdave11/gofpdi									 v1.0.13 \
 	github.com/pierrec/lz4										 v2.6.1+incompatible \
-	github.com/pierrec/lz4/v4									 v4.1.31 \
-	github.com/pion/dtls/v3										 v3.1.15 \
+	github.com/pierrec/lz4/v4									 v4.1.34 \
+	github.com/pion/dtls/v3										 v3.1.16 \
 	github.com/pion/logging										 v0.2.4 \
 	github.com/pion/transport/v2									 v2.2.10 \
 	github.com/pion/transport/v3									 v3.0.6 \
 	github.com/pion/transport/v5									 v5.0.0 \
-	github.com/pires/go-proxyproto									 v0.15.0 \
+	github.com/pires/go-proxyproto									 v0.16.0 \
 	github.com/pkg/browser										 v0.0.0-20240102092130-5ac0b6a4141c \
 	github.com/pkg/diff										 v0.0.0-20210226163009-20ebb0f2a09e \
 	github.com/pkg/errors										 v0.9.1 \
 	github.com/pkg/profile										 v1.7.0 \
-	github.com/pkg/sftp										 v1.13.11 \
+	github.com/pkg/sftp										 v1.13.13 \
 	github.com/pkg/xattr										 v0.4.12 \
 	github.com/planetscale/vtprotobuf								 v0.6.1-0.20240319094008-0393e58bdf10 \
 	github.com/pmezard/go-difflib									 v1.0.1-0.20181226105442-5d4384ee4fb2 \
@@ -1177,20 +1174,20 @@ MODGO_MODULES =	\
 	github.com/power-devops/perfstat								 v0.0.0-20260916203055-22a1a467d9f0 \
 	github.com/pquerna/otp										 v1.5.0 \
 	github.com/prometheus-community/pro-bing							 v0.9.1 \
-	github.com/prometheus/alertmanager								 v0.34.0 \
+	github.com/prometheus/alertmanager								 v0.34.1 \
 	github.com/prometheus/client_golang								 v1.25.0 \
-	github.com/prometheus/client_golang/exp								 v0.0.0-20260907100614-57bb367da472 \
+	github.com/prometheus/client_golang/exp								 v0.0.0-20261019101427-217707f26b14 \
 	github.com/prometheus/client_model								 v0.6.3 \
-	github.com/prometheus/common									 v0.72.1 \
+	github.com/prometheus/common									 v0.74.0 \
 	github.com/prometheus/common/assets								 v0.2.0 \
-	github.com/prometheus/exporter-toolkit								 v0.19.0 \
+	github.com/prometheus/exporter-toolkit								 v0.20.0 \
 	github.com/prometheus/otlptranslator								 v1.0.0 \
 	github.com/prometheus/procfs									 v0.23.0 \
-	github.com/prometheus/prometheus								 v0.315.1 \
+	github.com/prometheus/prometheus								 v0.316.0 \
 	github.com/prometheus/sigv4									 v0.5.0 \
 	github.com/prometheus/tsdb									 v0.7.1 \
 	github.com/protocolbuffers/txtpbfmt								 v0.0.0-20240823084532-8e6b51fa9bef \
-	github.com/pterm/pterm										 v0.12.83 \
+	github.com/pterm/pterm										 v0.12.84 \
 	github.com/putdotio/go-putio/putio								 v0.0.0-20200123120452-16d982cac2b8 \
 	github.com/puzpuzpuz/xsync/v4									 v4.5.0 \
 	github.com/quasilyte/go-ruleguard								 v0.4.5 \
@@ -1198,21 +1195,21 @@ MODGO_MODULES =	\
 	github.com/quasilyte/gogrep									 v0.5.0 \
 	github.com/quasilyte/regex/syntax								 v0.0.0-20210819130434-b3f0c404a727 \
 	github.com/quasilyte/stdinfo									 v0.0.0-20220114132959-f7386bf02567 \
-	github.com/rabbitmq/amqp091-go									 v1.16.0 \
+	github.com/rabbitmq/amqp091-go									 v1.17.0 \
 	github.com/raeperd/recvcheck									 v0.3.0 \
 	github.com/rasky/go-xdr										 v0.0.0-20170124162913-1a41d1a06c93 \
 	github.com/rclone/!proton-!a!p!i-!bridge							 v1.0.5 \
 	github.com/rclone/go-proton-api									 v1.0.4 \
-	github.com/rclone/gofakes3									 v0.0.10 \
-	github.com/rclone/rclone									 v1.75.2 \
+	github.com/rclone/gofakes3									 v0.0.12 \
+	github.com/rclone/rclone									 v1.76.0 \
 	github.com/rcrowley/go-metrics									 v0.0.0-20250401214520-65e299d6c5c9 \
-	github.com/redis/go-redis/v9									 v9.23.0 \
+	github.com/redis/go-redis/v9									 v9.24.1 \
 	github.com/relvacode/iso8601									 v1.7.0 \
 	github.com/remyoudompheng/bigfft								 v0.0.0-20230129092748-24d4a6f8daec \
 	github.com/rfjakob/eme										 v1.2.0 \
 	github.com/riemann/riemann-go-client								 v0.5.1-0.20211206220514-f58f10cdce16 \
 	github.com/rivo/uniseg										 v0.4.7 \
-	github.com/robbiet480/go.nut									 v0.0.0-20220219091450-bd8f121e1fa1 \
+	github.com/robbiet480/go.nut									 v0.0.0-20240622015809-60e196249c53 \
 	github.com/robertkrimen/otto									 v0.0.0-20191219234010-c382bd3c16ff \
 	github.com/robfig/cron/v3									 v3.0.1 \
 	github.com/robinson/gos7									 v0.0.0-20240315073918-1f14519e4846 \
@@ -1241,12 +1238,12 @@ MODGO_MODULES =	\
 	github.com/sashamelentyev/interfacebloat							 v1.1.0 \
 	github.com/sashamelentyev/usestdlibvars								 v1.29.0 \
 	github.com/satori/go.uuid									 v1.2.0 \
-	github.com/scaleway/scaleway-sdk-go								 v1.0.0-beta.37 \
+	github.com/scaleway/scaleway-sdk-go								 v1.39.0 \
 	github.com/schollz/closestmatch									 v2.1.0+incompatible \
 	github.com/schollz/jsonstore									 v1.1.0 \
 	github.com/sean-/seed										 v0.0.0-20170313163322-e2103e2c3529 \
 	github.com/seancfoley/bintree									 v1.4.0 \
-	github.com/seancfoley/ipaddress-go								 v1.8.4 \
+	github.com/seancfoley/ipaddress-go								 v1.8.5 \
 	github.com/securego/gosec/v2									 v2.28.0 \
 	github.com/segmentio/asm									 v1.2.1 \
 	github.com/segmentio/fasthash									 v1.0.3 \
@@ -1255,8 +1252,8 @@ MODGO_MODULES =	\
 	github.com/shabbyrobe/gocovmerge								 v0.0.0-20230507112040-c3350d9342df \
 	github.com/shirou/gopsutil									 v3.21.11+incompatible \
 	github.com/shirou/gopsutil/v3									 v3.22.8 \
-	github.com/shirou/gopsutil/v4									 v4.26.9 \
-	github.com/shopspring/decimal									 v1.4.0 \
+	github.com/shirou/gopsutil/v4									 v4.26.11 \
+	github.com/shopspring/decimal									 v1.6.0 \
 	github.com/showwin/speedtest-go									 v1.8.3 \
 	github.com/shurcoo!l/httpfs									 v0.0.0-20230704072500-f1e31cf0ba5c \
 	github.com/shurcoo!l/sanitized_anchor_name							 v1.0.0 \
@@ -1276,7 +1273,7 @@ MODGO_MODULES =	\
 	github.com/smartystreets/go-aws-auth								 v0.0.0-20180515143844-0c1422d1fdb9 \
 	github.com/smartystreets/goconvey								 v1.8.1 \
 	github.com/smartystreets/gunit									 v1.0.0 \
-	github.com/snowflakedb/gosnowflake/v2								 v2.3.0 \
+	github.com/snowflakedb/gosnowflake/v2								 v2.4.0 \
 	github.com/soheilhy/cmux									 v0.1.5 \
 	github.com/sonatard/noctx									 v0.5.1 \
 	github.com/sony/gobreaker/v2									 v2.4.0 \
@@ -1291,22 +1288,22 @@ MODGO_MODULES =	\
 	github.com/spf13/cast										 v1.10.0 \
 	github.com/spf13/cobra										 v1.10.2 \
 	github.com/spf13/jwalterweatherman								 v1.1.0 \
-	github.com/spf13/pflag										 v1.0.10 \
+	github.com/spf13/pflag										 v1.1.0 \
 	github.com/spf13/viper										 v1.21.0 \
 	github.com/spiffe/go-spiffe/v2									 v2.8.1 \
 	github.com/spkg/bom										 v0.0.0-20160624110644-59b7046e48ad \
-	github.com/srebhan/cborquery									 v1.0.4 \
-	github.com/srebhan/protobufquery								 v1.0.4 \
+	github.com/srebhan/cborquery									 v1.0.5 \
+	github.com/srebhan/protobufquery								 v1.0.6 \
 	github.com/ssgreg/nlreturn/v2									 v2.2.1 \
-	github.com/stackitcloud/stackit-sdk-go/core							 v0.27.0 \
+	github.com/stackitcloud/stackit-sdk-go/core							 v0.27.1 \
 	github.com/stangelandcl/ppmd									 v0.1.1 \
 	github.com/stbenjam/no-sprintf-host-port							 v0.3.1 \
+	github.com/stmcginnis/gofish									 v0.28.0 \
 	github.com/stoewer/go-strcase									 v1.3.1 \
 	github.com/stretchr/objx									 v0.5.3 \
 	github.com/stretchr/testify									 v1.12.1 \
 	github.com/subosito/gotenv									 v1.6.0 \
 	github.com/substrait-io/substrait								 v0.87.0 \
-	github.com/substrait-io/substrait-go								 v0.4.2 \
 	github.com/substrait-io/substrait-go/v8								 v8.1.1 \
 	github.com/substrait-io/substrait-protobuf/go							 v0.85.0 \
 	github.com/syndtr/goleveldb									 v1.0.0 \
@@ -1316,21 +1313,21 @@ MODGO_MODULES =	\
 	github.com/tdewolff/minify/v2									 v2.20.19 \
 	github.com/tdewolff/parse/v2									 v2.7.12 \
 	github.com/tdrn-org/go-fritzsmarthome								 v0.1.1 \
-	github.com/tdrn-org/go-hue									 v1.2.3 \
-	github.com/tdrn-org/go-nsdp									 v0.5.3 \
-	github.com/tdrn-org/go-tr064									 v0.4.0 \
+	github.com/tdrn-org/go-hue									 v1.2.4 \
+	github.com/tdrn-org/go-nsdp									 v0.5.4 \
+	github.com/tdrn-org/go-tr064									 v0.4.1 \
 	github.com/tedsuo/ifrit										 v0.0.0-20230516164442-7862c310ad26 \
-	github.com/testcontainers/testcontainers-go							 v0.44.0 \
-	github.com/testcontainers/testcontainers-go/modules/azure					 v0.44.0 \
-	github.com/testcontainers/testcontainers-go/modules/kafka					 v0.44.0 \
-	github.com/testcontainers/testcontainers-go/modules/mssql					 v0.44.0 \
+	github.com/testcontainers/testcontainers-go							 v0.45.0 \
+	github.com/testcontainers/testcontainers-go/modules/azure					 v0.45.0 \
+	github.com/testcontainers/testcontainers-go/modules/kafka					 v0.45.0 \
+	github.com/testcontainers/testcontainers-go/modules/mssql					 v0.45.0 \
 	github.com/tetafro/godot									 v1.5.6 \
 	github.com/thales-e-security/pool								 v0.0.2 \
 	github.com/thomasklein94/packer-plugin-libvirt							 v0.5.0 \
-	github.com/tidwall/gjson									 v1.20.0 \
-	github.com/tidwall/match									 v1.1.1 \
-	github.com/tidwall/pretty									 v1.2.1 \
-	github.com/tidwall/sjson									 v1.2.5 \
+	github.com/tidwall/gjson									 v1.21.2 \
+	github.com/tidwall/match									 v1.2.0 \
+	github.com/tidwall/pretty									 v1.3.1 \
+	github.com/tidwall/sjson									 v1.2.7 \
 	github.com/tidwall/tinylru									 v1.2.1 \
 	github.com/tidwall/wal										 v1.2.1 \
 	github.com/timakin/bodyclose									 v0.0.0-20260129054331-73d1f95b84b4 \
@@ -1348,9 +1345,8 @@ MODGO_MODULES =	\
 	github.com/tommy-muehle/go-mnd/v2								 v2.5.1 \
 	github.com/tv42/httpunix									 v0.0.0-20150427012821-b75d8614f926 \
 	github.com/twitchyliquid64/golang-asm								 v0.15.1 \
-	github.com/twmb/avro										 v1.8.0 \
+	github.com/twmb/avro										 v1.9.0 \
 	github.com/twmb/murmur3										 v1.1.7 \
-	github.com/tyler-smith/go-bip39									 v1.1.0 \
 	github.com/u-root/uio										 v0.0.0-20240224005618-d2acac8f3701 \
 	github.com/uber/jaeger-client-go								 v2.30.0+incompatible \
 	github.com/uber/jaeger-lib									 v2.4.1+incompatible \
@@ -1368,20 +1364,20 @@ MODGO_MODULES =	\
 	github.com/vapourismo/knx-go									 v0.0.0-20240915133544-a6ab43471c11 \
 	github.com/vaughan0/go-ini									 v0.0.0-20130923145212-a98ad7ee00ec \
 	github.com/vbatts/go-mtree									 v0.7.0 \
-	github.com/vertica/vertica-sql-go								 v1.3.9 \
+	github.com/vertica/vertica-sql-go								 v1.4.0 \
 	github.com/vishvananda/netlink									 v1.3.1 \
 	github.com/vishvananda/netns									 v0.0.5 \
 	github.com/vjeantet/grok									 v1.0.1 \
 	github.com/vmihailenco/msgpack/v5								 v5.4.1 \
 	github.com/vmihailenco/tagparser/v2								 v2.0.0 \
 	github.com/vmware-labs/yaml-jsonpath								 v0.3.2 \
-	github.com/vmware/govmomi									 v0.56.1 \
+	github.com/vmware/govmomi									 v0.56.2 \
 	github.com/vmware/vmw-guestinfo									 v0.0.0-20220317130741-510905f0efa3 \
-	github.com/vultr/govultr/v3									 v3.33.0 \
+	github.com/vultr/govultr/v3									 v3.33.2 \
 	github.com/wavefronthq/wavefront-sdk-go								 v0.15.0 \
 	github.com/willscott/go-nfs									 v0.0.4 \
 	github.com/willscott/go-nfs-client								 v0.0.0-20251022144359-801f10d98886 \
-	github.com/winfsp/cgofuse									 v1.6.1-0.20260126094232-f2c4fccdb286 \
+	github.com/winfsp/cgofuse									 v1.6.1-0.20260531120352-2fa812d1bdc7 \
 	github.com/wk8/go-ordered-map/v2								 v2.1.8 \
 	github.com/wlynxg/anet										 v0.0.5 \
 	github.com/x448/float16										 v0.8.4 \
@@ -1407,7 +1403,7 @@ MODGO_MODULES =	\
 	github.com/ykadowak/zerologlint									 v0.1.5 \
 	github.com/yosssi/ace										 v0.0.5 \
 	github.com/youmark/pkcs8									 v0.0.0-20240726163527-a2c0da244d78 \
-	github.com/yuin/goldmark									 v1.8.6 \
+	github.com/yuin/goldmark									 v1.8.7 \
 	github.com/yunify/qingstor-sdk-go/v3								 v3.2.0 \
 	github.com/yusufpapurcu/wmi									 v1.2.4 \
 	github.com/zclconf/go-cty									 v1.10.0 \
@@ -1417,7 +1413,7 @@ MODGO_MODULES =	\
 	github.com/zeebo/pcg										 v1.0.1 \
 	github.com/zeebo/xxh3										 v1.1.0 \
 	github.com/zentures/cityhash									 v0.0.0-20131128155616-cdd6a94144ab \
-	github.com/zitadel/oidc/v3									 v3.51.3 \
+	github.com/zitadel/oidc/v3									 v3.53.0 \
 	github.com/zitadel/schema									 v1.3.2 \
 	gitlab.com/bosi/decorder									 v0.4.2 \
 	go-simpler.org/musttag										 v0.14.0 \
@@ -1430,9 +1426,9 @@ MODGO_MODULES =	\
 	go.mongodb.org/mongo-driver									 v1.17.10 \
 	go.mongodb.org/mongo-driver/v2									 v2.5.0 \
 	go.opencensus.io										 v0.24.0 \
-	go.opentelemetry.io/auto/sdk									 v1.2.1 \
+	go.opentelemetry.io/auto/sdk									 v1.2.2 \
 	go.opentelemetry.io/collector									 v0.81.0 \
-	go.opentelemetry.io/collector/component								 v1.66.0 \
+	go.opentelemetry.io/collector/component								 v1.69.0 \
 	go.opentelemetry.io/collector/config/configauth							 v0.81.0 \
 	go.opentelemetry.io/collector/config/configcompression						 v0.81.0 \
 	go.opentelemetry.io/collector/config/configgrpc							 v0.81.0 \
@@ -1442,80 +1438,82 @@ MODGO_MODULES =	\
 	go.opentelemetry.io/collector/config/configtelemetry						 v0.81.0 \
 	go.opentelemetry.io/collector/config/configtls							 v0.81.0 \
 	go.opentelemetry.io/collector/config/internal							 v0.81.0 \
-	go.opentelemetry.io/collector/confmap								 v1.66.0 \
-	go.opentelemetry.io/collector/consumer								 v1.66.0 \
+	go.opentelemetry.io/collector/confmap								 v1.69.0 \
+	go.opentelemetry.io/collector/consumer								 v1.69.0 \
 	go.opentelemetry.io/collector/consumer/consumererror						 v0.135.0 \
-	go.opentelemetry.io/collector/consumer/xconsumer						 v0.160.0 \
+	go.opentelemetry.io/collector/consumer/xconsumer						 v0.163.0 \
 	go.opentelemetry.io/collector/exporter								 v0.81.0 \
 	go.opentelemetry.io/collector/extension								 v0.81.0 \
 	go.opentelemetry.io/collector/extension/auth							 v0.81.0 \
-	go.opentelemetry.io/collector/featuregate							 v1.69.0 \
-	go.opentelemetry.io/collector/internal/componentalias						 v0.160.0 \
-	go.opentelemetry.io/collector/internal/testutil							 v0.163.0 \
-	go.opentelemetry.io/collector/pdata								 v1.69.0 \
-	go.opentelemetry.io/collector/pdata/pprofile							 v0.160.0 \
+	go.opentelemetry.io/collector/featuregate							 v1.72.0 \
+	go.opentelemetry.io/collector/internal/componentalias						 v0.163.0 \
+	go.opentelemetry.io/collector/internal/testutil							 v0.166.0 \
+	go.opentelemetry.io/collector/pdata								 v1.72.0 \
+	go.opentelemetry.io/collector/pdata/pprofile							 v0.163.0 \
 	go.opentelemetry.io/collector/pdata/testdata							 v0.135.0 \
-	go.opentelemetry.io/collector/pipeline								 v1.66.0 \
-	go.opentelemetry.io/collector/processor								 v1.66.0 \
-	go.opentelemetry.io/collector/processor/xprocessor						 v0.160.0 \
+	go.opentelemetry.io/collector/pdata/xpdata							 v0.163.0 \
+	go.opentelemetry.io/collector/pipeline								 v1.69.0 \
+	go.opentelemetry.io/collector/processor								 v1.69.0 \
+	go.opentelemetry.io/collector/processor/xprocessor						 v0.163.0 \
 	go.opentelemetry.io/collector/receiver								 v0.81.0 \
 	go.opentelemetry.io/collector/receiver/otlpreceiver						 v0.81.0 \
 	go.opentelemetry.io/collector/semconv								 v0.128.0 \
-	go.opentelemetry.io/contrib/detectors/gcp							 v1.45.0 \
-	go.opentelemetry.io/contrib/instrumentation/google.golang.org/grpc/otelgrpc			 v0.71.0 \
-	go.opentelemetry.io/contrib/instrumentation/net/http/httptrace/otelhttptrace			 v0.71.0 \
-	go.opentelemetry.io/contrib/instrumentation/net/http/otelhttp					 v0.71.0 \
-	go.opentelemetry.io/otel									 v1.46.0 \
+	go.opentelemetry.io/contrib/detectors/gcp							 v1.47.0 \
+	go.opentelemetry.io/contrib/instrumentation/google.golang.org/grpc/otelgrpc			 v0.72.0 \
+	go.opentelemetry.io/contrib/instrumentation/net/http/httptrace/otelhttptrace			 v0.72.0 \
+	go.opentelemetry.io/contrib/instrumentation/net/http/otelhttp					 v0.72.0 \
+	go.opentelemetry.io/otel									 v1.47.0 \
 	go.opentelemetry.io/otel/bridge/opentracing							 v1.16.0 \
 	go.opentelemetry.io/otel/exporters/jaeger							 v1.16.0 \
 	go.opentelemetry.io/otel/exporters/otlp/internal/retry						 v1.16.0 \
 	go.opentelemetry.io/otel/exporters/otlp/otlpmetric/otlpmetricgrpc				 v0.44.0 \
-	go.opentelemetry.io/otel/exporters/otlp/otlptrace						 v1.46.0 \
-	go.opentelemetry.io/otel/exporters/otlp/otlptrace/otlptracegrpc					 v1.46.0 \
-	go.opentelemetry.io/otel/exporters/otlp/otlptrace/otlptracehttp					 v1.46.0 \
-	go.opentelemetry.io/otel/exporters/stdout/stdoutmetric						 v1.45.0 \
-	go.opentelemetry.io/otel/exporters/stdout/stdouttrace						 v1.46.0 \
-	go.opentelemetry.io/otel/metric									 v1.46.0 \
-	go.opentelemetry.io/otel/metric/x								 v0.68.0 \
-	go.opentelemetry.io/otel/sdk									 v1.46.0 \
-	go.opentelemetry.io/otel/sdk/metric								 v1.46.0 \
-	go.opentelemetry.io/otel/trace									 v1.46.0 \
+	go.opentelemetry.io/otel/exporters/otlp/otlptrace						 v1.47.0 \
+	go.opentelemetry.io/otel/exporters/otlp/otlptrace/otlptracegrpc					 v1.47.0 \
+	go.opentelemetry.io/otel/exporters/otlp/otlptrace/otlptracehttp					 v1.47.0 \
+	go.opentelemetry.io/otel/exporters/stdout/stdoutmetric						 v1.47.0 \
+	go.opentelemetry.io/otel/exporters/stdout/stdouttrace						 v1.47.0 \
+	go.opentelemetry.io/otel/log									 v1.47.0 \
+	go.opentelemetry.io/otel/metric									 v1.47.0 \
+	go.opentelemetry.io/otel/metric/x								 v0.69.0 \
+	go.opentelemetry.io/otel/sdk									 v1.47.0 \
+	go.opentelemetry.io/otel/sdk/metric								 v1.47.0 \
+	go.opentelemetry.io/otel/trace									 v1.47.0 \
 	go.opentelemetry.io/proto/otlp									 v1.11.1 \
 	go.opentelemetry.io/proto/otlp/collector/profiles/v1development					 v0.4.1 \
 	go.opentelemetry.io/proto/otlp/profiles/v1development						 v0.4.1 \
 	go.opentelemetry.io/proto/slim/otlp								 v1.11.1 \
 	go.opentelemetry.io/proto/slim/otlp/collector/profiles/v1development				 v0.4.1 \
 	go.opentelemetry.io/proto/slim/otlp/profiles/v1development					 v0.4.1 \
-	go.starlark.net											 v0.0.0-20260908191801-89a6a09411d5 \
-	go.step.sm/crypto										 v0.91.0 \
+	go.starlark.net											 v0.0.0-20261021141710-4f4267fb140d \
+	go.step.sm/crypto										 v0.92.1 \
 	go.uber.org/atomic										 v1.12.0 \
 	go.uber.org/automaxprocs									 v1.6.0 \
 	go.uber.org/goleak										 v1.3.0 \
 	go.uber.org/mock										 v0.6.0 \
 	go.uber.org/multierr										 v1.11.0 \
 	go.uber.org/zap											 v1.28.0 \
-	go.yaml.in/yaml/v2										 v2.4.4 \
-	go.yaml.in/yaml/v3										 v3.0.5 \
-	go.yaml.in/yaml/v4										 v4.0.0-rc.6 \
+	go.yaml.in/yaml/v2										 v2.4.5 \
+	go.yaml.in/yaml/v3										 v3.0.6 \
+	go.yaml.in/yaml/v4										 v4.0.0 \
 	go4.org												 v0.0.0-20260112195520-a5071408f32f \
 	goftp.io/server/v2										 v2.0.3 \
 	golang.org/x/arch										 v0.8.0 \
-	golang.org/x/crypto										 v0.58.0 \
-	golang.org/x/exp										 v0.0.0-20260908205506-85c1c2202aba \
+	golang.org/x/crypto										 v0.59.0 \
+	golang.org/x/exp										 v0.0.0-20261124000051-d6646c509b6d \
 	golang.org/x/exp/typeparams									 v0.0.0-20260811152304-ee035b5b010f \
-	golang.org/x/image										 v0.45.0 \
+	golang.org/x/image										 v0.47.0 \
 	golang.org/x/lint										 v0.0.0-20210508222113-6edffad5e616 \
-	golang.org/x/mobile										 v0.0.0-20260709172247-6129f5bee9d5 \
-	golang.org/x/mod										 v0.42.0 \
-	golang.org/x/net										 v0.61.0 \
-	golang.org/x/oauth2										 v0.37.0 \
-	golang.org/x/sync										 v0.24.0 \
-	golang.org/x/sys										 v0.49.0 \
-	golang.org/x/telemetry										 v0.0.0-20261009151841-97e8ea77aa2a \
-	golang.org/x/term										 v0.47.0 \
-	golang.org/x/text										 v0.43.0 \
+	golang.org/x/mobile										 v0.0.0-20261011034528-197770444867 \
+	golang.org/x/mod										 v0.43.0 \
+	golang.org/x/net										 v0.63.0 \
+	golang.org/x/oauth2										 v0.38.0 \
+	golang.org/x/sync										 v0.25.0 \
+	golang.org/x/sys										 v0.50.0 \
+	golang.org/x/telemetry										 v0.0.0-20261116191925-e77a43154acb \
+	golang.org/x/term										 v0.48.0 \
+	golang.org/x/text										 v0.44.0 \
 	golang.org/x/time										 v0.16.0 \
-	golang.org/x/tools										 v0.52.0 \
+	golang.org/x/tools										 v0.53.0 \
 	golang.org/x/tools/go/expect									 v0.1.1-deprecated \
 	golang.org/x/tools/go/packages/packagestest							 v0.1.1-deprecated \
 	golang.org/x/tools/godoc									 v0.1.0-deprecated \
@@ -1529,13 +1527,13 @@ MODGO_MODULES =	\
 	gonum.org/v1/netlib										 v0.0.0-20190313105609-8cb42192e0e0 \
 	gonum.org/v1/plot										 v0.15.2 \
 	gonum.org/v1/tools										 v0.0.0-20200318103217-c168b003ce8c \
-	google.golang.org/api										 v0.308.0 \
+	google.golang.org/api										 v0.317.0 \
 	google.golang.org/appengine									 v1.6.8 \
-	google.golang.org/genproto									 v0.0.0-20260715232425-e75dac1f907d \
-	google.golang.org/genproto/googleapis/api							 v0.0.0-20260928230214-8a89bd6388cc \
-	google.golang.org/genproto/googleapis/bytestream						 v0.0.0-20261019180522-ce908d29299b \
-	google.golang.org/genproto/googleapis/rpc							 v0.0.0-20261019180522-ce908d29299b \
-	google.golang.org/grpc										 v1.85.0-dev.0.20260825072537-93e31b48545e \
+	google.golang.org/genproto									 v0.0.0-20261012220534-4341edf3f941 \
+	google.golang.org/genproto/googleapis/api							 v0.0.0-20261118221215-c8830f628b3f \
+	google.golang.org/genproto/googleapis/bytestream						 v0.0.0-20261118221215-c8830f628b3f \
+	google.golang.org/genproto/googleapis/rpc							 v0.0.0-20261123191846-1e707ab9fbc2 \
+	google.golang.org/grpc										 v1.85.0 \
 	google.golang.org/grpc/cmd/protoc-gen-go-grpc							 v1.5.1 \
 	google.golang.org/grpc/examples									 v0.0.0-20250407062114-b368379ef8f6 \
 	google.golang.org/protobuf									 v1.36.12 \
@@ -1560,37 +1558,37 @@ MODGO_MODULES =	\
 	gorm.io/gorm											 v1.25.11 \
 	gotest.tools/gotestsum										 v1.13.0 \
 	gotest.tools/v3											 v3.5.2 \
-	honnef.co/go/tools										 v0.8.1 \
+	honnef.co/go/tools										 v0.8.2 \
 	howett.net/plist										 v1.0.2-0.20250314012144-ee69052608d9 \
-	k8s.io/api											 v0.37.1 \
-	k8s.io/apimachinery										 v0.37.1 \
-	k8s.io/client-go										 v0.37.1 \
+	k8s.io/api											 v0.37.3 \
+	k8s.io/apimachinery										 v0.37.3 \
+	k8s.io/client-go										 v0.37.3 \
 	k8s.io/gengo/v2											 v2.0.0-20250922181213-ec3ebc5fd46b \
 	k8s.io/klog											 v1.0.0 \
 	k8s.io/klog/v2											 v2.140.0 \
 	k8s.io/kube-openapi										 v0.0.0-20260721132016-d427ff9ee9ad \
-	k8s.io/streaming										 v0.37.1 \
-	k8s.io/utils											 v0.0.0-20260707023825-cf1189d6abe3 \
+	k8s.io/streaming										 v0.37.3 \
+	k8s.io/utils											 v0.0.0-20261023123148-ca04ba58ecab \
 	layeh.com/radius										 v0.0.0-20221205141417-e7fbddd11d68 \
 	libvirt.org/go/libvirtxml									 v1.8009.0 \
 	lukechampine.com/frand										 v1.5.1 \
-	lukechampine.com/uint128									 v1.3.0 \
-	modernc.org/cc/v3										 v3.40.0 \
-	modernc.org/cc/v4										 v4.30.3 \
-	modernc.org/ccgo/v3										 v3.16.13 \
-	modernc.org/ccgo/v4										 v4.37.0 \
+	lukechampine.com/uint128									 v1.2.0 \
+	modernc.org/cc/v3										 v3.36.3 \
+	modernc.org/cc/v4										 v4.30.6-0.20261101114202-1b9d1a076f6b \
+	modernc.org/ccgo/v3										 v3.16.9 \
+	modernc.org/ccgo/v4										 v4.38.1 \
 	modernc.org/ccorpus										 v1.11.6 \
 	modernc.org/fileutil										 v1.4.0 \
 	modernc.org/gc/v2										 v2.6.5 \
 	modernc.org/gc/v3										 v3.2.0 \
 	modernc.org/goabi0										 v0.2.0 \
 	modernc.org/httpfs										 v1.0.6 \
-	modernc.org/libc										 v1.79.0 \
+	modernc.org/libc										 v1.80.1 \
 	modernc.org/mathutil										 v1.7.1 \
 	modernc.org/memory										 v1.12.1 \
 	modernc.org/opt											 v0.2.0 \
 	modernc.org/sortutil										 v1.2.1 \
-	modernc.org/sqlite										 v1.61.0 \
+	modernc.org/sqlite										 v1.64.0 \
 	modernc.org/strutil										 v1.2.1 \
 	modernc.org/tcl											 v1.13.1 \
 	modernc.org/token										 v1.1.0 \
@@ -1598,7 +1596,7 @@ MODGO_MODULES =	\
 	moul.io/http2curl/v2										 v2.3.0 \
 	mvdan.cc/gofumpt										 v0.11.0 \
 	mvdan.cc/unparam										 v0.0.0-20260823230713-2fa3d841b0c8 \
-	pgregory.net/rapid										 v1.2.0 \
+	pgregory.net/rapid										 v1.1.0 \
 	rsc.io/binaryregexp										 v0.2.0 \
 	rsc.io/pdf											 v0.1.1 \
 	rsc.io/quote/v3											 v3.1.0 \
@@ -1608,12 +1606,12 @@ MODGO_MODULES =	\
 	sigs.k8s.io/structured-merge-diff/v6								 v6.4.2 \
 	sigs.k8s.io/yaml										 v1.6.0 \
 	software.sslmate.com/src/go-pkcs12								 v0.7.4 \
-	storj.io/common											 v0.0.0-20260629224719-ba1bff0a7846 \
+	storj.io/common											 v0.0.0-20260818140313-d38275a3768b \
 	storj.io/drpc											 v1.0.0 \
 	storj.io/eventkit										 v0.0.0-20260716074419-6861a92e2aa5 \
-	storj.io/infectious										 v0.0.2 \
+	storj.io/infectious										 v1.0.1 \
 	storj.io/picobuf										 v0.0.4 \
-	storj.io/uplink											 v1.14.3 \
+	storj.io/uplink											 v1.14.5 \
 	xorm.io/builder											 v0.3.11-0.20220531020008-1bd24a7dc978 \
 	xorm.io/xorm											 v1.3.9
 
@@ -1664,11 +1662,9 @@ MODGO_MODFILES =	\
 	cloud.google.com/go									 v0.99.0 \
 	cloud.google.com/go/accessapproval							 v1.4.0 \
 	cloud.google.com/go/accessapproval							 v1.5.0 \
-	cloud.google.com/go/accessapproval							 v1.6.0 \
 	cloud.google.com/go/accesscontextmanager						 v1.3.0 \
 	cloud.google.com/go/accesscontextmanager						 v1.4.0 \
 	cloud.google.com/go/accesscontextmanager						 v1.6.0 \
-	cloud.google.com/go/accesscontextmanager						 v1.7.0 \
 	cloud.google.com/go/aiplatform								 v1.22.0 \
 	cloud.google.com/go/aiplatform								 v1.24.0 \
 	cloud.google.com/go/aiplatform								 v1.27.0 \
@@ -1679,16 +1675,12 @@ MODGO_MODFILES =	\
 	cloud.google.com/go/analytics								 v0.12.0 \
 	cloud.google.com/go/analytics								 v0.17.0 \
 	cloud.google.com/go/analytics								 v0.18.0 \
-	cloud.google.com/go/analytics								 v0.19.0 \
 	cloud.google.com/go/apigateway								 v1.3.0 \
 	cloud.google.com/go/apigateway								 v1.4.0 \
-	cloud.google.com/go/apigateway								 v1.5.0 \
 	cloud.google.com/go/apigeeconnect							 v1.3.0 \
 	cloud.google.com/go/apigeeconnect							 v1.4.0 \
-	cloud.google.com/go/apigeeconnect							 v1.5.0 \
 	cloud.google.com/go/apigeeregistry							 v0.4.0 \
 	cloud.google.com/go/apigeeregistry							 v0.5.0 \
-	cloud.google.com/go/apigeeregistry							 v0.6.0 \
 	cloud.google.com/go/apikeys								 v0.4.0 \
 	cloud.google.com/go/apikeys								 v0.5.0 \
 	cloud.google.com/go/appengine								 v1.4.0 \
@@ -1699,11 +1691,9 @@ MODGO_MODFILES =	\
 	cloud.google.com/go/area120								 v0.5.0 \
 	cloud.google.com/go/area120								 v0.6.0 \
 	cloud.google.com/go/area120								 v0.7.0 \
-	cloud.google.com/go/area120								 v0.7.1 \
 	cloud.google.com/go/artifactregistry							 v1.11.1 \
 	cloud.google.com/go/artifactregistry							 v1.11.2 \
 	cloud.google.com/go/artifactregistry							 v1.12.0 \
-	cloud.google.com/go/artifactregistry							 v1.13.0 \
 	cloud.google.com/go/artifactregistry							 v1.6.0 \
 	cloud.google.com/go/artifactregistry							 v1.7.0 \
 	cloud.google.com/go/artifactregistry							 v1.8.0 \
@@ -1711,12 +1701,10 @@ MODGO_MODFILES =	\
 	cloud.google.com/go/asset								 v1.10.0 \
 	cloud.google.com/go/asset								 v1.11.1 \
 	cloud.google.com/go/asset								 v1.12.0 \
-	cloud.google.com/go/asset								 v1.13.0 \
 	cloud.google.com/go/asset								 v1.5.0 \
 	cloud.google.com/go/asset								 v1.7.0 \
 	cloud.google.com/go/asset								 v1.8.0 \
 	cloud.google.com/go/asset								 v1.9.0 \
-	cloud.google.com/go/assuredworkloads							 v1.10.0 \
 	cloud.google.com/go/assuredworkloads							 v1.5.0 \
 	cloud.google.com/go/assuredworkloads							 v1.6.0 \
 	cloud.google.com/go/assuredworkloads							 v1.7.0 \
@@ -1724,27 +1712,24 @@ MODGO_MODFILES =	\
 	cloud.google.com/go/assuredworkloads							 v1.9.0 \
 	cloud.google.com/go/auth								 v0.16.4 \
 	cloud.google.com/go/auth								 v0.20.0 \
-	cloud.google.com/go/auth								 v0.23.1 \
-	cloud.google.com/go/auth								 v0.23.2 \
+	cloud.google.com/go/auth								 v0.24.1 \
 	cloud.google.com/go/auth								 v0.24.1-0.20261001053825-dbc26066f70a \
+	cloud.google.com/go/auth								 v0.24.4 \
 	cloud.google.com/go/auth								 v0.3.0 \
 	cloud.google.com/go/auth/oauth2adapt							 v0.2.2 \
 	cloud.google.com/go/auth/oauth2adapt							 v0.2.8 \
-	cloud.google.com/go/automl								 v1.12.0 \
+	cloud.google.com/go/auth/oauth2adapt							 v0.3.0 \
 	cloud.google.com/go/automl								 v1.5.0 \
 	cloud.google.com/go/automl								 v1.6.0 \
 	cloud.google.com/go/automl								 v1.7.0 \
 	cloud.google.com/go/automl								 v1.8.0 \
 	cloud.google.com/go/baremetalsolution							 v0.3.0 \
 	cloud.google.com/go/baremetalsolution							 v0.4.0 \
-	cloud.google.com/go/baremetalsolution							 v0.5.0 \
 	cloud.google.com/go/batch								 v0.3.0 \
 	cloud.google.com/go/batch								 v0.4.0 \
-	cloud.google.com/go/batch								 v0.7.0 \
 	cloud.google.com/go/beyondcorp								 v0.2.0 \
 	cloud.google.com/go/beyondcorp								 v0.3.0 \
 	cloud.google.com/go/beyondcorp								 v0.4.0 \
-	cloud.google.com/go/beyondcorp								 v0.5.0 \
 	cloud.google.com/go/bigquery								 v1.0.1 \
 	cloud.google.com/go/bigquery								 v1.3.0 \
 	cloud.google.com/go/bigquery								 v1.4.0 \
@@ -1757,10 +1742,9 @@ MODGO_MODFILES =	\
 	cloud.google.com/go/bigquery								 v1.5.0 \
 	cloud.google.com/go/bigquery								 v1.50.0 \
 	cloud.google.com/go/bigquery								 v1.7.0 \
-	cloud.google.com/go/bigquery								 v1.79.0 \
 	cloud.google.com/go/bigquery								 v1.8.0 \
+	cloud.google.com/go/bigquery								 v1.85.0 \
 	cloud.google.com/go/billing								 v1.12.0 \
-	cloud.google.com/go/billing								 v1.13.0 \
 	cloud.google.com/go/billing								 v1.4.0 \
 	cloud.google.com/go/billing								 v1.5.0 \
 	cloud.google.com/go/billing								 v1.6.0 \
@@ -1769,22 +1753,17 @@ MODGO_MODFILES =	\
 	cloud.google.com/go/binaryauthorization							 v1.2.0 \
 	cloud.google.com/go/binaryauthorization							 v1.3.0 \
 	cloud.google.com/go/binaryauthorization							 v1.4.0 \
-	cloud.google.com/go/binaryauthorization							 v1.5.0 \
 	cloud.google.com/go/certificatemanager							 v1.3.0 \
 	cloud.google.com/go/certificatemanager							 v1.4.0 \
-	cloud.google.com/go/certificatemanager							 v1.6.0 \
 	cloud.google.com/go/channel								 v1.11.0 \
-	cloud.google.com/go/channel								 v1.12.0 \
 	cloud.google.com/go/channel								 v1.8.0 \
 	cloud.google.com/go/channel								 v1.9.0 \
 	cloud.google.com/go/cloudbuild								 v1.3.0 \
 	cloud.google.com/go/cloudbuild								 v1.4.0 \
 	cloud.google.com/go/cloudbuild								 v1.6.0 \
 	cloud.google.com/go/cloudbuild								 v1.7.0 \
-	cloud.google.com/go/cloudbuild								 v1.9.0 \
 	cloud.google.com/go/clouddms								 v1.3.0 \
 	cloud.google.com/go/clouddms								 v1.4.0 \
-	cloud.google.com/go/clouddms								 v1.5.0 \
 	cloud.google.com/go/cloudtasks								 v1.10.0 \
 	cloud.google.com/go/cloudtasks								 v1.5.0 \
 	cloud.google.com/go/cloudtasks								 v1.6.0 \
@@ -1800,7 +1779,6 @@ MODGO_MODFILES =	\
 	cloud.google.com/go/compute								 v1.15.1 \
 	cloud.google.com/go/compute								 v1.18.0 \
 	cloud.google.com/go/compute								 v1.19.0 \
-	cloud.google.com/go/compute								 v1.19.1 \
 	cloud.google.com/go/compute								 v1.3.0 \
 	cloud.google.com/go/compute								 v1.5.0 \
 	cloud.google.com/go/compute								 v1.6.0 \
@@ -1815,7 +1793,6 @@ MODGO_MODFILES =	\
 	cloud.google.com/go/compute/metadata							 v0.9.0 \
 	cloud.google.com/go/contactcenterinsights						 v1.3.0 \
 	cloud.google.com/go/contactcenterinsights						 v1.4.0 \
-	cloud.google.com/go/contactcenterinsights						 v1.6.0 \
 	cloud.google.com/go/container								 v1.13.1 \
 	cloud.google.com/go/container								 v1.14.0 \
 	cloud.google.com/go/container								 v1.15.0 \
@@ -1840,36 +1817,28 @@ MODGO_MODFILES =	\
 	cloud.google.com/go/dataform								 v0.4.0 \
 	cloud.google.com/go/dataform								 v0.5.0 \
 	cloud.google.com/go/dataform								 v0.6.0 \
-	cloud.google.com/go/dataform								 v0.7.0 \
 	cloud.google.com/go/datafusion								 v1.4.0 \
 	cloud.google.com/go/datafusion								 v1.5.0 \
-	cloud.google.com/go/datafusion								 v1.6.0 \
 	cloud.google.com/go/datalabeling							 v0.5.0 \
 	cloud.google.com/go/datalabeling							 v0.6.0 \
-	cloud.google.com/go/datalabeling							 v0.7.0 \
 	cloud.google.com/go/dataplex								 v1.3.0 \
 	cloud.google.com/go/dataplex								 v1.4.0 \
 	cloud.google.com/go/dataplex								 v1.5.2 \
-	cloud.google.com/go/dataplex								 v1.6.0 \
 	cloud.google.com/go/dataproc								 v1.7.0 \
 	cloud.google.com/go/dataproc								 v1.8.0 \
 	cloud.google.com/go/dataqna								 v0.5.0 \
 	cloud.google.com/go/dataqna								 v0.6.0 \
-	cloud.google.com/go/dataqna								 v0.7.0 \
 	cloud.google.com/go/datastore								 v1.0.0 \
 	cloud.google.com/go/datastore								 v1.1.0 \
 	cloud.google.com/go/datastore								 v1.10.0 \
-	cloud.google.com/go/datastore								 v1.11.0 \
 	cloud.google.com/go/datastream								 v1.2.0 \
 	cloud.google.com/go/datastream								 v1.3.0 \
 	cloud.google.com/go/datastream								 v1.4.0 \
 	cloud.google.com/go/datastream								 v1.5.0 \
 	cloud.google.com/go/datastream								 v1.6.0 \
-	cloud.google.com/go/datastream								 v1.7.0 \
 	cloud.google.com/go/deploy								 v1.4.0 \
 	cloud.google.com/go/deploy								 v1.5.0 \
 	cloud.google.com/go/deploy								 v1.6.0 \
-	cloud.google.com/go/deploy								 v1.8.0 \
 	cloud.google.com/go/dialogflow								 v1.15.0 \
 	cloud.google.com/go/dialogflow								 v1.16.1 \
 	cloud.google.com/go/dialogflow								 v1.17.0 \
@@ -1877,10 +1846,8 @@ MODGO_MODFILES =	\
 	cloud.google.com/go/dialogflow								 v1.19.0 \
 	cloud.google.com/go/dialogflow								 v1.29.0 \
 	cloud.google.com/go/dialogflow								 v1.31.0 \
-	cloud.google.com/go/dialogflow								 v1.32.0 \
 	cloud.google.com/go/dlp									 v1.6.0 \
 	cloud.google.com/go/dlp									 v1.7.0 \
-	cloud.google.com/go/dlp									 v1.9.0 \
 	cloud.google.com/go/documentai								 v1.10.0 \
 	cloud.google.com/go/documentai								 v1.16.0 \
 	cloud.google.com/go/documentai								 v1.18.0 \
@@ -1893,24 +1860,17 @@ MODGO_MODFILES =	\
 	cloud.google.com/go/edgecontainer							 v0.1.0 \
 	cloud.google.com/go/edgecontainer							 v0.2.0 \
 	cloud.google.com/go/edgecontainer							 v0.3.0 \
-	cloud.google.com/go/edgecontainer							 v1.0.0 \
-	cloud.google.com/go/errorreporting							 v0.3.0 \
 	cloud.google.com/go/essentialcontacts							 v1.3.0 \
 	cloud.google.com/go/essentialcontacts							 v1.4.0 \
-	cloud.google.com/go/essentialcontacts							 v1.5.0 \
 	cloud.google.com/go/eventarc								 v1.10.0 \
-	cloud.google.com/go/eventarc								 v1.11.0 \
 	cloud.google.com/go/eventarc								 v1.7.0 \
 	cloud.google.com/go/eventarc								 v1.8.0 \
 	cloud.google.com/go/filestore								 v1.3.0 \
 	cloud.google.com/go/filestore								 v1.4.0 \
 	cloud.google.com/go/filestore								 v1.5.0 \
-	cloud.google.com/go/filestore								 v1.6.0 \
 	cloud.google.com/go/firestore								 v1.1.0 \
-	cloud.google.com/go/firestore								 v1.9.0 \
 	cloud.google.com/go/functions								 v1.10.0 \
 	cloud.google.com/go/functions								 v1.12.0 \
-	cloud.google.com/go/functions								 v1.13.0 \
 	cloud.google.com/go/functions								 v1.6.0 \
 	cloud.google.com/go/functions								 v1.7.0 \
 	cloud.google.com/go/functions								 v1.8.0 \
@@ -1921,20 +1881,15 @@ MODGO_MODFILES =	\
 	cloud.google.com/go/gaming								 v1.8.0 \
 	cloud.google.com/go/gkebackup								 v0.2.0 \
 	cloud.google.com/go/gkebackup								 v0.3.0 \
-	cloud.google.com/go/gkebackup								 v0.4.0 \
 	cloud.google.com/go/gkeconnect								 v0.5.0 \
 	cloud.google.com/go/gkeconnect								 v0.6.0 \
-	cloud.google.com/go/gkeconnect								 v0.7.0 \
 	cloud.google.com/go/gkehub								 v0.10.0 \
 	cloud.google.com/go/gkehub								 v0.11.0 \
-	cloud.google.com/go/gkehub								 v0.12.0 \
 	cloud.google.com/go/gkehub								 v0.9.0 \
 	cloud.google.com/go/gkemulticloud							 v0.3.0 \
 	cloud.google.com/go/gkemulticloud							 v0.4.0 \
-	cloud.google.com/go/gkemulticloud							 v0.5.0 \
 	cloud.google.com/go/gsuiteaddons							 v1.3.0 \
 	cloud.google.com/go/gsuiteaddons							 v1.4.0 \
-	cloud.google.com/go/gsuiteaddons							 v1.5.0 \
 	cloud.google.com/go/iam									 v0.1.0 \
 	cloud.google.com/go/iam									 v0.11.0 \
 	cloud.google.com/go/iam									 v0.12.0 \
@@ -1944,22 +1899,19 @@ MODGO_MODFILES =	\
 	cloud.google.com/go/iam									 v0.6.0 \
 	cloud.google.com/go/iam									 v0.7.0 \
 	cloud.google.com/go/iam									 v0.8.0 \
+	cloud.google.com/go/iam									 v1.14.0 \
 	cloud.google.com/go/iam									 v1.5.2 \
 	cloud.google.com/go/iap									 v1.4.0 \
 	cloud.google.com/go/iap									 v1.5.0 \
 	cloud.google.com/go/iap									 v1.6.0 \
 	cloud.google.com/go/iap									 v1.7.0 \
-	cloud.google.com/go/iap									 v1.7.1 \
 	cloud.google.com/go/ids									 v1.1.0 \
 	cloud.google.com/go/ids									 v1.2.0 \
-	cloud.google.com/go/ids									 v1.3.0 \
 	cloud.google.com/go/iot									 v1.3.0 \
 	cloud.google.com/go/iot									 v1.4.0 \
 	cloud.google.com/go/iot									 v1.5.0 \
-	cloud.google.com/go/iot									 v1.6.0 \
 	cloud.google.com/go/kms									 v1.10.0 \
 	cloud.google.com/go/kms									 v1.10.1 \
-	cloud.google.com/go/kms									 v1.32.0 \
 	cloud.google.com/go/kms									 v1.4.0 \
 	cloud.google.com/go/kms									 v1.5.0 \
 	cloud.google.com/go/kms									 v1.6.0 \
@@ -1972,30 +1924,23 @@ MODGO_MODFILES =	\
 	cloud.google.com/go/language								 v1.9.0 \
 	cloud.google.com/go/lifesciences							 v0.5.0 \
 	cloud.google.com/go/lifesciences							 v0.6.0 \
-	cloud.google.com/go/lifesciences							 v0.8.0 \
-	cloud.google.com/go/logging								 v1.18.0 \
 	cloud.google.com/go/logging								 v1.6.1 \
 	cloud.google.com/go/logging								 v1.7.0 \
 	cloud.google.com/go/longrunning								 v0.1.1 \
 	cloud.google.com/go/longrunning								 v0.3.0 \
 	cloud.google.com/go/longrunning								 v0.4.1 \
 	cloud.google.com/go/longrunning								 v0.5.6 \
-	cloud.google.com/go/longrunning								 v1.0.0 \
+	cloud.google.com/go/longrunning								 v1.3.0 \
 	cloud.google.com/go/managedidentities							 v1.3.0 \
 	cloud.google.com/go/managedidentities							 v1.4.0 \
-	cloud.google.com/go/managedidentities							 v1.5.0 \
 	cloud.google.com/go/maps								 v0.1.0 \
 	cloud.google.com/go/maps								 v0.6.0 \
-	cloud.google.com/go/maps								 v0.7.0 \
 	cloud.google.com/go/mediatranslation							 v0.5.0 \
 	cloud.google.com/go/mediatranslation							 v0.6.0 \
-	cloud.google.com/go/mediatranslation							 v0.7.0 \
 	cloud.google.com/go/memcache								 v1.4.0 \
 	cloud.google.com/go/memcache								 v1.5.0 \
 	cloud.google.com/go/memcache								 v1.6.0 \
 	cloud.google.com/go/memcache								 v1.7.0 \
-	cloud.google.com/go/memcache								 v1.9.0 \
-	cloud.google.com/go/metastore								 v1.10.0 \
 	cloud.google.com/go/metastore								 v1.5.0 \
 	cloud.google.com/go/metastore								 v1.6.0 \
 	cloud.google.com/go/metastore								 v1.7.0 \
@@ -2003,40 +1948,32 @@ MODGO_MODFILES =	\
 	cloud.google.com/go/monitoring								 v1.12.0 \
 	cloud.google.com/go/monitoring								 v1.13.0 \
 	cloud.google.com/go/monitoring								 v1.24.2 \
-	cloud.google.com/go/monitoring								 v1.29.0 \
 	cloud.google.com/go/monitoring								 v1.30.0 \
+	cloud.google.com/go/monitoring								 v1.31.0 \
 	cloud.google.com/go/monitoring								 v1.7.0 \
 	cloud.google.com/go/monitoring								 v1.8.0 \
 	cloud.google.com/go/networkconnectivity							 v1.10.0 \
-	cloud.google.com/go/networkconnectivity							 v1.11.0 \
 	cloud.google.com/go/networkconnectivity							 v1.4.0 \
 	cloud.google.com/go/networkconnectivity							 v1.5.0 \
 	cloud.google.com/go/networkconnectivity							 v1.6.0 \
 	cloud.google.com/go/networkconnectivity							 v1.7.0 \
 	cloud.google.com/go/networkmanagement							 v1.4.0 \
 	cloud.google.com/go/networkmanagement							 v1.5.0 \
-	cloud.google.com/go/networkmanagement							 v1.6.0 \
 	cloud.google.com/go/networksecurity							 v0.5.0 \
 	cloud.google.com/go/networksecurity							 v0.6.0 \
 	cloud.google.com/go/networksecurity							 v0.7.0 \
-	cloud.google.com/go/networksecurity							 v0.8.0 \
 	cloud.google.com/go/notebooks								 v1.2.0 \
 	cloud.google.com/go/notebooks								 v1.3.0 \
 	cloud.google.com/go/notebooks								 v1.4.0 \
 	cloud.google.com/go/notebooks								 v1.5.0 \
 	cloud.google.com/go/notebooks								 v1.7.0 \
-	cloud.google.com/go/notebooks								 v1.8.0 \
 	cloud.google.com/go/optimization							 v1.1.0 \
 	cloud.google.com/go/optimization							 v1.2.0 \
-	cloud.google.com/go/optimization							 v1.3.1 \
 	cloud.google.com/go/orchestration							 v1.3.0 \
 	cloud.google.com/go/orchestration							 v1.4.0 \
-	cloud.google.com/go/orchestration							 v1.6.0 \
-	cloud.google.com/go/orgpolicy								 v1.10.0 \
 	cloud.google.com/go/orgpolicy								 v1.4.0 \
 	cloud.google.com/go/orgpolicy								 v1.5.0 \
 	cloud.google.com/go/osconfig								 v1.10.0 \
-	cloud.google.com/go/osconfig								 v1.11.0 \
 	cloud.google.com/go/osconfig								 v1.7.0 \
 	cloud.google.com/go/osconfig								 v1.8.0 \
 	cloud.google.com/go/osconfig								 v1.9.0 \
@@ -2044,18 +1981,14 @@ MODGO_MODFILES =	\
 	cloud.google.com/go/oslogin								 v1.5.0 \
 	cloud.google.com/go/oslogin								 v1.6.0 \
 	cloud.google.com/go/oslogin								 v1.7.0 \
-	cloud.google.com/go/oslogin								 v1.9.0 \
 	cloud.google.com/go/phishingprotection							 v0.5.0 \
 	cloud.google.com/go/phishingprotection							 v0.6.0 \
-	cloud.google.com/go/phishingprotection							 v0.7.0 \
 	cloud.google.com/go/policytroubleshooter						 v1.3.0 \
 	cloud.google.com/go/policytroubleshooter						 v1.4.0 \
 	cloud.google.com/go/policytroubleshooter						 v1.5.0 \
-	cloud.google.com/go/policytroubleshooter						 v1.6.0 \
 	cloud.google.com/go/privatecatalog							 v0.5.0 \
 	cloud.google.com/go/privatecatalog							 v0.6.0 \
 	cloud.google.com/go/privatecatalog							 v0.7.0 \
-	cloud.google.com/go/privatecatalog							 v0.8.0 \
 	cloud.google.com/go/pubsub								 v1.0.1 \
 	cloud.google.com/go/pubsub								 v1.1.0 \
 	cloud.google.com/go/pubsub								 v1.2.0 \
@@ -2064,27 +1997,22 @@ MODGO_MODFILES =	\
 	cloud.google.com/go/pubsub								 v1.28.0 \
 	cloud.google.com/go/pubsub								 v1.3.1 \
 	cloud.google.com/go/pubsub								 v1.30.0 \
-	cloud.google.com/go/pubsub/v2								 v2.6.0 \
 	cloud.google.com/go/pubsublite								 v1.5.0 \
 	cloud.google.com/go/pubsublite								 v1.6.0 \
-	cloud.google.com/go/pubsublite								 v1.7.0 \
 	cloud.google.com/go/recaptchaenterprise/v2						 v2.1.0 \
 	cloud.google.com/go/recaptchaenterprise/v2						 v2.2.0 \
 	cloud.google.com/go/recaptchaenterprise/v2						 v2.3.0 \
 	cloud.google.com/go/recaptchaenterprise/v2						 v2.4.0 \
 	cloud.google.com/go/recaptchaenterprise/v2						 v2.5.0 \
 	cloud.google.com/go/recaptchaenterprise/v2						 v2.6.0 \
-	cloud.google.com/go/recaptchaenterprise/v2						 v2.7.0 \
 	cloud.google.com/go/recommendationengine						 v0.5.0 \
 	cloud.google.com/go/recommendationengine						 v0.6.0 \
-	cloud.google.com/go/recommendationengine						 v0.7.0 \
 	cloud.google.com/go/recommender								 v1.5.0 \
 	cloud.google.com/go/recommender								 v1.6.0 \
 	cloud.google.com/go/recommender								 v1.7.0 \
 	cloud.google.com/go/recommender								 v1.8.0 \
 	cloud.google.com/go/recommender								 v1.9.0 \
 	cloud.google.com/go/redis								 v1.10.0 \
-	cloud.google.com/go/redis								 v1.11.0 \
 	cloud.google.com/go/redis								 v1.7.0 \
 	cloud.google.com/go/redis								 v1.8.0 \
 	cloud.google.com/go/redis								 v1.9.0 \
@@ -2092,32 +2020,25 @@ MODGO_MODFILES =	\
 	cloud.google.com/go/resourcemanager							 v1.4.0 \
 	cloud.google.com/go/resourcemanager							 v1.5.0 \
 	cloud.google.com/go/resourcemanager							 v1.6.0 \
-	cloud.google.com/go/resourcemanager							 v1.7.0 \
 	cloud.google.com/go/resourcesettings							 v1.3.0 \
 	cloud.google.com/go/resourcesettings							 v1.4.0 \
-	cloud.google.com/go/resourcesettings							 v1.5.0 \
 	cloud.google.com/go/retail								 v1.10.0 \
 	cloud.google.com/go/retail								 v1.11.0 \
-	cloud.google.com/go/retail								 v1.12.0 \
 	cloud.google.com/go/retail								 v1.8.0 \
 	cloud.google.com/go/retail								 v1.9.0 \
 	cloud.google.com/go/run									 v0.2.0 \
 	cloud.google.com/go/run									 v0.3.0 \
 	cloud.google.com/go/run									 v0.8.0 \
-	cloud.google.com/go/run									 v0.9.0 \
 	cloud.google.com/go/scheduler								 v1.4.0 \
 	cloud.google.com/go/scheduler								 v1.5.0 \
 	cloud.google.com/go/scheduler								 v1.6.0 \
 	cloud.google.com/go/scheduler								 v1.7.0 \
 	cloud.google.com/go/scheduler								 v1.8.0 \
-	cloud.google.com/go/scheduler								 v1.9.0 \
-	cloud.google.com/go/secretmanager							 v1.10.0 \
 	cloud.google.com/go/secretmanager							 v1.6.0 \
 	cloud.google.com/go/secretmanager							 v1.8.0 \
 	cloud.google.com/go/secretmanager							 v1.9.0 \
 	cloud.google.com/go/security								 v1.10.0 \
 	cloud.google.com/go/security								 v1.12.0 \
-	cloud.google.com/go/security								 v1.13.0 \
 	cloud.google.com/go/security								 v1.5.0 \
 	cloud.google.com/go/security								 v1.7.0 \
 	cloud.google.com/go/security								 v1.8.0 \
@@ -2146,12 +2067,10 @@ MODGO_MODFILES =	\
 	cloud.google.com/go/serviceusage							 v1.5.0 \
 	cloud.google.com/go/shell								 v1.3.0 \
 	cloud.google.com/go/shell								 v1.4.0 \
-	cloud.google.com/go/shell								 v1.6.0 \
 	cloud.google.com/go/spanner								 v1.41.0 \
 	cloud.google.com/go/spanner								 v1.44.0 \
 	cloud.google.com/go/spanner								 v1.45.0 \
 	cloud.google.com/go/speech								 v1.14.1 \
-	cloud.google.com/go/speech								 v1.15.0 \
 	cloud.google.com/go/speech								 v1.6.0 \
 	cloud.google.com/go/speech								 v1.7.0 \
 	cloud.google.com/go/speech								 v1.8.0 \
@@ -2168,28 +2087,23 @@ MODGO_MODFILES =	\
 	cloud.google.com/go/storage								 v1.5.0 \
 	cloud.google.com/go/storage								 v1.56.0 \
 	cloud.google.com/go/storage								 v1.6.0 \
-	cloud.google.com/go/storage								 v1.62.3 \
+	cloud.google.com/go/storage								 v1.71.0 \
 	cloud.google.com/go/storage								 v1.8.0 \
 	cloud.google.com/go/storagetransfer							 v1.5.0 \
 	cloud.google.com/go/storagetransfer							 v1.6.0 \
 	cloud.google.com/go/storagetransfer							 v1.7.0 \
-	cloud.google.com/go/storagetransfer							 v1.8.0 \
 	cloud.google.com/go/talent								 v1.1.0 \
 	cloud.google.com/go/talent								 v1.2.0 \
 	cloud.google.com/go/talent								 v1.3.0 \
 	cloud.google.com/go/talent								 v1.4.0 \
-	cloud.google.com/go/talent								 v1.5.0 \
 	cloud.google.com/go/texttospeech							 v1.4.0 \
 	cloud.google.com/go/texttospeech							 v1.5.0 \
-	cloud.google.com/go/texttospeech							 v1.6.0 \
 	cloud.google.com/go/tpu									 v1.3.0 \
 	cloud.google.com/go/tpu									 v1.4.0 \
-	cloud.google.com/go/tpu									 v1.5.0 \
 	cloud.google.com/go/trace								 v1.3.0 \
 	cloud.google.com/go/trace								 v1.4.0 \
 	cloud.google.com/go/trace								 v1.8.0 \
 	cloud.google.com/go/trace								 v1.9.0 \
-	cloud.google.com/go/translate								 v1.10.3 \
 	cloud.google.com/go/translate								 v1.3.0 \
 	cloud.google.com/go/translate								 v1.4.0 \
 	cloud.google.com/go/translate								 v1.5.0 \
@@ -2211,26 +2125,19 @@ MODGO_MODFILES =	\
 	cloud.google.com/go/vision/v2								 v2.4.0 \
 	cloud.google.com/go/vision/v2								 v2.5.0 \
 	cloud.google.com/go/vision/v2								 v2.6.0 \
-	cloud.google.com/go/vision/v2								 v2.7.0 \
 	cloud.google.com/go/vmmigration								 v1.2.0 \
 	cloud.google.com/go/vmmigration								 v1.3.0 \
 	cloud.google.com/go/vmmigration								 v1.5.0 \
-	cloud.google.com/go/vmmigration								 v1.6.0 \
 	cloud.google.com/go/vmwareengine							 v0.1.0 \
 	cloud.google.com/go/vmwareengine							 v0.2.2 \
-	cloud.google.com/go/vmwareengine							 v0.3.0 \
 	cloud.google.com/go/vpcaccess								 v1.4.0 \
 	cloud.google.com/go/vpcaccess								 v1.5.0 \
-	cloud.google.com/go/vpcaccess								 v1.6.0 \
 	cloud.google.com/go/webrisk								 v1.4.0 \
 	cloud.google.com/go/webrisk								 v1.5.0 \
 	cloud.google.com/go/webrisk								 v1.6.0 \
 	cloud.google.com/go/webrisk								 v1.7.0 \
-	cloud.google.com/go/webrisk								 v1.8.0 \
 	cloud.google.com/go/websecurityscanner							 v1.3.0 \
 	cloud.google.com/go/websecurityscanner							 v1.4.0 \
-	cloud.google.com/go/websecurityscanner							 v1.5.0 \
-	cloud.google.com/go/workflows								 v1.10.0 \
 	cloud.google.com/go/workflows								 v1.6.0 \
 	cloud.google.com/go/workflows								 v1.7.0 \
 	cloud.google.com/go/workflows								 v1.8.0 \
@@ -2243,16 +2150,15 @@ MODGO_MODFILES =	\
 	github.com/!azure!a!d/microsoft-authentication-library-for-go				 v1.4.2 \
 	github.com/!azure!a!d/microsoft-authentication-library-for-go				 v1.6.0 \
 	github.com/!azure!a!d/microsoft-authentication-library-for-go				 v1.7.1 \
-	github.com/!azure!a!d/microsoft-authentication-library-for-go				 v1.7.2 \
 	github.com/!azure!a!d/microsoft-authentication-library-for-go				 v1.8.0 \
-	github.com/!azure/azure-kusto-go/azkustodata						 v1.2.1 \
 	github.com/!azure/azure-sdk-for-go							 v65.0.0+incompatible \
 	github.com/!azure/azure-sdk-for-go/sdk/azcore						 v1.17.1 \
 	github.com/!azure/azure-sdk-for-go/sdk/azcore						 v1.18.0 \
 	github.com/!azure/azure-sdk-for-go/sdk/azcore						 v1.20.0 \
-	github.com/!azure/azure-sdk-for-go/sdk/azcore						 v1.22.0 \
 	github.com/!azure/azure-sdk-for-go/sdk/azcore						 v1.23.0 \
 	github.com/!azure/azure-sdk-for-go/sdk/azcore						 v1.23.1 \
+	github.com/!azure/azure-sdk-for-go/sdk/azcore						 v1.23.2 \
+	github.com/!azure/azure-sdk-for-go/sdk/azcore						 v1.23.3 \
 	github.com/!azure/azure-sdk-for-go/sdk/azcore						 v1.4.0 \
 	github.com/!azure/azure-sdk-for-go/sdk/azcore						 v1.9.0 \
 	github.com/!azure/azure-sdk-for-go/sdk/azidentity					 v1.13.1 \
@@ -2261,20 +2167,15 @@ MODGO_MODFILES =	\
 	github.com/!azure/azure-sdk-for-go/sdk/azidentity					 v1.4.0 \
 	github.com/!azure/azure-sdk-for-go/sdk/azidentity					 v1.8.2 \
 	github.com/!azure/azure-sdk-for-go/sdk/azidentity					 v1.9.0 \
-	github.com/!azure/azure-sdk-for-go/sdk/data/aztables					 v1.3.0 \
 	github.com/!azure/azure-sdk-for-go/sdk/internal						 v1.1.2 \
 	github.com/!azure/azure-sdk-for-go/sdk/internal						 v1.10.0 \
 	github.com/!azure/azure-sdk-for-go/sdk/internal						 v1.11.1 \
 	github.com/!azure/azure-sdk-for-go/sdk/internal						 v1.11.2 \
 	github.com/!azure/azure-sdk-for-go/sdk/internal						 v1.12.0 \
 	github.com/!azure/azure-sdk-for-go/sdk/internal						 v1.5.0 \
-	github.com/!azure/azure-sdk-for-go/sdk/security/keyvault/azkeys				 v1.4.0 \
 	github.com/!azure/azure-sdk-for-go/sdk/storage/azblob					 v1.0.0 \
 	github.com/!azure/azure-sdk-for-go/sdk/storage/azblob					 v1.6.3 \
-	github.com/!azure/azure-sdk-for-go/sdk/storage/azblob					 v1.8.0 \
-	github.com/!azure/azure-sdk-for-go/sdk/storage/azqueue					 v1.0.0 \
 	github.com/!azure/go-amqp								 v1.0.0 \
-	github.com/!azure/go-amqp								 v1.3.0 \
 	github.com/!azure/go-ansiterm								 v0.0.0-20210617225240-d185dfc1b5a1 \
 	github.com/!azure/go-ansiterm								 v0.0.0-20250102033503-faa5f7b0171c \
 	github.com/!azure/go-autorest/autorest							 v0.11.18 \
@@ -2295,20 +2196,20 @@ MODGO_MODFILES =	\
 	github.com/!burnt!sushi/toml								 v1.5.0 \
 	github.com/!data!dog/datadog-go								 v3.2.0+incompatible \
 	github.com/!google!cloud!platform/opentelemetry-operations-go/detectors/gcp		 v1.27.0 \
-	github.com/!google!cloud!platform/opentelemetry-operations-go/detectors/gcp		 v1.33.0 \
 	github.com/!google!cloud!platform/opentelemetry-operations-go/exporter/metric		 v0.53.0 \
-	github.com/!google!cloud!platform/opentelemetry-operations-go/exporter/metric		 v0.55.0 \
+	github.com/!google!cloud!platform/opentelemetry-operations-go/exporter/metric		 v0.62.0 \
 	github.com/!google!cloud!platform/opentelemetry-operations-go/internal/resourcemapping	 v0.53.0 \
-	github.com/!google!cloud!platform/opentelemetry-operations-go/internal/resourcemapping	 v0.55.0 \
-	github.com/!i!b!m/sarama								 v1.42.1 \
+	github.com/!google!cloud!platform/opentelemetry-operations-go/internal/resourcemapping	 v0.62.0 \
 	github.com/!i!b!m/sarama								 v1.43.1 \
 	github.com/!masterminds/semver/v3							 v3.1.1 \
 	github.com/!masterminds/semver/v3							 v3.2.0 \
 	github.com/!masterminds/semver/v3							 v3.3.0 \
+	github.com/!masterminds/semver/v3							 v3.4.0 \
 	github.com/!masterminds/sprig/v3							 v3.2.1 \
 	github.com/!masterminds/sprig/v3							 v3.2.3 \
 	github.com/!microsoft/go-winio								 v0.4.15 \
 	github.com/!microsoft/go-winio								 v0.5.2 \
+	github.com/!microsoft/go-winio								 v0.6.2 \
 	github.com/!shopify/sarama								 v1.33.0 \
 	github.com/ajstarks/svgo								 v0.0.0-20180226025133-644b8db467af \
 	github.com/alecthomas/kong								 v0.2.1 \
@@ -2320,22 +2221,17 @@ MODGO_MODFILES =	\
 	github.com/alecthomas/units								 v0.0.0-20211218093645-b94a6e3cc137 \
 	github.com/andybalholm/brotli								 v1.0.0 \
 	github.com/andybalholm/brotli								 v1.0.4 \
-	github.com/andybalholm/brotli								 v1.0.5 \
 	github.com/andybalholm/brotli								 v1.1.0 \
 	github.com/andybalholm/brotli								 v1.2.0 \
-	github.com/andybalholm/brotli								 v1.2.2 \
-	github.com/andybalholm/brotli								 v1.2.3 \
-	github.com/andybalholm/brotli								 v1.2.6 \
+	github.com/andybalholm/brotli								 v1.2.7 \
+	github.com/andybalholm/brotli								 v1.2.8 \
 	github.com/antchfx/xpath								 v1.1.11 \
-	github.com/antchfx/xpath								 v1.3.4 \
 	github.com/apache/arrow-go/v18								 v18.4.0 \
 	github.com/apache/arrow-go/v18								 v18.7.0 \
 	github.com/apache/thrift								 v0.15.0 \
 	github.com/apache/thrift								 v0.16.0 \
-	github.com/apache/thrift								 v0.17.0 \
 	github.com/apache/thrift								 v0.18.1 \
 	github.com/apache/thrift								 v0.22.0 \
-	github.com/apache/thrift								 v0.24.0 \
 	github.com/armon/go-metrics								 v0.0.0-20180917152333-f0300d1749da \
 	github.com/armon/go-metrics								 v0.3.9 \
 	github.com/armon/go-radix								 v0.0.0-20180808171621-7fddfc383310 \
@@ -2344,110 +2240,100 @@ MODGO_MODFILES =	\
 	github.com/aws/aws-sdk-go								 v1.44.263 \
 	github.com/aws/aws-sdk-go-v2								 v1.18.0 \
 	github.com/aws/aws-sdk-go-v2								 v1.32.4 \
-	github.com/aws/aws-sdk-go-v2								 v1.42.1 \
 	github.com/aws/aws-sdk-go-v2								 v1.43.0 \
-	github.com/aws/aws-sdk-go-v2								 v1.43.7 \
-	github.com/aws/aws-sdk-go-v2								 v1.46.0 \
-	github.com/aws/aws-sdk-go-v2								 v1.47.0 \
+	github.com/aws/aws-sdk-go-v2								 v1.47.3 \
+	github.com/aws/aws-sdk-go-v2								 v1.48.0 \
+	github.com/aws/aws-sdk-go-v2								 v1.48.1 \
 	github.com/aws/aws-sdk-go-v2/aws/protocol/eventstream					 v1.7.14 \
-	github.com/aws/aws-sdk-go-v2/aws/protocol/eventstream					 v1.7.18 \
-	github.com/aws/aws-sdk-go-v2/aws/protocol/eventstream					 v1.7.20 \
+	github.com/aws/aws-sdk-go-v2/aws/protocol/eventstream					 v1.7.22 \
+	github.com/aws/aws-sdk-go-v2/aws/protocol/eventstream					 v1.7.28 \
 	github.com/aws/aws-sdk-go-v2/config							 v1.18.25 \
 	github.com/aws/aws-sdk-go-v2/config							 v1.28.2 \
-	github.com/aws/aws-sdk-go-v2/config							 v1.32.30 \
 	github.com/aws/aws-sdk-go-v2/config							 v1.32.31 \
-	github.com/aws/aws-sdk-go-v2/config							 v1.33.3 \
-	github.com/aws/aws-sdk-go-v2/config							 v1.33.4 \
-	github.com/aws/aws-sdk-go-v2/config							 v1.33.5 \
+	github.com/aws/aws-sdk-go-v2/config							 v1.33.10 \
+	github.com/aws/aws-sdk-go-v2/config							 v1.33.22 \
+	github.com/aws/aws-sdk-go-v2/config							 v1.33.9 \
 	github.com/aws/aws-sdk-go-v2/credentials						 v1.13.24 \
 	github.com/aws/aws-sdk-go-v2/credentials						 v1.17.43 \
-	github.com/aws/aws-sdk-go-v2/credentials						 v1.19.29 \
 	github.com/aws/aws-sdk-go-v2/credentials						 v1.19.30 \
-	github.com/aws/aws-sdk-go-v2/credentials						 v1.20.3 \
-	github.com/aws/aws-sdk-go-v2/credentials						 v1.20.4 \
-	github.com/aws/aws-sdk-go-v2/credentials						 v1.20.5 \
+	github.com/aws/aws-sdk-go-v2/credentials						 v1.20.10 \
+	github.com/aws/aws-sdk-go-v2/credentials						 v1.20.9 \
+	github.com/aws/aws-sdk-go-v2/credentials						 v1.21.4 \
 	github.com/aws/aws-sdk-go-v2/feature/ec2/imds						 v1.13.3 \
 	github.com/aws/aws-sdk-go-v2/feature/ec2/imds						 v1.16.19 \
-	github.com/aws/aws-sdk-go-v2/feature/ec2/imds						 v1.18.30 \
 	github.com/aws/aws-sdk-go-v2/feature/ec2/imds						 v1.18.31 \
-	github.com/aws/aws-sdk-go-v2/feature/ec2/imds						 v1.19.2 \
-	github.com/aws/aws-sdk-go-v2/feature/ec2/imds						 v1.20.0 \
+	github.com/aws/aws-sdk-go-v2/feature/ec2/imds						 v1.20.10 \
+	github.com/aws/aws-sdk-go-v2/feature/ec2/imds						 v1.20.3 \
+	github.com/aws/aws-sdk-go-v2/feature/ec2/imds						 v1.20.4 \
 	github.com/aws/aws-sdk-go-v2/feature/s3/transfermanager					 v0.3.5 \
 	github.com/aws/aws-sdk-go-v2/internal/configsources					 v1.1.33 \
 	github.com/aws/aws-sdk-go-v2/internal/configsources					 v1.3.23 \
-	github.com/aws/aws-sdk-go-v2/internal/configsources					 v1.4.30 \
 	github.com/aws/aws-sdk-go-v2/internal/configsources					 v1.4.31 \
-	github.com/aws/aws-sdk-go-v2/internal/configsources					 v1.4.38 \
-	github.com/aws/aws-sdk-go-v2/internal/configsources					 v1.5.2 \
-	github.com/aws/aws-sdk-go-v2/internal/configsources					 v1.5.3 \
+	github.com/aws/aws-sdk-go-v2/internal/configsources					 v1.5.12 \
+	github.com/aws/aws-sdk-go-v2/internal/configsources					 v1.5.13 \
+	github.com/aws/aws-sdk-go-v2/internal/configsources					 v1.5.6 \
 	github.com/aws/aws-sdk-go-v2/internal/endpoints/v2					 v2.4.27 \
 	github.com/aws/aws-sdk-go-v2/internal/endpoints/v2					 v2.6.23 \
-	github.com/aws/aws-sdk-go-v2/internal/endpoints/v2					 v2.7.30 \
 	github.com/aws/aws-sdk-go-v2/internal/endpoints/v2					 v2.7.31 \
-	github.com/aws/aws-sdk-go-v2/internal/endpoints/v2					 v2.7.38 \
-	github.com/aws/aws-sdk-go-v2/internal/endpoints/v2					 v2.8.2 \
-	github.com/aws/aws-sdk-go-v2/internal/endpoints/v2					 v2.8.3 \
+	github.com/aws/aws-sdk-go-v2/internal/endpoints/v2					 v2.8.12 \
+	github.com/aws/aws-sdk-go-v2/internal/endpoints/v2					 v2.8.13 \
+	github.com/aws/aws-sdk-go-v2/internal/endpoints/v2					 v2.8.6 \
 	github.com/aws/aws-sdk-go-v2/internal/ini						 v1.3.34 \
-	github.com/aws/aws-sdk-go-v2/internal/v4a						 v1.4.31 \
 	github.com/aws/aws-sdk-go-v2/internal/v4a						 v1.4.32 \
-	github.com/aws/aws-sdk-go-v2/internal/v4a						 v1.4.39 \
-	github.com/aws/aws-sdk-go-v2/internal/v4a						 v1.5.2 \
-	github.com/aws/aws-sdk-go-v2/internal/v4a						 v1.5.3 \
-	github.com/aws/aws-sdk-go-v2/service/ec2						 v1.329.0 \
+	github.com/aws/aws-sdk-go-v2/internal/v4a						 v1.5.13 \
+	github.com/aws/aws-sdk-go-v2/internal/v4a						 v1.5.6 \
+	github.com/aws/aws-sdk-go-v2/internal/v4a						 v1.5.7 \
+	github.com/aws/aws-sdk-go-v2/service/ec2						 v1.339.0 \
 	github.com/aws/aws-sdk-go-v2/service/internal/accept-encoding				 v1.12.0 \
 	github.com/aws/aws-sdk-go-v2/service/internal/accept-encoding				 v1.13.13 \
-	github.com/aws/aws-sdk-go-v2/service/internal/accept-encoding				 v1.13.17 \
-	github.com/aws/aws-sdk-go-v2/service/internal/accept-encoding				 v1.13.19 \
-	github.com/aws/aws-sdk-go-v2/service/internal/checksum					 v1.9.23 \
+	github.com/aws/aws-sdk-go-v2/service/internal/accept-encoding				 v1.13.21 \
+	github.com/aws/aws-sdk-go-v2/service/internal/accept-encoding				 v1.13.22 \
+	github.com/aws/aws-sdk-go-v2/service/internal/accept-encoding				 v1.13.26 \
+	github.com/aws/aws-sdk-go-v2/service/internal/checksum					 v1.11.7 \
 	github.com/aws/aws-sdk-go-v2/service/internal/checksum					 v1.9.24 \
-	github.com/aws/aws-sdk-go-v2/service/internal/checksum					 v1.9.31 \
 	github.com/aws/aws-sdk-go-v2/service/internal/presigned-url				 v1.12.4 \
-	github.com/aws/aws-sdk-go-v2/service/internal/presigned-url				 v1.13.30 \
 	github.com/aws/aws-sdk-go-v2/service/internal/presigned-url				 v1.13.31 \
-	github.com/aws/aws-sdk-go-v2/service/internal/presigned-url				 v1.13.38 \
-	github.com/aws/aws-sdk-go-v2/service/internal/presigned-url				 v1.14.2 \
-	github.com/aws/aws-sdk-go-v2/service/internal/presigned-url				 v1.14.3 \
+	github.com/aws/aws-sdk-go-v2/service/internal/presigned-url				 v1.14.13 \
+	github.com/aws/aws-sdk-go-v2/service/internal/presigned-url				 v1.14.6 \
+	github.com/aws/aws-sdk-go-v2/service/internal/presigned-url				 v1.14.7 \
 	github.com/aws/aws-sdk-go-v2/service/internal/presigned-url				 v1.9.27 \
-	github.com/aws/aws-sdk-go-v2/service/internal/s3shared					 v1.19.31 \
 	github.com/aws/aws-sdk-go-v2/service/internal/s3shared					 v1.19.32 \
-	github.com/aws/aws-sdk-go-v2/service/internal/s3shared					 v1.19.39 \
-	github.com/aws/aws-sdk-go-v2/service/s3							 v1.105.2 \
+	github.com/aws/aws-sdk-go-v2/service/internal/s3shared					 v1.20.6 \
 	github.com/aws/aws-sdk-go-v2/service/s3							 v1.106.0 \
-	github.com/aws/aws-sdk-go-v2/service/s3							 v1.107.3 \
-	github.com/aws/aws-sdk-go-v2/service/signin						 v1.10.0 \
-	github.com/aws/aws-sdk-go-v2/service/signin						 v1.4.1 \
+	github.com/aws/aws-sdk-go-v2/service/s3							 v1.114.3 \
+	github.com/aws/aws-sdk-go-v2/service/signin						 v1.10.4 \
+	github.com/aws/aws-sdk-go-v2/service/signin						 v1.10.5 \
+	github.com/aws/aws-sdk-go-v2/service/signin						 v1.14.1 \
 	github.com/aws/aws-sdk-go-v2/service/signin						 v1.5.0 \
-	github.com/aws/aws-sdk-go-v2/service/signin						 v1.9.0 \
 	github.com/aws/aws-sdk-go-v2/service/sso						 v1.12.10 \
 	github.com/aws/aws-sdk-go-v2/service/sso						 v1.24.4 \
-	github.com/aws/aws-sdk-go-v2/service/sso						 v1.32.1 \
 	github.com/aws/aws-sdk-go-v2/service/sso						 v1.33.0 \
-	github.com/aws/aws-sdk-go-v2/service/sso						 v1.37.0 \
-	github.com/aws/aws-sdk-go-v2/service/sso						 v1.38.0 \
+	github.com/aws/aws-sdk-go-v2/service/sso						 v1.38.4 \
+	github.com/aws/aws-sdk-go-v2/service/sso						 v1.38.5 \
+	github.com/aws/aws-sdk-go-v2/service/sso						 v1.39.6 \
 	github.com/aws/aws-sdk-go-v2/service/ssooidc						 v1.14.10 \
 	github.com/aws/aws-sdk-go-v2/service/ssooidc						 v1.28.4 \
-	github.com/aws/aws-sdk-go-v2/service/ssooidc						 v1.37.1 \
 	github.com/aws/aws-sdk-go-v2/service/ssooidc						 v1.38.0 \
-	github.com/aws/aws-sdk-go-v2/service/ssooidc						 v1.42.0 \
-	github.com/aws/aws-sdk-go-v2/service/ssooidc						 v1.43.0 \
+	github.com/aws/aws-sdk-go-v2/service/ssooidc						 v1.43.4 \
+	github.com/aws/aws-sdk-go-v2/service/ssooidc						 v1.43.5 \
+	github.com/aws/aws-sdk-go-v2/service/ssooidc						 v1.44.6 \
 	github.com/aws/aws-sdk-go-v2/service/sts						 v1.19.0 \
 	github.com/aws/aws-sdk-go-v2/service/sts						 v1.32.4 \
-	github.com/aws/aws-sdk-go-v2/service/sts						 v1.44.1 \
 	github.com/aws/aws-sdk-go-v2/service/sts						 v1.45.0 \
-	github.com/aws/aws-sdk-go-v2/service/sts						 v1.49.0 \
-	github.com/aws/aws-sdk-go-v2/service/sts						 v1.50.0 \
-	github.com/aws/aws-sdk-go-v2/service/sts						 v1.51.0 \
+	github.com/aws/aws-sdk-go-v2/service/sts						 v1.51.4 \
+	github.com/aws/aws-sdk-go-v2/service/sts						 v1.51.5 \
+	github.com/aws/aws-sdk-go-v2/service/sts						 v1.53.1 \
 	github.com/aws/smithy-go								 v1.13.5 \
 	github.com/aws/smithy-go								 v1.22.0 \
-	github.com/aws/smithy-go								 v1.27.3 \
 	github.com/aws/smithy-go								 v1.27.4 \
-	github.com/aws/smithy-go								 v1.27.8 \
-	github.com/aws/smithy-go								 v1.28.1 \
-	github.com/aws/smithy-go								 v1.28.2 \
+	github.com/aws/smithy-go								 v1.28.10 \
+	github.com/aws/smithy-go								 v1.28.11 \
+	github.com/aws/smithy-go								 v1.28.5 \
+	github.com/aws/smithy-go								 v1.28.9 \
 	github.com/benbjohnson/clock								 v1.3.0 \
 	github.com/beorn7/perks									 v0.0.0-20180321164747-3a771d992973 \
 	github.com/beorn7/perks									 v1.0.0 \
-	github.com/bmatcuk/doublestar/v4							 v4.10.0 \
+	github.com/bmatcuk/doublestar/v4							 v4.10.4 \
 	github.com/boombuler/barcode								 v1.0.0 \
 	github.com/boombuler/barcode								 v1.0.1 \
 	github.com/buger/jsonparser								 v1.1.1 \
@@ -2482,6 +2368,7 @@ MODGO_MODFILES =	\
 	github.com/coreos/go-semver								 v0.3.0 \
 	github.com/coreos/go-systemd								 v0.0.0-20190321100706-95778dfbb74e \
 	github.com/coreos/go-systemd/v22							 v22.6.0 \
+	github.com/coreos/go-systemd/v22							 v22.7.0 \
 	github.com/cpuguy83/go-md2man/v2							 v2.0.0 \
 	github.com/cpuguy83/go-md2man/v2							 v2.0.2 \
 	github.com/creack/pty									 v1.1.18 \
@@ -2495,7 +2382,6 @@ MODGO_MODFILES =	\
 	github.com/dimchansky/utfbom								 v1.1.1 \
 	github.com/distribution/reference							 v0.5.0 \
 	github.com/docker/go-connections							 v0.4.0 \
-	github.com/docker/go-connections							 v0.7.0 \
 	github.com/docker/go-units								 v0.4.0 \
 	github.com/dprotaso/go-yit								 v0.0.0-20220510233725-9ba8df137936 \
 	github.com/dsnet/compress								 v0.0.1 \
@@ -2503,11 +2389,11 @@ MODGO_MODFILES =	\
 	github.com/dustin/go-humanize								 v1.0.1 \
 	github.com/dvsekhvalnov/jose2go								 v1.5.0 \
 	github.com/eapache/go-resiliency							 v1.3.0 \
-	github.com/eapache/go-resiliency							 v1.4.0 \
 	github.com/eapache/go-resiliency							 v1.6.0 \
 	github.com/eapache/go-xerial-snappy							 v0.0.0-20180814174437-776d5712da21 \
 	github.com/eapache/go-xerial-snappy							 v0.0.0-20230111030713-bf00bc1b83b6 \
 	github.com/ebitengine/purego								 v0.10.1 \
+	github.com/ebitengine/purego								 v0.11.1 \
 	github.com/ebitengine/purego								 v0.8.0 \
 	github.com/elastic/elastic-transport-go/v8						 v8.9.0 \
 	github.com/envoyproxy/go-control-plane							 v0.10.2-0.20220325020618-49ff273808a1 \
@@ -2522,7 +2408,7 @@ MODGO_MODFILES =	\
 	github.com/envoyproxy/go-control-plane							 v0.9.9-0.20210217033140-668b12f5399d \
 	github.com/envoyproxy/go-control-plane							 v0.9.9-0.20210512163311-63b5d3c536b0 \
 	github.com/envoyproxy/go-control-plane/envoy						 v1.32.4 \
-	github.com/envoyproxy/go-control-plane/envoy						 v1.37.0 \
+	github.com/envoyproxy/go-control-plane/envoy						 v1.39.1-0.20260819172001-e6e3fd93e4be \
 	github.com/envoyproxy/protoc-gen-validate						 v0.1.0 \
 	github.com/envoyproxy/protoc-gen-validate						 v0.10.1 \
 	github.com/envoyproxy/protoc-gen-validate						 v0.6.7 \
@@ -2531,7 +2417,6 @@ MODGO_MODFILES =	\
 	github.com/envoyproxy/protoc-gen-validate						 v1.3.0 \
 	github.com/fatih/color									 v1.12.0 \
 	github.com/fatih/color									 v1.13.0 \
-	github.com/fatih/color									 v1.15.0 \
 	github.com/fatih/color									 v1.16.0 \
 	github.com/fatih/color									 v1.18.0 \
 	github.com/fatih/color									 v1.7.0 \
@@ -2546,20 +2431,17 @@ MODGO_MODFILES =	\
 	github.com/fsnotify/fsnotify								 v1.4.9 \
 	github.com/fsnotify/fsnotify								 v1.6.0 \
 	github.com/fsnotify/fsnotify								 v1.9.0 \
-	github.com/fxamacker/cbor/v2								 v2.8.0 \
-	github.com/gabriel-vasile/mimetype							 v1.4.11 \
-	github.com/gabriel-vasile/mimetype							 v1.4.13 \
+	github.com/fxamacker/cbor/v2								 v2.9.1 \
+	github.com/gabriel-vasile/mimetype							 v1.4.15 \
 	github.com/gabriel-vasile/mimetype							 v1.4.3 \
 	github.com/gabriel-vasile/mimetype							 v1.4.7 \
 	github.com/getkin/kin-openapi								 v0.147.0 \
-	github.com/go-chi/chi/v5								 v5.3.1 \
-	github.com/go-chi/chi/v5								 v5.3.2 \
 	github.com/go-fonts/liberation								 v0.1.1 \
 	github.com/go-gl/glfw/v3.3/glfw								 v0.0.0-20191125211704-12ad95a8df72 \
 	github.com/go-jose/go-jose/v4								 v4.0.5 \
 	github.com/go-jose/go-jose/v4								 v4.1.1 \
 	github.com/go-jose/go-jose/v4								 v4.1.4 \
-	github.com/go-jose/go-jose/v4								 v4.1.5 \
+	github.com/go-jose/go-jose/v4								 v4.1.6 \
 	github.com/go-kit/kit									 v0.8.0 \
 	github.com/go-kit/kit									 v0.9.0 \
 	github.com/go-latex/latex								 v0.0.0-20210118124228-b3d85cf34e07 \
@@ -2576,66 +2458,50 @@ MODGO_MODFILES =	\
 	github.com/go-logr/logr									 v1.4.3 \
 	github.com/go-ole/go-ole								 v1.2.6 \
 	github.com/go-openapi/analysis								 v0.21.4 \
-	github.com/go-openapi/analysis								 v0.25.5 \
 	github.com/go-openapi/errors								 v0.20.3 \
-	github.com/go-openapi/errors								 v0.22.4 \
-	github.com/go-openapi/errors								 v0.22.8 \
 	github.com/go-openapi/jsonpointer							 v0.19.5 \
 	github.com/go-openapi/jsonpointer							 v1.0.0 \
+	github.com/go-openapi/jsonpointer							 v1.0.1 \
 	github.com/go-openapi/jsonreference							 v0.20.0 \
 	github.com/go-openapi/jsonreference							 v1.0.0 \
 	github.com/go-openapi/loads								 v0.21.2 \
-	github.com/go-openapi/loads								 v0.25.0 \
 	github.com/go-openapi/runtime								 v0.26.0 \
 	github.com/go-openapi/spec								 v0.20.8 \
-	github.com/go-openapi/spec								 v0.22.9 \
 	github.com/go-openapi/strfmt								 v0.21.7 \
-	github.com/go-openapi/strfmt								 v0.25.0 \
-	github.com/go-openapi/strfmt								 v0.27.0 \
+	github.com/go-openapi/strfmt								 v0.27.3 \
 	github.com/go-openapi/swag								 v0.22.3 \
 	github.com/go-openapi/swag								 v0.27.1 \
-	github.com/go-openapi/swag								 v0.28.0 \
 	github.com/go-openapi/swag/cmdutils							 v0.27.1 \
-	github.com/go-openapi/swag/cmdutils							 v0.28.0 \
 	github.com/go-openapi/swag/conv								 v0.27.1 \
-	github.com/go-openapi/swag/conv								 v0.28.0 \
 	github.com/go-openapi/swag/fileutils							 v0.27.1 \
-	github.com/go-openapi/swag/fileutils							 v0.28.0 \
 	github.com/go-openapi/swag/jsonutils							 v0.27.1 \
-	github.com/go-openapi/swag/jsonutils							 v0.28.0 \
 	github.com/go-openapi/swag/loading							 v0.27.1 \
-	github.com/go-openapi/swag/loading							 v0.28.0 \
 	github.com/go-openapi/swag/mangling							 v0.27.1 \
-	github.com/go-openapi/swag/mangling							 v0.28.0 \
 	github.com/go-openapi/swag/netutils							 v0.27.1 \
-	github.com/go-openapi/swag/netutils							 v0.28.0 \
 	github.com/go-openapi/swag/pools							 v0.27.1 \
-	github.com/go-openapi/swag/pools							 v0.28.0 \
 	github.com/go-openapi/swag/stringutils							 v0.27.1 \
-	github.com/go-openapi/swag/stringutils							 v0.28.0 \
 	github.com/go-openapi/swag/typeutils							 v0.27.1 \
-	github.com/go-openapi/swag/typeutils							 v0.28.0 \
 	github.com/go-openapi/swag/yamlutils							 v0.27.1 \
-	github.com/go-openapi/swag/yamlutils							 v0.28.0 \
 	github.com/go-openapi/testify/v2							 v2.6.1 \
 	github.com/go-openapi/testify/v2							 v2.7.0 \
 	github.com/go-openapi/validate								 v0.22.1 \
-	github.com/go-openapi/validate								 v0.26.1 \
 	github.com/go-pdf/fpdf									 v0.5.0 \
+	github.com/go-playground/locales							 v0.14.1 \
 	github.com/go-playground/universal-translator						 v0.18.1 \
 	github.com/go-playground/validator/v10							 v10.20.0 \
-	github.com/go-playground/validator/v10							 v10.28.0 \
-	github.com/go-playground/validator/v10							 v10.30.3 \
+	github.com/go-playground/validator/v10							 v10.30.5 \
 	github.com/go-resty/resty/v2								 v2.16.2 \
 	github.com/go-stack/stack								 v1.8.0 \
 	github.com/go-viper/mapstructure/v2							 v2.4.0 \
 	github.com/gobwas/glob									 v0.2.3 \
 	github.com/goccy/go-json								 v0.10.2 \
 	github.com/goccy/go-json								 v0.10.5 \
+	github.com/goccy/go-json								 v0.10.6 \
 	github.com/goccy/go-json								 v0.8.1 \
 	github.com/goccy/go-json								 v0.9.11 \
-	github.com/goccy/go-yaml								 v1.11.0 \
 	github.com/goccy/go-yaml								 v1.17.1 \
+	github.com/godbus/dbus/v5								 v5.1.0 \
+	github.com/gofrs/flock									 v0.13.0 \
 	github.com/gofrs/flock									 v0.8.1 \
 	github.com/gofrs/uuid									 v3.3.0+incompatible \
 	github.com/gofrs/uuid									 v4.0.0+incompatible \
@@ -2649,6 +2515,7 @@ MODGO_MODFILES =	\
 	github.com/golang-jwt/jwt/v5								 v5.2.2 \
 	github.com/golang-jwt/jwt/v5								 v5.2.3 \
 	github.com/golang-jwt/jwt/v5								 v5.3.0 \
+	github.com/golang-jwt/jwt/v5								 v5.3.1 \
 	github.com/golang/glog									 v0.0.0-20160126235308-23def4e6c14b \
 	github.com/golang/glog									 v1.0.0 \
 	github.com/golang/glog									 v1.1.0 \
@@ -2692,7 +2559,6 @@ MODGO_MODFILES =	\
 	github.com/google/flatbuffers								 v1.12.0 \
 	github.com/google/flatbuffers								 v1.12.1 \
 	github.com/google/flatbuffers								 v2.0.8+incompatible \
-	github.com/google/flatbuffers								 v23.5.26+incompatible \
 	github.com/google/flatbuffers								 v25.2.10+incompatible \
 	github.com/google/go-cmp								 v0.2.0 \
 	github.com/google/go-cmp								 v0.3.0 \
@@ -2710,7 +2576,6 @@ MODGO_MODFILES =	\
 	github.com/google/go-cmp								 v0.5.8 \
 	github.com/google/go-cmp								 v0.5.9 \
 	github.com/google/go-cmp								 v0.6.0 \
-	github.com/google/go-querystring							 v1.0.0 \
 	github.com/google/go-tpm-tools								 v0.3.13-0.20230620182252-4639ecce2aba \
 	github.com/google/gofuzz								 v1.0.0 \
 	github.com/google/martian/v3								 v3.0.0 \
@@ -2735,8 +2600,7 @@ MODGO_MODFILES =	\
 	github.com/google/pprof									 v0.0.0-20210720184732-4bb14d4b1be1 \
 	github.com/google/pprof									 v0.0.0-20240227163752-401108e1b7e7 \
 	github.com/google/pprof									 v0.0.0-20240625030939-27f56978b8b0 \
-	github.com/google/pprof									 v0.0.0-20260906184651-6331bc6350fe \
-	github.com/google/renameio								 v0.1.0 \
+	github.com/google/pprof									 v0.0.0-20260402051712-545e8a4df936 \
 	github.com/google/s2a-go								 v0.1.9 \
 	github.com/google/uuid									 v1.1.1 \
 	github.com/google/uuid									 v1.1.2 \
@@ -2748,11 +2612,8 @@ MODGO_MODFILES =	\
 	github.com/googleapis/enterprise-certificate-proxy					 v0.2.0 \
 	github.com/googleapis/enterprise-certificate-proxy					 v0.2.1 \
 	github.com/googleapis/enterprise-certificate-proxy					 v0.2.3 \
-	github.com/googleapis/enterprise-certificate-proxy					 v0.3.15 \
-	github.com/googleapis/enterprise-certificate-proxy					 v0.3.17 \
 	github.com/googleapis/enterprise-certificate-proxy					 v0.3.2 \
-	github.com/googleapis/enterprise-certificate-proxy					 v0.3.20 \
-	github.com/googleapis/enterprise-certificate-proxy					 v0.3.21 \
+	github.com/googleapis/enterprise-certificate-proxy					 v0.3.23 \
 	github.com/googleapis/enterprise-certificate-proxy					 v0.3.6 \
 	github.com/googleapis/gax-go/v2								 v2.0.4 \
 	github.com/googleapis/gax-go/v2								 v2.0.5 \
@@ -2761,34 +2622,29 @@ MODGO_MODFILES =	\
 	github.com/googleapis/gax-go/v2								 v2.12.3 \
 	github.com/googleapis/gax-go/v2								 v2.15.0 \
 	github.com/googleapis/gax-go/v2								 v2.2.0 \
-	github.com/googleapis/gax-go/v2								 v2.21.0 \
-	github.com/googleapis/gax-go/v2								 v2.22.0 \
-	github.com/googleapis/gax-go/v2								 v2.23.0 \
-	github.com/googleapis/gax-go/v2								 v2.24.0 \
-	github.com/googleapis/gax-go/v2								 v2.24.1 \
+	github.com/googleapis/gax-go/v2								 v2.26.2 \
 	github.com/googleapis/gax-go/v2								 v2.3.0 \
 	github.com/googleapis/gax-go/v2								 v2.4.0 \
 	github.com/googleapis/gax-go/v2								 v2.5.1 \
 	github.com/googleapis/gax-go/v2								 v2.6.0 \
 	github.com/googleapis/gax-go/v2								 v2.7.0 \
 	github.com/googleapis/gax-go/v2								 v2.7.1 \
-	github.com/gopacket/gopacket								 v1.7.2 \
-	github.com/gophercloud/gophercloud/v2							 v2.14.0 \
+	github.com/gophercloud/gophercloud/v2							 v2.15.0 \
 	github.com/gopherjs/gopherjs								 v0.0.0-20181017120253-0766667cb4d1 \
 	github.com/gorilla/mux									 v1.8.0 \
 	github.com/gorilla/securecookie								 v1.1.1 \
+	github.com/gorilla/sessions								 v1.2.1 \
 	github.com/gorilla/websocket								 v1.4.2 \
 	github.com/gorilla/websocket								 v1.5.3 \
 	github.com/grpc-ecosystem/go-grpc-middleware						 v1.0.0 \
 	github.com/grpc-ecosystem/grpc-gateway							 v1.9.0 \
 	github.com/grpc-ecosystem/grpc-gateway/v2						 v2.11.3 \
 	github.com/grpc-ecosystem/grpc-gateway/v2						 v2.16.0 \
-	github.com/grpc-ecosystem/grpc-gateway/v2						 v2.30.0 \
+	github.com/grpc-ecosystem/grpc-gateway/v2						 v2.31.0 \
 	github.com/grpc-ecosystem/grpc-gateway/v2						 v2.7.0 \
-	github.com/hamba/avro/v2								 v2.17.2 \
 	github.com/hashicorp/consul/api								 v1.1.0 \
 	github.com/hashicorp/consul/api								 v1.10.1 \
-	github.com/hashicorp/consul/api								 v1.34.4 \
+	github.com/hashicorp/consul/api								 v1.34.5 \
 	github.com/hashicorp/consul/sdk								 v0.1.1 \
 	github.com/hashicorp/errwrap								 v1.0.0 \
 	github.com/hashicorp/go-cleanhttp							 v0.5.0 \
@@ -2866,19 +2722,19 @@ MODGO_MODFILES =	\
 	github.com/klauspost/compress								 v1.17.7 \
 	github.com/klauspost/compress								 v1.17.8 \
 	github.com/klauspost/compress								 v1.18.0 \
-	github.com/klauspost/compress								 v1.18.6 \
 	github.com/klauspost/compress								 v1.18.7 \
-	github.com/klauspost/compress								 v1.19.1 \
 	github.com/klauspost/compress								 v1.19.2 \
 	github.com/klauspost/compress								 v1.20.0 \
 	github.com/klauspost/compress								 v1.20.1 \
+	github.com/klauspost/compress								 v1.20.3 \
+	github.com/klauspost/compress								 v1.20.4 \
 	github.com/klauspost/compress								 v1.4.1 \
 	github.com/klauspost/cpuid/v2								 v2.0.12 \
 	github.com/klauspost/cpuid/v2								 v2.0.9 \
 	github.com/klauspost/cpuid/v2								 v2.2.10 \
 	github.com/klauspost/cpuid/v2								 v2.2.11 \
-	github.com/klauspost/cpuid/v2								 v2.2.5 \
 	github.com/klauspost/cpuid/v2								 v2.2.7 \
+	github.com/klauspost/cpuid/v2								 v2.4.0 \
 	github.com/klauspost/pgzip								 v1.2.4 \
 	github.com/klauspost/pgzip								 v1.2.5 \
 	github.com/klauspost/pgzip								 v1.2.6 \
@@ -2891,7 +2747,6 @@ MODGO_MODFILES =	\
 	github.com/kr/text									 v0.1.0 \
 	github.com/leodido/go-urn								 v1.4.0 \
 	github.com/loov/hrtime									 v1.0.1 \
-	github.com/lucasb-eyer/go-colorful							 v1.4.0 \
 	github.com/lufia/plan9stats								 v0.0.0-20211012122336-39d0f177ccd0 \
 	github.com/lufia/plan9stats								 v0.0.0-20230110061619-bbe2e5e100de \
 	github.com/lufia/plan9stats								 v0.0.0-20260330125221-c963978e514e \
@@ -2908,6 +2763,7 @@ MODGO_MODFILES =	\
 	github.com/mattn/go-colorable								 v0.1.12 \
 	github.com/mattn/go-colorable								 v0.1.13 \
 	github.com/mattn/go-colorable								 v0.1.14 \
+	github.com/mattn/go-colorable								 v0.1.15 \
 	github.com/mattn/go-colorable								 v0.1.2 \
 	github.com/mattn/go-colorable								 v0.1.8 \
 	github.com/mattn/go-colorable								 v0.1.9 \
@@ -2915,7 +2771,6 @@ MODGO_MODFILES =	\
 	github.com/mattn/go-isatty								 v0.0.13 \
 	github.com/mattn/go-isatty								 v0.0.14 \
 	github.com/mattn/go-isatty								 v0.0.16 \
-	github.com/mattn/go-isatty								 v0.0.19 \
 	github.com/mattn/go-isatty								 v0.0.20 \
 	github.com/mattn/go-isatty								 v0.0.22 \
 	github.com/mattn/go-isatty								 v0.0.23 \
@@ -2924,10 +2779,8 @@ MODGO_MODFILES =	\
 	github.com/mattn/go-isatty								 v0.0.8 \
 	github.com/mattn/go-runewidth								 v0.0.13 \
 	github.com/mattn/go-runewidth								 v0.0.16 \
-	github.com/mattn/go-runewidth								 v0.0.20 \
 	github.com/mattn/go-runewidth								 v0.0.24 \
 	github.com/mattn/go-runewidth								 v0.0.28 \
-	github.com/mattn/go-runewidth								 v0.0.3 \
 	github.com/mattn/go-sqlite3								 v1.14.14 \
 	github.com/matttproud/golang_protobuf_extensions					 v1.0.1 \
 	github.com/mdlayher/ethtool								 v0.0.0-20210210192532-2b88debcdd43 \
@@ -2952,11 +2805,12 @@ MODGO_MODFILES =	\
 	github.com/mdlayher/socket								 v0.2.3 \
 	github.com/mdlayher/socket								 v0.4.1 \
 	github.com/mdlayher/socket								 v0.6.0 \
-	github.com/microsoft/go-mssqldb								 v1.7.0 \
+	github.com/mdlayher/vsock								 v1.3.0 \
 	github.com/miekg/dns									 v1.0.14 \
 	github.com/miekg/dns									 v1.1.54 \
 	github.com/miekg/dns									 v1.1.61 \
 	github.com/miekg/dns									 v1.1.72 \
+	github.com/miekg/dns									 v1.1.73 \
 	github.com/mitchellh/cli								 v1.0.0 \
 	github.com/mitchellh/cli								 v1.1.2 \
 	github.com/mitchellh/copystructure							 v1.0.0 \
@@ -2968,12 +2822,10 @@ MODGO_MODFILES =	\
 	github.com/mitchellh/mapstructure							 v1.4.1 \
 	github.com/mitchellh/mapstructure							 v1.5.0 \
 	github.com/mitchellh/reflectwalk							 v1.0.0 \
-	github.com/moby/go-archive								 v0.2.0 \
-	github.com/moby/moby/api								 v1.55.0 \
-	github.com/moby/moby/api								 v1.56.0 \
-	github.com/moby/moby/client								 v0.5.0 \
-	github.com/moby/moby/client								 v0.6.0 \
+	github.com/moby/moby/api								 v1.56.1 \
+	github.com/moby/moby/client								 v0.6.2 \
 	github.com/moby/sys/user								 v0.4.0 \
+	github.com/moby/sys/user								 v0.4.1 \
 	github.com/moby/sys/userns								 v0.1.0 \
 	github.com/moby/term									 v0.5.0 \
 	github.com/modern-go/concurrent								 v0.0.0-20180228061459-e0a39a4cb421 \
@@ -2982,16 +2834,17 @@ MODGO_MODFILES =	\
 	github.com/modern-go/reflect2								 v1.0.2 \
 	github.com/montanaflynn/stats								 v0.7.0 \
 	github.com/mwitkow/go-conntrack								 v0.0.0-20161129095857-cc309e4a2223 \
-	github.com/nats-io/nats.go								 v1.53.1 \
-	github.com/ncruces/go-strftime								 v1.0.0 \
+	github.com/nats-io/nats.go								 v1.55.0 \
+	github.com/nats-io/nkeys								 v0.4.16 \
+	github.com/oapi-codegen/runtime								 v1.7.0 \
 	github.com/oklog/run									 v1.1.0 \
-	github.com/oklog/ulid/v2								 v2.1.1 \
 	github.com/olekukonko/tablewriter							 v0.0.5 \
 	github.com/onsi/ginkgo									 v1.10.1 \
 	github.com/onsi/ginkgo									 v1.16.4 \
 	github.com/onsi/ginkgo									 v1.6.0 \
 	github.com/onsi/ginkgo									 v1.8.0 \
 	github.com/onsi/ginkgo/v2								 v2.11.0 \
+	github.com/onsi/ginkgo/v2								 v2.19.0 \
 	github.com/onsi/gomega									 v1.13.0 \
 	github.com/onsi/gomega									 v1.18.1 \
 	github.com/onsi/gomega									 v1.27.10 \
@@ -3017,7 +2870,6 @@ MODGO_MODFILES =	\
 	github.com/opencontainers/image-spec							 v1.1.0 \
 	github.com/opentracing/opentracing-go							 v1.2.0 \
 	github.com/openzipkin/zipkin-go								 v0.4.1 \
-	github.com/oracle/oci-go-sdk/v65							 v65.121.0 \
 	github.com/panjf2000/ants/v2								 v2.11.3 \
 	github.com/pascaldekloe/goe								 v0.0.0-20180627143212-57f6aae5913c \
 	github.com/pborman/getopt								 v0.0.0-20170112200414-7148bc3a4c30 \
@@ -3030,13 +2882,10 @@ MODGO_MODFILES =	\
 	github.com/pierrec/lz4/v4								 v4.0.3 \
 	github.com/pierrec/lz4/v4								 v4.1.15 \
 	github.com/pierrec/lz4/v4								 v4.1.17 \
-	github.com/pierrec/lz4/v4								 v4.1.18 \
 	github.com/pierrec/lz4/v4								 v4.1.21 \
 	github.com/pierrec/lz4/v4								 v4.1.22 \
-	github.com/pierrec/lz4/v4								 v4.1.27 \
 	github.com/pierrec/lz4/v4								 v4.1.28 \
-	github.com/pierrec/lz4/v4								 v4.1.29 \
-	github.com/pierrec/lz4/v4								 v4.1.30 \
+	github.com/pierrec/lz4/v4								 v4.1.33 \
 	github.com/pion/logging									 v0.2.2 \
 	github.com/pkg/browser									 v0.0.0-20210911075715-681adbf594b8 \
 	github.com/pkg/diff									 v0.0.0-20200914180035-5b29258ca4f7 \
@@ -3044,6 +2893,7 @@ MODGO_MODFILES =	\
 	github.com/pkg/errors									 v0.8.1 \
 	github.com/pkg/sftp									 v1.10.1 \
 	github.com/pkg/sftp									 v1.13.1 \
+	github.com/pkg/sftp									 v1.13.11 \
 	github.com/pkg/sftp									 v1.13.2 \
 	github.com/pmezard/go-difflib								 v1.0.0 \
 	github.com/posener/complete								 v1.1.1 \
@@ -3059,7 +2909,6 @@ MODGO_MODFILES =	\
 	github.com/prometheus/client_golang							 v1.16.0 \
 	github.com/prometheus/client_golang							 v1.20.5 \
 	github.com/prometheus/client_golang							 v1.23.2 \
-	github.com/prometheus/client_golang							 v1.24.1 \
 	github.com/prometheus/client_golang							 v1.4.0 \
 	github.com/prometheus/client_model							 v0.0.0-20180712105110-5c3871d89910 \
 	github.com/prometheus/client_model							 v0.0.0-20190129233127-fd36f4220a90 \
@@ -3077,9 +2926,8 @@ MODGO_MODFILES =	\
 	github.com/prometheus/common								 v0.44.0 \
 	github.com/prometheus/common								 v0.61.0 \
 	github.com/prometheus/common								 v0.66.1 \
-	github.com/prometheus/common								 v0.70.0 \
-	github.com/prometheus/common								 v0.71.0 \
 	github.com/prometheus/common								 v0.72.0 \
+	github.com/prometheus/common								 v0.72.1 \
 	github.com/prometheus/common								 v0.9.1 \
 	github.com/prometheus/procfs								 v0.0.0-20181005140218-185b4288413d \
 	github.com/prometheus/procfs								 v0.0.0-20190425082905-87a4384529e0 \
@@ -3090,7 +2938,6 @@ MODGO_MODFILES =	\
 	github.com/prometheus/procfs								 v0.15.1 \
 	github.com/prometheus/procfs								 v0.16.1 \
 	github.com/prometheus/procfs								 v0.21.0 \
-	github.com/prometheus/procfs								 v0.21.1 \
 	github.com/prometheus/procfs								 v0.22.0 \
 	github.com/prometheus/procfs								 v0.7.3 \
 	github.com/prometheus/procfs								 v0.8.0 \
@@ -3104,7 +2951,6 @@ MODGO_MODFILES =	\
 	github.com/rogpeppe/go-internal								 v1.11.0 \
 	github.com/rogpeppe/go-internal								 v1.12.0 \
 	github.com/rogpeppe/go-internal								 v1.14.1 \
-	github.com/rogpeppe/go-internal								 v1.15.0 \
 	github.com/rogpeppe/go-internal								 v1.3.0 \
 	github.com/rogpeppe/go-internal								 v1.6.1 \
 	github.com/rogpeppe/go-internal								 v1.9.0 \
@@ -3115,12 +2961,13 @@ MODGO_MODFILES =	\
 	github.com/ruudk/golang-pdf417								 v0.0.0-20181029194003-1af4ab5afa58 \
 	github.com/ryanuber/columnize								 v0.0.0-20160712163229-9b3edd62028f \
 	github.com/samber/lo									 v1.52.0 \
-	github.com/santhosh-tekuri/jsonschema/v6						 v6.0.2 \
 	github.com/shirou/gopsutil/v4								 v4.24.9 \
+	github.com/shirou/gopsutil/v4								 v4.26.10 \
 	github.com/shirou/gopsutil/v4								 v4.26.6 \
-	github.com/shirou/gopsutil/v4								 v4.26.8 \
+	github.com/shirou/gopsutil/v4								 v4.26.9 \
 	github.com/shopspring/decimal								 v1.2.0 \
 	github.com/shopspring/decimal								 v1.3.1 \
+	github.com/shopspring/decimal								 v1.4.0 \
 	github.com/sirupsen/logrus								 v1.10.1 \
 	github.com/sirupsen/logrus								 v1.2.0 \
 	github.com/sirupsen/logrus								 v1.4.1 \
@@ -3150,6 +2997,7 @@ MODGO_MODFILES =	\
 	github.com/spf13/cobra									 v1.7.0 \
 	github.com/spf13/cobra									 v1.8.0 \
 	github.com/spf13/jwalterweatherman							 v1.0.0 \
+	github.com/spf13/pflag									 v1.0.10 \
 	github.com/spf13/pflag									 v1.0.3 \
 	github.com/spf13/pflag									 v1.0.5 \
 	github.com/spf13/viper									 v1.12.0 \
@@ -3157,7 +3005,6 @@ MODGO_MODFILES =	\
 	github.com/spf13/viper									 v1.7.0 \
 	github.com/spf13/viper									 v1.7.1 \
 	github.com/spiffe/go-spiffe/v2								 v2.5.0 \
-	github.com/spiffe/go-spiffe/v2								 v2.7.0 \
 	github.com/stretchr/objx								 v0.1.0 \
 	github.com/stretchr/objx								 v0.1.1 \
 	github.com/stretchr/objx								 v0.3.0 \
@@ -3189,7 +3036,8 @@ MODGO_MODFILES =	\
 	github.com/subosito/gotenv								 v1.4.2 \
 	github.com/tedsuo/ifrit									 v0.0.0-20180802180643-bea94bb476cc \
 	github.com/tidwall/gjson								 v1.10.2 \
-	github.com/tidwall/gjson								 v1.14.2 \
+	github.com/tidwall/gjson								 v1.20.0 \
+	github.com/tidwall/match								 v1.1.1 \
 	github.com/tidwall/pretty								 v1.2.0 \
 	github.com/tidwall/tinylru								 v1.1.0 \
 	github.com/tinylib/msgp									 v1.6.4 \
@@ -3230,7 +3078,6 @@ MODGO_MODFILES =	\
 	go.bug.st/serial									 v1.5.0 \
 	go.etcd.io/bbolt									 v1.3.2 \
 	go.mongodb.org/mongo-driver								 v1.11.6 \
-	go.mongodb.org/mongo-driver								 v1.17.9 \
 	go.opencensus.io									 v0.21.0 \
 	go.opencensus.io									 v0.22.0 \
 	go.opencensus.io									 v0.22.2 \
@@ -3239,6 +3086,7 @@ MODGO_MODFILES =	\
 	go.opencensus.io									 v0.22.5 \
 	go.opencensus.io									 v0.23.0 \
 	go.opentelemetry.io/auto/sdk								 v1.1.0 \
+	go.opentelemetry.io/auto/sdk								 v1.2.1 \
 	go.opentelemetry.io/collector/component							 v0.81.0 \
 	go.opentelemetry.io/collector/confmap							 v0.81.0 \
 	go.opentelemetry.io/collector/consumer							 v0.101.0 \
@@ -3246,11 +3094,13 @@ MODGO_MODFILES =	\
 	go.opentelemetry.io/collector/featuregate						 v1.0.0-rcv0013 \
 	go.opentelemetry.io/collector/featuregate						 v1.41.0 \
 	go.opentelemetry.io/collector/featuregate						 v1.66.0 \
-	go.opentelemetry.io/collector/internal/testutil						 v0.160.0 \
+	go.opentelemetry.io/collector/featuregate						 v1.69.0 \
+	go.opentelemetry.io/collector/internal/testutil						 v0.163.0 \
 	go.opentelemetry.io/collector/pdata							 v0.60.0 \
 	go.opentelemetry.io/collector/pdata							 v1.0.0-rcv0013 \
 	go.opentelemetry.io/collector/pdata							 v1.41.0 \
 	go.opentelemetry.io/collector/pdata							 v1.66.0 \
+	go.opentelemetry.io/collector/pdata							 v1.69.0 \
 	go.opentelemetry.io/collector/pdata							 v1.8.0 \
 	go.opentelemetry.io/collector/pdata/pprofile						 v0.135.0 \
 	go.opentelemetry.io/collector/processor							 v0.81.0 \
@@ -3258,18 +3108,16 @@ MODGO_MODFILES =	\
 	go.opentelemetry.io/collector/semconv							 v0.60.0 \
 	go.opentelemetry.io/collector/semconv							 v0.81.0 \
 	go.opentelemetry.io/contrib/detectors/gcp						 v1.36.0 \
-	go.opentelemetry.io/contrib/detectors/gcp						 v1.44.0 \
+	go.opentelemetry.io/contrib/detectors/gcp						 v1.45.0 \
 	go.opentelemetry.io/contrib/instrumentation/google.golang.org/grpc/otelgrpc		 v0.42.1-0.20230612162650-64be7e574a17 \
 	go.opentelemetry.io/contrib/instrumentation/google.golang.org/grpc/otelgrpc		 v0.49.0 \
 	go.opentelemetry.io/contrib/instrumentation/google.golang.org/grpc/otelgrpc		 v0.61.0 \
 	go.opentelemetry.io/contrib/instrumentation/google.golang.org/grpc/otelgrpc		 v0.67.0 \
-	go.opentelemetry.io/contrib/instrumentation/google.golang.org/grpc/otelgrpc		 v0.68.0 \
 	go.opentelemetry.io/contrib/instrumentation/net/http/otelhttp				 v0.36.0 \
 	go.opentelemetry.io/contrib/instrumentation/net/http/otelhttp				 v0.42.0 \
 	go.opentelemetry.io/contrib/instrumentation/net/http/otelhttp				 v0.49.0 \
 	go.opentelemetry.io/contrib/instrumentation/net/http/otelhttp				 v0.60.0 \
 	go.opentelemetry.io/contrib/instrumentation/net/http/otelhttp				 v0.61.0 \
-	go.opentelemetry.io/contrib/instrumentation/net/http/otelhttp				 v0.67.0 \
 	go.opentelemetry.io/contrib/instrumentation/net/http/otelhttp				 v0.69.0 \
 	go.opentelemetry.io/contrib/instrumentation/net/http/otelhttp				 v0.70.0 \
 	go.opentelemetry.io/otel								 v1.10.0 \
@@ -3279,11 +3127,10 @@ MODGO_MODFILES =	\
 	go.opentelemetry.io/otel								 v1.29.0 \
 	go.opentelemetry.io/otel								 v1.35.0 \
 	go.opentelemetry.io/otel								 v1.36.0 \
-	go.opentelemetry.io/otel								 v1.38.0 \
 	go.opentelemetry.io/otel								 v1.40.0 \
-	go.opentelemetry.io/otel								 v1.43.0 \
 	go.opentelemetry.io/otel								 v1.44.0 \
 	go.opentelemetry.io/otel								 v1.45.0 \
+	go.opentelemetry.io/otel								 v1.46.0 \
 	go.opentelemetry.io/otel/exporters/otlp/otlptrace					 v1.16.0 \
 	go.opentelemetry.io/otel/exporters/otlp/otlptrace/otlptracegrpc				 v1.16.0 \
 	go.opentelemetry.io/otel/exporters/otlp/otlptrace/otlptracehttp				 v1.16.0 \
@@ -3296,20 +3143,17 @@ MODGO_MODFILES =	\
 	go.opentelemetry.io/otel/metric								 v1.35.0 \
 	go.opentelemetry.io/otel/metric								 v1.36.0 \
 	go.opentelemetry.io/otel/metric								 v1.40.0 \
-	go.opentelemetry.io/otel/metric								 v1.43.0 \
 	go.opentelemetry.io/otel/metric								 v1.44.0 \
 	go.opentelemetry.io/otel/metric								 v1.45.0 \
+	go.opentelemetry.io/otel/metric								 v1.46.0 \
 	go.opentelemetry.io/otel/sdk								 v1.16.0 \
 	go.opentelemetry.io/otel/sdk								 v1.21.0 \
 	go.opentelemetry.io/otel/sdk								 v1.29.0 \
 	go.opentelemetry.io/otel/sdk								 v1.36.0 \
 	go.opentelemetry.io/otel/sdk								 v1.40.0 \
-	go.opentelemetry.io/otel/sdk								 v1.43.0 \
-	go.opentelemetry.io/otel/sdk								 v1.44.0 \
 	go.opentelemetry.io/otel/sdk								 v1.45.0 \
 	go.opentelemetry.io/otel/sdk/metric							 v1.21.0 \
 	go.opentelemetry.io/otel/sdk/metric							 v1.36.0 \
-	go.opentelemetry.io/otel/sdk/metric							 v1.43.0 \
 	go.opentelemetry.io/otel/sdk/metric							 v1.45.0 \
 	go.opentelemetry.io/otel/trace								 v1.10.0 \
 	go.opentelemetry.io/otel/trace								 v1.16.0 \
@@ -3318,20 +3162,15 @@ MODGO_MODFILES =	\
 	go.opentelemetry.io/otel/trace								 v1.29.0 \
 	go.opentelemetry.io/otel/trace								 v1.35.0 \
 	go.opentelemetry.io/otel/trace								 v1.36.0 \
-	go.opentelemetry.io/otel/trace								 v1.38.0 \
 	go.opentelemetry.io/otel/trace								 v1.40.0 \
-	go.opentelemetry.io/otel/trace								 v1.43.0 \
 	go.opentelemetry.io/otel/trace								 v1.44.0 \
 	go.opentelemetry.io/otel/trace								 v1.45.0 \
+	go.opentelemetry.io/otel/trace								 v1.46.0 \
 	go.opentelemetry.io/proto/otlp								 v0.15.0 \
 	go.opentelemetry.io/proto/otlp								 v0.19.0 \
 	go.opentelemetry.io/proto/otlp								 v0.7.0 \
 	go.opentelemetry.io/proto/otlp								 v1.0.0 \
-	go.opentelemetry.io/proto/otlp								 v1.10.0 \
 	go.opentelemetry.io/proto/otlp								 v1.11.0 \
-	go.opentelemetry.io/proto/slim/otlp							 v1.11.0 \
-	go.opentelemetry.io/proto/slim/otlp/collector/profiles/v1development			 v0.4.0 \
-	go.opentelemetry.io/proto/slim/otlp/profiles/v1development				 v0.4.0 \
 	go.uber.org/atomic									 v1.10.0 \
 	go.uber.org/atomic									 v1.11.0 \
 	go.uber.org/atomic									 v1.4.0 \
@@ -3347,8 +3186,10 @@ MODGO_MODFILES =	\
 	go.uber.org/zap										 v1.27.0 \
 	go.yaml.in/yaml/v2									 v2.4.2 \
 	go.yaml.in/yaml/v2									 v2.4.3 \
+	go.yaml.in/yaml/v2									 v2.4.4 \
 	go.yaml.in/yaml/v3									 v3.0.3 \
 	go.yaml.in/yaml/v3									 v3.0.4 \
+	go.yaml.in/yaml/v3									 v3.0.5 \
 	golang.org/x/crypto									 v0.0.0-20180904163835-0709b304e793 \
 	golang.org/x/crypto									 v0.0.0-20181029021203-45a5f77698d3 \
 	golang.org/x/crypto									 v0.0.0-20190308221718-c2843e01d9a2 \
@@ -3378,7 +3219,6 @@ MODGO_MODFILES =	\
 	golang.org/x/crypto									 v0.22.0 \
 	golang.org/x/crypto									 v0.23.0 \
 	golang.org/x/crypto									 v0.26.0 \
-	golang.org/x/crypto									 v0.3.0 \
 	golang.org/x/crypto									 v0.31.0 \
 	golang.org/x/crypto									 v0.32.0 \
 	golang.org/x/crypto									 v0.37.0 \
@@ -3386,12 +3226,12 @@ MODGO_MODFILES =	\
 	golang.org/x/crypto									 v0.45.0 \
 	golang.org/x/crypto									 v0.46.0 \
 	golang.org/x/crypto									 v0.48.0 \
-	golang.org/x/crypto									 v0.51.0 \
 	golang.org/x/crypto									 v0.52.0 \
 	golang.org/x/crypto									 v0.53.0 \
 	golang.org/x/crypto									 v0.54.0 \
 	golang.org/x/crypto									 v0.55.0 \
 	golang.org/x/crypto									 v0.57.0 \
+	golang.org/x/crypto									 v0.58.0 \
 	golang.org/x/crypto									 v0.6.0 \
 	golang.org/x/crypto									 v0.7.0 \
 	golang.org/x/exp									 v0.0.0-20180321215751-8460e604b9de \
@@ -3417,7 +3257,6 @@ MODGO_MODFILES =	\
 	golang.org/x/exp									 v0.0.0-20240222234643-814bf88cf225 \
 	golang.org/x/exp									 v0.0.0-20240404231335-c0f41cb1a7a0 \
 	golang.org/x/exp									 v0.0.0-20240506185415-9bf2ced13842 \
-	golang.org/x/exp									 v0.0.0-20240719175910-8a7402abbf56 \
 	golang.org/x/exp									 v0.0.0-20240823005443-9b4947da3948 \
 	golang.org/x/exp									 v0.0.0-20241009180824-f66d83c29e7c \
 	golang.org/x/exp									 v0.0.0-20241204233417-43b7b7cde48d \
@@ -3425,8 +3264,8 @@ MODGO_MODFILES =	\
 	golang.org/x/exp									 v0.0.0-20260112195511-716be5621a96 \
 	golang.org/x/exp									 v0.0.0-20260218203240-3dfff04db8fa \
 	golang.org/x/exp									 v0.0.0-20260410095643-746e56fc9e2f \
-	golang.org/x/exp									 v0.0.0-20260709172345-9ea1abe57597 \
 	golang.org/x/exp									 v0.0.0-20260813180055-c1d0aacb2297 \
+	golang.org/x/exp									 v0.0.0-20261014143641-f0251eb4aa3e \
 	golang.org/x/exp/typeparams								 v0.0.0-20231108232855-2478ac86f678 \
 	golang.org/x/image									 v0.0.0-20180708004352-c73c2afc3b81 \
 	golang.org/x/image									 v0.0.0-20190227222117-0694c2d4d067 \
@@ -3461,18 +3300,15 @@ MODGO_MODFILES =	\
 	golang.org/x/mod									 v0.1.1-0.20191105210325-c90efee705ee \
 	golang.org/x/mod									 v0.1.1-0.20191107180719-034126e5016b \
 	golang.org/x/mod									 v0.12.0 \
-	golang.org/x/mod									 v0.13.0 \
 	golang.org/x/mod									 v0.15.0 \
 	golang.org/x/mod									 v0.17.0 \
 	golang.org/x/mod									 v0.18.0 \
 	golang.org/x/mod									 v0.2.0 \
 	golang.org/x/mod									 v0.23.0 \
-	golang.org/x/mod									 v0.24.0 \
 	golang.org/x/mod									 v0.3.0 \
 	golang.org/x/mod									 v0.30.0 \
 	golang.org/x/mod									 v0.32.0 \
 	golang.org/x/mod									 v0.33.0 \
-	golang.org/x/mod									 v0.35.0 \
 	golang.org/x/mod									 v0.37.0 \
 	golang.org/x/mod									 v0.38.0 \
 	golang.org/x/mod									 v0.4.0 \
@@ -3480,6 +3316,7 @@ MODGO_MODFILES =	\
 	golang.org/x/mod									 v0.4.2 \
 	golang.org/x/mod									 v0.40.0 \
 	golang.org/x/mod									 v0.41.0 \
+	golang.org/x/mod									 v0.42.0 \
 	golang.org/x/mod									 v0.5.0 \
 	golang.org/x/mod									 v0.5.1 \
 	golang.org/x/mod									 v0.6.0 \
@@ -3583,13 +3420,12 @@ MODGO_MODFILES =	\
 	golang.org/x/net									 v0.41.0 \
 	golang.org/x/net									 v0.42.0 \
 	golang.org/x/net									 v0.43.0 \
-	golang.org/x/net									 v0.44.0 \
 	golang.org/x/net									 v0.47.0 \
 	golang.org/x/net									 v0.48.0 \
 	golang.org/x/net									 v0.49.0 \
 	golang.org/x/net									 v0.5.0 \
+	golang.org/x/net									 v0.50.0 \
 	golang.org/x/net									 v0.51.0 \
-	golang.org/x/net									 v0.53.0 \
 	golang.org/x/net									 v0.55.0 \
 	golang.org/x/net									 v0.56.0 \
 	golang.org/x/net									 v0.57.0 \
@@ -3597,6 +3433,8 @@ MODGO_MODFILES =	\
 	golang.org/x/net									 v0.59.0 \
 	golang.org/x/net									 v0.6.0 \
 	golang.org/x/net									 v0.60.0 \
+	golang.org/x/net									 v0.61.0 \
+	golang.org/x/net									 v0.62.0 \
 	golang.org/x/net									 v0.7.0 \
 	golang.org/x/net									 v0.8.0 \
 	golang.org/x/net									 v0.9.0 \
@@ -3629,6 +3467,7 @@ MODGO_MODFILES =	\
 	golang.org/x/oauth2									 v0.30.0 \
 	golang.org/x/oauth2									 v0.34.0 \
 	golang.org/x/oauth2									 v0.36.0 \
+	golang.org/x/oauth2									 v0.37.0 \
 	golang.org/x/oauth2									 v0.4.0 \
 	golang.org/x/oauth2									 v0.5.0 \
 	golang.org/x/oauth2									 v0.6.0 \
@@ -3653,14 +3492,12 @@ MODGO_MODFILES =	\
 	golang.org/x/sync									 v0.11.0 \
 	golang.org/x/sync									 v0.12.0 \
 	golang.org/x/sync									 v0.16.0 \
-	golang.org/x/sync									 v0.17.0 \
 	golang.org/x/sync									 v0.19.0 \
-	golang.org/x/sync									 v0.20.0 \
 	golang.org/x/sync									 v0.21.0 \
 	golang.org/x/sync									 v0.22.0 \
 	golang.org/x/sync									 v0.23.0 \
+	golang.org/x/sync									 v0.24.0 \
 	golang.org/x/sync									 v0.3.0 \
-	golang.org/x/sync									 v0.4.0 \
 	golang.org/x/sync									 v0.5.0 \
 	golang.org/x/sync									 v0.6.0 \
 	golang.org/x/sync									 v0.7.0 \
@@ -3750,7 +3587,6 @@ MODGO_MODFILES =	\
 	golang.org/x/sys									 v0.0.0-20211025201205-69cdffdb9359 \
 	golang.org/x/sys									 v0.0.0-20211103235746-7861aae1554b \
 	golang.org/x/sys									 v0.0.0-20211110154304-99a53858aa08 \
-	golang.org/x/sys									 v0.0.0-20211117180635-dee7805ff2e1 \
 	golang.org/x/sys									 v0.0.0-20211124211545-fe61309f8881 \
 	golang.org/x/sys									 v0.0.0-20211205182925-97ca703d548d \
 	golang.org/x/sys									 v0.0.0-20211210111614-af8b64212486 \
@@ -3790,6 +3626,7 @@ MODGO_MODFILES =	\
 	golang.org/x/sys									 v0.24.0 \
 	golang.org/x/sys									 v0.25.0 \
 	golang.org/x/sys									 v0.26.0 \
+	golang.org/x/sys									 v0.27.0 \
 	golang.org/x/sys									 v0.28.0 \
 	golang.org/x/sys									 v0.29.0 \
 	golang.org/x/sys									 v0.3.0 \
@@ -3812,14 +3649,14 @@ MODGO_MODFILES =	\
 	golang.org/x/sys									 v0.46.0 \
 	golang.org/x/sys									 v0.47.0 \
 	golang.org/x/sys									 v0.48.0 \
+	golang.org/x/sys									 v0.49.0 \
 	golang.org/x/sys									 v0.5.0 \
 	golang.org/x/sys									 v0.6.0 \
 	golang.org/x/sys									 v0.7.0 \
 	golang.org/x/sys									 v0.8.0 \
 	golang.org/x/telemetry									 v0.0.0-20240228155512-f48c80bd79b2 \
 	golang.org/x/telemetry									 v0.0.0-20251111182119-bc8e575c7b54 \
-	golang.org/x/telemetry									 v0.0.0-20260708182218-49f421fb7959 \
-	golang.org/x/telemetry									 v0.0.0-20260908163034-4bcc4b2ee518 \
+	golang.org/x/telemetry									 v0.0.0-20261009151841-97e8ea77aa2a \
 	golang.org/x/term									 v0.0.0-20201126162022-7de9c90e9dd1 \
 	golang.org/x/term									 v0.0.0-20210615171337-6886f2dfbf5b \
 	golang.org/x/term									 v0.0.0-20210927222741-03fcf44c2211 \
@@ -3841,7 +3678,7 @@ MODGO_MODFILES =	\
 	golang.org/x/term									 v0.4.0 \
 	golang.org/x/term									 v0.41.0 \
 	golang.org/x/term									 v0.45.0 \
-	golang.org/x/term									 v0.46.0 \
+	golang.org/x/term									 v0.47.0 \
 	golang.org/x/term									 v0.5.0 \
 	golang.org/x/term									 v0.6.0 \
 	golang.org/x/term									 v0.7.0 \
@@ -3861,7 +3698,6 @@ MODGO_MODFILES =	\
 	golang.org/x/text									 v0.26.0 \
 	golang.org/x/text									 v0.27.0 \
 	golang.org/x/text									 v0.28.0 \
-	golang.org/x/text									 v0.29.0 \
 	golang.org/x/text									 v0.3.0 \
 	golang.org/x/text									 v0.3.1-0.20180807135948-17ff2d5776d2 \
 	golang.org/x/text									 v0.3.2 \
@@ -3875,13 +3711,13 @@ MODGO_MODFILES =	\
 	golang.org/x/text									 v0.32.0 \
 	golang.org/x/text									 v0.33.0 \
 	golang.org/x/text									 v0.34.0 \
-	golang.org/x/text									 v0.36.0 \
 	golang.org/x/text									 v0.37.0 \
-	golang.org/x/text									 v0.38.0 \
+	golang.org/x/text									 v0.39.0 \
 	golang.org/x/text									 v0.4.0 \
 	golang.org/x/text									 v0.40.0 \
 	golang.org/x/text									 v0.41.0 \
 	golang.org/x/text									 v0.42.0 \
+	golang.org/x/text									 v0.43.0 \
 	golang.org/x/text									 v0.5.0 \
 	golang.org/x/text									 v0.6.0 \
 	golang.org/x/text									 v0.7.0 \
@@ -3966,25 +3802,22 @@ MODGO_MODFILES =	\
 	golang.org/x/tools									 v0.1.7 \
 	golang.org/x/tools									 v0.1.8 \
 	golang.org/x/tools									 v0.1.9 \
-	golang.org/x/tools									 v0.11.0 \
 	golang.org/x/tools									 v0.13.0 \
-	golang.org/x/tools									 v0.14.0 \
 	golang.org/x/tools									 v0.2.0 \
 	golang.org/x/tools									 v0.21.1-0.20240508182429-e35e4ccd0d2d \
 	golang.org/x/tools									 v0.22.0 \
 	golang.org/x/tools									 v0.3.0 \
 	golang.org/x/tools									 v0.30.0 \
-	golang.org/x/tools									 v0.31.0 \
 	golang.org/x/tools									 v0.32.0 \
 	golang.org/x/tools									 v0.39.0 \
 	golang.org/x/tools									 v0.41.0 \
 	golang.org/x/tools									 v0.42.0 \
-	golang.org/x/tools									 v0.44.1-0.20260420230617-19499e7caabc \
 	golang.org/x/tools									 v0.47.0 \
 	golang.org/x/tools									 v0.48.0 \
 	golang.org/x/tools									 v0.49.0 \
 	golang.org/x/tools									 v0.50.0 \
 	golang.org/x/tools									 v0.51.0 \
+	golang.org/x/tools									 v0.52.0 \
 	golang.org/x/tools									 v0.6.0 \
 	golang.org/x/tools									 v0.7.0 \
 	golang.org/x/tools									 v0.9.3 \
@@ -4000,7 +3833,6 @@ MODGO_MODFILES =	\
 	golang.zx2c4.com/wireguard								 v0.0.0-20211129173154-2dd424e2d808 \
 	gonum.org/v1/gonum									 v0.0.0-20180816165407-929014505bf4 \
 	gonum.org/v1/gonum									 v0.11.0 \
-	gonum.org/v1/gonum									 v0.12.0 \
 	gonum.org/v1/gonum									 v0.8.2 \
 	gonum.org/v1/gonum									 v0.9.3 \
 	gonum.org/v1/plot									 v0.0.0-20190515093506-e2840ee46a6b \
@@ -4027,14 +3859,12 @@ MODGO_MODFILES =	\
 	google.golang.org/api									 v0.24.0 \
 	google.golang.org/api									 v0.247.0 \
 	google.golang.org/api									 v0.28.0 \
-	google.golang.org/api									 v0.280.0 \
-	google.golang.org/api									 v0.287.1 \
-	google.golang.org/api									 v0.288.0 \
 	google.golang.org/api									 v0.29.0 \
-	google.golang.org/api									 v0.293.0 \
-	google.golang.org/api									 v0.297.0 \
 	google.golang.org/api									 v0.30.0 \
-	google.golang.org/api									 v0.307.0 \
+	google.golang.org/api									 v0.302.0 \
+	google.golang.org/api									 v0.304.0 \
+	google.golang.org/api									 v0.305.0 \
+	google.golang.org/api									 v0.315.0 \
 	google.golang.org/api									 v0.35.0 \
 	google.golang.org/api									 v0.36.0 \
 	google.golang.org/api									 v0.4.0 \
@@ -4214,21 +4044,18 @@ MODGO_MODFILES =	\
 	google.golang.org/genproto								 v0.0.0-20230410155749-daa745c078e1 \
 	google.golang.org/genproto								 v0.0.0-20230525234025-438c736192d0 \
 	google.golang.org/genproto								 v0.0.0-20250603155806-513f23925822 \
-	google.golang.org/genproto								 v0.0.0-20260319201613-d00831a3d3e7 \
-	google.golang.org/genproto								 v0.0.0-20260519071638-aa98bba5eb94 \
 	google.golang.org/genproto/googleapis/api						 v0.0.0-20230525234020-1aefcd67740a \
 	google.golang.org/genproto/googleapis/api						 v0.0.0-20230822172742-b8732ec3820d \
 	google.golang.org/genproto/googleapis/api						 v0.0.0-20240429193739-8cf5692501f6 \
 	google.golang.org/genproto/googleapis/api						 v0.0.0-20240826202546-f6391c0de4c7 \
 	google.golang.org/genproto/googleapis/api						 v0.0.0-20250721164621-a45f3dfb1074 \
 	google.golang.org/genproto/googleapis/api						 v0.0.0-20250804133106-a7a43d27e69b \
-	google.golang.org/genproto/googleapis/api						 v0.0.0-20260414002931-afd174a4e478 \
-	google.golang.org/genproto/googleapis/api						 v0.0.0-20260519071638-aa98bba5eb94 \
-	google.golang.org/genproto/googleapis/api						 v0.0.0-20260630182238-925bb5da69e7 \
-	google.golang.org/genproto/googleapis/api						 v0.0.0-20260715232425-e75dac1f907d \
+	google.golang.org/genproto/googleapis/api						 v0.0.0-20260720211330-0afa2a65878a \
 	google.golang.org/genproto/googleapis/api						 v0.0.0-20260817212433-ac3dfec99bb1 \
-	google.golang.org/genproto/googleapis/api						 v0.0.0-20260904194346-d0f1323225a4 \
-	google.golang.org/genproto/googleapis/api						 v0.0.0-20260921155816-b14227669459 \
+	google.golang.org/genproto/googleapis/api						 v0.0.0-20260928230214-8a89bd6388cc \
+	google.golang.org/genproto/googleapis/api						 v0.0.0-20261005182115-fad411399dd8 \
+	google.golang.org/genproto/googleapis/api						 v0.0.0-20261012220534-4341edf3f941 \
+	google.golang.org/genproto/googleapis/api						 v0.0.0-20261019180522-ce908d29299b \
 	google.golang.org/genproto/googleapis/rpc						 v0.0.0-20230530153820-e85fd2cbaebc \
 	google.golang.org/genproto/googleapis/rpc						 v0.0.0-20230822172742-b8732ec3820d \
 	google.golang.org/genproto/googleapis/rpc						 v0.0.0-20231002182017-d307bd883b97 \
@@ -4243,18 +4070,15 @@ MODGO_MODFILES =	\
 	google.golang.org/genproto/googleapis/rpc						 v0.0.0-20250818200422-3122310a409c \
 	google.golang.org/genproto/googleapis/rpc						 v0.0.0-20251202230838-ff82c1b0f217 \
 	google.golang.org/genproto/googleapis/rpc						 v0.0.0-20260226221140-a57be14db171 \
-	google.golang.org/genproto/googleapis/rpc						 v0.0.0-20260414002931-afd174a4e478 \
-	google.golang.org/genproto/googleapis/rpc						 v0.0.0-20260519071638-aa98bba5eb94 \
-	google.golang.org/genproto/googleapis/rpc						 v0.0.0-20260526163538-3dc84a4a5aaa \
-	google.golang.org/genproto/googleapis/rpc						 v0.0.0-20260630182238-925bb5da69e7 \
 	google.golang.org/genproto/googleapis/rpc						 v0.0.0-20260706201446-f0a921348800 \
-	google.golang.org/genproto/googleapis/rpc						 v0.0.0-20260715232425-e75dac1f907d \
+	google.golang.org/genproto/googleapis/rpc						 v0.0.0-20260720211330-0afa2a65878a \
 	google.golang.org/genproto/googleapis/rpc						 v0.0.0-20260817212433-ac3dfec99bb1 \
-	google.golang.org/genproto/googleapis/rpc						 v0.0.0-20260819154853-08b0e4226688 \
-	google.golang.org/genproto/googleapis/rpc						 v0.0.0-20260825221802-da73d73af1c5 \
-	google.golang.org/genproto/googleapis/rpc						 v0.0.0-20260918162117-cecb64721679 \
-	google.golang.org/genproto/googleapis/rpc						 v0.0.0-20260921155816-b14227669459 \
 	google.golang.org/genproto/googleapis/rpc						 v0.0.0-20260928230214-8a89bd6388cc \
+	google.golang.org/genproto/googleapis/rpc						 v0.0.0-20261005182115-fad411399dd8 \
+	google.golang.org/genproto/googleapis/rpc						 v0.0.0-20261012220534-4341edf3f941 \
+	google.golang.org/genproto/googleapis/rpc						 v0.0.0-20261104224025-d1e00e9f33ab \
+	google.golang.org/genproto/googleapis/rpc						 v0.0.0-20261110000943-09e21b237f2c \
+	google.golang.org/genproto/googleapis/rpc						 v0.0.0-20261118221215-c8830f628b3f \
 	google.golang.org/grpc									 v1.19.0 \
 	google.golang.org/grpc									 v1.20.1 \
 	google.golang.org/grpc									 v1.21.1 \
@@ -4298,7 +4122,6 @@ MODGO_MODFILES =	\
 	google.golang.org/grpc									 v1.56.1 \
 	google.golang.org/grpc									 v1.56.3 \
 	google.golang.org/grpc									 v1.58.2 \
-	google.golang.org/grpc									 v1.58.3 \
 	google.golang.org/grpc									 v1.59.0 \
 	google.golang.org/grpc									 v1.60.1 \
 	google.golang.org/grpc									 v1.63.2 \
@@ -4310,8 +4133,6 @@ MODGO_MODFILES =	\
 	google.golang.org/grpc									 v1.76.0 \
 	google.golang.org/grpc									 v1.79.3 \
 	google.golang.org/grpc									 v1.81.1 \
-	google.golang.org/grpc									 v1.82.0 \
-	google.golang.org/grpc									 v1.83.1 \
 	google.golang.org/grpc									 v1.83.2 \
 	google.golang.org/grpc									 v1.84.0 \
 	google.golang.org/grpc/cmd/protoc-gen-go-grpc						 v1.1.0 \
@@ -4342,7 +4163,6 @@ MODGO_MODFILES =	\
 	google.golang.org/protobuf								 v1.36.11 \
 	google.golang.org/protobuf								 v1.36.12-0.20260120151049-f2248ac996af \
 	google.golang.org/protobuf								 v1.36.2 \
-	google.golang.org/protobuf								 v1.36.6 \
 	google.golang.org/protobuf								 v1.36.7 \
 	google.golang.org/protobuf								 v1.36.8 \
 	gopkg.in/check.v1									 v0.0.0-20161208181325-20d25e280405 \
@@ -4381,24 +4201,22 @@ MODGO_MODFILES =	\
 	honnef.co/go/tools									 v0.1.3 \
 	honnef.co/go/tools									 v0.2.1 \
 	honnef.co/go/tools									 v0.2.2 \
+	honnef.co/go/tools									 v0.8.1 \
 	howett.net/plist									 v0.0.0-20181124034731-591f970eefbb \
-	k8s.io/api										 v0.37.0 \
-	k8s.io/apimachinery									 v0.37.0 \
-	k8s.io/client-go									 v0.37.0 \
+	k8s.io/api										 v0.37.1 \
+	k8s.io/apimachinery									 v0.37.1 \
+	k8s.io/client-go									 v0.37.1 \
 	k8s.io/klog/v2										 v2.80.1 \
 	k8s.io/utils										 v0.0.0-20260210185600-b8788abfbbc2 \
 	k8s.io/utils										 v0.0.0-20260626114624-be93311217bd \
 	lukechampine.com/uint128								 v1.1.1 \
-	lukechampine.com/uint128								 v1.2.0 \
 	modernc.org/cc/v3									 v3.36.0 \
 	modernc.org/cc/v3									 v3.36.2 \
-	modernc.org/cc/v3									 v3.36.3 \
 	modernc.org/ccgo/v3									 v3.0.0-20220428102840-41399a37e894 \
 	modernc.org/ccgo/v3									 v3.0.0-20220430103911-bc99d88307be \
 	modernc.org/ccgo/v3									 v3.16.4 \
 	modernc.org/ccgo/v3									 v3.16.6 \
 	modernc.org/ccgo/v3									 v3.16.8 \
-	modernc.org/ccgo/v3									 v3.16.9 \
 	modernc.org/libc									 v0.0.0-20220428101251-2d5f3daf273b \
 	modernc.org/libc									 v1.16.0 \
 	modernc.org/libc									 v1.16.1 \
@@ -4406,29 +4224,23 @@ MODGO_MODFILES =	\
 	modernc.org/libc									 v1.16.19 \
 	modernc.org/libc									 v1.17.0 \
 	modernc.org/libc									 v1.17.1 \
-	modernc.org/libc									 v1.22.4 \
-	modernc.org/libc									 v1.74.4 \
-	modernc.org/libc									 v1.75.6 \
+	modernc.org/libc									 v1.79.0 \
 	modernc.org/mathutil									 v1.2.2 \
 	modernc.org/mathutil									 v1.4.1 \
 	modernc.org/mathutil									 v1.5.0 \
 	modernc.org/memory									 v1.1.1 \
-	modernc.org/memory									 v1.11.0 \
 	modernc.org/memory									 v1.2.0 \
 	modernc.org/memory									 v1.2.1 \
-	modernc.org/memory									 v1.5.0 \
 	modernc.org/opt										 v0.1.1 \
 	modernc.org/opt										 v0.1.3 \
 	modernc.org/sqlite									 v1.18.1 \
-	modernc.org/sqlite									 v1.21.2 \
-	modernc.org/sqlite									 v1.57.0 \
-	modernc.org/sqlite									 v1.58.0 \
+	modernc.org/sqlite									 v1.61.1 \
+	modernc.org/sqlite									 v1.62.0 \
 	modernc.org/strutil									 v1.1.1 \
 	modernc.org/strutil									 v1.1.3 \
 	modernc.org/token									 v1.0.0 \
-	pgregory.net/rapid									 v1.1.0 \
 	sigs.k8s.io/randfill									 v0.0.0-20250304075658-069ef1bbf016 \
 	sigs.k8s.io/structured-merge-diff/v6							 v6.4.1 \
-	software.sslmate.com/src/go-pkcs12							 v0.7.0 \
+	software.sslmate.com/src/go-pkcs12							 v0.7.2 \
 	software.sslmate.com/src/go-pkcs12							 v0.7.3
 
