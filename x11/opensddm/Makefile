@@ -1,6 +1,6 @@
 COMMENT =	QML based X11 and Wayland display manager
 
-DISTNAME =	opensddm-0.21.2
+DISTNAME =	opensddm-0.21.3
 
 CATEGORIES =	x11 wayland
 
@@ -32,8 +32,6 @@ CONFIGURE_ARGS=		-DSTATE_DIR=${BASELOCALSTATEDIR}/db/opensddm \
 			-DRST2MAN_EXECUTABLE=${LOCALBASE}/bin/rst2man
 
 CXXFLAGS +=		-I${LOCALBASE}/include/ -I${X11BASE}/include/
-
-WRKDIST =		${WRKDIR}/${PKGSTEM}
 
 post-install:
 	${INSTALL_DATA_DIR} ${PREFIX}/share/examples/opensddm/etc/pam.d
