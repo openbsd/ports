@@ -1462,6 +1462,7 @@ share/vim/${P}/indent/sql.vim
 share/vim/${P}/indent/sqlanywhere.vim
 share/vim/${P}/indent/sshconfig.vim
 share/vim/${P}/indent/stylus.vim
+share/vim/${P}/indent/swift.vim
 share/vim/${P}/indent/systemverilog.vim
 share/vim/${P}/indent/tcl.vim
 share/vim/${P}/indent/tcsh.vim
