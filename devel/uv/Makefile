@@ -1,16 +1,10 @@
 # ring-v0.17 does not support this arch
 NOT_FOR_ARCHS =		sparc64
 
-# aws-lc-sys has constants in .text
-# https://github.com/awslabs/s2n-bignum/pull/242
-# aws-lc-rs has old Keccak perlasm
-.if ${MACHINE_ARCH} == "amd64" || ${MACHINE_ARCH} == "aarch64"
-USE_NOEXECONLY =	Yes
-.endif
-
 COMMENT =		Python package and project manager
 
 MODPY_DISTV =		0.13.16
+REVISION =		0
 GH_ACCOUNT =		astral-sh
 GH_PROJECT =		uv
 GH_TAGNAME =		${MODPY_DISTV}
