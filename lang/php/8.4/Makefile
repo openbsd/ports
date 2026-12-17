@@ -1,4 +1,4 @@
-PHP_VERSION=	8.4.28
+PHP_VERSION=	8.4.29
 
 # keep above 8.0-stable
 REVISION=	0
