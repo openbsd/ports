@@ -5,7 +5,7 @@ COMMENT-doc=	documentation for LibreNMS
 # https://docs.librenms.org/General/Changelog/
 GH_ACCOUNT=	librenms
 GH_PROJECT=	librenms
-GH_TAGNAME=	26.12.0
+GH_TAGNAME=	26.12.1
 
 # strip off last component, don't normally rebuild vendor file for minor
 DISTFILES.dep=	librenms-${GH_TAGNAME:R}-vendor.tar.xz
