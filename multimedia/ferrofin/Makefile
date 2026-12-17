@@ -2,14 +2,9 @@
 # ${MODCARGO_VENDOR_DIR}/wasmtime-*/src/runtime/vm/sys/unix/signals.rs
 ONLY_FOR_ARCHS =	amd64
 
-# aws-lc-sys has constants in .text
-# https://github.com/awslabs/s2n-bignum/pull/242
-.if ${MACHINE_ARCH} == "amd64" || ${MACHINE_ARCH} == "aarch64"
-USE_NOEXECONLY =	Yes
-.endif
-
 COMMENT =		API compatible Jellyfin server in Rust
 DIST_TUPLE =		github	mangoleaf	ferrofin	v1.5.3	.
+REVISION =		0
 CATEGORIES =		multimedia net
 
 # https://github.com/jellyfin/jellyfin-web needs 'npm run build:propduction'

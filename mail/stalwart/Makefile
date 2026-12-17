@@ -2,8 +2,6 @@ COMMENT =		JMAP/IMAP/SMTP server
 
 # stalwart uses rocksdb, which is 64-bit only
 ONLY_FOR_ARCHS =	${LP64_ARCHS}
-# uses aws-lc-rs
-USE_NOEXECONLY =	Yes
 
 GH_ACCOUNT =		stalwartlabs
 GH_PROJECT =		stalwart
@@ -11,6 +9,7 @@ CATEGORIES =		mail
 # AGPLv3
 PERMIT_PACKAGE =	Yes
 GH_TAGNAME =		v1.2.3
+REVISION =		0
 PKGNAME =		stalwart-mail-${GH_TAGNAME:S/v//}
 
 HOMEPAGE =	https://stalw.art/
