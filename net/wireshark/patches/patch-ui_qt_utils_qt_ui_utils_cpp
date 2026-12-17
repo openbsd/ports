@@ -4,7 +4,7 @@ sandboxing environments like flatpak so the whole block is not useful.
 Index: ui/qt/utils/qt_ui_utils.cpp
 --- ui/qt/utils/qt_ui_utils.cpp.orig
 +++ ui/qt/utils/qt_ui_utils.cpp
-@@ -245,6 +245,7 @@ void desktop_show_in_folder(const QString file_path)
+@@ -277,6 +277,7 @@ void desktop_show_in_folder(const QString file_path)
  
      // If that failed, perhaps we are sandboxed.  Try using Portal Services.
      // https://flatpak.github.io/xdg-desktop-portal/docs/doc-org.freedesktop.portal.OpenURI.html
@@ -12,7 +12,7 @@ Index: ui/qt/utils/qt_ui_utils.cpp
      if (!success) {
          const int flags =
  #ifdef O_PATH
-@@ -268,6 +269,7 @@ void desktop_show_in_folder(const QString file_path)
+@@ -300,6 +301,7 @@ void desktop_show_in_folder(const QString file_path)
              ws_close(fd);
          }
      }
