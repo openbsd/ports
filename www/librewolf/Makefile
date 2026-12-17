@@ -13,8 +13,9 @@ ONLY_FOR_ARCHS =	amd64 aarch64 riscv64
 
 # If upstream adds revision number -x, it will become plx in OpenBSD, e.g.
 # librewolf-149.0.2-2 (upstream) becomes librewolf-149.0.2pl2 (patch level 2)
+# keep REVISION above -stable
 REVISION =	0
-MOZILLA_DIST_VERSION =	162.0-1
+MOZILLA_DIST_VERSION =	162.0.1-1
 MOZILLA_VERSION =	${MOZILLA_DIST_VERSION:C/-([0-9]+)$/pl\1/}
 
 MOZILLA_PROJECT =	librewolf
@@ -24,7 +25,7 @@ MAINTAINER =		Leah Rowe <leah@libreboot.org> \
 
 # LibreWolf doesn't provide PGO data, but we use the data
 # provided by FireFox releases, re-using the OpenBSD distfile
-MOZILLA_PROFDATA_TASKID =	ZCmFQ2cvRsmPkkvi-KE5Og
+MOZILLA_PROFDATA_TASKID =	eZaG4D_ES8C6928QF5FohA
 FFVERSION =			${MOZILLA_DIST_VERSION:C/-([0-9]+)$//}
 FFDIST =			firefox-${FFVERSION}.source
 DISTFILES.profdata = ${FFDIST}-profdata.tar.xz{profdata.tar.xz}
@@ -81,7 +82,7 @@ CONFIGURE_ENV +=	CPPFLAGS=-Wno-backend-plugin
 CONFIGURE_ENV +=	LDFLAGS="-Wl,--threads=4 --ld-path=${WRKDIR}/bin/ld"
 MAKE_ENV +=		LDFLAGS="-Wl,--threads=4 --ld-path=${WRKDIR}/bin/ld"
 # 2026497
-CONFIGURE_ENV +=       MACH_BUILD_PYTHON_NATIVE_PACKAGE_SOURCE=none
+CONFIGURE_ENV +=	MACH_BUILD_PYTHON_NATIVE_PACKAGE_SOURCE=none
 
 MOZILLA_USE_MACH =	Yes
 MOZILLA_USE_DBUS =	Yes
