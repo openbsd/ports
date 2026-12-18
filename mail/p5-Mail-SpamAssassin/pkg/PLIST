@@ -45,12 +45,27 @@ ${P5SITE}/Mail/SpamAssassin/Constants.pm
 ${P5SITE}/Mail/SpamAssassin/DBBasedAddrList.pm
 ${P5SITE}/Mail/SpamAssassin/Dns.pm
 ${P5SITE}/Mail/SpamAssassin/DnsResolver.pm
+${P5SITE}/Mail/SpamAssassin/FuzzyHash/
+${P5SITE}/Mail/SpamAssassin/FuzzyHash.pm
+${P5SITE}/Mail/SpamAssassin/FuzzyHash/Util.pm
+${P5SITE}/Mail/SpamAssassin/FuzzyHash/ZOrder.pm
 ${P5SITE}/Mail/SpamAssassin/GeoDB.pm
 ${P5SITE}/Mail/SpamAssassin/HTML/
 ${P5SITE}/Mail/SpamAssassin/HTML.pm
 ${P5SITE}/Mail/SpamAssassin/HTML/Color.pm
+${P5SITE}/Mail/SpamAssassin/Handler/
+${P5SITE}/Mail/SpamAssassin/Handler.pm
+${P5SITE}/Mail/SpamAssassin/Handler/Archive.pm
+${P5SITE}/Mail/SpamAssassin/Handler/HTML.pm
+${P5SITE}/Mail/SpamAssassin/Handler/ICS.pm
+${P5SITE}/Mail/SpamAssassin/Handler/Image.pm
+${P5SITE}/Mail/SpamAssassin/Handler/PDF.pm
+${P5SITE}/Mail/SpamAssassin/Handler/SVG.pm
+${P5SITE}/Mail/SpamAssassin/Handler/Script.pm
 ${P5SITE}/Mail/SpamAssassin/Header/
 ${P5SITE}/Mail/SpamAssassin/Header.pm
+${P5SITE}/Mail/SpamAssassin/Header/ArcAuthenticationResults.pm
+${P5SITE}/Mail/SpamAssassin/Header/AuthenticationResults.pm
 ${P5SITE}/Mail/SpamAssassin/Header/ParameterHeader.pm
 ${P5SITE}/Mail/SpamAssassin/Locales.pm
 ${P5SITE}/Mail/SpamAssassin/Locker/
@@ -71,11 +86,23 @@ ${P5SITE}/Mail/SpamAssassin/Message/Metadata.pm
 ${P5SITE}/Mail/SpamAssassin/Message/Metadata/Received.pm
 ${P5SITE}/Mail/SpamAssassin/Message/Node.pm
 ${P5SITE}/Mail/SpamAssassin/NetSet.pm
+${P5SITE}/Mail/SpamAssassin/PDF/
+${P5SITE}/Mail/SpamAssassin/PDF/Context/
+${P5SITE}/Mail/SpamAssassin/PDF/Context.pm
+${P5SITE}/Mail/SpamAssassin/PDF/Context/Info.pm
+${P5SITE}/Mail/SpamAssassin/PDF/Core.pm
+${P5SITE}/Mail/SpamAssassin/PDF/Filter/
+${P5SITE}/Mail/SpamAssassin/PDF/Filter/ASCII85Decode.pm
+${P5SITE}/Mail/SpamAssassin/PDF/Filter/Decrypt.pm
+${P5SITE}/Mail/SpamAssassin/PDF/Filter/FlateDecode.pm
+${P5SITE}/Mail/SpamAssassin/PDF/Filter/LZWDecode.pm
+${P5SITE}/Mail/SpamAssassin/PDF/Parser.pm
 ${P5SITE}/Mail/SpamAssassin/PerMsgLearner.pm
 ${P5SITE}/Mail/SpamAssassin/PerMsgStatus.pm
 ${P5SITE}/Mail/SpamAssassin/PersistentAddrList.pm
 ${P5SITE}/Mail/SpamAssassin/Plugin/
 ${P5SITE}/Mail/SpamAssassin/Plugin.pm
+${P5SITE}/Mail/SpamAssassin/Plugin/ARC.pm
 ${P5SITE}/Mail/SpamAssassin/Plugin/ASN.pm
 ${P5SITE}/Mail/SpamAssassin/Plugin/AWL.pm
 ${P5SITE}/Mail/SpamAssassin/Plugin/AccessDB.pm
@@ -102,6 +129,7 @@ ${P5SITE}/Mail/SpamAssassin/Plugin/HeaderEval.pm
 ${P5SITE}/Mail/SpamAssassin/Plugin/ImageInfo.pm
 ${P5SITE}/Mail/SpamAssassin/Plugin/MIMEEval.pm
 ${P5SITE}/Mail/SpamAssassin/Plugin/MIMEHeader.pm
+${P5SITE}/Mail/SpamAssassin/Plugin/NeuralNetwork.pm
 ${P5SITE}/Mail/SpamAssassin/Plugin/OLEVBMacro.pm
 ${P5SITE}/Mail/SpamAssassin/Plugin/OneLineBodyRuleType.pm
 ${P5SITE}/Mail/SpamAssassin/Plugin/PDFInfo.pm
@@ -143,6 +171,7 @@ ${P5SITE}/Mail/SpamAssassin/SQLBasedAddrList.pm
 ${P5SITE}/Mail/SpamAssassin/SpamdForkScaling.pm
 ${P5SITE}/Mail/SpamAssassin/SubProcBackChannel.pm
 ${P5SITE}/Mail/SpamAssassin/Timeout.pm
+${P5SITE}/Mail/SpamAssassin/URI.pm
 ${P5SITE}/Mail/SpamAssassin/Util/
 ${P5SITE}/Mail/SpamAssassin/Util.pm
 @comment ${P5SITE}/Mail/SpamAssassin/Util.pm.beforesubst
@@ -151,6 +180,7 @@ ${P5SITE}/Mail/SpamAssassin/Util/Progress.pm
 ${P5SITE}/Mail/SpamAssassin/Util/ScopedTimer.pm
 ${P5SITE}/Mail/SpamAssassin/Util/TieOneStringHash.pm
 ${P5SITE}/Mail/SpamAssassin/Util/TinyRedis.pm
+${P5SITE}/Mail/SpamAssassin/Util/Zip.pm
 ${P5SITE}/spamassassin-run.pod
 @man man/man1/sa-awl.1
 @man man/man1/sa-check_spamd.1
@@ -179,9 +209,22 @@ ${P5SITE}/spamassassin-run.pod
 @man man/man3p/Mail::SpamAssassin::Conf::Parser.3p
 @man man/man3p/Mail::SpamAssassin::Conf::SQL.3p
 @man man/man3p/Mail::SpamAssassin::DnsResolver.3p
+@man man/man3p/Mail::SpamAssassin::FuzzyHash.3p
+@man man/man3p/Mail::SpamAssassin::FuzzyHash::Util.3p
+@man man/man3p/Mail::SpamAssassin::FuzzyHash::ZOrder.3p
 @man man/man3p/Mail::SpamAssassin::GeoDB.3p
 @man man/man3p/Mail::SpamAssassin::HTML::Color.3p
+@man man/man3p/Mail::SpamAssassin::Handler.3p
+@man man/man3p/Mail::SpamAssassin::Handler::Archive.3p
+@man man/man3p/Mail::SpamAssassin::Handler::HTML.3p
+@man man/man3p/Mail::SpamAssassin::Handler::ICS.3p
+@man man/man3p/Mail::SpamAssassin::Handler::Image.3p
+@man man/man3p/Mail::SpamAssassin::Handler::PDF.3p
+@man man/man3p/Mail::SpamAssassin::Handler::SVG.3p
+@man man/man3p/Mail::SpamAssassin::Handler::Script.3p
 @man man/man3p/Mail::SpamAssassin::Header.3p
+@man man/man3p/Mail::SpamAssassin::Header::ArcAuthenticationResults.3p
+@man man/man3p/Mail::SpamAssassin::Header::AuthenticationResults.3p
 @man man/man3p/Mail::SpamAssassin::Header::ParameterHeader.3p
 @man man/man3p/Mail::SpamAssassin::Logger.3p
 @man man/man3p/Mail::SpamAssassin::Logger::File.3p
@@ -190,10 +233,14 @@ ${P5SITE}/spamassassin-run.pod
 @man man/man3p/Mail::SpamAssassin::Message.3p
 @man man/man3p/Mail::SpamAssassin::Message::Metadata.3p
 @man man/man3p/Mail::SpamAssassin::Message::Node.3p
+@man man/man3p/Mail::SpamAssassin::PDF::Core.3p
+@man man/man3p/Mail::SpamAssassin::PDF::Filter::Decrypt.3p
+@man man/man3p/Mail::SpamAssassin::PDF::Parser.3p
 @man man/man3p/Mail::SpamAssassin::PerMsgLearner.3p
 @man man/man3p/Mail::SpamAssassin::PerMsgStatus.3p
 @man man/man3p/Mail::SpamAssassin::PersistentAddrList.3p
 @man man/man3p/Mail::SpamAssassin::Plugin.3p
+@man man/man3p/Mail::SpamAssassin::Plugin::ARC.3p
 @man man/man3p/Mail::SpamAssassin::Plugin::ASN.3p
 @man man/man3p/Mail::SpamAssassin::Plugin::AWL.3p
 @man man/man3p/Mail::SpamAssassin::Plugin::AccessDB.3p
@@ -216,6 +263,7 @@ ${P5SITE}/spamassassin-run.pod
 @man man/man3p/Mail::SpamAssassin::Plugin::HeaderEval.3p
 @man man/man3p/Mail::SpamAssassin::Plugin::MIMEEval.3p
 @man man/man3p/Mail::SpamAssassin::Plugin::MIMEHeader.3p
+@man man/man3p/Mail::SpamAssassin::Plugin::NeuralNetwork.3p
 @man man/man3p/Mail::SpamAssassin::Plugin::OLEVBMacro.3p
 @man man/man3p/Mail::SpamAssassin::Plugin::OneLineBodyRuleType.3p
 @man man/man3p/Mail::SpamAssassin::Plugin::PDFInfo.3p
@@ -251,9 +299,11 @@ ${P5SITE}/spamassassin-run.pod
 @man man/man3p/Mail::SpamAssassin::SQLBasedAddrList.3p
 @man man/man3p/Mail::SpamAssassin::SubProcBackChannel.3p
 @man man/man3p/Mail::SpamAssassin::Timeout.3p
+@man man/man3p/Mail::SpamAssassin::URI.3p
 @man man/man3p/Mail::SpamAssassin::Util.3p
 @man man/man3p/Mail::SpamAssassin::Util::DependencyInfo.3p
 @man man/man3p/Mail::SpamAssassin::Util::Progress.3p
+@man man/man3p/Mail::SpamAssassin::Util::Zip.3p
 @man man/man3p/spamassassin-run.3p
 share/doc/SpamAssassin/
 share/doc/SpamAssassin/CREDITS
@@ -267,6 +317,8 @@ share/doc/SpamAssassin/ldap/
 share/doc/SpamAssassin/ldap/README
 share/doc/SpamAssassin/ldap/README.testing
 share/doc/SpamAssassin/ldap/sa_test.ldif
+share/doc/SpamAssassin/ldap/sa_test_db.ldif
+share/doc/SpamAssassin/ldap/sa_test_schema.ldif
 share/doc/SpamAssassin/procmailrc.example
 share/doc/SpamAssassin/sample-nonspam.txt
 share/doc/SpamAssassin/sample-spam.txt
@@ -282,6 +334,15 @@ share/doc/SpamAssassin/sql/bayes_pg.sql
 share/doc/SpamAssassin/sql/decodeshorturl_mysql.sql
 share/doc/SpamAssassin/sql/decodeshorturl_pg.sql
 share/doc/SpamAssassin/sql/decodeshorturl_sqlite.sql
+share/doc/SpamAssassin/sql/extracttext_mysql.sql
+share/doc/SpamAssassin/sql/extracttext_pg.sql
+share/doc/SpamAssassin/sql/extracttext_sqlite.sql
+share/doc/SpamAssassin/sql/migrate_decodeshorturl_to_redirectors_mysql.sql
+share/doc/SpamAssassin/sql/migrate_decodeshorturl_to_redirectors_pg.sql
+share/doc/SpamAssassin/sql/migrate_decodeshorturl_to_redirectors_sqlite.sql
+share/doc/SpamAssassin/sql/neural_mysql.sql
+share/doc/SpamAssassin/sql/neural_pg.sql
+share/doc/SpamAssassin/sql/neural_sqlite.sql
 share/doc/SpamAssassin/sql/redirectors_mysql.sql
 share/doc/SpamAssassin/sql/redirectors_pg.sql
 share/doc/SpamAssassin/sql/redirectors_sqlite.sql
@@ -291,6 +352,15 @@ share/doc/SpamAssassin/sql/txrep_sqlite.sql
 share/doc/SpamAssassin/sql/userpref_mysql.sql
 share/doc/SpamAssassin/sql/userpref_pg.sql
 share/doc/pkg-readmes/${PKGSTEM}
+share/doc/spamassassin/
+share/doc/spamassassin/HOWTO.Bayes-Redis/
+share/doc/spamassassin/HOWTO.Bayes-Redis/Redis-server/
+share/doc/spamassassin/HOWTO.Bayes-Redis/Redis-server/RH-redis-server.init
+share/doc/spamassassin/HOWTO.Bayes-Redis/Redis-server/redis.conf
+share/doc/spamassassin/HOWTO.Bayes-Redis/SA-rule/
+share/doc/spamassassin/HOWTO.Bayes-Redis/SA-rule/bayes_redis.cf
+share/doc/spamassassin/HOWTO.Bayes-Redis/readme.txt
+share/doc/spamassassin/Redirectors-Selenium-Security.pod
 share/examples/SpamAssassin/
 @sample ${CONFDIR}/
 share/examples/SpamAssassin/init.pre
@@ -320,6 +390,8 @@ share/examples/SpamAssassin/v401.pre
 @sample ${CONFDIR}/v401.pre
 share/examples/SpamAssassin/v402.pre
 @sample ${CONFDIR}/v402.pre
+share/examples/SpamAssassin/v403.pre
+@sample ${CONFDIR}/v403.pre
 share/spamassassin/
 share/spamassassin/10_default_prefs.cf
 share/spamassassin/10_hasbase.cf
@@ -349,6 +421,7 @@ share/spamassassin/20_vbounce.cf
 share/spamassassin/23_bayes.cf
 share/spamassassin/25_accessdb.cf
 share/spamassassin/25_antivirus.cf
+share/spamassassin/25_arc.cf
 share/spamassassin/25_asn.cf
 share/spamassassin/25_dcc.cf
 share/spamassassin/25_dkim.cf
