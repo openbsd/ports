@@ -1,8 +1,9 @@
 COMMENT=	web-based rack/IP management
 
-DISTNAME=	RackTables-0.22.0
+DISTNAME=	RackTables-0.22.1
+# keep above 8.0-stable
+REVISION=	0
 PKGNAME=	${DISTNAME:L}
-REVISION=	2
 CATEGORIES=	www
 
 HOMEPAGE=	https://www.racktables.org/

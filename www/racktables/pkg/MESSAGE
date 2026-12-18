@@ -1,0 +1,4 @@
+RackTables has some.known vulnerabilities, it is recommended not to expose
+it to untrusted access (e.g. blocked in web server config or firewall or
+on an unroutable address) and to use a separate web browser instance (some
+are XSS/XSRF).
