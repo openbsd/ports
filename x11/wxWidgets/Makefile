@@ -3,6 +3,7 @@ COMMENT-media =		wxMediaCtrl class for wxWidgets
 COMMENT-webview =	wxWebView class for wxWidgets
 
 V =			3.2.12
+REVISION-main =		0
 DISTNAME =		wxWidgets-${V}
 PKGNAME-main =		wxWidgets-gtk3-${V}
 PKGNAME-media =		wxWidgets-media-${V}

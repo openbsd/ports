@@ -1,0 +1,29 @@
+Index: src/unix/stdpaths.cpp
+--- src/unix/stdpaths.cpp.orig
++++ src/unix/stdpaths.cpp
+@@ -38,6 +38,10 @@
+     #include <unistd.h>
+ #endif
+ 
++#if defined( __OpenBSD__ )
++    #include <sys/param.h>
++#endif
++
+ // ============================================================================
+ // common VMS/Unix part of wxStandardPaths implementation
+ // ============================================================================
+@@ -168,6 +172,14 @@ wxString wxStandardPaths::GetExecutablePath() const
+ 
+     if ( !exeStr.empty() )
+         return exeStr;
++#elif defined(__OpenBSD__)
++    wxString exeStr;
++    char buf[1024];
++    int result = getexecpath( buf, sizeof( buf ) );
++    if ( result != -1 ) {
++        exeStr = wxString(buf, wxConvLibc);
++        return exeStr;
++    }
+ #endif // __LINUX__
+ 
+     return wxStandardPathsBase::GetExecutablePath();
