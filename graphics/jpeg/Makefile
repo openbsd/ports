@@ -1,9 +1,8 @@
 COMMENT=	SIMD-accelerated JPEG codec replacement of libjpeg
 
-V=		3.2.1
+V=		3.2.2
 DISTNAME=	libjpeg-turbo-${V}
 PKGNAME=	jpeg-${V}
-REVISION=	1
 
 SHARED_LIBS+=	jpeg		72.0
 SHARED_LIBS+=	turbojpeg	3.0
