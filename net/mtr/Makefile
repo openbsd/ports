@@ -2,8 +2,7 @@ COMMENT=	network diagnostic tool, similar to ping and traceroute
 
 GH_ACCOUNT=	traviscross
 GH_PROJECT=	mtr
-GH_TAGNAME=	v0.96
-REVISION=	0
+GH_TAGNAME=	v0.97
 
 CATEGORIES=	net
 
@@ -26,8 +25,8 @@ LIB_DEPENDS=	devel/jansson
 
 CONFIGURE_STYLE= autoreconf
 AUTORECONF=	${WRKSRC}/bootstrap.sh
-AUTOCONF_VERSION= 2.69
-AUTOMAKE_VERSION= 1.15
+AUTOCONF_VERSION= 2.72
+AUTOMAKE_VERSION= 1.16
 
 CONFIGURE_ENV=	LDFLAGS="-L${LOCALBASE}/lib"
 
