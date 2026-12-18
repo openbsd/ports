@@ -1,3 +1,5 @@
+BROKEN=			needs LOGIN_SETWSCONSGROUP
+
 COMMENT=		Common Desktop Environment
 
 # 2026-12-01, upstream Git commit b7480fe333ed78c4385cbd278c268565bc855c5e
