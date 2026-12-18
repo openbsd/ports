@@ -2,10 +2,12 @@ COMMENT-main=		Kerberos 5 implementation
 COMMENT-devel-docs=	Heimdal C functions documentation
 COMMENT-libs=		Heimdal libraries and headers
 
-V=			7.8.0
+V=			7.9.0
+GH_ACCOUNT=		heimdal
+GH_PROJECT=		heimdal
+GH_TAGNAME=		heimdal-${V}
 DISTNAME=		heimdal-${V}
 
-PKGNAME-main=		${DISTNAME}
 PKGNAME-devel-docs=	heimdal-devel-docs-${V}
 PKGNAME-libs=		heimdal-libs-${V}
 
@@ -36,8 +38,6 @@ MAINTAINER=		Antoine Jacoutot <ajacoutot@openbsd.org>
 PERMIT_PACKAGE=		Yes
 
 MULTI_PACKAGES=		-main -devel-docs -libs
-
-SITES=	https://github.com/heimdal/heimdal/releases/download/heimdal-${V}/
 
 MODULES=		lang/python
 
@@ -79,7 +79,10 @@ MODGNU_CONFIG_GUESS_DIRS= \
 			${WRKSRC} \
 			${WRKSRC}/lib/libedit
 
-CONFIGURE_STYLE=	gnu
+AUTOCONF_VERSION=	2.72
+AUTOMAKE_VERSION=	1.19
+
+CONFIGURE_STYLE=	autoreconf
 CONFIGURE_ENV=		LDFLAGS="-L${LOCALBASE}/lib" \
 			CPPFLAGS="-I${LOCALBASE}/include"
 CONFIGURE_ARGS=		--disable-afs-support \

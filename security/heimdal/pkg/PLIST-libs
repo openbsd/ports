@@ -177,3 +177,8 @@ share/examples/heimdal/
 @sample ${SYSCONFDIR}/
 share/examples/heimdal/krb5.conf
 @sample ${SYSCONFDIR}/krb5.conf
+share/locale/sv_SE/
+share/locale/sv_SE/LC_MESSAGES/
+share/locale/sv_SE/LC_MESSAGES/heim_com_err-1765328384.mo
+share/locale/sv_SE/LC_MESSAGES/heimdal_krb5.mo
+share/locale/sv_SE/LC_MESSAGES/heimdal_kuser.mo

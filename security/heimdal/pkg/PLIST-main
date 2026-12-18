@@ -10,7 +10,6 @@
 @bin heimdal/bin/idn-lookup
 @bin heimdal/bin/kadmin
 @bin heimdal/bin/kdestroy
-@bin heimdal/bin/kf
 @bin heimdal/bin/kgetcred
 @bin heimdal/bin/kinit
 heimdal/bin/klist
@@ -29,7 +28,6 @@ heimdal/bin/kswitch
 @bin heimdal/libexec/kcm
 @bin heimdal/libexec/kdc
 @bin heimdal/libexec/kdigest
-@bin heimdal/libexec/kfd
 @bin heimdal/libexec/kimpersonate
 @bin heimdal/libexec/kpasswdd
 heimdal/sbin/
@@ -40,7 +38,6 @@ heimdal/sbin/
 @man man/man1/bsearch.1
 @man man/man1/kadmin.1
 @man man/man1/kdestroy.1
-@man man/man1/kf.1
 @man man/man1/kgetcred.1
 @man man/man1/kinit.1
 @man man/man1/klist.1
@@ -63,7 +60,6 @@ heimdal/sbin/
 @man man/man8/kdc.8
 @man man/man8/kdigest.8
 @man man/man8/kerberos.8
-@man man/man8/kfd.8
 @man man/man8/kimpersonate.8
 @man man/man8/kpasswdd.8
 @man man/man8/kstash.8
