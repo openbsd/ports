@@ -1,0 +1,19 @@
+Index: tests/test_requests.c
+--- tests/test_requests.c.orig
++++ tests/test_requests.c
+@@ -302,6 +302,7 @@ static void start_server(Server *s, const char *max_pa
+             dprintf(fds[1], "ERROR: cannot listen\n");
+             _exit(3);
+         }
++#ifdef RLIMIT_AS
+         if (limit_memory != 0) {
+             struct rlimit rl;
+             rl.rlim_cur = rl.rlim_max = limit_memory;
+@@ -310,6 +311,7 @@ static void start_server(Server *s, const char *max_pa
+                 _exit(3);
+             }
+         }
++#endif
+         dprintf(fds[1], "READY\n");
+         close(fds[1]);
+         while (FCGX_Accept_r(&request) >= 0) {
