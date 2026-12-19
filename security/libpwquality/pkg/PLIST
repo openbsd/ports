@@ -5,11 +5,11 @@ include/pwquality.h
 lib/libpwquality.la
 @lib lib/libpwquality.so.${LIBpwquality_VERSION}
 lib/pkgconfig/pwquality.pc
-lib/python${MODPY_VERSION}/site-packages/pwquality-${MODPY_DISTV}-py${MODPY_VERSION}.egg-info/
-lib/python${MODPY_VERSION}/site-packages/pwquality-${MODPY_DISTV}-py${MODPY_VERSION}.egg-info/PKG-INFO
-lib/python${MODPY_VERSION}/site-packages/pwquality-${MODPY_DISTV}-py${MODPY_VERSION}.egg-info/SOURCES.txt
-lib/python${MODPY_VERSION}/site-packages/pwquality-${MODPY_DISTV}-py${MODPY_VERSION}.egg-info/dependency_links.txt
-lib/python${MODPY_VERSION}/site-packages/pwquality-${MODPY_DISTV}-py${MODPY_VERSION}.egg-info/top_level.txt
+lib/python${MODPY_VERSION}/site-packages/pwquality-${MODPY_DISTV}.dist-info/
+lib/python${MODPY_VERSION}/site-packages/pwquality-${MODPY_DISTV}.dist-info/METADATA
+lib/python${MODPY_VERSION}/site-packages/pwquality-${MODPY_DISTV}.dist-info/RECORD
+lib/python${MODPY_VERSION}/site-packages/pwquality-${MODPY_DISTV}.dist-info/WHEEL
+lib/python${MODPY_VERSION}/site-packages/pwquality-${MODPY_DISTV}.dist-info/top_level.txt
 @so lib/python${MODPY_VERSION}/site-packages/pwquality.${MODPY_PYC_MAGIC_TAG}so
 @man man/man1/pwmake.1
 @man man/man1/pwscore.1
@@ -44,15 +44,22 @@ share/locale/he/LC_MESSAGES/libpwquality.mo
 share/locale/hi/LC_MESSAGES/libpwquality.mo
 share/locale/hu/LC_MESSAGES/libpwquality.mo
 share/locale/id/LC_MESSAGES/libpwquality.mo
+share/locale/ie/
+share/locale/ie/LC_MESSAGES/
+share/locale/ie/LC_MESSAGES/libpwquality.mo
 share/locale/it/LC_MESSAGES/libpwquality.mo
 share/locale/ja/LC_MESSAGES/libpwquality.mo
 share/locale/ka/LC_MESSAGES/libpwquality.mo
+share/locale/kab/
+share/locale/kab/LC_MESSAGES/
+share/locale/kab/LC_MESSAGES/libpwquality.mo
 share/locale/kk/LC_MESSAGES/libpwquality.mo
 share/locale/km/
 share/locale/km/LC_MESSAGES/
 share/locale/km/LC_MESSAGES/libpwquality.mo
 share/locale/kn/LC_MESSAGES/libpwquality.mo
 share/locale/ko/LC_MESSAGES/libpwquality.mo
+share/locale/lv/LC_MESSAGES/libpwquality.mo
 share/locale/ml/LC_MESSAGES/libpwquality.mo
 share/locale/mr/LC_MESSAGES/libpwquality.mo
 share/locale/nb/LC_MESSAGES/libpwquality.mo
@@ -62,6 +69,7 @@ share/locale/pa/LC_MESSAGES/libpwquality.mo
 share/locale/pl/LC_MESSAGES/libpwquality.mo
 share/locale/pt/LC_MESSAGES/libpwquality.mo
 share/locale/pt_BR/LC_MESSAGES/libpwquality.mo
+share/locale/ro/LC_MESSAGES/libpwquality.mo
 share/locale/ru/LC_MESSAGES/libpwquality.mo
 share/locale/si/LC_MESSAGES/libpwquality.mo
 share/locale/sk/LC_MESSAGES/libpwquality.mo

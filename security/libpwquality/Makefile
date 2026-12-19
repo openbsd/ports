@@ -1,11 +1,8 @@
-COMMENT =		library to generate, and check strengh of passwords
+COMMENT =		library for password generation and quality checking
 
-MODPY_DISTV =		1.4.5
-GH_PROJECT =		libpwquality
-GH_ACCOUNT =		libpwquality
-GH_TAGNAME =		libpwquality-${MODPY_DISTV}
+MODPY_DISTV =		1.5.0
 DISTNAME =		libpwquality-${MODPY_DISTV}
-REVISION =		4
+EXTRACT_SUFX =		.tar.bz2
 
 SHARED_LIBS +=  pwquality            1.0      # 1.2
 
@@ -16,7 +13,10 @@ MAINTAINER =		Antoine Jacoutot <ajacoutot@openbsd.org>
 # GPLv2+
 PERMIT_PACKAGE =	Yes
 
-WANTLIB =  c crack iconv intl pthread z
+WANTLIB =  c crack iconv intl z
+
+SITES =			https://github.com/libpwquality/libpwquality/releases/download/libpwquality-${MODPY_DISTV}/
+
 
 MODULES =		lang/python
 
@@ -28,18 +28,20 @@ BUILD_DEPENDS =		devel/gettext,-tools \
 
 LIB_DEPENDS =		security/cracklib
 
-CONFIGURE_STYLE =	autoreconf
+CONFIGURE_STYLE =	gnu
+
+CONFIGURE_ENV =		LDFLAGS="-L${LOCALBASE}/lib" \
+
+# override /usr/lib in src/pwqprivate.h
+CONFIGURE_ENV +=	CPPFLAGS=-DPWQUALITY_BASE_PATH=\\\"${TRUEPREFIX}/lib\\\"
+
 CONFIGURE_ARGS =	--with-python-binary=python${MODPY_VERSION} \
 			--with-python-rev=${MODPY_VERSION} \
 			--with-sconfigdir=${SYSCONFDIR} \
 			--disable-pam
-CONFIGURE_ENV =		LDFLAGS="-L${LOCALBASE}/lib"
 
 DEBUG_PACKAGES =	${BUILD_PACKAGES}
 
 FAKE_FLAGS =		secureconfdir=${PREFIX}/share/examples/libpwquality/
-
-AUTOCONF_VERSION =	2.69
-AUTOMAKE_VERSION =	1.16
 
 .include <bsd.port.mk>

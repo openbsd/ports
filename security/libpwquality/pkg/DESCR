@@ -1,5 +1,3 @@
-The libpwquality library purpose is to provide common functions for
-password quality checking and also scoring them based on their apparent
-randomness. The library also provides a function for generating random
-passwords with good pronounceability. The library supports reading and
-parsing of a configuration file.
+This is a library for password quality checks and generation of random passwords
+that pass the checks.  This library uses the cracklib and cracklib dictionaries
+to perform some of the checks.
