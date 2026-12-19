@@ -1,12 +1,11 @@
-OpenBSD does not have POSIX timers. The test just
-keeps going.
+OpenBSD does not have POSIX timers.
 
 Index: winpr/libwinpr/synch/test/CMakeLists.txt
 --- winpr/libwinpr/synch/test/CMakeLists.txt.orig
 +++ winpr/libwinpr/synch/test/CMakeLists.txt
-@@ -20,6 +20,10 @@ set(${MODULE_PREFIX}_TESTS
-     TestSynchAPC.c
- )
+@@ -25,6 +25,10 @@ if(NOT WITHOUT_WINPR_3x_DEPRECATED)
+   )
+ endif()
  
 +if(OPENBSD)
 +  list(REMOVE_ITEM ${MODULE_PREFIX}_TESTS TestSynchTimerQueue.c)

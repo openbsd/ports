@@ -32,6 +32,7 @@ include/freerdp3/freerdp/channels/rdp2tcp.h
 include/freerdp3/freerdp/channels/rdpdr.h
 include/freerdp3/freerdp/channels/rdpear.h
 include/freerdp3/freerdp/channels/rdpecam.h
+include/freerdp3/freerdp/channels/rdpeci.h
 include/freerdp3/freerdp/channels/rdpei.h
 include/freerdp3/freerdp/channels/rdpemsc.h
 include/freerdp3/freerdp/channels/rdpewa.h
@@ -81,6 +82,7 @@ include/freerdp3/freerdp/codec/bitmap.h
 include/freerdp3/freerdp/codec/bulk.h
 include/freerdp3/freerdp/codec/clear.h
 include/freerdp3/freerdp/codec/color.h
+include/freerdp3/freerdp/codec/decode_result.h
 include/freerdp3/freerdp/codec/dsp.h
 include/freerdp3/freerdp/codec/h264.h
 include/freerdp3/freerdp/codec/interleaved.h
