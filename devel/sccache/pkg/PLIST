@@ -15,10 +15,12 @@ share/doc/sccache/Local.md
 share/doc/sccache/Memcached.md
 share/doc/sccache/MultiLevel.md
 share/doc/sccache/OSS.md
+share/doc/sccache/PGO.md
 share/doc/sccache/Redis.md
 share/doc/sccache/Releasing.md
 share/doc/sccache/ResponseFiles.md
 share/doc/sccache/Rust.md
 share/doc/sccache/S3.md
+share/doc/sccache/ThinLTO.md
 share/doc/sccache/Webdav.md
 share/doc/sccache/Xcode.md
