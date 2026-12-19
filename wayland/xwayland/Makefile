@@ -1,6 +1,6 @@
 COMMENT =	X server running as wayland application
 
-DISTNAME =	xwayland-24.1.15
+DISTNAME =	xwayland-26.1.0
 
 CATEGORIES =	wayland
 
@@ -30,8 +30,7 @@ LIB_DEPENDS =		wayland/wayland \
 
 SEPARATE_BUILD =	yes
 
-CONFIGURE_ARGS =	-Dxdm-auth-1=false \
-			-Dsecure-rpc=false
+CONFIGURE_ARGS =	-Dxdm-auth-1=false
 
 DEBUG_PACKAGES =	${BUILD_PACKAGES}
 
