@@ -1,6 +1,6 @@
 COMMENT=	Z shell, Bourne shell-compatible
 
-V=		5.9.2
+V=		5.9.3
 DISTNAME=	zsh-$V
 CATEGORIES=	shells
 

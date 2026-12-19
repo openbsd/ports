@@ -252,7 +252,6 @@ share/zsh/${V}/functions/Completion/Darwin/_otool
 share/zsh/${V}/functions/Completion/Darwin/_pbcopy
 share/zsh/${V}/functions/Completion/Darwin/_plutil
 share/zsh/${V}/functions/Completion/Darwin/_qtplay
-share/zsh/${V}/functions/Completion/Darwin/_retrieve_mac_apps
 share/zsh/${V}/functions/Completion/Darwin/_say
 share/zsh/${V}/functions/Completion/Darwin/_sc_usage
 share/zsh/${V}/functions/Completion/Darwin/_scselect
@@ -517,7 +516,6 @@ share/zsh/${V}/functions/Completion/Unix/_ctags_tags
 share/zsh/${V}/functions/Completion/Unix/_curl
 share/zsh/${V}/functions/Completion/Unix/_cut
 share/zsh/${V}/functions/Completion/Unix/_cvs
-share/zsh/${V}/functions/Completion/Unix/_darcs
 share/zsh/${V}/functions/Completion/Unix/_date
 share/zsh/${V}/functions/Completion/Unix/_date_formats
 share/zsh/${V}/functions/Completion/Unix/_dates
@@ -579,6 +577,7 @@ share/zsh/${V}/functions/Completion/Unix/_fold
 share/zsh/${V}/functions/Completion/Unix/_fortune
 share/zsh/${V}/functions/Completion/Unix/_fsh
 share/zsh/${V}/functions/Completion/Unix/_fuser
+share/zsh/${V}/functions/Completion/Unix/_gameoftrees
 share/zsh/${V}/functions/Completion/Unix/_gcc
 share/zsh/${V}/functions/Completion/Unix/_gcore
 share/zsh/${V}/functions/Completion/Unix/_gdb
@@ -1127,13 +1126,18 @@ share/zsh/${V}/functions/Misc/regexp-replace
 share/zsh/${V}/functions/Misc/relative
 share/zsh/${V}/functions/Misc/run-help
 share/zsh/${V}/functions/Misc/run-help-btrfs
+share/zsh/${V}/functions/Misc/run-help-docker
 share/zsh/${V}/functions/Misc/run-help-git
 share/zsh/${V}/functions/Misc/run-help-ip
 share/zsh/${V}/functions/Misc/run-help-openssl
 share/zsh/${V}/functions/Misc/run-help-p4
+share/zsh/${V}/functions/Misc/run-help-perf
+share/zsh/${V}/functions/Misc/run-help-podman
+share/zsh/${V}/functions/Misc/run-help-ssh
 share/zsh/${V}/functions/Misc/run-help-sudo
 share/zsh/${V}/functions/Misc/run-help-svk
 share/zsh/${V}/functions/Misc/run-help-svn
+share/zsh/${V}/functions/Misc/run-help-svnadmin
 share/zsh/${V}/functions/Misc/sticky-note
 share/zsh/${V}/functions/Misc/tetris
 share/zsh/${V}/functions/Misc/tetriscurses
@@ -1166,6 +1170,7 @@ share/zsh/${V}/functions/Prompts/prompt_pws_setup
 share/zsh/${V}/functions/Prompts/prompt_redhat_setup
 share/zsh/${V}/functions/Prompts/prompt_restore_setup
 share/zsh/${V}/functions/Prompts/prompt_special_chars
+share/zsh/${V}/functions/Prompts/prompt_sprint2_setup
 share/zsh/${V}/functions/Prompts/prompt_suse_setup
 share/zsh/${V}/functions/Prompts/prompt_walters_setup
 share/zsh/${V}/functions/Prompts/prompt_zefram_setup
