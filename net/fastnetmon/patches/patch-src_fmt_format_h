@@ -1,0 +1,13 @@
+Index: src/fmt/format.h
+--- src/fmt/format.h.orig
++++ src/fmt/format.h
+@@ -322,6 +322,9 @@ class uint128 {
+       -> uint128 {
+     return {lhs.hi_ | rhs.hi_, lhs.lo_ | rhs.lo_};
+   }
++  friend constexpr auto operator~(const uint128& n) -> uint128 {
++    return {~n.hi_, ~n.lo_};
++  }
+   friend constexpr auto operator&(const uint128& lhs, const uint128& rhs)
+       -> uint128 {
+     return {lhs.hi_ & rhs.hi_, lhs.lo_ & rhs.lo_};
