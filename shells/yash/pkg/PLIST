@@ -3,7 +3,11 @@ man/ja/
 man/ja/man1/
 @man man/ja/man1/yash.1
 @man man/man1/yash.1
+share/locale/en@boldquot/
+share/locale/en@boldquot/LC_MESSAGES/
 share/locale/en@boldquot/LC_MESSAGES/yash.mo
+share/locale/en@quot/
+share/locale/en@quot/LC_MESSAGES/
 share/locale/en@quot/LC_MESSAGES/yash.mo
 share/locale/ja/LC_MESSAGES/yash.mo
 share/yash/

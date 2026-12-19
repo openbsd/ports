@@ -1,12 +1,12 @@
 Index: variable.c
 --- variable.c.orig
 +++ variable.c
-@@ -1107,7 +1107,7 @@ void variable_set(const wchar_t *name, variable_T *var
-                     && var->v_value != NULL) {
-                 unsigned long seed;
-                 if (xwcstoul(var->v_value, 0, &seed)) {
--                    srand((unsigned) seed);
-+                    srand_deterministic((unsigned) seed);
-                     var->v_getter = random_getter;
-                     random_active = true;
-                 }
+@@ -1100,7 +1100,7 @@ void bump_seed(void)
+ unsigned next_random(void)
+ {
+     if (random_state == RANDOM_NEEDS_SEEDING) {
+-        srand(pending_seed);
++        srand_deterministic(pending_seed);
+         random_state = RANDOM_SEEDED;
+     }
+ 
