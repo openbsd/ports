@@ -1,6 +1,3 @@
-- util/cutils: Use getexecpath() on OpenBSD for qemu_init_exec_dir()
-- qga: implement 'guest-network-get-route' for FreeBSD
-  0ae3840f612ba00330940f26758ae03754f6c6b6
 - qga: implement 'guest-get-users' for OpenBSD
 - meson: don't link pixman into everything using libqemuutil
 
@@ -10,7 +7,7 @@
 Index: meson.build
 --- meson.build.orig
 +++ meson.build
-@@ -2392,7 +2392,7 @@ config_host_data.set('CONFIG_QEMU_FIRMWAREPATH', qemu_
+@@ -2397,7 +2397,7 @@ config_host_data.set('CONFIG_QEMU_FIRMWAREPATH', qemu_
  config_host_data.set_quoted('CONFIG_QEMU_HELPERDIR', get_option('prefix') / get_option('libexecdir'))
  config_host_data.set_quoted('CONFIG_QEMU_ICONDIR', get_option('prefix') / qemu_icondir)
  config_host_data.set_quoted('CONFIG_QEMU_LOCALEDIR', get_option('prefix') / get_option('localedir'))
@@ -19,7 +16,7 @@ Index: meson.build
  config_host_data.set_quoted('CONFIG_QEMU_MODDIR', get_option('prefix') / qemu_moddir)
  config_host_data.set_quoted('CONFIG_SYSCONFDIR', get_option('prefix') / get_option('sysconfdir'))
  
-@@ -2433,6 +2433,7 @@ config_host_data.set('CONFIG_BDRV_WHITELIST_TOOLS', ge
+@@ -2437,6 +2437,7 @@ config_host_data.set('CONFIG_BDRV_WHITELIST_TOOLS', ge
  config_host_data.set('CONFIG_BRLAPI', brlapi.found())
  config_host_data.set('CONFIG_BSD', host_os in bsd_oses)
  config_host_data.set('CONFIG_FREEBSD', host_os == 'freebsd')
@@ -27,35 +24,7 @@ Index: meson.build
  config_host_data.set('CONFIG_CAPSTONE', capstone.found())
  config_host_data.set('CONFIG_COCOA', cocoa.found())
  config_host_data.set('CONFIG_DARWIN', host_os == 'darwin')
-@@ -2757,6 +2758,12 @@ config_host_data.set('HAVE_STRUCT_STAT_ST_ATIM',
- config_host_data.set('HAVE_BLK_ZONE_REP_CAPACITY',
-                      cc.has_member('struct blk_zone', 'capacity',
-                                    prefix: '#include <linux/blkzoned.h>'))
-+config_host_data.set('HAVE_STRUCT_RT_METRICS_RMX_METRIC',
-+                     cc.has_member('struct rt_metrics', 'rmx_metric',
-+                                   prefix: '''
-+                                       #include <sys/types.h>
-+                                       #include <sys/socket.h>
-+                                       #include <net/route.h>'''))
- 
- # has_type
- config_host_data.set('CONFIG_IOVEC',
-@@ -3032,6 +3039,14 @@ config_host_data.set('CONFIG_ELF_AUX_INFO', cc.links(o
-     return hwcap;
-   }'''))
- 
-+config_host_data.set('CONFIG_GETEXECPATH', cc.links(osdep_prefix + '''
-+  #include <limits.h>
-+  #include <unistd.h>
-+  int main(void) {
-+    char buf[PATH_MAX];
-+    getexecpath(buf, sizeof(buf));
-+  }'''))
-+
- config_host_data.set('CONFIG_USBFS', have_linux_user and cc.compiles('''
-   #include <linux/usbdevice_fs.h>
- 
-@@ -3796,7 +3811,9 @@ util_ss = util_ss.apply({})
+@@ -3822,7 +3823,9 @@ util_ss = util_ss.apply({})
  libqemuutil = static_library('qemuutil',
                               build_by_default: false,
                               sources: util_ss.sources() + stub_ss.sources() + genh,
@@ -66,7 +35,7 @@ Index: meson.build
  qemuutil = declare_dependency(link_with: libqemuutil,
                                sources: genh + version_res,
                                dependencies: [event_loop_base])
-@@ -4755,9 +4772,6 @@ if have_rust
+@@ -4820,9 +4823,6 @@ if have_rust
    summary_info += {'bindgen version': bindgen.version()}
  endif
  option_cflags = (get_option('debug') ? ['-g'] : [])

@@ -1,4 +1,4 @@
-https://patchew.org/QEMU/20260715134447.56007-1-kirill%40korins.ky/
+https://patchew.org/QEMU/20261113214926.98536-1-kirill@korins.ky/
 
 Index: target/mips/tcg/system/special_helper.c
 --- target/mips/tcg/system/special_helper.c.orig
@@ -10,7 +10,7 @@ Index: target/mips/tcg/system/special_helper.c
 +#include "qemu/atomic.h"
  
  /* Specials */
- target_ulong helper_di(CPUMIPSState *env)
+ target_ulong HELPER(di)(CPUMIPSState *env)
  {
 -    target_ulong t0 = env->CP0_Status;
 +    target_ulong t0 = qatomic_read(&env->CP0_Status);
@@ -20,7 +20,7 @@ Index: target/mips/tcg/system/special_helper.c
      return t0;
  }
  
- target_ulong helper_ei(CPUMIPSState *env)
+ target_ulong HELPER(ei)(CPUMIPSState *env)
  {
 -    target_ulong t0 = env->CP0_Status;
 +    target_ulong t0 = qatomic_read(&env->CP0_Status);

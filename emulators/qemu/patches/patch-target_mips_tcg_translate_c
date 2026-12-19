@@ -1,9 +1,9 @@
-https://patchew.org/QEMU/20260715134447.56007-1-kirill%40korins.ky/
+https://patchew.org/QEMU/20261113214926.98536-1-kirill@korins.ky/
 
 Index: target/mips/tcg/translate.c
 --- target/mips/tcg/translate.c.orig
 +++ target/mips/tcg/translate.c
-@@ -5460,6 +5460,19 @@ static void gen_mfc0(DisasContext *ctx, TCGv arg, int 
+@@ -5482,6 +5482,19 @@ static void gen_mfc0(DisasContext *ctx, TCGv arg, int 
              ctx->base.is_jmp = DISAS_EXIT;
              register_name = "Count";
              break;
@@ -23,7 +23,7 @@ Index: target/mips/tcg/translate.c
          default:
              goto cp0_unimplemented;
          }
-@@ -5481,6 +5494,13 @@ static void gen_mfc0(DisasContext *ctx, TCGv arg, int 
+@@ -5503,6 +5516,13 @@ static void gen_mfc0(DisasContext *ctx, TCGv arg, int 
              gen_mfc0_load32(arg, offsetof(CPUMIPSState, CP0_Compare));
              register_name = "Compare";
              break;
@@ -37,7 +37,7 @@ Index: target/mips/tcg/translate.c
          /* 6,7 are implementation dependent */
          default:
              goto cp0_unimplemented;
-@@ -6176,6 +6196,11 @@ static void gen_mtc0(DisasContext *ctx, TCGv arg, int 
+@@ -6198,6 +6218,11 @@ static void gen_mtc0(DisasContext *ctx, TCGv arg, int 
              gen_helper_mtc0_count(tcg_env, arg);
              register_name = "Count";
              break;
@@ -49,7 +49,7 @@ Index: target/mips/tcg/translate.c
          default:
              goto cp0_unimplemented;
          }
-@@ -6196,6 +6221,13 @@ static void gen_mtc0(DisasContext *ctx, TCGv arg, int 
+@@ -6218,6 +6243,13 @@ static void gen_mtc0(DisasContext *ctx, TCGv arg, int 
              gen_helper_mtc0_compare(tcg_env, arg);
              register_name = "Compare";
              break;
@@ -63,7 +63,7 @@ Index: target/mips/tcg/translate.c
          /* 6,7 are implementation dependent */
          default:
              goto cp0_unimplemented;
-@@ -6940,6 +6972,17 @@ static void gen_dmfc0(DisasContext *ctx, TCGv arg, int
+@@ -6962,6 +6994,17 @@ static void gen_dmfc0(DisasContext *ctx, TCGv arg, int
              ctx->base.is_jmp = DISAS_EXIT;
              register_name = "Count";
              break;
@@ -81,7 +81,7 @@ Index: target/mips/tcg/translate.c
          default:
              goto cp0_unimplemented;
          }
-@@ -6960,6 +7003,12 @@ static void gen_dmfc0(DisasContext *ctx, TCGv arg, int
+@@ -6982,6 +7025,12 @@ static void gen_dmfc0(DisasContext *ctx, TCGv arg, int
              gen_mfc0_load32(arg, offsetof(CPUMIPSState, CP0_Compare));
              register_name = "Compare";
              break;
@@ -94,7 +94,7 @@ Index: target/mips/tcg/translate.c
          /* 6,7 are implementation dependent */
          default:
              goto cp0_unimplemented;
-@@ -7642,6 +7691,11 @@ static void gen_dmtc0(DisasContext *ctx, TCGv arg, int
+@@ -7664,6 +7713,11 @@ static void gen_dmtc0(DisasContext *ctx, TCGv arg, int
              gen_helper_mtc0_count(tcg_env, arg);
              register_name = "Count";
              break;
@@ -106,7 +106,7 @@ Index: target/mips/tcg/translate.c
          default:
              goto cp0_unimplemented;
          }
-@@ -7664,6 +7718,12 @@ static void gen_dmtc0(DisasContext *ctx, TCGv arg, int
+@@ -7686,6 +7740,12 @@ static void gen_dmtc0(DisasContext *ctx, TCGv arg, int
              gen_helper_mtc0_compare(tcg_env, arg);
              register_name = "Compare";
              break;
@@ -119,7 +119,7 @@ Index: target/mips/tcg/translate.c
          /* 6,7 are implementation dependent */
          default:
              goto cp0_unimplemented;
-@@ -15133,6 +15193,7 @@ static void mips_tr_init_disas_context(DisasContextBas
+@@ -15169,6 +15229,7 @@ static void mips_tr_init_disas_context(DisasContextBas
  #endif
      ctx->default_tcg_memop_mask = (!(ctx->insn_flags & ISA_NANOMIPS32) &&
                                    (ctx->insn_flags & (ISA_MIPS_R6 |

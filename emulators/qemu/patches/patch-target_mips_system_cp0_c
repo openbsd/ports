@@ -1,4 +1,4 @@
-https://patchew.org/QEMU/20260715134447.56007-1-kirill%40korins.ky/
+https://patchew.org/QEMU/20261113214926.98536-1-kirill@korins.ky/
 
 Index: target/mips/system/cp0.c
 --- target/mips/system/cp0.c.orig
@@ -10,8 +10,8 @@ Index: target/mips/system/cp0.c
 +#include "qemu/atomic.h"
  
  /* Called for updates to CP0_Status.  */
- void sync_c0_status(CPUMIPSState *env, CPUMIPSState *cpu, int tc)
-@@ -61,7 +62,8 @@ void sync_c0_status(CPUMIPSState *env, CPUMIPSState *c
+ void sync_c0_status(const CPUMIPSState *env, CPUMIPSState *cpu, int tc)
+@@ -61,7 +62,8 @@ void sync_c0_status(const CPUMIPSState *env, CPUMIPSSt
  void cpu_mips_store_status(CPUMIPSState *env, target_ulong val)
  {
      uint32_t mask = env->CP0_Status_rw_bitmask;
@@ -53,7 +53,7 @@ Index: target/mips/system/cp0.c
  
 -    env->CP0_Cause = (env->CP0_Cause & ~mask) | (val & mask);
 +    old = qatomic_fetch_and(&env->CP0_Cause, ~mask);
-+    qatomic_or(&env->CP0_Cause, (int32_t)(val & mask));
++    qatomic_or(&env->CP0_Cause, val & mask);
 +    cause = qatomic_read(&env->CP0_Cause);
  
 -    if ((old ^ env->CP0_Cause) & (1 << CP0Ca_DC)) {

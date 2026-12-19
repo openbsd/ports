@@ -1,0 +1,14 @@
+https://patchew.org/QEMU/20261113214926.98536-1-kirill@korins.ky/
+
+Index: target/mips/cpu.c
+--- target/mips/cpu.c.orig
++++ target/mips/cpu.c
+@@ -255,7 +255,7 @@ static void mips_cpu_reset_hold(Object *obj, ResetType
+                                  CP0C0_BE, 1, cpu->is_big_endian);
+     env->CP0_Config1 = env->cpu_model->CP0_Config1;
+     env->CP0_Config2 = env->cpu_model->CP0_Config2;
+-    env->CP0_Config3 = env->cpu_model->CP0_Config3;
++    env->CP0_Config3 = env->cpu_model->CP0_Config3 & ~(1 << CP0C3_VZ);
+     env->CP0_Config4 = env->cpu_model->CP0_Config4;
+     env->CP0_Config4_rw_bitmask = env->cpu_model->CP0_Config4_rw_bitmask;
+     env->CP0_Config5 = env->cpu_model->CP0_Config5;

@@ -1,4 +1,4 @@
-https://patchew.org/QEMU/20260719215455.96122-1-kirill@korins.ky/
+https://patchew.org/QEMU/20261111171150.61871-1-kirill@korins.ky/
 
 Index: hw/usb/hcd-xhci.h
 --- hw/usb/hcd-xhci.h.orig

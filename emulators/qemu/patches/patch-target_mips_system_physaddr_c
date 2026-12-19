@@ -1,10 +1,10 @@
-https://patchew.org/QEMU/20260715134447.56007-1-kirill%40korins.ky/
+https://patchew.org/QEMU/20261113214926.98536-1-kirill@korins.ky/
 
 Index: target/mips/system/physaddr.c
 --- target/mips/system/physaddr.c.orig
 +++ target/mips/system/physaddr.c
-@@ -21,6 +21,14 @@
- #include "exec/page-protection.h"
+@@ -22,6 +22,14 @@
+ #include "exec/target_page.h"
  #include "../internal.h"
  
 +/*
@@ -18,7 +18,7 @@ Index: target/mips/system/physaddr.c
  static int is_seg_am_mapped(unsigned int am, bool eu, int mmu_idx)
  {
      /*
-@@ -128,6 +136,20 @@ int get_physical_address(CPUMIPSState *env, hwaddr *ph
+@@ -130,6 +138,20 @@ int get_physical_address(const CPUMIPSState *env, hwad
      int ret = TLBRET_MATCH;
      target_ulong address = real_address;
  
@@ -26,7 +26,7 @@ Index: target/mips/system/physaddr.c
 +    if ((env->insn_flags & INSN_OCTEON) && (env->CP0_CvmMemCtl & 0x100) &&
 +        address >= 0xffffffffffff8000ULL &&
 +        address <= 0xffffffffffffbfffULL) {
-+        MIPSCPU *cpu = env_archcpu(env);
++        const MIPSCPU *cpu = env_archcpu(env);
 +
 +        *physical = OCTEON_CVMSEG_BASE +
 +                    CPU(cpu)->cpu_index * OCTEON_CVMSEG_SIZE +
@@ -39,7 +39,7 @@ Index: target/mips/system/physaddr.c
      if (address <= USEG_LIMIT) {
          /* useg */
          uint16_t segctl;
-@@ -143,7 +165,9 @@ int get_physical_address(CPUMIPSState *env, hwaddr *ph
+@@ -145,7 +167,9 @@ int get_physical_address(const CPUMIPSState *env, hwad
  #if defined(TARGET_MIPS64)
      } else if (address < 0x4000000000000000ULL) {
          /* xuseg */
@@ -50,7 +50,7 @@ Index: target/mips/system/physaddr.c
              ret = env->tlb->map_address(env, physical, prot,
                                          real_address, access_type);
          } else {
-@@ -151,8 +175,8 @@ int get_physical_address(CPUMIPSState *env, hwaddr *ph
+@@ -153,8 +177,8 @@ int get_physical_address(const CPUMIPSState *env, hwad
          }
      } else if (address < 0x8000000000000000ULL) {
          /* xsseg */

@@ -1,17 +1,12 @@
-- qga: implement 'guest-get-fsinfo' for FreeBSD
-  2a454b5391ad4241c8d59d8325d8bacac9af7a8c
-- qga: implement 'guest-get-fsinfo' for NetBSD and OpenBSD
-  6a24fc259da4b1efa8e53dc9a655d89474d270cc
-- qga: implement 'guest-network-get-route' for FreeBSD
-  0ae3840f612ba00330940f26758ae03754f6c6b6 
 - qga: implement 'guest-network-get-route' for NetBSD and OpenBSD
 - qga: implement 'guest-get-diskstats' for OpenBSD
 - qga: implement 'guest-get-vcpus' for the BSDs
+- qga: implement 'guest-get-users' for OpenBSD
 
 Index: qga/qapi-schema.json
 --- qga/qapi-schema.json.orig
 +++ qga/qapi-schema.json
-@@ -762,7 +762,7 @@
+@@ -735,7 +735,7 @@
    'data': {'logical-id': 'int',
             'online': 'bool',
             '*can-offline': 'bool'},
@@ -20,7 +15,7 @@ Index: qga/qapi-schema.json
  
  ##
  # @guest-get-vcpus:
-@@ -778,7 +778,7 @@
+@@ -748,7 +748,7 @@
  ##
  { 'command': 'guest-get-vcpus',
    'returns': ['GuestLogicalProcessor'],
@@ -29,61 +24,7 @@ Index: qga/qapi-schema.json
  
  ##
  # @guest-set-vcpus:
-@@ -874,7 +874,7 @@
-   'data': [ 'ide', 'fdc', 'scsi', 'virtio', 'xen', 'usb', 'uml', 'sata',
-             'sd', 'unknown', 'ieee1394', 'ssa', 'fibre', 'raid', 'iscsi',
-             'sas', 'mmc', 'virtual', 'file-backed-virtual', 'nvme' ],
--  'if': { 'any': [ 'CONFIG_WIN32', 'CONFIG_LINUX' ] } }
-+  'if': { 'any': [ 'CONFIG_WIN32', 'CONFIG_LINUX', 'CONFIG_BSD' ] } }
- 
- ##
- # @GuestPCIAddress:
-@@ -892,7 +892,7 @@
- { 'struct': 'GuestPCIAddress',
-   'data': {'domain': 'int', 'bus': 'int',
-            'slot': 'int', 'function': 'int'},
--  'if': { 'any': [ 'CONFIG_WIN32', 'CONFIG_LINUX' ] } }
-+  'if': { 'any': [ 'CONFIG_WIN32', 'CONFIG_LINUX', 'CONFIG_BSD' ] } }
- 
- ##
- # @GuestCCWAddress:
-@@ -912,7 +912,7 @@
-            'ssid': 'int',
-            'subchno': 'int',
-            'devno': 'int'},
--  'if': { 'any': [ 'CONFIG_WIN32', 'CONFIG_LINUX' ] } }
-+  'if': { 'any': [ 'CONFIG_WIN32', 'CONFIG_LINUX', 'CONFIG_BSD' ] } }
- 
- ##
- # @GuestDiskAddress:
-@@ -942,7 +942,7 @@
-            'bus': 'int', 'target': 'int', 'unit': 'int',
-            '*serial': 'str', '*dev': 'str',
-            '*ccw-address': 'GuestCCWAddress'},
--  'if': { 'any': [ 'CONFIG_WIN32', 'CONFIG_LINUX' ] } }
-+  'if': { 'any': [ 'CONFIG_WIN32', 'CONFIG_LINUX', 'CONFIG_BSD' ] } }
- 
- ##
- # @GuestNVMeSmart:
-@@ -1063,7 +1063,7 @@
-   'data': {'name': 'str', 'mountpoint': 'str', 'type': 'str',
-            '*used-bytes': 'uint64', '*total-bytes': 'uint64',
-            '*total-bytes-privileged': 'uint64', 'disk': ['GuestDiskAddress']},
--  'if': { 'any': [ 'CONFIG_WIN32', 'CONFIG_LINUX' ] } }
-+  'if': { 'any': [ 'CONFIG_WIN32', 'CONFIG_LINUX', 'CONFIG_BSD' ] } }
- 
- ##
- # @guest-get-fsinfo:
-@@ -1077,7 +1077,7 @@
- ##
- { 'command': 'guest-get-fsinfo',
-   'returns': ['GuestFilesystemInfo'],
--  'if': { 'any': [ 'CONFIG_WIN32', 'CONFIG_LINUX' ] } }
-+  'if': { 'any': [ 'CONFIG_WIN32', 'CONFIG_LINUX', 'CONFIG_BSD' ] } }
- 
- ##
- # @guest-set-user-password:
-@@ -1407,7 +1407,7 @@
+@@ -1363,7 +1363,7 @@
  ##
  { 'struct': 'GuestUser',
    'data': { 'user': 'str', 'login-time': 'number', '*domain': 'str' },
@@ -92,7 +33,7 @@ Index: qga/qapi-schema.json
  
  ##
  # @guest-get-users:
-@@ -1420,7 +1420,7 @@
+@@ -1375,7 +1375,7 @@
  ##
  { 'command': 'guest-get-users',
    'returns': ['GuestUser'],
@@ -101,104 +42,99 @@ Index: qga/qapi-schema.json
  
  ##
  # @GuestTimezone:
-@@ -1714,7 +1714,7 @@
+@@ -1662,7 +1662,7 @@
             '*total-ticks': 'uint64',
             '*weight-ticks': 'uint64'
             },
--  'if': 'CONFIG_LINUX' }
+-  'if': { 'any': ['CONFIG_LINUX', 'CONFIG_FREEBSD'] } }
 +  'if': { 'any': ['CONFIG_LINUX', 'CONFIG_BSD'] } }
  
  ##
  # @GuestDiskStatsInfo:
-@@ -1732,7 +1732,7 @@
+@@ -1680,7 +1680,7 @@
             'major': 'uint64',
             'minor': 'uint64',
             'stats': 'GuestDiskStats' },
--  'if': 'CONFIG_LINUX' }
+-  'if': { 'any': ['CONFIG_LINUX', 'CONFIG_FREEBSD'] } }
 +  'if': { 'any': ['CONFIG_LINUX', 'CONFIG_BSD'] } }
  
  ##
  # @guest-get-diskstats:
-@@ -1745,7 +1745,7 @@
+@@ -1692,7 +1692,7 @@
  ##
  { 'command': 'guest-get-diskstats',
    'returns': ['GuestDiskStatsInfo'],
--  'if': 'CONFIG_LINUX'
+-  'if': { 'any': ['CONFIG_LINUX', 'CONFIG_FREEBSD'] }
 +  'if': { 'any': ['CONFIG_LINUX', 'CONFIG_BSD'] }
  }
  
  ##
-@@ -1879,8 +1879,8 @@
+@@ -1820,7 +1820,7 @@
  ##
  # @GuestNetworkRoute:
- #
--# Route information.  Supported on Linux (since 9.1) and Windows
--# (since 11.0).
-+#     Route information.  Supported on Linux (since 9.1), Windows
+ #     Route information.  Supported on Linux (since 9.1), Windows
+-#     (since 11.0), and FreeBSD (since 11.2).
 +#     (since 11.0), and BSD (since 11.2).
  #
  # @iface: The destination network or host's egress network interface
  #     in the routing table
-@@ -1894,30 +1894,31 @@
+@@ -1834,31 +1834,31 @@
  #
  # @mask: Subnet Mask (IPv4 only)
  #
--# @irtt: Initial round-trip delay (not for windows, IPv4 only)
+-# @irtt: Initial round-trip delay (not for Windows and FreeBSD,
 +# @irtt: Initial round-trip delay (not for Windows and BSD,
-+#     IPv4 only)
+ #     IPv4 only)
  #
--# @flags: Route flags (not for windows)
-+# @flags: Route flags (not for Windows)
+ # @flags: Route flags (not for Windows)
  #
--# @refcnt: The route's reference count (not for windows)
+-# @refcnt: The route's reference count (not for Windows and FreeBSD)
 +# @refcnt: The route's reference count (not for Windows and BSD)
  #
--# @use: Route usage count (not for windows)
+-# @use: Route usage count (not for Windows and FreeBSD)
 +# @use: Route usage count (not for Windows and BSD)
  #
--# @window: TCP window size, used for flow control (not for windows,
--#     IPv4 only)
-+# @window: TCP window size, used for flow control (not for Windows
+ # @window: TCP window size, used for flow control (not for Windows
+-#     and FreeBSD, IPv4 only)
 +#     and BSD, IPv4 only)
  #
--# @mtu: Data link layer maximum packet size (not for windows)
-+# @mtu: Data link layer maximum packet size (not for Windows)
+ # @mtu: Data link layer maximum packet size (not for Windows)
  #
  # @desprefixlen: Destination prefix length (for IPv6)
  #
--# @source: Source IP address (for IPv6)
+-# @source: Source IP address (not for FreeBSD, IPv6 only)
 +# @source: Source IP address (not for BSD, IPv6 only)
  #
--# @srcprefixlen: Source prefix length (for IPv6)
+-# @srcprefixlen: Source prefix length (not for FreeBSD, IPv6 only)
 +# @srcprefixlen: Source prefix length (not for BSD, IPv6 only)
  #
  # @nexthop: Next hop IP address (for IPv6)
  #
  # @version: IP version (4 or 6)
  #
--# Since: 9.1 (Linux only); 11.0 (Windows)
+-# Since: 9.1 (Linux only); 11.0 (Windows); 11.2 (FreeBSD)
 +# Since: 9.1 (Linux only); 11.0 (Windows); 11.2 (BSD)
  ##
  { 'struct': 'GuestNetworkRoute',
    'data': {'iface': 'str',
-@@ -1937,7 +1938,7 @@
+@@ -1878,7 +1878,7 @@
             '*nexthop': 'str',
             'version': 'int'
             },
--  'if': { 'any': ['CONFIG_LINUX', 'CONFIG_WIN32'] } }
+-  'if': { 'any': ['CONFIG_LINUX', 'CONFIG_WIN32', 'CONFIG_FREEBSD'] } }
 +  'if': { 'any': ['CONFIG_LINUX', 'CONFIG_WIN32', 'CONFIG_BSD'] } }
  
  ##
  # @guest-network-get-route:
-@@ -1946,9 +1947,9 @@
+@@ -1886,9 +1886,9 @@
  #
  # Returns: List of route info of guest.
  #
--# Since: 9.1 (Linux only); 11.0 (Windows)
+-# Since: 9.1 (Linux only); 11.0 (Windows); 11.2 (FreeBSD)
 +# Since: 9.1 (Linux only); 11.0 (Windows); 11.2 (BSD)
  ##
  { 'command': 'guest-network-get-route',
    'returns': ['GuestNetworkRoute'],
--  'if': { 'any': ['CONFIG_LINUX', 'CONFIG_WIN32'] }
+-  'if': { 'any': ['CONFIG_LINUX', 'CONFIG_WIN32', 'CONFIG_FREEBSD'] }
 +  'if': { 'any': ['CONFIG_LINUX', 'CONFIG_WIN32', 'CONFIG_BSD'] }
  }
