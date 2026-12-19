@@ -1,12 +1,11 @@
 COMMENT=	Python interface to the netCDF C library
 
-MODPY_DISTV=	1.7.4
-REVISION=	0
+MODPY_DISTV=	1.7.6
 DISTNAME=	netcdf4-${MODPY_DISTV}
 PKGNAME=	py-${DISTNAME:L}
 CATEGORIES=	math
 
-HOMEPAGE=	http://unidata.github.io/netcdf4-python/
+HOMEPAGE=	https://unidata.github.io/netcdf4-python/
 
 MAINTAINER=	Martin Reindl <martin@catai.org>
 
@@ -31,18 +30,17 @@ BUILD_DEPENDS=	archivers/blosc \
 
 LIB_DEPENDS=	math/netcdf
 
-# XXX cython doesn't seem to be used at runtime, can it be dropped?
-RUN_DEPENDS=	lang/cython \
-		math/hdf5 \
+RUN_DEPENDS=	devel/py-certifi \
+		math/py-cftime \
 		math/py-numpy \
-		devel/py-certifi \
-		math/py-cftime
+		sysutils/py-packaging
 
-TEST_DEPENDS=	${FULLPKGNAME}:${FULLPKGPATH}
+TEST_DEPENDS=	${FULLPKGNAME}:${FULLPKGPATH} \
+		lang/cython
 TEST_ENV=	TMPDIR=${WRKDIR}/tmp
 
-CONFIGURE_ENV+= LDFLAGS="-L${LOCALBASE}/lib" \
-                CPPFLAGS="-I${LOCALBASE}/include"
+CONFIGURE_ENV+=	LDFLAGS="-L${LOCALBASE}/lib" \
+		CPPFLAGS="-I${LOCALBASE}/include"
 
 pre-test:
 	@mkdir -p ${WRKDIR}/tmp
