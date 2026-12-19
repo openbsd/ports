@@ -3,6 +3,7 @@
 daemon="${TRUEPREFIX}/bin/gonic"
 daemon_user="_gonic"
 daemon_flags="-config-path ${SYSCONFDIR}/gonic.toml"
+daemon_logger="daemon.info"
 
 . /etc/rc.d/rc.subr
 

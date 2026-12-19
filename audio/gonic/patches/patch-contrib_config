@@ -1,0 +1,51 @@
+Index: contrib/config
+--- contrib/config.orig
++++ contrib/config
+@@ -8,7 +8,7 @@
+ # values in <angle brackets>.
+ 
+ # Interface and port to listen on. Defaults to 0.0.0.0:4747
+-listen-addr                 127.0.0.1:4747
++listen-addr                 localhost:4747
+ 
+ # HTTP(S) request logging
+ #http-log                    true
+@@ -21,17 +21,17 @@ listen-addr                 127.0.0.1:4747
+ #tls-key                     <path to TLS private key>
+ 
+ # gonic's internal state database location
+-db-path                     /var/lib/gonic/gonic.db
++db-path                     ${LOCALSTATEDIR}/gonic/lib/gonic.db
+ 
+ # Path to music files. Must be specified at least once, but can be specified
+ # multiple times if the collection is split into different
+ # directories. E.g.:
+ # music-path                  /srv/audio/music
+-music-path                  <path to your music dir>
++music-path                  ${LOCALSTATEDIR}/gonic/music
+ 
+ # Path to downloaded podcast files. Must be specified. E.g.:
+ # podcast-path                /var/cache/podcast
+-podcast-path                <path to your podcasts dir>
++podcast-path                ${LOCALSTATEDIR}/gonic/podcasts
+ 
+ # gonic manages playlists as m3u files. This way users can also edit these
+ # playlists themselves or add custom ones via other tools. Items in the
+@@ -39,7 +39,7 @@ podcast-path                <path to your podcasts dir
+ # database, in the format `<userid>/<name>.m3u`. For example the admin user could
+ # have 1/my-playlist.m3u. E.g.:
+ # playlists-path             /srv/audio/playlists
+-playlists-path              <path to your m3u playlist dir>
++playlists-path              ${LOCALSTATEDIR}/gonic/playlists
+ 
+ # Age (in days) to purge podcast episodes if not accessed. Disabled by default.
+ #podcast-purge-age           0
+@@ -47,7 +47,7 @@ playlists-path              <path to your m3u playlist
+ # Directory where transcoded audio files and covers are stored. It's safe to
+ # delete contents periodically (see tmpfilesd configuration), as it will be
+ # regenerated.
+-cache-path                  /var/cache/gonic
++cache-path                  ${LOCALSTATEDIR}/gonic/cache
+ 
+ # Option to eject least recently used items from transcode cache.
+ #transcode-cache-size		5000 # in Mb (0 = no limit)
