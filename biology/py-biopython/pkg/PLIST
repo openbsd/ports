@@ -9,11 +9,8 @@ lib/python${MODPY_VERSION}/site-packages/Bio/Affy/${MODPY_PYCACHE}CelFile.${MODP
 lib/python${MODPY_VERSION}/site-packages/Bio/Affy/${MODPY_PYCACHE}__init__.${MODPY_PYC_MAGIC_TAG}${MODPY_PYOEXTENSION}
 lib/python${MODPY_VERSION}/site-packages/Bio/Affy/${MODPY_PYCACHE}__init__.${MODPY_PYC_MAGIC_TAG}pyc
 lib/python${MODPY_VERSION}/site-packages/Bio/Align/
-lib/python${MODPY_VERSION}/site-packages/Bio/Align/AlignInfo.py
 lib/python${MODPY_VERSION}/site-packages/Bio/Align/__init__.py
 lib/python${MODPY_VERSION}/site-packages/Bio/Align/${MODPY_PYCACHE}/
-lib/python${MODPY_VERSION}/site-packages/Bio/Align/${MODPY_PYCACHE}AlignInfo.${MODPY_PYC_MAGIC_TAG}${MODPY_PYOEXTENSION}
-lib/python${MODPY_VERSION}/site-packages/Bio/Align/${MODPY_PYCACHE}AlignInfo.${MODPY_PYC_MAGIC_TAG}pyc
 lib/python${MODPY_VERSION}/site-packages/Bio/Align/${MODPY_PYCACHE}__init__.${MODPY_PYC_MAGIC_TAG}${MODPY_PYOEXTENSION}
 lib/python${MODPY_VERSION}/site-packages/Bio/Align/${MODPY_PYCACHE}__init__.${MODPY_PYC_MAGIC_TAG}pyc
 lib/python${MODPY_VERSION}/site-packages/Bio/Align/${MODPY_PYCACHE}a2m.${MODPY_PYC_MAGIC_TAG}${MODPY_PYOEXTENSION}

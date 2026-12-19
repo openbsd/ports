@@ -1,6 +1,6 @@
 COMMENT =		Python tools for computational molecular biology
 
-MODPY_DISTV =		1.88
+MODPY_DISTV =		1.89
 DISTNAME =		biopython-${MODPY_DISTV}
 CATEGORIES =		biology
 PKGNAME =		py-${DISTNAME}
