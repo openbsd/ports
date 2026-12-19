@@ -59,6 +59,7 @@ include/qgis/qgs3daxissettings.h
 include/qgis/qgs3dgamepadcontroller.h
 include/qgis/qgs3dhighlightfeaturehandler.h
 include/qgis/qgs3dmapcanvas.h
+include/qgis/qgs3dmapcanvastoolbarfactory.h
 include/qgis/qgs3dmapcontroller.h
 include/qgis/qgs3dmapscene.h
 include/qgis/qgs3dmapsceneentity.h
@@ -1349,6 +1350,7 @@ include/qgis/qgsphongmaterialsettings.h
 include/qgis/qgsphongtexturedmaterial.h
 include/qgis/qgsphongtexturedmaterial3dhandler.h
 include/qgis/qgsphongtexturedmaterialsettings.h
+include/qgis/qgspicture.h
 include/qgis/qgspicturerasterizer.h
 include/qgis/qgspiechartplot.h
 include/qgis/qgspiediagram.h
@@ -2967,6 +2969,7 @@ share/qgis/i18n/qgis_ro.qm
 share/qgis/i18n/qgis_ru.qm
 share/qgis/i18n/qgis_sc.qm
 share/qgis/i18n/qgis_sk.qm
+share/qgis/i18n/qgis_sr.qm
 share/qgis/i18n/qgis_sv.qm
 share/qgis/i18n/qgis_ta.qm
 share/qgis/i18n/qgis_tr.qm

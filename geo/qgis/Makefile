@@ -6,19 +6,19 @@ COMMENT =	desktop geographical information system
 
 DPB_PROPERTIES =	parallel parallel2
 
-DISTNAME =	qgis-4.4.0
+DISTNAME =	qgis-4.4.1
 EXTRACT_SUFX =	.tar.bz2
 CATEGORIES =	geo x11
 DEBUG_PACKAGES =${BUILD_PACKAGES}
 SUBST_VARS +=	PKGNAME
 
-SHARED_LIBS =	qgis_core	91.0 \
-		qgis_app	59.0 \
-		qgis_gui	66.0 \
-		qgis_analysis	33.0 \
+SHARED_LIBS =	qgis_core	92.0 \
+		qgis_app	60.0 \
+		qgis_gui	67.0 \
+		qgis_analysis	34.0 \
 		qgis_server	23.2 \
 		qgispython	6.0 \
-		qgis_3d		27.0 \
+		qgis_3d		27.1 \
 		qgis_native	0.4
 
 HOMEPAGE =	https://www.qgis.org/
