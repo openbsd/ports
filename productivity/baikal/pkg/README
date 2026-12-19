@@ -2,29 +2,51 @@
 | Running ${PKGSTEM} on OpenBSD
 +-----------------------------------------------------------------------
 
-HTTP server Configuration
-==========================
-Baikal has been installed into ${INSTDIR}.
+Baikal has been installed into ${INSTDIR}. Only the html/ subdirectory
+should be reachable through the web server.
 
-You should point this to the DocumentRoot of your web-server:
-   # ln -s ../baikal/html ${PREFIX}/htdocs/baikal
-(make sure you use a relative symlink if your server is chrooted)
+PHP configuration
+=================
+Enable the PDO driver for your database and start php-fpm. SQLite
+support is installed as a dependency:
 
-Alternatively the below configuration can be used for httpd from
-base together with php-fpm:
+    # ln -sf ../php-${MODPHP_VERSION}.sample/pdo_sqlite.ini \
+        /etc/php-${MODPHP_VERSION}/
 
-server "default" {
-	listen on * port 80
+For MySQL/MariaDB or PostgreSQL instead, install php-pdo_mysql or
+php-pdo_pgsql and enable the matching .ini file in the same way.
+
+Then enable and start the php-fpm service matching PHP ${MODPHP_VERSION}
+with rcctl(8).
+
+HTTP server configuration
+=========================
+Either symlink the web root into an existing DocumentRoot (use a
+relative symlink, as httpd(8) runs chrooted to ${PREFIX}):
+
+    # ln -s ../baikal/html ${PREFIX}/htdocs/baikal
+
+or use a configuration like the one below for httpd(8). CalDAV and
+CardDAV clients send credentials on every request, so serve Baikal
+over TLS only; see acme-client(1) for obtaining a certificate.
+acme-client(1) needs an additional server on port 80 serving
+/.well-known/acme-challenge/*; see the example in httpd.conf(5).
+
+server "<hostname>" {
+	listen on * tls port 443
+	tls {
+		certificate "/etc/ssl/<hostname>.fullchain.pem"
+		key "/etc/ssl/private/<hostname>.key"
+	}
 
 	location "/.well-known/ca*dav" {
-		block return 301 "http://<hostname>/baikal/dav.php"
+		block return 301 "https://<hostname>/baikal/dav.php"
 	}
 
 	location "/baikal/*.php*" {
 		root "/baikal/html"
 		request strip 1
 		fastcgi socket "/run/php-fpm.sock"
-		directory index index.php
 	}
 
 	location "/baikal/*" {
@@ -34,20 +56,25 @@ server "default" {
 	}
 }
 
-Database Configuration
-======================
-Baikal can work with a MySQL/MariaDB or SQLite3 database. For either
-database the corresponding package needs to be installed:
-    php-pdo_mysql
-or
-    php-pdo_sqlite
+File permissions
+================
+The Baikal code is owned by root. Only these directories are writable
+by the www user, which Baikal needs for its configuration and SQLite
+database:
+
+    ${INSTDIR}/config
+    ${INSTDIR}/Specific
+
+Do not make the rest of ${INSTDIR} writable by www.
 
 Post-installation
 =================
-To finish the installation go to http://<hostname>/baikal/ and follow
-the instructions.
+To finish the installation, go to https://<hostname>/baikal/admin/
+and follow the setup wizard. The administration interface is
+available at the same address afterwards.
 
-Baikal administration
-=====================
-To administer Baikal, point your browser to:
-    http://<hostname>/baikal/admin/
+Upgrading
+=========
+After upgrading the package, visit https://<hostname>/baikal/admin/
+once; Baikal will offer to migrate the database and configuration if
+the new version requires it.
