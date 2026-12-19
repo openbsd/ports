@@ -2330,6 +2330,10 @@ librenms/app/Queue/WorkerNode.php
 librenms/app/Services/
 librenms/app/Services/Nvd/
 librenms/app/Services/Nvd/CveMatcher.php
+librenms/app/Services/Nvd/Data/
+librenms/app/Services/Nvd/Data/CpeMatch.php
+librenms/app/Services/Nvd/Data/Release.php
+librenms/app/Services/Nvd/Data/Vulnerability.php
 librenms/app/Services/Nvd/DeviceVulnerabilityScanner.php
 librenms/app/StreamedOutput.php
 librenms/app/View/
