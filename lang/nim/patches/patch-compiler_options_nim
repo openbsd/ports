@@ -9,7 +9,7 @@ Index: compiler/options.nim
    hasTinyCBackend* = defined(tinyc)
    useEffectSystem* = true
    useWriteTracking* = false
-@@ -735,7 +736,7 @@ proc newConfigRef*(): ConfigRef =
+@@ -754,7 +755,7 @@ proc newConfigRef*(): ConfigRef =
      outFile: RelativeFile"",
      outDir: AbsoluteDir"",
      prefixDir: AbsoluteDir"",

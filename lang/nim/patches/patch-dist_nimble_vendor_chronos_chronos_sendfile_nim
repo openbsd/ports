@@ -4,9 +4,9 @@ Preserve the input file position and let Chronos retry partial writes.
 Index: dist/nimble/vendor/chronos/chronos/sendfile.nim
 --- dist/nimble/vendor/chronos/chronos/sendfile.nim.orig
 +++ dist/nimble/vendor/chronos/chronos/sendfile.nim
-@@ -43,6 +43,33 @@ elif defined(emscripten) or defined(haiku):
-   proc sendfile*(outfd, infd: int, offset: int, count: var int): int =
-     raiseAssert "sendfile() is not implemented yet"
+@@ -69,6 +69,33 @@ elif defined(illumos):
+     count = int(transferred)
+     if res >= 0: 0 else: -1
  
 +elif defined(openbsd):
 +  import std/posix
@@ -38,7 +38,7 @@ Index: dist/nimble/vendor/chronos/chronos/sendfile.nim
  elif (defined(linux) or defined(android)) and not(defined(emscripten)):
  
    type
-@@ -64,7 +91,7 @@ elif (defined(linux) or defined(android)) and not(defi
+@@ -90,7 +117,7 @@ elif (defined(linux) or defined(android)) and not(defi
        count = 0
        -1
  

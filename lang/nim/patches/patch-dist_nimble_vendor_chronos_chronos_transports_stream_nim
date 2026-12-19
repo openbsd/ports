@@ -3,7 +3,7 @@ Complete OpenBSD buffered file transfers at EOF instead of retrying forever.
 Index: dist/nimble/vendor/chronos/chronos/transports/stream.nim
 --- dist/nimble/vendor/chronos/chronos/transports/stream.nim.orig
 +++ dist/nimble/vendor/chronos/chronos/transports/stream.nim
-@@ -1397,7 +1397,9 @@ else:
+@@ -1422,7 +1422,9 @@ else:
          vector.size += nbytes
  
          if res >= 0:

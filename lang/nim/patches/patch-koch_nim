@@ -3,7 +3,7 @@ Use bundled dependencies; build NIF tools separately and keep harness builds qui
 Index: koch.nim
 --- koch.nim.orig
 +++ koch.nim
-@@ -174,10 +174,6 @@ proc bundleC2nim(args: string) =
+@@ -168,10 +168,6 @@ proc bundleC2nim(args: string) =
               options = "--noNimblePath --path:. " & args)
  
  proc bundleNimbleExe(latest: bool, args: string) =
@@ -14,7 +14,7 @@ Index: koch.nim
    nimCompile("dist/nimble/src/nimble.nim",
               options = "-d:release --noNimblePath " & args)
    const zippyTests = "dist/nimble/vendor/zippy/tests"
-@@ -185,11 +181,6 @@ proc bundleNimbleExe(latest: bool, args: string) =
+@@ -179,11 +175,6 @@ proc bundleNimbleExe(latest: bool, args: string) =
      removeDir(zippyTests)
  
  proc bundleAtlasExe(latest: bool, args: string) =
@@ -26,7 +26,7 @@ Index: koch.nim
    # installer.ini expects it under $nim/bin
    nimCompile("dist/atlas/src/atlas.nim",
               options = "-d:release --noNimblePath -d:nimAtlasBootstrap " & args)
-@@ -234,7 +225,6 @@ proc bundleChecksums(latest: bool) =
+@@ -228,7 +219,6 @@ proc bundleChecksums(latest: bool) =
    bundleNifTool("nifmake", "dist/nimony/src/nifmake/nifmake.nim")
  
  proc bundleNimsuggest(args: string) =
@@ -34,15 +34,15 @@ Index: koch.nim
    nimCompileFold("Compile nimsuggest", "nimsuggest/nimsuggest.nim",
                   options = "-d:danger " & args)
  
-@@ -398,7 +388,6 @@ proc boot(args: string, skipIntegrityCheck: bool) =
-   let smartNimcache = (if "release" in args or "danger" in args: "nimcache/r_" else: "nimcache/d_") &
-                       hostOS & "_" & hostCPU
+@@ -418,7 +408,6 @@ proc boot(args: string, skipIntegrityCheck: bool) =
+   # the bootstrap compiler that the first iteration produces with `--ic:on`
+   let nimi1 = ("compiler" / "nim_bootstrap").exe
  
 -  bundleChecksums(false)
  
    let usingLibFFI = "nimHasLibFFI" in args
    if usingLibFFI and not dirExists("dist/libffi"):
-@@ -587,7 +576,7 @@ proc winRelease*() =
+@@ -627,7 +616,7 @@ proc winRelease*() =
  template `|`(a, b): string = (if a.len > 0: a else: b)
  
  proc tests(args: string) =
