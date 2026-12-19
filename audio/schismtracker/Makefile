@@ -1,9 +1,8 @@
 COMMENT =	open-source reimplementation of Impulse Tracker
 
-V =		20261102
+V =		20261217
 DISTNAME =	schismtracker-${V}.source
 PKGNAME =	${DISTNAME:S/.source//}
-REVISION =	0
 
 CATEGORIES =	audio x11
 
