@@ -2,7 +2,7 @@
 
 COMMENT=		Amazon S3 transfer manager for Python
 
-MODPY_DISTV=		0.19.3
+MODPY_DISTV=		0.19.4
 DISTNAME=		s3transfer-${MODPY_DISTV}
 PKGNAME=		py-${DISTNAME}
 
