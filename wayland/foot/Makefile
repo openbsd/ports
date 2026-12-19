@@ -1,7 +1,7 @@
 COMMENT =	fast, lightweight and minimalistic Wayland terminal emulator
 
 DISTNAME =	foot-${V}
-V =		1.28.0
+V =		1.29.0
 
 SITES =		https://codeberg.org/dnkl/foot/releases/download/${V}/
 
