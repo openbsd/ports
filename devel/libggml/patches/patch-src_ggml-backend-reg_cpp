@@ -3,7 +3,7 @@ getexecpath
 Index: src/ggml-backend-reg.cpp
 --- src/ggml-backend-reg.cpp.orig
 +++ src/ggml-backend-reg.cpp
-@@ -456,6 +456,17 @@ static fs::path get_executable_path() {
+@@ -463,6 +463,17 @@ static fs::path get_executable_path() {
          base_path = base_path.substr(0, last_slash);
      }
      return base_path + L"\\";

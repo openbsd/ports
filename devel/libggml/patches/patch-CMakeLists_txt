@@ -1,12 +1,11 @@
 Index: CMakeLists.txt
 --- CMakeLists.txt.orig
 +++ CMakeLists.txt
-@@ -10,7 +10,7 @@ set(GGML_VERSION_BASE "${GGML_VERSION_MAJOR}.${GGML_VE
- 
- list(APPEND CMAKE_MODULE_PATH "${CMAKE_CURRENT_SOURCE_DIR}/cmake/")
- 
--find_program(GIT_EXE NAMES git git.exe NO_CMAKE_FIND_ROOT_PATH)
-+#find_program(GIT_EXE NAMES git git.exe NO_CMAKE_FIND_ROOT_PATH)
- if(GIT_EXE)
-     # Get current git commit hash
-     execute_process(COMMAND ${GIT_EXE} rev-parse --short HEAD
+@@ -230,6 +230,7 @@ option(GGML_VULKAN_SHADER_DEBUG_INFO        "ggml: ena
+ option(GGML_VULKAN_VALIDATE                 "ggml: enable Vulkan validation"                  OFF)
+ option(GGML_VULKAN_RUN_TESTS                "ggml: run Vulkan tests"                          OFF)
+ option(GGML_VULKAN_SHADERC_SHARED           "ggml: build Shaderc as a separate shared library" OFF)
++option(GGML_VULKAN_SHADERC_SYSTEM           "ggml: use system Shaderc"                         OFF)
+ option(GGML_WEBGPU                          "ggml: use WebGPU"                                OFF)
+ option(GGML_WEBGPU_DEBUG                    "ggml: enable WebGPU debug output"                OFF)
+ option(GGML_WEBGPU_CPU_PROFILE              "ggml: enable WebGPU profiling (CPU)"             OFF)
