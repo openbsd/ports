@@ -1,9 +1,9 @@
 COMMENT =	unicode validator and transcoder with SIMD
 
-VERSION =	9.5.1
+VERSION =	9.6.0
 DIST_TUPLE +=	github simdutf simdutf v${VERSION} .
 
-SHARED_LIBS =	simdutf 1.0 # 36.0.0
+SHARED_LIBS =	simdutf 2.0 # 40.0.0
 
 CATEGORIES =	textproc devel
 
