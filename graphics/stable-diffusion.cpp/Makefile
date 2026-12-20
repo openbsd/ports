@@ -6,11 +6,11 @@ COMMENT =		diffusion model inference system
 
 GH_ACCOUNT =		leejet
 GH_PROJECT =		stable-diffusion.cpp
-GH_TAGNAME =		master-1151-d68f288
+GH_TAGNAME =		master-1247-bb5af6a
 PKGNAME =		stable-diffusion.cpp-0.0.${GH_TAGNAME:S/master-//:C/-.+//g}
 EPOCH =			0
 
-VERSION.ggml =		e9e6fe2c4c460eb7e6293c512acd6df777b4a7ac
+VERSION.ggml =		5db9ef67837ac4595b7d1470ef8070bf6c69b0f3
 DISTFILES.ggml =	${VERSION.ggml}.tar.gz
 SITES.ggml =		https://github.com/leejet/ggml/archive/
 
@@ -69,16 +69,16 @@ post-install:
 	rm -r ${PREFIX}/lib/libggml*
 	rm -rf ${PREFIX}/lib/cmake
 	${INSTALL_DATA_DIR} ${DOCDIR}
-	${INSTALL_DATA_DIR} ${DOCDIR}/{development,dgl,guides,models,server}
+	${INSTALL_DATA_DIR} ${DOCDIR}/{development,dgl,dgl-templates,guides,models,server}
 	${INSTALL_DATA} ${WRKSRC}/docs/*.md ${DOCDIR}
 	rm -f ${DOCDIR}/build.md
 	${INSTALL_DATA} ${WRKSRC}/docs/development/*.md ${DOCDIR}/development
 	${INSTALL_DATA} ${WRKSRC}/docs/guides/*.md ${DOCDIR}/guides
 	${INSTALL_DATA} ${WRKSRC}/docs/models/*.md ${DOCDIR}/models
 	${INSTALL_DATA} ${WRKSRC}/examples/server/*.md ${DOCDIR}/server
-	cd ${WRKSRC}/docs/dgl && find * -type d -exec ${INSTALL_DATA_DIR} \
-		"${DOCDIR}/dgl/{}" \;
-	cd ${WRKSRC}/docs/dgl && find * -type f -exec ${INSTALL_DATA} \
-		"{}" "${DOCDIR}/dgl/{}" \;
+	cd ${WRKSRC}/dgl-templates && find * -type d -exec ${INSTALL_DATA_DIR} \
+		"${DOCDIR}/dgl-templates/{}" \;
+	cd ${WRKSRC}/dgl-templates && find * -type f -exec ${INSTALL_DATA} \
+		"{}" "${DOCDIR}/dgl-templates/{}" \;
 
 .include <bsd.port.mk>

@@ -1,9 +1,9 @@
 Index: CMakeLists.txt
 --- CMakeLists.txt.orig
 +++ CMakeLists.txt
-@@ -293,7 +293,7 @@ file(GLOB SD_LIB_SOURCES CONFIGURE_DEPENDS
-     "src/tokenizers/vocab/*.cpp"
- )
+@@ -303,7 +303,7 @@ if(CMAKE_GENERATOR MATCHES "^Ninja")
+     set_source_files_properties("${SD_VOCAB_SOURCE}" PROPERTIES SKIP_PRECOMPILE_HEADERS ON)
+ endif()
  
 -find_program(GIT_EXE NAMES git git.exe NO_CMAKE_FIND_ROOT_PATH)
 +#find_program(GIT_EXE NAMES git git.exe NO_CMAKE_FIND_ROOT_PATH)
