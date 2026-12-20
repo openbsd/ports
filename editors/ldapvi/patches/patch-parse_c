@@ -19,22 +19,22 @@ Index: parse.c
 @@ -144,7 +146,7 @@ static char *
  cryptdes(char *key)
  {
- 	unsigned char salt[2];
+ 	unsigned char salt[3];
 -	int fd = open("/dev/random", 2);
 +	int fd = open("/dev/random", O_RDONLY);
  	if (fd == -1) {
  		puts("Sorry, crypt not available: Cannot open /dev/random.");
  		return 0;
-@@ -162,7 +164,7 @@ cryptmd5(char *key)
+@@ -163,7 +165,7 @@ cryptmd5(char *key)
  	char *result;
- 	unsigned char salt[11];
+ 	unsigned char salt[12];
  	int i;
 -	int fd = open("/dev/random", 2);
 +	int fd = open("/dev/random", O_RDONLY);
  	if (fd == -1) {
  		puts("Sorry, MD5 not available: Cannot open /dev/random.");
  		return 0;
-@@ -261,21 +263,29 @@ read_line1(FILE *s, GString *name, GString *value)
+@@ -263,21 +265,29 @@ read_line1(FILE *s, GString *name, GString *value)
  		g_string_assign(value, "{CRYPT}");
  		g_string_append(value, hash);
  	} else if (!strcasecmp(encoding, "sha")) {

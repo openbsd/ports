@@ -1,6 +1,6 @@
 COMMENT=		update LDAP entries with a text editor
 
-DISTNAME=		ldapvi-1.8
+DISTNAME=		ldapvi-1.9
 CATEGORIES=		editors
 
 HOMEPAGE=		http://www.lichteblau.com/ldapvi.html
