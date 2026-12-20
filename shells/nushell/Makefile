@@ -5,8 +5,7 @@ COMMENT =		new type of shell
 GH_ACCOUNT =		nushell
 GH_PROJECT =		nushell
 GH_TAGNAME =		0.116.1
-
-MAINTAINER =		Volker Schlecht <volker@openbsd.org>
+REVISION =		0
 
 CATEGORIES =		shells
 
