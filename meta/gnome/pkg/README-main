@@ -58,7 +58,11 @@ microphone source produces silence or a webcam source shows a black or blue
 frame, enable recording with:
     # sysctl kern.audio.record=1
     # sysctl kern.video.record=1
-To persist across reboots, add both variables to /etc/sysctl.conf.
+To persist across reboots, add both lines to /etc/sysctl.conf.
+
+The video(4) device also needs to be accessible by the user:
+    # chown $USER /dev/video0
+To persist across reboots, add the line to /etc/rc.local.
 
 See https://www.openbsd.org/faq/faq13.html for details.
 
