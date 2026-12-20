@@ -1,15 +1,15 @@
 Index: configure
 --- configure.orig
 +++ configure
-@@ -155331,12 +155331,12 @@ $as_echo "$compile_mode" >&6; }
+@@ -102786,12 +102786,12 @@ fi
  
      # try to configure the component
  
 -    # disable on MacOS/Darwin where it isn't used and the deprecated
 +    # disable on MacOS/Darwin and OpenBSD where it isn't used and the deprecated
      # syscall interface causes compiler warnings.
-     { $as_echo "$as_me:${as_lineno-$LINENO}: checking if memory patcher supports $host_os" >&5
- $as_echo_n "checking if memory patcher supports $host_os... " >&6; }
+     { printf "%s\n" "$as_me:${as_lineno-$LINENO}: checking if memory patcher supports $host_os" >&5
+ printf %s "checking if memory patcher supports $host_os... " >&6; }
      case $host_os in
 -    darwin*)
 +    darwin* | openbsd*)

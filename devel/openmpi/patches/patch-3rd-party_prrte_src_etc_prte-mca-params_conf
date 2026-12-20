@@ -1,0 +1,12 @@
+Index: 3rd-party/prrte/src/etc/prte-mca-params.conf
+--- 3rd-party/prrte/src/etc/prte-mca-params.conf.orig
++++ 3rd-party/prrte/src/etc/prte-mca-params.conf
+@@ -53,3 +53,8 @@
+ 
+ # See "prte_info --param all all --level 9" for a full listing of
+ # PRTE MCA parameters available and their default values.
++
++# OpenBSD: hwloc sees no cores and cannot bind processes
++bindto = none
++mapby = slot
++prte_set_default_slots = hwthreads

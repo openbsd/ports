@@ -6,7 +6,6 @@ The OpenMPI runtime is controlled by numerous values specified
 on the command line or with environment variables. See mpirun(1) and
 ompi_info(1).  Example**:
 
-    $ export PMIX_MCA_gds=hash
     $ mpirun -np 2 -H localhost:2 \
              -mca btl tcp,self \
              -mca mpi_yield_when_idle 1 -- \
@@ -14,20 +13,24 @@ ompi_info(1).  Example**:
 
 These values (at least) are useful:
 
-   OMPI_MCA_btl=self,tcp,vader
-      Avoid "vader" when launching many processes per node
+   OMPI_MCA_btl=self,tcp,sm
+      Avoid "sm" when launching many processes per node
       and you have an NFS swap file.  Or use local backing store.
-      (BTL is byte transfer layer.  "vader" is shared memory
+      (BTL is byte transfer layer.  "sm" is shared memory
       communication module.)
 
    OMPI_MCA_mpi_yield_when_idle=1
       Set to 1 may improve throughput when launching many
       processes per node.
 
-   PMIX_MCA_gds=hash
-      This is the one gds (general data service) that works on OpenBSD.
+   PRTE_MCA_bindto=none
+   PRTE_MCA_mapby=slot
+   PRTE_MCA_prte_set_default_slots=hwthreads
+      hwloc cannot detect cores or bind processes on OpenBSD;
+      without these mpirun fails with "Your job failed to map".
+      Set by default in ${SYSCONFDIR}/prte-mca-params.conf.
 
-   OMPI_MCA_io=romio321
+   OMPI_MCA_io=romio341
       This is the prefered IO component on OpenBSD.
 
 **Example code taken from:
