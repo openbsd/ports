@@ -1,10 +1,9 @@
 # if you update firmware ports, ask sthen to rebuild
 
 FW_DRIVER=	arm64-qcom-dtb
-FW_VER=		2.7
-REVISION=	8
+FW_VER=		2.9
 
-DISTNAME=	devicetree-rebasing-6.17-dts
+DISTNAME=	devicetree-rebasing-7.4-rc6-dts
 
 # can be redistributed, but shouldn't be in normal packages directory as
 # this is only meant for use with fw_update.
@@ -20,7 +19,10 @@ NO_TEST=	Yes
 USE_GMAKE=	Yes
 MAKE_ENV +=	CPP=clang-cpp
 
-DTBS=	sc8280xp-lenovo-thinkpad-x13s.dtb \
+DTBS=	glymur-hp-elitebook-x-g2q.dtb \
+	glymur-lenovo-yoga-slim7x.dtb \
+	mahua-lenovo-thinkpad-t14s-gen7-lcd.dtb \
+	sc8280xp-lenovo-thinkpad-x13s.dtb \
 	sc8280xp-microsoft-blackrock.dtb \
 	x1p42100-asus-zenbook-a14.dtb \
 	x1e78100-lenovo-thinkpad-t14s.dtb \

@@ -1,0 +1,70 @@
+Disable WWAN device because probing when it isn't physically present
+will trigger a reset of the machine.
+
+
+Index: src/arm64/qcom/mahua-lenovo-thinkpad-t14s-gen7-lcd.dts
+--- src/arm64/qcom/mahua-lenovo-thinkpad-t14s-gen7-lcd.dts.orig
++++ src/arm64/qcom/mahua-lenovo-thinkpad-t14s-gen7-lcd.dts
+@@ -230,20 +230,6 @@
+ 		regulator-boot-on;
+ 	};
+ 
+-	vreg_wwan: regulator-wwan {
+-		compatible = "regulator-fixed";
+-
+-		regulator-name = "VREG_WWAN_3P3";
+-		regulator-min-microvolt = <3300000>;
+-		regulator-max-microvolt = <3300000>;
+-
+-		gpio = <&tlmm 246 GPIO_ACTIVE_HIGH>;
+-		enable-active-high;
+-
+-		pinctrl-0 = <&wwan_reg_en>;
+-		pinctrl-names = "default";
+-	};
+-
+ 	reserved-memory {
+ 		linux,cma {
+ 			compatible = "shared-dma-pool";
+@@ -859,28 +845,6 @@
+ 	wake-gpios = <&tlmm 154 GPIO_ACTIVE_LOW>;
+ };
+ 
+-/* PCIe6: optional WWAN M.2 3042 */
+-&pcie6 {
+-	vddpe-3v3-supply = <&vreg_wwan>;
+-
+-	pinctrl-0 = <&pcie6_default>;
+-	pinctrl-names = "default";
+-
+-	status = "okay";
+-};
+-
+-&pcie6_phy {
+-	vdda-phy-supply = <&vreg_l1c_e1_0p82>;
+-	vdda-pll-supply = <&vreg_l4f_e1_1p2>;
+-
+-	status = "okay";
+-};
+-
+-&pcie6_port0 {
+-	reset-gpios = <&tlmm 149 GPIO_ACTIVE_LOW>;
+-	wake-gpios = <&tlmm 151 GPIO_ACTIVE_LOW>;
+-};
+-
+ &pmh0101_gpios {
+ 	nvme_reg_en: nvme-reg-en-state {
+ 		pins = "gpio14";
+@@ -1115,12 +1079,6 @@
+ 		bias-disable;
+ 	};
+ 
+-	wwan_reg_en: wwan-reg-en-state {
+-		pins = "gpio246";
+-		function = "gpio";
+-		drive-strength = <2>;
+-		bias-disable;
+-	};
+ };
+ 
+ &uart14 {

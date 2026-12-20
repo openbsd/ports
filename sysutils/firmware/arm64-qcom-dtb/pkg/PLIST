@@ -1,5 +1,8 @@
 firmware/dtb/
 firmware/dtb/qcom/
+firmware/dtb/qcom/glymur-hp-elitebook-x-g2q.dtb
+firmware/dtb/qcom/glymur-lenovo-yoga-slim7x.dtb
+firmware/dtb/qcom/mahua-lenovo-thinkpad-t14s-gen7-lcd.dtb
 firmware/dtb/qcom/sc8280xp-lenovo-thinkpad-x13s.dtb
 firmware/dtb/qcom/sc8280xp-microsoft-blackrock.dtb
 firmware/dtb/qcom/x1e78100-lenovo-thinkpad-t14s-oled.dtb

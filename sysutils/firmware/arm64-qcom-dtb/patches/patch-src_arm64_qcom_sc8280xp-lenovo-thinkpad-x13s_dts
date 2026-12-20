@@ -1,7 +1,7 @@
 Index: src/arm64/qcom/sc8280xp-lenovo-thinkpad-x13s.dts
 --- src/arm64/qcom/sc8280xp-lenovo-thinkpad-x13s.dts.orig
 +++ src/arm64/qcom/sc8280xp-lenovo-thinkpad-x13s.dts
-@@ -959,14 +959,14 @@
+@@ -972,14 +972,14 @@
  	pinctrl-names = "default";
  	pinctrl-0 = <&pcie3a_default>;
  
@@ -17,8 +17,8 @@ Index: src/arm64/qcom/sc8280xp-lenovo-thinkpad-x13s.dts
 +	status = "disabled";
  };
  
- &pcie4 {
-@@ -1411,7 +1411,7 @@
+ &pcie3a_port0 {
+@@ -1463,7 +1463,7 @@
  };
  
  &usb_2 {

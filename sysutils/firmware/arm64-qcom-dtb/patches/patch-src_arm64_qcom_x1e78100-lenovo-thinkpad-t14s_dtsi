@@ -1,14 +1,15 @@
+Disable WWAN device because probing when it isn't physically present
+will trigger a reset of the machine.
+
+
 Index: src/arm64/qcom/x1e78100-lenovo-thinkpad-t14s.dtsi
 --- src/arm64/qcom/x1e78100-lenovo-thinkpad-t14s.dtsi.orig
 +++ src/arm64/qcom/x1e78100-lenovo-thinkpad-t14s.dtsi
-@@ -1061,25 +1061,6 @@
- 	status = "okay";
+@@ -1178,27 +1178,6 @@
+ 	wake-gpios = <&tlmm 148 GPIO_ACTIVE_LOW>;
  };
  
 -&pcie5 {
--	perst-gpios = <&tlmm 149 GPIO_ACTIVE_LOW>;
--	wake-gpios = <&tlmm 151 GPIO_ACTIVE_LOW>;
--
 -	vddpe-3v3-supply = <&vreg_wwan>;
 -
 -	pinctrl-0 = <&pcie5_default>;
@@ -24,6 +25,11 @@ Index: src/arm64/qcom/x1e78100-lenovo-thinkpad-t14s.dtsi
 -	status = "okay";
 -};
 -
+-&pcie5_port0 {
+-	reset-gpios = <&tlmm 149 GPIO_ACTIVE_LOW>;
+-	wake-gpios = <&tlmm 151 GPIO_ACTIVE_LOW>;
+-};
+-
  &pcie6a {
- 	perst-gpios = <&tlmm 152 GPIO_ACTIVE_LOW>;
- 	wake-gpios = <&tlmm 154 GPIO_ACTIVE_LOW>;
+ 	vddpe-3v3-supply = <&vreg_nvme>;
+ 

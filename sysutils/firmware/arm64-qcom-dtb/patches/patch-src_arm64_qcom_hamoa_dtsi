@@ -1,0 +1,173 @@
+Index: src/arm64/qcom/hamoa.dtsi
+--- src/arm64/qcom/hamoa.dtsi.orig
++++ src/arm64/qcom/hamoa.dtsi
+@@ -76,6 +76,7 @@
+ 			next-level-cache = <&l2_0>;
+ 			power-domains = <&cpu_pd0>, <&scmi_dvfs 0>;
+ 			power-domain-names = "psci", "perf";
++			cpu-idle-states = <&cluster_c4>;
+ 			#cooling-cells = <2>;
+ 
+ 			l2_0: l2-cache {
+@@ -93,6 +94,7 @@
+ 			next-level-cache = <&l2_0>;
+ 			power-domains = <&cpu_pd1>, <&scmi_dvfs 0>;
+ 			power-domain-names = "psci", "perf";
++			cpu-idle-states = <&cluster_c4>;
+ 			#cooling-cells = <2>;
+ 		};
+ 
+@@ -104,6 +106,7 @@
+ 			next-level-cache = <&l2_0>;
+ 			power-domains = <&cpu_pd2>, <&scmi_dvfs 0>;
+ 			power-domain-names = "psci", "perf";
++			cpu-idle-states = <&cluster_c4>;
+ 			#cooling-cells = <2>;
+ 		};
+ 
+@@ -115,6 +118,7 @@
+ 			next-level-cache = <&l2_0>;
+ 			power-domains = <&cpu_pd3>, <&scmi_dvfs 0>;
+ 			power-domain-names = "psci", "perf";
++			cpu-idle-states = <&cluster_c4>;
+ 			#cooling-cells = <2>;
+ 		};
+ 
+@@ -126,6 +130,7 @@
+ 			next-level-cache = <&l2_1>;
+ 			power-domains = <&cpu_pd4>, <&scmi_dvfs 1>;
+ 			power-domain-names = "psci", "perf";
++			cpu-idle-states = <&cluster_c4>;
+ 			#cooling-cells = <2>;
+ 
+ 			l2_1: l2-cache {
+@@ -143,6 +148,7 @@
+ 			next-level-cache = <&l2_1>;
+ 			power-domains = <&cpu_pd5>, <&scmi_dvfs 1>;
+ 			power-domain-names = "psci", "perf";
++			cpu-idle-states = <&cluster_c4>;
+ 			#cooling-cells = <2>;
+ 		};
+ 
+@@ -154,6 +160,7 @@
+ 			next-level-cache = <&l2_1>;
+ 			power-domains = <&cpu_pd6>, <&scmi_dvfs 1>;
+ 			power-domain-names = "psci", "perf";
++			cpu-idle-states = <&cluster_c4>;
+ 			#cooling-cells = <2>;
+ 		};
+ 
+@@ -165,6 +172,7 @@
+ 			next-level-cache = <&l2_1>;
+ 			power-domains = <&cpu_pd7>, <&scmi_dvfs 1>;
+ 			power-domain-names = "psci", "perf";
++			cpu-idle-states = <&cluster_c4>;
+ 			#cooling-cells = <2>;
+ 		};
+ 
+@@ -176,6 +184,7 @@
+ 			next-level-cache = <&l2_2>;
+ 			power-domains = <&cpu_pd8>, <&scmi_dvfs 2>;
+ 			power-domain-names = "psci", "perf";
++			cpu-idle-states = <&cluster_c4>;
+ 			#cooling-cells = <2>;
+ 
+ 			l2_2: l2-cache {
+@@ -193,6 +202,7 @@
+ 			next-level-cache = <&l2_2>;
+ 			power-domains = <&cpu_pd9>, <&scmi_dvfs 2>;
+ 			power-domain-names = "psci", "perf";
++			cpu-idle-states = <&cluster_c4>;
+ 			#cooling-cells = <2>;
+ 		};
+ 
+@@ -204,6 +214,7 @@
+ 			next-level-cache = <&l2_2>;
+ 			power-domains = <&cpu_pd10>, <&scmi_dvfs 2>;
+ 			power-domain-names = "psci", "perf";
++			cpu-idle-states = <&cluster_c4>;
+ 			#cooling-cells = <2>;
+ 		};
+ 
+@@ -215,6 +226,7 @@
+ 			next-level-cache = <&l2_2>;
+ 			power-domains = <&cpu_pd11>, <&scmi_dvfs 2>;
+ 			power-domain-names = "psci", "perf";
++			cpu-idle-states = <&cluster_c4>;
+ 			#cooling-cells = <2>;
+ 		};
+ 
+@@ -380,73 +392,61 @@
+ 		cpu_pd0: power-domain-cpu0 {
+ 			#power-domain-cells = <0>;
+ 			power-domains = <&cluster_pd0>;
+-			domain-idle-states = <&cluster_c4>;
+ 		};
+ 
+ 		cpu_pd1: power-domain-cpu1 {
+ 			#power-domain-cells = <0>;
+ 			power-domains = <&cluster_pd0>;
+-			domain-idle-states = <&cluster_c4>;
+ 		};
+ 
+ 		cpu_pd2: power-domain-cpu2 {
+ 			#power-domain-cells = <0>;
+ 			power-domains = <&cluster_pd0>;
+-			domain-idle-states = <&cluster_c4>;
+ 		};
+ 
+ 		cpu_pd3: power-domain-cpu3 {
+ 			#power-domain-cells = <0>;
+ 			power-domains = <&cluster_pd0>;
+-			domain-idle-states = <&cluster_c4>;
+ 		};
+ 
+ 		cpu_pd4: power-domain-cpu4 {
+ 			#power-domain-cells = <0>;
+ 			power-domains = <&cluster_pd1>;
+-			domain-idle-states = <&cluster_c4>;
+ 		};
+ 
+ 		cpu_pd5: power-domain-cpu5 {
+ 			#power-domain-cells = <0>;
+ 			power-domains = <&cluster_pd1>;
+-			domain-idle-states = <&cluster_c4>;
+ 		};
+ 
+ 		cpu_pd6: power-domain-cpu6 {
+ 			#power-domain-cells = <0>;
+ 			power-domains = <&cluster_pd1>;
+-			domain-idle-states = <&cluster_c4>;
+ 		};
+ 
+ 		cpu_pd7: power-domain-cpu7 {
+ 			#power-domain-cells = <0>;
+ 			power-domains = <&cluster_pd1>;
+-			domain-idle-states = <&cluster_c4>;
+ 		};
+ 
+ 		cpu_pd8: power-domain-cpu8 {
+ 			#power-domain-cells = <0>;
+ 			power-domains = <&cluster_pd2>;
+-			domain-idle-states = <&cluster_c4>;
+ 		};
+ 
+ 		cpu_pd9: power-domain-cpu9 {
+ 			#power-domain-cells = <0>;
+ 			power-domains = <&cluster_pd2>;
+-			domain-idle-states = <&cluster_c4>;
+ 		};
+ 
+ 		cpu_pd10: power-domain-cpu10 {
+ 			#power-domain-cells = <0>;
+ 			power-domains = <&cluster_pd2>;
+-			domain-idle-states = <&cluster_c4>;
+ 		};
+ 
+ 		cpu_pd11: power-domain-cpu11 {
+ 			#power-domain-cells = <0>;
+ 			power-domains = <&cluster_pd2>;
+-			domain-idle-states = <&cluster_c4>;
+ 		};
+ 
+ 		cluster_pd0: power-domain-cpu-cluster0 {

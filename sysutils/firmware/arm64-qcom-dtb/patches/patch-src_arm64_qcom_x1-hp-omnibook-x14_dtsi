@@ -1,0 +1,21 @@
+Index: src/arm64/qcom/x1-hp-omnibook-x14.dtsi
+--- src/arm64/qcom/x1-hp-omnibook-x14.dtsi.orig
++++ src/arm64/qcom/x1-hp-omnibook-x14.dtsi
+@@ -988,6 +988,17 @@
+ 	};
+ };
+ 
++&i2c9 {
++	clock-frequency = <400000>;
++
++	status = "okay";
++
++	embedded-controller@28 {
++		compatible = "hp,omnibook-x14-ec";
++		reg = <0x28>;
++	};
++};
++
+ &lpass_tlmm {
+ 	spkr_01_sd_n_active: spkr-01-sd-n-active-state {
+ 		pins = "gpio12";
