@@ -14,47 +14,90 @@ Index: src/dispatch/bind.c
  
  int32_t bind_to_view(const Arg *arg) {
  	if (!server.selected_monitor)
-@@ -1352,6 +1357,7 @@ int32_t spawn(const Arg *arg) {
- 		dup2(STDERR_FILENO, STDOUT_FILENO);
- 		setsid();
+@@ -1349,6 +1354,7 @@ int32_t spawn(const Arg *arg) {
  
+ 	// hand the child an activation token so it can request activation
+ 	const char *activation_token = xdg_activation_v1_export_token();
 +#ifndef __OpenBSD__
- 		wordexp_t p;
- 		if (wordexp(arg->v, &p, 0) != 0) {
- 			mango_error(true, WLR_DEBUG, "mango: wordexp failed for '%s'\n",
-@@ -1364,6 +1370,35 @@ int32_t spawn(const Arg *arg) {
- 		mango_error(true, WLR_DEBUG, "mango: execvp '%s' failed: %s\n",
- 					p.we_wordv[0], strerror(errno));
- 		wordfree(&p);
+ 	// wordexp allocates memory, so expand before forking.
+ 	wordexp_t p = {0};
+ 	int ret = wordexp(arg->v, &p, 0);
+@@ -1390,6 +1396,78 @@ int32_t spawn(const Arg *arg) {
+ 		_exit(EXIT_FAILURE);
+ 	}
+ 	wordfree(&p);
 +#else
-+		int argc = 0;
-+		char *last;
-+		char *argv[SPAWN_MAX_ARGS];
-+		char *token = strtok_r((char *)arg->v, " ", &last);
-+		while (token != NULL && argc < SPAWN_MAX_ARGS - 1) {
-+			glob_t p;
-+			if (glob(token, GLOB_DOOFFS, NULL, &p) == 0 && p.gl_pathc > 0) {
-+				argv[argc] = strdup(p.gl_pathv[0]);
-+				globfree(&p);
-+			} else {
-+				argv[argc] = strdup(token);
-+			}
-+			argc++;
-+			token = strtok_r(NULL, " ", &last);
++	int argc = 0;
++	char *last;
++	char *argv[SPAWN_MAX_ARGS];
++	char *cmd = strdup(arg->v);
++	if (!cmd) {
++		mango_error(true, WLR_ERROR,
++			"mango: strdup failed for command '%s'\n",
++			(char *)arg->v);
++		return 0;
++	}
++	char *token = strtok_r(cmd, " ", &last);
++
++	int failed = 0;
++	while (token != NULL && argc < SPAWN_MAX_ARGS - 1) {
++		glob_t p = {0};
++		if (glob(token, GLOB_DOOFFS, NULL, &p) == 0 && p.gl_pathc > 0) {
++			argv[argc] = strdup(p.gl_pathv[0]);
++			globfree(&p);
++		} else {
++			argv[argc] = strdup(token);
 +		}
-+		if (argc == 0) {
-+			return 0;
++		if (!argv[argc]) {
++			failed = 1;
++			break;
 +		}
-+		argv[argc] = NULL;
-+		execvp(argv[0], argv);
-+		wlr_log(WLR_ERROR, "mango: execvp '%s' failed: %s\n",
-+		        argv[0] ? argv[0] : "NULL", strerror(errno));
-+		/* Cleanup */
++		argc++;
++		token = strtok_r(NULL, " ", &last);
++	}
++	if (failed || argc == 0) {
++		if (failed) {
++			mango_error(true, WLR_ERROR,
++						"mango: failed to expand command '%s'\n", (char *)arg->v);
++		}
 +		for (int i = 0; i < argc; i++) {
 +			free(argv[i]);
 +		}
++		free(cmd);
++		return 0;
++	}
++	argv[argc] = NULL;
 +
++	pid_t pid = fork();
++	if (pid < 0) {
++		mango_error(true, WLR_ERROR,
++					"mango: fork failed while executing command '%s': %s\n",
++					(char *)arg->v, strerror(errno));
++		for (int i = 0; i < argc; i++) {
++			free(argv[i]);
++		}
++		free(cmd);
++		return 0;
++	}
++
++	if (pid == 0) {
++		if (activation_token)
++			setenv("XDG_ACTIVATION_TOKEN", activation_token, 1);
++
++		dup2(STDERR_FILENO, STDOUT_FILENO);
++		setsid();
++		execvp(argv[0], argv);
++		mango_error(true, WLR_DEBUG, "mango: execvp '%s' failed: %s\n",
++					argv[0], strerror(errno));
++		_exit(EXIT_FAILURE);
++	}
++
++	/* Cleanup */
++	for (int i = 0; i < argc; i++) {
++		free(argv[i]);
++	}
++	free(cmd);
 +#endif
- 		_exit(EXIT_FAILURE);
- 	}
  	return 0;
+ }
+ 
