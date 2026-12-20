@@ -1,10 +1,10 @@
 COMMENT=	implementation of the RFC 9000 QUIC protocol
 
-V=		1.26.0
+V=		1.27.0
 DISTNAME=	ngtcp2-$V
 
-SHARED_LIBS+=	ngtcp2			5.7	# 28.0
-SHARED_LIBS+=	ngtcp2_crypto_libressl	0.1	# 2.2
+SHARED_LIBS+=	ngtcp2			5.8	# 29.0
+SHARED_LIBS+=	ngtcp2_crypto_libressl	0.1	# 2.4
 
 CATEGORIES=	net
 
