@@ -2,9 +2,9 @@ COMMENT =		CaDiCaL SAT Solver
 
 GH_ACCOUNT =		arminbiere
 GH_PROJECT =		cadical
-GH_TAGNAME =		rel-3.1.0
+GH_TAGNAME =		rel-3.1.1
 
-SHARED_LIBS =		cadical	1.0
+SHARED_LIBS =		cadical	2.0
 
 CATEGORIES =		math
 
