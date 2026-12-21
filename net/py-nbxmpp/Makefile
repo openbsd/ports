@@ -1,10 +1,9 @@
 COMMENT =		Python XMPP and Jabber implementation
 
-MODPY_DISTV =		7.1.0
+MODPY_DISTV =		7.6.0
 DISTNAME =		nbxmpp-${MODPY_DISTV}
 PKGNAME =		py-${DISTNAME}
 CATEGORIES =		net devel
-REVISION =		0
 
 HOMEPAGE =		https://python-nbxmpp.gajim.org/
 
