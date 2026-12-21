@@ -2,14 +2,14 @@ COMMENT=	BLAKE3 cryptographic hash function reference in C
 
 GH_ACCOUNT=	BLAKE3-team
 GH_PROJECT=	BLAKE3
-GH_TAGNAME=	1.8.8
+GH_TAGNAME=	1.8.9
 PKGNAME=	${DISTNAME:L}
 
 CATEGORIES=	security
 
 SHARED_LIBS=	blake3	0.0
 
-MAINTAINER=	Mykyta Nazarenko <mn@superpc.suicide.solutions>
+MAINTAINER=	Mykyta Nazarenko <mn@dry.cat>
 
 # CC0 v1.0 (or alternatively Apache 2.0 with/without LLVM exceptions)
 PERMIT_PACKAGE=	Yes
