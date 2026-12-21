@@ -1,17 +1,17 @@
 MODGO_MODULES =	\
 	github.com/adrg/xdg		 v0.5.3 \
 	github.com/alecthomas/assert/v2	 v2.11.0 \
-	github.com/alecthomas/chroma/v2	 v2.22.0 \
-	github.com/alecthomas/repr	 v0.5.2 \
+	github.com/alecthomas/chroma/v3	 v3.1.1 \
+	github.com/alecthomas/repr	 v0.5.4 \
 	github.com/charlievieth/strcase	 v0.0.6 \
 	github.com/creack/pty		 v1.1.24 \
 	github.com/davecgh/go-spew	 v1.1.1 \
-	github.com/dlclark/regexp2	 v1.11.5 \
+	github.com/dlclark/regexp2/v2	 v2.10.1 \
 	github.com/go-enry/go-enry/v2	 v2.9.6 \
 	github.com/go-enry/go-oniguruma	 v1.2.1 \
 	github.com/google/go-cmp	 v0.7.0 \
 	github.com/hexops/gotextdiff	 v1.0.3 \
-	github.com/klauspost/compress	 v1.19.1 \
+	github.com/klauspost/compress	 v1.20.2 \
 	github.com/pmezard/go-difflib	 v1.0.0 \
 	github.com/rivo/uniseg		 v0.4.7 \
 	github.com/sirupsen/logrus	 v1.9.4 \
