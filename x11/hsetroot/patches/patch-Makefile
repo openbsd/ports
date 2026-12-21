@@ -1,26 +1,17 @@
-We need -std=gnu99 for !clang archs.
-Fix install commands
+Use OpenBSD install(1) syntax; manpage is installed by post-install.
 
 Index: Makefile
 --- Makefile.orig
 +++ Makefile
-@@ -1,7 +1,7 @@
- CC?=gcc
- PKG_CONFIG?=pkg-config
- 
--CFLAGS?=-g -O2 -Wall
-+CFLAGS+=-std=gnu99
- LDFLAGS?=
- 
- PREFIX?=/usr/local
-@@ -30,8 +30,8 @@ hsetroot: hsetroot.o
- hsr-outputs: hsr-outputs.o
- 
+@@ -42,9 +42,8 @@ hsetroot: hsetroot.o outputs.o
+ hsr-outputs: hsr-outputs.o outputs.o
+
  install: hsetroot hsr-outputs
--	install -st $(PREFIX)/bin/ hsetroot
--	install -st $(PREFIX)/bin/ hsr-outputs
-+	install -sm 0755 -D hsetroot $(DESTDIR)$(PREFIX)/bin/
-+	install -sm 0755 -D hsr-outputs $(DESTDIR)$(PREFIX)/bin/
- 
- clean:
- 	rm -f *.o hsetroot hsr-outputs
+-	install -Dst $(DESTDIR)$(PREFIX)/bin/ hsetroot
+-	install -Dst $(DESTDIR)$(PREFIX)/bin/ hsr-outputs
+-	install -Dm644 -t $(DESTDIR)$(PREFIX)/share/man/man1/ hsetroot.1
++	install -D -s -m 755 hsetroot $(DESTDIR)$(PREFIX)/bin/hsetroot
++	install -D -s -m 755 hsr-outputs $(DESTDIR)$(PREFIX)/bin/hsr-outputs
+
+ check: hsetroot hsr-outputs
+ 	sh tests/run.sh

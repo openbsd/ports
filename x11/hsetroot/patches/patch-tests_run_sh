@@ -1,0 +1,47 @@
+Rename stop() -- it collides with the ksh 'stop' alias on OpenBSD.
+Strip wc(1) output before comparison: OpenBSD wc pads with whitespace.
+Invoke the project's gmake-only Makefile with gmake, not BSD make.
+
+Index: tests/run.sh
+--- tests/run.sh.orig
++++ tests/run.sh
+@@ -3,18 +3,18 @@
+ cd "$(dirname "$0")/.." || exit 1
+ T=$(mktemp -d)
+ XPID=
+-trap 'stop; rm -rf "$T"' EXIT
++trap 'xstop; rm -rf "$T"' EXIT
+ trap 'exit 1' INT TERM HUP
+ pass=0
+ fail=0
+
+-stop() {
++xstop() {
+   [ -n "$XPID" ] && kill $XPID && wait $XPID 2>/dev/null
+   XPID=
+ }
+
+ # screen WxH [WxH+X+Y..] - fresh Xvfb, optionally split into monitors, extra Xvfb args in $XARGS
+ screen() {
+-  stop
++  xstop
+   Xvfb -displayfd 3 -noreset -screen 0 "$1"x24 $XARGS 3>"$T/fd" >/dev/null 2>&1 &
+   XPID=$!
+@@ -97,7 +97,7 @@ screen() {
+ t "background atoms are set (#35)"
+ run -solid red
+ props=$(xprop -root _XROOTPMAP_ID ESETROOT_PMAP_ID | sed 's/.*# //' | sort -u)
+-[ "$(echo "$props" | wc -l)" = 1 ] && echo "$props" | grep -q '^0x' && ok || ko "atoms: $props"
++[ "$(echo "$props" | wc -l | tr -d ' ')" = 1 ] && echo "$props" | grep -q '^0x' && ok || ko "atoms: $props"
+
+ t "-fill per monitor"
+ screen 1000x500 500x500+0+0 500x500+500+0
+@@ -438,7 +438,7 @@ if command -v git >/dev/null; then
+   mkdir -p "$T/pkg/src"
+   git -C "$T/pkg" init -q && git -C "$T/pkg" -c user.name=t -c user.email=t@t commit -q --allow-empty -m pkg && git -C "$T/pkg" tag 9.9-1
+   cp Makefile "$T/pkg/src/"
+-  v=$(make -s -C "$T/pkg/src" --eval 'v: ; @echo $(VERSION)' v)
++  v=$(gmake -s -C "$T/pkg/src" --eval 'v: ; @echo $(VERSION)' v)
+   [ "$v" = "$(sed -n 's/^VERSION.*|| echo \(.*\))$/\1/p' Makefile)" ] && ok || ko "got '$v'"
+ fi
+
