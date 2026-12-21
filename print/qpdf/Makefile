@@ -1,8 +1,6 @@
-# XXX usually fails to build when an earlier version is installed
-
 COMMENT=	PDF transformation and inspection utility
 
-DISTNAME=	qpdf-12.4.3
+DISTNAME=	qpdf-12.4.4
 
 SHARED_LIBS +=  qpdf 11.1
 
