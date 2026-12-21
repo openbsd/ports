@@ -1,0 +1,41 @@
+Use OpenBSD's sys/videoio.h, which has the V4L2 API, and define Linux's
+__u32. Pass the ioctl request as unsigned long: OpenBSD does not ignore
+the upper 32 bits of a sign extended int.
+
+Index: dlls/qcap/v4l.c
+--- dlls/qcap/v4l.c.orig
++++ dlls/qcap/v4l.c
+@@ -43,6 +43,9 @@
+ #endif
+ #ifdef HAVE_LINUX_VIDEODEV2_H
+ #include <linux/videodev2.h>
++#elif defined(__OpenBSD__)
++#include <sys/videoio.h>
++typedef u_int32_t __u32;
+ #endif
+ #include <unistd.h>
+ 
+@@ -51,7 +54,7 @@
+ #include "qcap_private.h"
+ #include "winternl.h"
+ 
+-#ifdef HAVE_LINUX_VIDEODEV2_H
++#if defined(HAVE_LINUX_VIDEODEV2_H) || defined(__OpenBSD__)
+ 
+ WINE_DEFAULT_DEBUG_CHANNEL(quartz);
+ WINE_DECLARE_DEBUG_CHANNEL(winediag);
+@@ -103,7 +106,7 @@ struct video_capture_device
+     int fd, mmap;
+ };
+ 
+-static int xioctl(int fd, int request, void * arg)
++static int xioctl(int fd, unsigned long request, void * arg)
+ {
+     int r;
+ 
+@@ -954,4 +957,4 @@ C_ASSERT( ARRAYSIZE(__wine_unix_call_wow64_funcs) == u
+ 
+ #endif /* _WIN64 */
+ 
+-#endif /* HAVE_LINUX_VIDEODEV2_H */
++#endif /* HAVE_LINUX_VIDEODEV2_H || __OpenBSD__ */

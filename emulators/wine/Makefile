@@ -5,7 +5,7 @@ USE_NOBTCFI =		Yes
 COMMENT =		compatibility layer to run Windows applications
 
 DISTNAME =		wine-11.23
-REVISION =		0
+REVISION =		1
 
 CATEGORIES =		emulators
 
@@ -25,7 +25,7 @@ WANTLIB += pthread sane sndio
 WANTLIB += lib/inotify/inotify lib/libpcap/pcap
 
 # loaded with dlopen()
-WANTLIB += SDL2 cups dbus-1 gnutls netapi vulkan xkbregistry
+WANTLIB += SDL2 cups dbus-1 gnutls netapi v4l2 vulkan xkbregistry
 
 SITES =			https://dl.winehq.org/wine/source/11.x/
 EXTRACT_SUFX =		.tar.xz
@@ -52,6 +52,7 @@ LIB_DEPENDS =		devel/gettext,-tools \
 			graphics/vulkan-loader \
 			multimedia/gstreamer1/core \
 			multimedia/gstreamer1/plugins-base \
+			multimedia/libv4l \
 			net/libpcap \
 			net/samba,-main \
 			print/cups,-libs \
@@ -115,12 +116,10 @@ CONFIGURE_ARGS+=	--without-alsa \
 # GSSAPI: Kerberos SSP support needs adaptation to security/heimdal.
 # krb5: Kerberos authentication also needs adaptation to security/heimdal.
 # USB: devel/libusb1 lacks hotplug support. wineusb aborts initialization.
-# V4L2: libv4l2 is found, but linux/videodev2.h is missing.
 # Wayland: untested
 CONFIGURE_ARGS+=	--without-gssapi \
 			--without-krb5 \
 			--without-usb \
-			--without-v4l2 \
 			--without-wayland
 
 CONFIGURE_ENV =		x86_64_CC="${WRKDIR}/bin/clang-pe" \

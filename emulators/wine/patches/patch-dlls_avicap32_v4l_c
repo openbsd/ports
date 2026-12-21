@@ -1,0 +1,46 @@
+Use OpenBSD's sys/videoio.h, which has the V4L2 API, to list the cameras.
+Pass the ioctl request as unsigned long.
+
+Index: dlls/avicap32/v4l.c
+--- dlls/avicap32/v4l.c.orig
++++ dlls/avicap32/v4l.c
+@@ -32,6 +32,8 @@
+ #include <sys/ioctl.h>
+ #ifdef HAVE_LINUX_VIDEODEV2_H
+ # include <linux/videodev2.h>
++#elif defined(__OpenBSD__)
++# include <sys/videoio.h>
+ #endif
+ 
+ #include "ntstatus.h"
+@@ -41,11 +43,11 @@
+ 
+ #include "unixlib.h"
+ 
+-#ifdef HAVE_LINUX_VIDEODEV2_H
++#if defined(HAVE_LINUX_VIDEODEV2_H) || defined(__OpenBSD__)
+ 
+ WINE_DEFAULT_DEBUG_CHANNEL(avicap);
+ 
+-static int xioctl(int fd, int request, void *arg)
++static int xioctl(int fd, unsigned long request, void *arg)
+ {
+     int ret;
+ 
+@@ -124,14 +126,14 @@ static NTSTATUS get_device_desc(void *args)
+     return STATUS_UNSUCCESSFUL;
+ }
+ 
+-#else /* HAVE_LINUX_VIDEODEV2_H */
++#else /* HAVE_LINUX_VIDEODEV2_H || __OpenBSD__ */
+ 
+ static NTSTATUS get_device_desc(void *args)
+ {
+     return STATUS_NOT_IMPLEMENTED;
+ }
+ 
+-#endif /* HAVE_LINUX_VIDEODEV2_H */
++#endif /* HAVE_LINUX_VIDEODEV2_H || __OpenBSD__ */
+ 
+ const unixlib_entry_t __wine_unix_call_funcs[] =
+ {
