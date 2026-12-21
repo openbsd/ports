@@ -1,10 +1,9 @@
 COMMENT =	CalDAV/CardDav calendar/contacts server
 
-DISTNAME =	davical_1.1.13.orig
-PKGNAME =	davical-1.1.13
+DISTNAME =	davical_1.1.14.orig
+PKGNAME =	davical-1.1.14
 EXTRACT_SUFX =	.tar.xz
 CATEGORIES =	productivity net
-REVISION =	0
 
 HOMEPAGE =	https://www.davical.org/
 SITES =		https://www.davical.org/downloads/
