@@ -1,5 +1,5 @@
 COMMENT=	fully-featured XMPP client written in Python
-MODPY_DISTV=	2.4.5
+MODPY_DISTV=	2.8.0
 DISTNAME=	gajim-${MODPY_DISTV}
 CATEGORIES=	net x11
 
@@ -30,22 +30,24 @@ RUN_DEPENDS=	audio/gsound \
 		graphics/py-qrcode>=7.3.1 \
 		multimedia/gstreamer1/plugins-good \
 		multimedia/gstreamer1/py-gstreamer \
-		net/py-nbxmpp>=7.1.0 \
+		net/py-nbxmpp>=7.6.0 \
 		security/py-cryptodome \
 		security/py-cryptography \
 		security/py-gnupg \
 		security/py-keyring \
 		security/py-omemo-dr>=1.0.0 \
 		security/py-openssl \
+		security/py-pysequoia \
 		security/py-truststore \
 		sysutils/py-packaging \
 		textproc/gspell \
 		textproc/py-css-parser \
 		textproc/py-emoji>=2.6.0 \
 		textproc/py-precis_i18n \
-		www/py-httpx \
+		www/py-httpx2 \
 		www/py-h2 \
 		x11/dbus-python \
+		x11/gnome/glycin \
 		x11/gnome/libadwaita \
 		x11/gtk+4,-guic \
 		x11/gtksourceview5
