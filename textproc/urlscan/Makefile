@@ -1,8 +1,7 @@
 COMMENT =	terminal URL viewer (urlview replacement)
 
-MODPY_DISTV =	1.0.6
+MODPY_DISTV =	1.2.0
 DISTNAME =		urlscan-${MODPY_DISTV}
-REVISION =		0
 
 CATEGORIES =	textproc
 
@@ -16,7 +15,7 @@ PERMIT_PACKAGE =	Yes
 MODULES =	lang/python
 
 MODPY_PI =	Yes
-MODPY_PYBUILD =	hatch-vcs
+MODPY_PYBUILD =	hatchling
 
 RUN_DEPENDS =	devel/py-urwid>=1.2.1
 
