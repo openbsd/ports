@@ -1,0 +1,19 @@
+gstgtk4 is not installed by the multimedia/gstreamer1/gst-plugins-rs port;
+also this is only needed at runtime, not to be linked against
+
+Index: meson.build
+--- meson.build.orig
++++ meson.build
+@@ -87,12 +87,10 @@ gstreamer_plugins_base_dep = dependency('gstreamer-plu
+ gstreamer_video_dep = dependency('gstreamer-video-1.0',
+   version: gstreamer_version,
+ )
+-gstgtk4_dep = dependency('gstgtk4')
+ gstreamer_dep_list = [
+   gstreamer_dep,
+   gstreamer_plugins_base_dep,
+   gstreamer_video_dep,
+-  gstgtk4_dep
+ ]
+ 
+ # libportal

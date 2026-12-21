@@ -4,8 +4,7 @@ ONLY_FOR_ARCHS=	${RUST_ARCHS}
 COMMENT=	image viewer and browser for GNOME
 
 GNOME_PROJECT=	gthumb
-GNOME_VERSION=	4.0.3
-REVISION=	0
+GNOME_VERSION=	4.0.4
 
 CATEGORIES=	graphics
 
@@ -25,11 +24,11 @@ MODULES=	devel/dconf \
 		devel/meson \
 		x11/gnome
 
-DEBUG_PACKAGES=		${BUILD_PACKAGES}
+DEBUG_PACKAGES=	${BUILD_PACKAGES}
 
-BUILD_DEPENDS=		devel/appstream \
-			devel/gsettings-desktop-schemas \
-			multimedia/gstreamer1/plugins-base
+BUILD_DEPENDS=	devel/appstream \
+		devel/gsettings-desktop-schemas \
+		multimedia/gstreamer1/plugins-base
 
 LIB_DEPENDS=	graphics/exiv2 \
 		graphics/libjxl \
@@ -43,6 +42,9 @@ LIB_DEPENDS=	graphics/exiv2 \
 
 RUN_DEPENDS=	devel/gsettings-desktop-schemas \
 		multimedia/gstreamer1/plugins-base
+
+# gstgtk4; see patch-meson_build
+RUN_DEPENDS +=	multimedia/gstreamer1/plugins-rs
 
 MODGNOME_TOOLS=	desktop-file-utils gtk-update-icon-cache vala
 
