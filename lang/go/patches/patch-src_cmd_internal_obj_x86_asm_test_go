@@ -1,7 +1,7 @@
 Index: src/cmd/internal/obj/x86/asm_test.go
 --- src/cmd/internal/obj/x86/asm_test.go.orig
 +++ src/cmd/internal/obj/x86/asm_test.go
-@@ -310,7 +310,7 @@ func TestPCALIGN(t *testing.T) {
+@@ -311,7 +311,7 @@ func TestPCALIGN(t *testing.T) {
  		{
  			name: "8-byte alignment",
  			code: "TEXT ·foo(SB),$0-0\nMOVQ $0, AX\nPCALIGN $8\nMOVQ $1, BX\nRET\n",
@@ -10,3 +10,12 @@ Index: src/cmd/internal/obj/x86/asm_test.go
  		},
  		{
  			name: "16-byte alignment",
+@@ -323,7 +323,7 @@ func TestPCALIGN(t *testing.T) {
+ 			// widened to rel32 used to hang the assembler.
+ 			name: "long forward jump to PCALIGN",
+ 			code: "TEXT ·foo(SB),$0-0\nJMP skip\n" + strings.Repeat("BYTE $0xcc\n", 136) + "skip:\nPCALIGN $64\nRET\n",
+-			out:  `0x0000\s00000\s\(.*\)\tJMP\t141`,
++			out:  `0x0004\s00004\s\(.*\)\tJMP\t145`,
+ 		},
+ 	}
+ 

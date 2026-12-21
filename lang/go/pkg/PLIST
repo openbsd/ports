@@ -70,7 +70,8 @@ go/lib/fips140/fips140.sum
 go/lib/fips140/inprocess.txt
 go/lib/fips140/v1.0.0-c2097c7c.zip
 go/lib/fips140/v1.0.0.txt
-go/lib/fips140/v1.26.0.zip
+go/lib/fips140/v1.26.0-cd900eea.zip
+go/lib/fips140/v1.26.0.txt
 go/lib/hg/
 go/lib/hg/goreposum.py
 go/lib/time/
@@ -1472,6 +1473,7 @@ go/src/cmd/compile/internal/ssa/opt.go
 go/src/cmd/compile/internal/ssa/pair.go
 go/src/cmd/compile/internal/ssa/passbm_test.go
 go/src/cmd/compile/internal/ssa/phiopt.go
+go/src/cmd/compile/internal/ssa/phiopt_test.go
 go/src/cmd/compile/internal/ssa/poset.go
 go/src/cmd/compile/internal/ssa/poset_test.go
 go/src/cmd/compile/internal/ssa/print.go
@@ -1836,6 +1838,7 @@ go/src/cmd/compile/internal/types2/lookup.go
 go/src/cmd/compile/internal/types2/lookup_test.go
 go/src/cmd/compile/internal/types2/main_test.go
 go/src/cmd/compile/internal/types2/map.go
+go/src/cmd/compile/internal/types2/methodorder_test.go
 go/src/cmd/compile/internal/types2/mono.go
 go/src/cmd/compile/internal/types2/mono_test.go
 go/src/cmd/compile/internal/types2/named.go
@@ -3901,6 +3904,7 @@ go/src/cmd/internal/obj/ld.go
 go/src/cmd/internal/obj/line.go
 go/src/cmd/internal/obj/line_test.go
 go/src/cmd/internal/obj/link.go
+go/src/cmd/internal/obj/link_test.go
 go/src/cmd/internal/obj/loong64/
 go/src/cmd/internal/obj/loong64/anames.go
 go/src/cmd/internal/obj/loong64/asm.go
@@ -4637,6 +4641,8 @@ go/src/cmd/vendor/golang.org/x/mod/sumdb/client.go
 go/src/cmd/vendor/golang.org/x/mod/sumdb/dirhash/
 go/src/cmd/vendor/golang.org/x/mod/sumdb/dirhash/hash.go
 go/src/cmd/vendor/golang.org/x/mod/sumdb/note/
+go/src/cmd/vendor/golang.org/x/mod/sumdb/note/mldsa.go
+go/src/cmd/vendor/golang.org/x/mod/sumdb/note/mldsa_stub.go
 go/src/cmd/vendor/golang.org/x/mod/sumdb/note/note.go
 go/src/cmd/vendor/golang.org/x/mod/sumdb/server.go
 go/src/cmd/vendor/golang.org/x/mod/sumdb/test.go
@@ -6418,6 +6424,8 @@ go/src/crypto/tls/key_agreement.go
 go/src/crypto/tls/key_schedule.go
 go/src/crypto/tls/key_schedule_test.go
 go/src/crypto/tls/link_test.go
+go/src/crypto/tls/policy.go
+go/src/crypto/tls/policy_test.go
 go/src/crypto/tls/prf.go
 go/src/crypto/tls/prf_test.go
 go/src/crypto/tls/quic.go
@@ -8794,6 +8802,10 @@ go/src/internal/lazyregexp/
 go/src/internal/lazyregexp/lazyre.go
 go/src/internal/lazytemplate/
 go/src/internal/lazytemplate/lazytemplate.go
+go/src/internal/mediatype/
+go/src/internal/mediatype/consume_test.go
+go/src/internal/mediatype/mediatype.go
+go/src/internal/mediatype/mediatype_test.go
 go/src/internal/msan/
 go/src/internal/msan/doc.go
 go/src/internal/msan/msan.go
@@ -11774,6 +11786,7 @@ go/src/runtime/race/testdata/io_test.go
 go/src/runtime/race/testdata/issue12225_test.go
 go/src/runtime/race/testdata/issue12664_test.go
 go/src/runtime/race/testdata/issue13264_test.go
+go/src/runtime/race/testdata/issue82771_test.go
 go/src/runtime/race/testdata/main_test.go
 go/src/runtime/race/testdata/map_test.go
 go/src/runtime/race/testdata/mop_test.go
@@ -16388,10 +16401,15 @@ go/test/fixedbugs/issue8158.go
 go/test/fixedbugs/issue81612.go
 go/test/fixedbugs/issue81687.go
 go/test/fixedbugs/issue8183.go
+go/test/fixedbugs/issue81863.go
+go/test/fixedbugs/issue81990.go
 go/test/fixedbugs/issue8280.dir/
 go/test/fixedbugs/issue8280.dir/a.go
 go/test/fixedbugs/issue8280.dir/b.go
 go/test/fixedbugs/issue8280.go
+go/test/fixedbugs/issue82825.go
+go/test/fixedbugs/issue82865.go
+go/test/fixedbugs/issue83036.go
 go/test/fixedbugs/issue8311.go
 go/test/fixedbugs/issue8325.go
 go/test/fixedbugs/issue8336.go

@@ -83,7 +83,7 @@ Index: src/cmd/internal/obj/x86/asm6.go
  	}
  
  	var count int64 // rough count of number of instructions
-@@ -4857,7 +4895,12 @@ func (ab *AsmBuf) doasm(ctxt *obj.Link, cursym *obj.LS
+@@ -4856,7 +4894,12 @@ func (ab *AsmBuf) doasm(ctxt *obj.Link, cursym *obj.LS
  					ctxt.Diag("directly calling duff when dynamically linking Go")
  				}
  
