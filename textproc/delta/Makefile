@@ -1,25 +1,26 @@
-COMMENT =		viewer for git and diff output
+COMMENT =	interface for git, diff, blame, grep, and local code review
 
 GH_ACCOUNT =		dandavison
 GH_PROJECT =		delta
-GH_TAGNAME =		0.23.0
+GH_TAGNAME =		0.25.0
 
 CATEGORIES =		textproc
 
 MAINTAINER =		Laurent Cheylus <foxy@free.fr>
 
-HOMEPAGE =		https://github.com/dandavison/delta
+HOMEPAGE =		https://dandavison.github.io/delta/
 
 # MIT
 PERMIT_PACKAGE =	Yes
 
 COMPILER =		base-clang ports-gcc
-WANTLIB +=		${MODCARGO_WANTLIB} m git2 onig
+WANTLIB +=		${MODCARGO_WANTLIB} m git2 onig sqlite3
 
 MODULES =		devel/cargo
 
 LIB_DEPENDS +=		devel/libgit2/libgit2 \
-			textproc/oniguruma
+			textproc/oniguruma \
+			databases/sqlite3
 
 CONFIGURE_STYLE =	cargo
 SEPARATE_BUILD =	Yes
