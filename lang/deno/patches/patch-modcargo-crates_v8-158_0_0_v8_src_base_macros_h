@@ -1,0 +1,12 @@
+Index: modcargo-crates/v8-158.0.0/v8/src/base/macros.h
+--- modcargo-crates/v8-158.0.0/v8/src/base/macros.h.orig
++++ modcargo-crates/v8-158.0.0/v8/src/base/macros.h
+@@ -223,7 +223,7 @@ V8_INLINE constexpr Dest bit_cast(Source const& source
+ #endif
+ 
+ // Define V8_USE_UNDEFINED_BEHAVIOR_SANITIZER macro.
+-#if defined(__has_feature)
++#if defined(__has_feature) && !defined(V8_OS_BSD)
+ #if __has_feature(undefined_behavior_sanitizer)
+ #define V8_USE_UNDEFINED_BEHAVIOR_SANITIZER 1
+ #endif

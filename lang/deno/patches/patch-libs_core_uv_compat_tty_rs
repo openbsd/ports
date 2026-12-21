@@ -12,11 +12,10 @@ Index: libs/core/uv_compat/tty.rs
    fn errno_location() -> *mut c_int {
      unsafe extern "C" {
        fn __error() -> *mut c_int;
-@@ -397,7 +397,15 @@ mod global_termios {
-     unsafe { __errno_location() }
+@@ -405,10 +405,21 @@ mod global_termios {
+     unsafe { __errno() }
    }
  
--  #[cfg(not(any(target_os = "macos", target_os = "linux")))]
 +  #[cfg(target_os = "openbsd")]
 +  fn errno_location() -> *mut c_int {
 +    unsafe extern "C" {
@@ -25,7 +24,14 @@ Index: libs/core/uv_compat/tty.rs
 +    unsafe { __errno() }
 +  }
 +
-+  #[cfg(not(any(target_os = "macos", target_os = "linux", target_os = "openbsd",  target_os = "freebsd")))]
++
+   #[cfg(not(any(
+     target_os = "macos",
+     target_os = "linux",
+-    target_os = "android"
++    target_os = "android",
++    target_os = "freebsd",
++    target_os = "openbsd",
+   )))]
    fn errno_location() -> *mut c_int {
      compile_error!(
-       "errno_location not implemented for this platform — \

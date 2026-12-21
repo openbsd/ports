@@ -1,6 +1,6 @@
-Index: modcargo-crates/v8-150.4.0/build/config/compiler_cpu_abi.gn
---- modcargo-crates/v8-150.4.0/build/config/compiler_cpu_abi.gn.orig
-+++ modcargo-crates/v8-150.4.0/build/config/compiler_cpu_abi.gn
+Index: modcargo-crates/v8-158.0.0/build/config/compiler_cpu_abi.gn
+--- modcargo-crates/v8-158.0.0/build/config/compiler_cpu_abi.gn.orig
++++ modcargo-crates/v8-158.0.0/build/config/compiler_cpu_abi.gn
 @@ -48,7 +48,7 @@ if (is_chromeos_device && is_chromeos) {
  if ((is_posix && !is_apple) || is_fuchsia) {
    # simplicity we always explicitly set the architecture.

@@ -1,14 +1,14 @@
-Index: modcargo-crates/psm-0.1.21/src/arch/x86_64.s
---- modcargo-crates/psm-0.1.21/src/arch/x86_64.s.orig
-+++ modcargo-crates/psm-0.1.21/src/arch/x86_64.s
-@@ -26,6 +26,7 @@ TYPE(rust_psm_stack_direction)
+Index: modcargo-crates/psm-0.1.32/src/arch/x86_64.s
+--- modcargo-crates/psm-0.1.32/src/arch/x86_64.s.orig
++++ modcargo-crates/psm-0.1.32/src/arch/x86_64.s
+@@ -27,6 +27,7 @@ TYPE(rust_psm_stack_direction)
  FUNCTION(rust_psm_stack_direction):
  /* extern "sysv64" fn() -> u8 (%al) */
  .cfi_startproc
 +    endbr64
      movb $STACK_DIRECTION_DESCENDING, %al # always descending on x86_64
      retq
- .rust_psm_stack_direction_end:
+ END_FUNCTION(rust_psm_stack_direction)
 @@ -39,6 +40,7 @@ TYPE(rust_psm_stack_pointer)
  FUNCTION(rust_psm_stack_pointer):
  /* extern "sysv64" fn() -> *mut u8 (%rax) */

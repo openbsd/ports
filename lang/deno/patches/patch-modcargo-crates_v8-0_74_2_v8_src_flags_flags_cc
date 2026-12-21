@@ -1,18 +1,19 @@
-Index: modcargo-crates/v8-150.4.0/v8/src/flags/flags.cc
---- modcargo-crates/v8-150.4.0/v8/src/flags/flags.cc.orig
-+++ modcargo-crates/v8-150.4.0/v8/src/flags/flags.cc
-@@ -17,6 +17,10 @@
- #include <sstream>
+Index: modcargo-crates/v8-158.0.0/v8/src/flags/flags.cc
+--- modcargo-crates/v8-158.0.0/v8/src/flags/flags.cc.orig
++++ modcargo-crates/v8-158.0.0/v8/src/flags/flags.cc
+@@ -19,6 +19,11 @@
  #include <unordered_map>
+ #include <vector>
  
 +#if V8_OS_OPENBSD
 +#include <sys/mman.h>
 +#endif
 +
- #include "src/base/fpu.h"
++
  #include "src/base/hashing.h"
  #include "src/base/lazy-instance.h"
-@@ -887,6 +891,10 @@ void FlagList::FreezeFlags() {
+ #include "src/base/logging.h"
+@@ -1006,6 +1011,10 @@ void FlagList::FreezeFlags() {
    // Note that for string flags we only protect the pointer itself, but not the
    // string storage. TODO(12887): Fix this.
    base::OS::SetDataReadOnly(&v8_flags, sizeof(v8_flags));

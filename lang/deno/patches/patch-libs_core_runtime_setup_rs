@@ -1,0 +1,12 @@
+Index: libs/core/runtime/setup.rs
+--- libs/core/runtime/setup.rs.orig
++++ libs/core/runtime/setup.rs
+@@ -160,7 +160,7 @@ fn v8_init(
+ ) {
+   #[cfg(feature = "include_icu_data")]
+   {
+-    v8::icu::set_common_data_77(deno_core_icudata::ICU_DATA).unwrap();
++    v8::icu::set_common_data_78(deno_core_icudata::ICU_DATA).unwrap();
+   }
+ 
+   let base_flags = concat!(

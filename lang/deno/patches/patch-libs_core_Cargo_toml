@@ -1,0 +1,12 @@
+Index: libs/core/Cargo.toml
+--- libs/core/Cargo.toml.orig
++++ libs/core/Cargo.toml
+@@ -14,7 +14,7 @@ description = "A modern JavaScript/TypeScript runtime 
+ path = "lib.rs"
+ 
+ [features]
+-default = ["v8", "v8_use_custom_libcxx", "reactor-tokio"]
++default = ["include_icu_data", "v8", "v8_use_custom_libcxx", "reactor-tokio"]
+ reactor-tokio = []
+ include_icu_data = ["deno_core_icudata"]
+ quickjs = ["v8/quickjs", "serde_v8/quickjs"]

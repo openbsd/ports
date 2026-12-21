@@ -2,14 +2,11 @@
 ONLY_FOR_ARCHS =	amd64 aarch64
 DPB_PROPERTIES =	parallel
 
-# aws-lc-sys has constants in .text
-# https://github.com/awslabs/s2n-bignum/pull/242
-USE_NOEXECONLY =	Yes
 USE_WXNEEDED =		Yes
 
 COMMENT =		runtime for JavaScript and TypeScript
 
-V =			2.9.8
+V =			2.9.9
 DIST_TUPLE =		github denoland deno v${V} .
 
 HOMEPAGE =		https://deno.com
@@ -30,6 +27,8 @@ MODCLANG_VERSION =	22
 MODCARGO_CRATES_KEEP +=	libsqlite3-sys \
 			libz-sys
 
+MODCARGO_CRATES_UPDATE += deno_core_icudata
+
 MODCARGO_ENV +=		V8_FROM_SOURCE=1 \
 			GN=${LOCALBASE}/bin/gn \
 			NINJA=${LOCALBASE}/bin/ninja \
@@ -48,7 +47,11 @@ MODCARGO_ENV +=		V8_FROM_SOURCE=1 \
 			use_udev=true \
 			use_sysroot=false \
 			use_glib=false \
-			v8_enable_cet_ibt=true"
+			enable_rust = false \
+			v8_enable_icu4x_normalizer = false \
+			v8_enable_ecma402_icu4x = false \
+			v8_enable_cet_ibt = true \
+			v8_use_metagen = false"
 
 # Makes the build look more alive while compiling v8
 MODCARGO_BUILD_ARGS +=	-vv
@@ -83,17 +86,18 @@ CONFIGURE_STYLE =	cargo
 DOCDIR =		${PREFIX}/share/doc/deno
 PORTHOME =		${WRKSRC}
 
-DENO_CORE_ICUDATA_V =	0.77.0
-V8_CARGO_V =		150.4.0
+DENO_CORE_ICUDATA_V =	0.78.0
+V8_CARGO_V =		158.0.0
 
 V8_DISTDIR =		${MODCARGO_VENDOR_DIR}/v8-${V8_CARGO_V}
 V8_BPGO_DIR =		${V8_DISTDIR}/v8/tools/builtins-pgo
 
-SUBST_VARS +=		WRKBUILD WRKSRC
+SUBST_VARS +=		MODCLANG_VERSION WRKBUILD WRKSRC
 
 post-patch:
 	mkdir -p ${V8_BPGO_DIR}/{x64.profile,arm64.profile}
-	${SUBST_CMD} ${V8_DISTDIR}/v8/tools/run.py
+	${SUBST_CMD} ${V8_DISTDIR}/v8/tools/run.py \
+		${V8_DISTDIR}/v8/BUILD.gn
 	cp ${WRKSRC}/ext/napi/generated_symbol_exports_list_linux.def \
 	    ${WRKSRC}/ext/napi/generated_symbol_exports_list_openbsd.def
 	mkdir ${V8_DISTDIR}/third_party/icu/common

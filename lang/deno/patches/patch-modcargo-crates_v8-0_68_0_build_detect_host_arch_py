@@ -1,12 +1,12 @@
-Index: modcargo-crates/v8-150.4.0/build/detect_host_arch.py
---- modcargo-crates/v8-150.4.0/build/detect_host_arch.py.orig
-+++ modcargo-crates/v8-150.4.0/build/detect_host_arch.py
-@@ -24,6 +24,8 @@ def HostArch():
-     host_arch = 'arm'
-   elif host_arch.startswith('aarch64'):
-     host_arch = 'arm64'
-+  elif host_arch.startswith('arm64'):
-+    host_arch = 'arm64'
-   elif host_arch.startswith('mips64'):
-     host_arch = 'mips64'
-   elif host_arch.startswith('mips'):
+Index: modcargo-crates/v8-158.0.0/build/detect_host_arch.py
+--- modcargo-crates/v8-158.0.0/build/detect_host_arch.py.orig
++++ modcargo-crates/v8-158.0.0/build/detect_host_arch.py
+@@ -22,6 +22,8 @@ def HostArch():
+         host_arch = 'arm'
+     elif host_arch.startswith('aarch64'):
+         host_arch = 'arm64'
++    elif host_arch.startswith('arm64'):
++        host_arch = 'arm64'
+     elif host_arch.startswith('mips64'):
+         host_arch = 'mips64'
+     elif host_arch.startswith('mips'):

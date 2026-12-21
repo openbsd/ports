@@ -1,9 +1,9 @@
-Index: modcargo-crates/v8-150.4.0/v8/src/base/strings.h
---- modcargo-crates/v8-150.4.0/v8/src/base/strings.h.orig
-+++ modcargo-crates/v8-150.4.0/v8/src/base/strings.h
-@@ -9,6 +9,8 @@
+Index: modcargo-crates/v8-158.0.0/v8/src/base/strings.h
+--- modcargo-crates/v8-158.0.0/v8/src/base/strings.h.orig
++++ modcargo-crates/v8-158.0.0/v8/src/base/strings.h
+@@ -10,6 +10,8 @@
+ #include "src/base/base-export.h"
  #include "src/base/macros.h"
- #include "src/base/vector.h"
  
 +#include <cstdarg>
 +

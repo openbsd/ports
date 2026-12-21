@@ -1,0 +1,12 @@
+Index: Cargo.toml
+--- Cargo.toml.orig
++++ Cargo.toml
+@@ -93,7 +93,7 @@ repository = "https://github.com/denoland/deno"
+ 
+ [workspace.dependencies]
+ deno_ast = { version = "=0.53.3", features = ["transpiling"] }
+-deno_core_icudata = "0.77.0"
++deno_core_icudata = "0.78.0"
+ deno_doc = "=0.207.0"
+ deno_error = "=0.7.1"
+ deno_graph = { version = "=0.111.1", default-features = false }
