@@ -261,7 +261,7 @@ share/locale/ro/LC_MESSAGES/grisbi.mo
 share/locale/ru/LC_MESSAGES/grisbi.mo
 share/locale/zh_CN/LC_MESSAGES/grisbi.mo
 share/metainfo/
-share/metainfo/grisbi.metainfo.xml
+share/metainfo/org.grisbi.grisbi.metainfo.xml
 share/mime-info/
 share/mime-info/grisbi.keys
 share/mime-info/grisbi.mime

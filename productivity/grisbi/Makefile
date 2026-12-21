@@ -1,6 +1,6 @@
 COMMENT=	personal accounting application
 
-DISTNAME=	grisbi-3.92.1
+DISTNAME=	grisbi-3.92.2
 
 EXTRACT_SUFX=	.tar.xz
 SITES=		${SITE_SOURCEFORGE:=grisbi/}
