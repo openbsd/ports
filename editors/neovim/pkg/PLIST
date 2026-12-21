@@ -2,6 +2,7 @@
 lib/nvim/
 lib/nvim/parser/
 @so lib/nvim/parser/c.so
+@so lib/nvim/parser/diff.so
 @so lib/nvim/parser/lua.so
 @so lib/nvim/parser/markdown.so
 @so lib/nvim/parser/markdown_inline.so
@@ -9,16 +10,17 @@ lib/nvim/parser/
 @so lib/nvim/parser/vim.so
 @so lib/nvim/parser/vimdoc.so
 @man man/man1/nvim.1
-share/applications/nvim.desktop
+share/applications/org.neovim.nvim.desktop
 share/doc/pkg-readmes/${PKGSTEM}
 share/icons/hicolor/128x128/apps/nvim.png
 share/nvim/
 share/nvim/runtime/
 share/nvim/runtime/autoload/
-share/nvim/runtime/autoload/README.txt
 share/nvim/runtime/autoload/RstFold.vim
 share/nvim/runtime/autoload/ada.vim
 share/nvim/runtime/autoload/adacomplete.vim
+share/nvim/runtime/autoload/beancount.vim
+share/nvim/runtime/autoload/beancountcomplete.vim
 share/nvim/runtime/autoload/bitbake.vim
 share/nvim/runtime/autoload/cargo/
 share/nvim/runtime/autoload/cargo.vim
@@ -88,7 +90,6 @@ share/nvim/runtime/autoload/xml/xsd.vim
 share/nvim/runtime/autoload/xml/xsl.vim
 share/nvim/runtime/autoload/xmlcomplete.vim
 share/nvim/runtime/autoload/xmlformat.vim
-share/nvim/runtime/autoload/zip.vim
 share/nvim/runtime/colors/
 share/nvim/runtime/colors/README.txt
 share/nvim/runtime/colors/blue.vim
@@ -125,6 +126,7 @@ share/nvim/runtime/compiler/ant.vim
 share/nvim/runtime/compiler/bash.vim
 share/nvim/runtime/compiler/bcc.vim
 share/nvim/runtime/compiler/bdf.vim
+share/nvim/runtime/compiler/bean_check.vim
 share/nvim/runtime/compiler/biome.vim
 share/nvim/runtime/compiler/cabal.vim
 share/nvim/runtime/compiler/cargo.vim
@@ -169,6 +171,7 @@ share/nvim/runtime/compiler/groff.vim
 share/nvim/runtime/compiler/haml.vim
 share/nvim/runtime/compiler/hare.vim
 share/nvim/runtime/compiler/hp_acc.vim
+share/nvim/runtime/compiler/iar.vim
 share/nvim/runtime/compiler/icc.vim
 share/nvim/runtime/compiler/icon.vim
 share/nvim/runtime/compiler/ifort.vim
@@ -253,6 +256,7 @@ share/nvim/runtime/compiler/yamllint.vim
 share/nvim/runtime/compiler/zig.vim
 share/nvim/runtime/compiler/zig_build.vim
 share/nvim/runtime/compiler/zig_build_exe.vim
+share/nvim/runtime/compiler/zig_cc.vim
 share/nvim/runtime/compiler/zig_test.vim
 share/nvim/runtime/compiler/zsh.vim
 share/nvim/runtime/delmenu.vim
@@ -302,6 +306,7 @@ share/nvim/runtime/doc/l10n-hebrew.txt
 share/nvim/runtime/doc/l10n-russian.txt
 share/nvim/runtime/doc/l10n-vietnamese.txt
 share/nvim/runtime/doc/lsp.txt
+share/nvim/runtime/doc/lua-async.txt
 share/nvim/runtime/doc/lua-bit.txt
 share/nvim/runtime/doc/lua-guide.txt
 share/nvim/runtime/doc/lua-plugin.txt
@@ -315,6 +320,7 @@ share/nvim/runtime/doc/mlang.txt
 share/nvim/runtime/doc/motion.txt
 share/nvim/runtime/doc/news-0.10.txt
 share/nvim/runtime/doc/news-0.11.txt
+share/nvim/runtime/doc/news-0.12.txt
 share/nvim/runtime/doc/news-0.9.txt
 share/nvim/runtime/doc/news.txt
 share/nvim/runtime/doc/nvim.txt
@@ -327,7 +333,6 @@ share/nvim/runtime/doc/pi_paren.txt
 share/nvim/runtime/doc/pi_spec.txt
 share/nvim/runtime/doc/pi_tar.txt
 share/nvim/runtime/doc/pi_tutor.txt
-share/nvim/runtime/doc/pi_zip.txt
 share/nvim/runtime/doc/plugins.txt
 share/nvim/runtime/doc/provider.txt
 share/nvim/runtime/doc/quickfix.txt
@@ -390,9 +395,11 @@ share/nvim/runtime/doc/vi_diff.txt
 share/nvim/runtime/doc/vim_diff.txt
 share/nvim/runtime/doc/vimeval.txt
 share/nvim/runtime/doc/vimfn.txt
+share/nvim/runtime/doc/vimscript.txt
 share/nvim/runtime/doc/visual.txt
 share/nvim/runtime/doc/vvars.txt
 share/nvim/runtime/doc/windows.txt
+share/nvim/runtime/doc/zip.txt
 share/nvim/runtime/example_init.lua
 share/nvim/runtime/filetype.lua
 share/nvim/runtime/ftoff.vim
@@ -406,6 +413,7 @@ share/nvim/runtime/ftplugin/abap.vim
 share/nvim/runtime/ftplugin/abaqus.vim
 share/nvim/runtime/ftplugin/abnf.vim
 share/nvim/runtime/ftplugin/ada.vim
+share/nvim/runtime/ftplugin/algol68.vim
 share/nvim/runtime/ftplugin/alsaconf.vim
 share/nvim/runtime/ftplugin/ant.vim
 share/nvim/runtime/ftplugin/antlr4.vim
@@ -414,6 +422,7 @@ share/nvim/runtime/ftplugin/arch.vim
 share/nvim/runtime/ftplugin/arduino.lua
 share/nvim/runtime/ftplugin/arduino.vim
 share/nvim/runtime/ftplugin/art.vim
+share/nvim/runtime/ftplugin/ascendc.vim
 share/nvim/runtime/ftplugin/asciidoc.vim
 share/nvim/runtime/ftplugin/asm.vim
 share/nvim/runtime/ftplugin/aspvbs.vim
@@ -425,7 +434,10 @@ share/nvim/runtime/ftplugin/autopkgtest.vim
 share/nvim/runtime/ftplugin/awk.vim
 share/nvim/runtime/ftplugin/bash.vim
 share/nvim/runtime/ftplugin/basic.vim
+share/nvim/runtime/ftplugin/bats.vim
+share/nvim/runtime/ftplugin/bazelrc.vim
 share/nvim/runtime/ftplugin/bdf.vim
+share/nvim/runtime/ftplugin/beancount.vim
 share/nvim/runtime/ftplugin/bicep-params.vim
 share/nvim/runtime/ftplugin/bicep.vim
 share/nvim/runtime/ftplugin/bindzone.vim
@@ -451,7 +463,6 @@ share/nvim/runtime/ftplugin/ch.vim
 share/nvim/runtime/ftplugin/changelog.vim
 share/nvim/runtime/ftplugin/chatito.vim
 share/nvim/runtime/ftplugin/checkhealth.lua
-share/nvim/runtime/ftplugin/checkhealth.vim
 share/nvim/runtime/ftplugin/chicken.vim
 share/nvim/runtime/ftplugin/clojure.vim
 share/nvim/runtime/ftplugin/cmake.vim
@@ -528,12 +539,14 @@ share/nvim/runtime/ftplugin/gdb.vim
 share/nvim/runtime/ftplugin/gdscript.vim
 share/nvim/runtime/ftplugin/gdshader.vim
 share/nvim/runtime/ftplugin/gel.vim
+share/nvim/runtime/ftplugin/ghostty.vim
 share/nvim/runtime/ftplugin/git.vim
 share/nvim/runtime/ftplugin/gitattributes.vim
 share/nvim/runtime/ftplugin/gitcommit.vim
 share/nvim/runtime/ftplugin/gitconfig.vim
 share/nvim/runtime/ftplugin/gitignore.vim
 share/nvim/runtime/ftplugin/gitrebase.vim
+share/nvim/runtime/ftplugin/gitrevlist.vim
 share/nvim/runtime/ftplugin/gitsendemail.vim
 share/nvim/runtime/ftplugin/gleam.vim
 share/nvim/runtime/ftplugin/glsl.lua
@@ -558,6 +571,8 @@ share/nvim/runtime/ftplugin/heex.vim
 share/nvim/runtime/ftplugin/help.lua
 share/nvim/runtime/ftplugin/help.vim
 share/nvim/runtime/ftplugin/hgcommit.vim
+share/nvim/runtime/ftplugin/hip.vim
+share/nvim/runtime/ftplugin/hlsl.vim
 share/nvim/runtime/ftplugin/hlsplaylist.vim
 share/nvim/runtime/ftplugin/hog.vim
 share/nvim/runtime/ftplugin/hostconf.vim
@@ -569,6 +584,7 @@ share/nvim/runtime/ftplugin/http.vim
 share/nvim/runtime/ftplugin/hurl.vim
 share/nvim/runtime/ftplugin/hyprlang.vim
 share/nvim/runtime/ftplugin/i3config.vim
+share/nvim/runtime/ftplugin/icalendar.vim
 share/nvim/runtime/ftplugin/icon.vim
 share/nvim/runtime/ftplugin/idris2.vim
 share/nvim/runtime/ftplugin/indent.lua
@@ -581,12 +597,14 @@ share/nvim/runtime/ftplugin/java.vim
 share/nvim/runtime/ftplugin/javacc.vim
 share/nvim/runtime/ftplugin/javascript.vim
 share/nvim/runtime/ftplugin/javascriptreact.vim
+share/nvim/runtime/ftplugin/jinja.vim
 share/nvim/runtime/ftplugin/jjdescription.vim
 share/nvim/runtime/ftplugin/jproperties.vim
 share/nvim/runtime/ftplugin/jq.vim
 share/nvim/runtime/ftplugin/json.vim
 share/nvim/runtime/ftplugin/json5.vim
 share/nvim/runtime/ftplugin/jsonc.vim
+share/nvim/runtime/ftplugin/jsonld.vim
 share/nvim/runtime/ftplugin/jsonnet.vim
 share/nvim/runtime/ftplugin/jsp.vim
 share/nvim/runtime/ftplugin/julia.vim
@@ -659,6 +677,7 @@ share/nvim/runtime/ftplugin/mss.vim
 share/nvim/runtime/ftplugin/muttrc.vim
 share/nvim/runtime/ftplugin/mysql.vim
 share/nvim/runtime/ftplugin/nanorc.vim
+share/nvim/runtime/ftplugin/nasm.vim
 share/nvim/runtime/ftplugin/neomuttrc.vim
 share/nvim/runtime/ftplugin/netrc.vim
 share/nvim/runtime/ftplugin/nginx.vim
@@ -720,6 +739,7 @@ share/nvim/runtime/ftplugin/query.lua
 share/nvim/runtime/ftplugin/r.vim
 share/nvim/runtime/ftplugin/racc.vim
 share/nvim/runtime/ftplugin/racket.vim
+share/nvim/runtime/ftplugin/radvd.vim
 share/nvim/runtime/ftplugin/raku.vim
 share/nvim/runtime/ftplugin/rasi.vim
 share/nvim/runtime/ftplugin/readline.vim
@@ -732,6 +752,7 @@ share/nvim/runtime/ftplugin/rhelp.vim
 share/nvim/runtime/ftplugin/rmd.vim
 share/nvim/runtime/ftplugin/rnc.vim
 share/nvim/runtime/ftplugin/rnoweb.vim
+share/nvim/runtime/ftplugin/robot.vim
 share/nvim/runtime/ftplugin/roc.vim
 share/nvim/runtime/ftplugin/routeros.vim
 share/nvim/runtime/ftplugin/rpl.vim
@@ -803,6 +824,7 @@ share/nvim/runtime/ftplugin/thrift.vim
 share/nvim/runtime/ftplugin/tiasm.vim
 share/nvim/runtime/ftplugin/tidy.vim
 share/nvim/runtime/ftplugin/tmux.vim
+share/nvim/runtime/ftplugin/tolk.vim
 share/nvim/runtime/ftplugin/toml.vim
 share/nvim/runtime/ftplugin/treetop.vim
 share/nvim/runtime/ftplugin/tt2html.vim
@@ -859,17 +881,21 @@ share/nvim/runtime/indent/aap.vim
 share/nvim/runtime/indent/ada.vim
 share/nvim/runtime/indent/ant.vim
 share/nvim/runtime/indent/arduino.vim
+share/nvim/runtime/indent/ascendc.vim
 share/nvim/runtime/indent/astro.vim
 share/nvim/runtime/indent/automake.vim
 share/nvim/runtime/indent/awk.vim
 share/nvim/runtime/indent/bash.vim
 share/nvim/runtime/indent/basic.vim
+share/nvim/runtime/indent/bats.vim
+share/nvim/runtime/indent/beancount.vim
 share/nvim/runtime/indent/bib.vim
 share/nvim/runtime/indent/bitbake.vim
 share/nvim/runtime/indent/bpftrace.vim
 share/nvim/runtime/indent/bst.vim
 share/nvim/runtime/indent/bzl.vim
 share/nvim/runtime/indent/c.vim
+share/nvim/runtime/indent/cabal.vim
 share/nvim/runtime/indent/cdl.vim
 share/nvim/runtime/indent/ch.vim
 share/nvim/runtime/indent/chaiscript.vim
@@ -919,6 +945,8 @@ share/nvim/runtime/indent/hamster.vim
 share/nvim/runtime/indent/handlebars.vim
 share/nvim/runtime/indent/hare.vim
 share/nvim/runtime/indent/hcl.vim
+share/nvim/runtime/indent/hip.vim
+share/nvim/runtime/indent/hlsl.vim
 share/nvim/runtime/indent/hog.vim
 share/nvim/runtime/indent/html.vim
 share/nvim/runtime/indent/htmldjango.vim
@@ -932,9 +960,11 @@ share/nvim/runtime/indent/javascriptreact.vim
 share/nvim/runtime/indent/json.vim
 share/nvim/runtime/indent/json5.vim
 share/nvim/runtime/indent/jsonc.vim
+share/nvim/runtime/indent/jsonld.vim
 share/nvim/runtime/indent/jsp.vim
 share/nvim/runtime/indent/julia.vim
 share/nvim/runtime/indent/just.vim
+share/nvim/runtime/indent/karel.vim
 share/nvim/runtime/indent/kdl.vim
 share/nvim/runtime/indent/kotlin.vim
 share/nvim/runtime/indent/krl.vim
@@ -968,6 +998,7 @@ share/nvim/runtime/indent/odin.vim
 share/nvim/runtime/indent/pascal.vim
 share/nvim/runtime/indent/perl.vim
 share/nvim/runtime/indent/php.vim
+share/nvim/runtime/indent/pkl.vim
 share/nvim/runtime/indent/postscr.vim
 share/nvim/runtime/indent/pov.vim
 share/nvim/runtime/indent/prolog.vim
@@ -1007,6 +1038,7 @@ share/nvim/runtime/indent/sql.vim
 share/nvim/runtime/indent/sqlanywhere.vim
 share/nvim/runtime/indent/sshconfig.vim
 share/nvim/runtime/indent/stylus.vim
+share/nvim/runtime/indent/swift.vim
 share/nvim/runtime/indent/systemverilog.vim
 share/nvim/runtime/indent/tcl.vim
 share/nvim/runtime/indent/tcsh.vim
@@ -1133,31 +1165,50 @@ share/nvim/runtime/lua/coxpcall.lua
 share/nvim/runtime/lua/editorconfig.lua
 share/nvim/runtime/lua/man.lua
 share/nvim/runtime/lua/nvim/
+share/nvim/runtime/lua/nvim/autoread.lua
+share/nvim/runtime/lua/nvim/dir/
+share/nvim/runtime/lua/nvim/dir.lua
+share/nvim/runtime/lua/nvim/dir/fs.lua
+share/nvim/runtime/lua/nvim/matchparen.lua
 share/nvim/runtime/lua/nvim/spellfile.lua
 share/nvim/runtime/lua/nvim/tutor.lua
+share/nvim/runtime/lua/nvim/zip/
+share/nvim/runtime/lua/nvim/zip.lua
+share/nvim/runtime/lua/nvim/zip/health.lua
 share/nvim/runtime/lua/uv/
 share/nvim/runtime/lua/uv/_meta.lua
 share/nvim/runtime/lua/vim/
 share/nvim/runtime/lua/vim/F.lua
-share/nvim/runtime/lua/vim/_async.lua
 share/nvim/runtime/lua/vim/_comment.lua
 share/nvim/runtime/lua/vim/_core/
+share/nvim/runtime/lua/vim/_core/cmdwin.lua
 share/nvim/runtime/lua/vim/_core/defaults.lua
 share/nvim/runtime/lua/vim/_core/editor.lua
 share/nvim/runtime/lua/vim/_core/ex_cmd.lua
+share/nvim/runtime/lua/vim/_core/exmode.lua
 share/nvim/runtime/lua/vim/_core/exrc.lua
 share/nvim/runtime/lua/vim/_core/help.lua
 share/nvim/runtime/lua/vim/_core/log.lua
+share/nvim/runtime/lua/vim/_core/marks.lua
+share/nvim/runtime/lua/vim/_core/mcursor.lua
 share/nvim/runtime/lua/vim/_core/options.lua
+share/nvim/runtime/lua/vim/_core/proc.lua
 share/nvim/runtime/lua/vim/_core/server.lua
 share/nvim/runtime/lua/vim/_core/shared.lua
+share/nvim/runtime/lua/vim/_core/spell.lua
 share/nvim/runtime/lua/vim/_core/stringbuffer.lua
+share/nvim/runtime/lua/vim/_core/swapfile.lua
 share/nvim/runtime/lua/vim/_core/system.lua
+share/nvim/runtime/lua/vim/_core/table.lua
+share/nvim/runtime/lua/vim/_core/tag.lua
+share/nvim/runtime/lua/vim/_core/time.lua
+share/nvim/runtime/lua/vim/_core/ui.lua
 share/nvim/runtime/lua/vim/_core/ui2/
 share/nvim/runtime/lua/vim/_core/ui2.lua
 share/nvim/runtime/lua/vim/_core/ui2/cmdline.lua
 share/nvim/runtime/lua/vim/_core/ui2/messages.lua
 share/nvim/runtime/lua/vim/_core/util.lua
+share/nvim/runtime/lua/vim/_core/vimfn.lua
 share/nvim/runtime/lua/vim/_ftplugin/
 share/nvim/runtime/lua/vim/_ftplugin/lua.lua
 share/nvim/runtime/lua/vim/_init_packages.lua
@@ -1178,14 +1229,33 @@ share/nvim/runtime/lua/vim/_meta/options.gen.lua
 share/nvim/runtime/lua/vim/_meta/re.lua
 share/nvim/runtime/lua/vim/_meta/regex.lua
 share/nvim/runtime/lua/vim/_meta/spell.lua
+share/nvim/runtime/lua/vim/_meta/tui.lua
 share/nvim/runtime/lua/vim/_meta/vimfn.gen.lua
 share/nvim/runtime/lua/vim/_meta/vimfn_types.lua
 share/nvim/runtime/lua/vim/_meta/vvars.gen.lua
 share/nvim/runtime/lua/vim/_meta/vvars_extra.lua
 share/nvim/runtime/lua/vim/_watch.lua
+share/nvim/runtime/lua/vim/_watchdirs.lua
+share/nvim/runtime/lua/vim/async/
+share/nvim/runtime/lua/vim/async.lua
+share/nvim/runtime/lua/vim/async/_core.lua
+share/nvim/runtime/lua/vim/async/_event.lua
+share/nvim/runtime/lua/vim/async/_future.lua
+share/nvim/runtime/lua/vim/async/_queue.lua
+share/nvim/runtime/lua/vim/async/_runtime.lua
+share/nvim/runtime/lua/vim/async/_semaphore.lua
 share/nvim/runtime/lua/vim/deprecated/
 share/nvim/runtime/lua/vim/deprecated/health.lua
+share/nvim/runtime/lua/vim/diagnostic/
 share/nvim/runtime/lua/vim/diagnostic.lua
+share/nvim/runtime/lua/vim/diagnostic/_config.lua
+share/nvim/runtime/lua/vim/diagnostic/_display.lua
+share/nvim/runtime/lua/vim/diagnostic/_float.lua
+share/nvim/runtime/lua/vim/diagnostic/_handlers.lua
+share/nvim/runtime/lua/vim/diagnostic/_jump.lua
+share/nvim/runtime/lua/vim/diagnostic/_severity.lua
+share/nvim/runtime/lua/vim/diagnostic/_shared.lua
+share/nvim/runtime/lua/vim/diagnostic/_store.lua
 share/nvim/runtime/lua/vim/filetype/
 share/nvim/runtime/lua/vim/filetype.lua
 share/nvim/runtime/lua/vim/filetype/detect.lua
@@ -1203,6 +1273,7 @@ share/nvim/runtime/lua/vim/inspect.lua
 share/nvim/runtime/lua/vim/iter.lua
 share/nvim/runtime/lua/vim/keymap.lua
 share/nvim/runtime/lua/vim/loader.lua
+share/nvim/runtime/lua/vim/log.lua
 share/nvim/runtime/lua/vim/lsp/
 share/nvim/runtime/lua/vim/lsp.lua
 share/nvim/runtime/lua/vim/lsp/_capability.lua
@@ -1212,8 +1283,6 @@ share/nvim/runtime/lua/vim/lsp/_meta/
 share/nvim/runtime/lua/vim/lsp/_meta.lua
 share/nvim/runtime/lua/vim/lsp/_meta/protocol.lua
 share/nvim/runtime/lua/vim/lsp/_snippet_grammar.lua
-share/nvim/runtime/lua/vim/lsp/_tagfunc.lua
-share/nvim/runtime/lua/vim/lsp/_transport.lua
 share/nvim/runtime/lua/vim/lsp/_watchfiles.lua
 share/nvim/runtime/lua/vim/lsp/buf.lua
 share/nvim/runtime/lua/vim/lsp/client.lua
@@ -1232,15 +1301,20 @@ share/nvim/runtime/lua/vim/lsp/protocol.lua
 share/nvim/runtime/lua/vim/lsp/rpc.lua
 share/nvim/runtime/lua/vim/lsp/semantic_tokens.lua
 share/nvim/runtime/lua/vim/lsp/sync.lua
+share/nvim/runtime/lua/vim/lsp/tagfunc.lua
 share/nvim/runtime/lua/vim/lsp/util.lua
 share/nvim/runtime/lua/vim/net/
 share/nvim/runtime/lua/vim/net.lua
+share/nvim/runtime/lua/vim/net/_autoinstall.lua
 share/nvim/runtime/lua/vim/net/_ssh.lua
+share/nvim/runtime/lua/vim/net/_transport.lua
 share/nvim/runtime/lua/vim/pack/
 share/nvim/runtime/lua/vim/pack.lua
 share/nvim/runtime/lua/vim/pack/_lsp.lua
 share/nvim/runtime/lua/vim/pack/health.lua
+share/nvim/runtime/lua/vim/pos/
 share/nvim/runtime/lua/vim/pos.lua
+share/nvim/runtime/lua/vim/pos/_util.lua
 share/nvim/runtime/lua/vim/provider/
 share/nvim/runtime/lua/vim/provider.lua
 share/nvim/runtime/lua/vim/provider/health.lua
@@ -1275,6 +1349,9 @@ share/nvim/runtime/lua/vim/ui/
 share/nvim/runtime/lua/vim/ui.lua
 share/nvim/runtime/lua/vim/ui/clipboard/
 share/nvim/runtime/lua/vim/ui/clipboard/osc52.lua
+share/nvim/runtime/lua/vim/ui/img/
+share/nvim/runtime/lua/vim/ui/img.lua
+share/nvim/runtime/lua/vim/ui/img/_kitty.lua
 share/nvim/runtime/lua/vim/uri.lua
 share/nvim/runtime/lua/vim/version.lua
 share/nvim/runtime/makemenu.vim
@@ -1332,6 +1409,14 @@ share/nvim/runtime/pack/dist/opt/nvim.undotree/lua/
 share/nvim/runtime/pack/dist/opt/nvim.undotree/lua/undotree.lua
 share/nvim/runtime/pack/dist/opt/nvim.undotree/plugin/
 share/nvim/runtime/pack/dist/opt/nvim.undotree/plugin/undotree.lua
+share/nvim/runtime/pack/dist/opt/old-zip/
+share/nvim/runtime/pack/dist/opt/old-zip/autoload/
+share/nvim/runtime/pack/dist/opt/old-zip/autoload/zip.vim
+share/nvim/runtime/pack/dist/opt/old-zip/doc/
+share/nvim/runtime/pack/dist/opt/old-zip/doc/pi_zip.txt
+share/nvim/runtime/pack/dist/opt/old-zip/doc/tags
+share/nvim/runtime/pack/dist/opt/old-zip/plugin/
+share/nvim/runtime/pack/dist/opt/old-zip/plugin/zipPlugin.vim
 share/nvim/runtime/pack/dist/opt/swapmouse/
 share/nvim/runtime/pack/dist/opt/swapmouse/plugin/
 share/nvim/runtime/pack/dist/opt/swapmouse/plugin/swapmouse.vim
@@ -1339,11 +1424,13 @@ share/nvim/runtime/pack/dist/opt/termdebug/
 share/nvim/runtime/pack/dist/opt/termdebug/plugin/
 share/nvim/runtime/pack/dist/opt/termdebug/plugin/termdebug.vim
 share/nvim/runtime/plugin/
+share/nvim/runtime/plugin/autoread.lua
+share/nvim/runtime/plugin/dir.lua
 share/nvim/runtime/plugin/editorconfig.lua
 share/nvim/runtime/plugin/gzip.vim
 share/nvim/runtime/plugin/man.lua
 share/nvim/runtime/plugin/matchit.vim
-share/nvim/runtime/plugin/matchparen.vim
+share/nvim/runtime/plugin/matchparen.lua
 share/nvim/runtime/plugin/net.lua
 share/nvim/runtime/plugin/netrwPlugin.vim
 share/nvim/runtime/plugin/osc52.lua
@@ -1352,12 +1439,15 @@ share/nvim/runtime/plugin/shada.lua
 share/nvim/runtime/plugin/spellfile.lua
 share/nvim/runtime/plugin/tarPlugin.vim
 share/nvim/runtime/plugin/tutor.vim
-share/nvim/runtime/plugin/zipPlugin.vim
+share/nvim/runtime/plugin/zip.lua
 share/nvim/runtime/queries/
 share/nvim/runtime/queries/c/
 share/nvim/runtime/queries/c/folds.scm
 share/nvim/runtime/queries/c/highlights.scm
 share/nvim/runtime/queries/c/injections.scm
+share/nvim/runtime/queries/diff/
+share/nvim/runtime/queries/diff/folds.scm
+share/nvim/runtime/queries/diff/highlights.scm
 share/nvim/runtime/queries/lua/
 share/nvim/runtime/queries/lua/folds.scm
 share/nvim/runtime/queries/lua/highlights.scm
@@ -1386,6 +1476,7 @@ share/nvim/runtime/scripts/less.sh
 share/nvim/runtime/scripts/less.vim
 share/nvim/runtime/scripts/mswin.vim
 share/nvim/runtime/scripts/optwin.lua
+share/nvim/runtime/scripts/remote_ssh.sh
 share/nvim/runtime/spell/
 share/nvim/runtime/spell/cleanadd.vim
 share/nvim/runtime/spell/en.utf-8.spl
@@ -1406,6 +1497,7 @@ share/nvim/runtime/syntax/ada.vim
 share/nvim/runtime/syntax/aflex.vim
 share/nvim/runtime/syntax/ahdl.vim
 share/nvim/runtime/syntax/aidl.vim
+share/nvim/runtime/syntax/algol68.vim
 share/nvim/runtime/syntax/alsaconf.vim
 share/nvim/runtime/syntax/amiga.vim
 share/nvim/runtime/syntax/aml.vim
@@ -1420,6 +1512,7 @@ share/nvim/runtime/syntax/aptconf.vim
 share/nvim/runtime/syntax/arch.vim
 share/nvim/runtime/syntax/arduino.vim
 share/nvim/runtime/syntax/art.vim
+share/nvim/runtime/syntax/ascendc.vim
 share/nvim/runtime/syntax/asciidoc.vim
 share/nvim/runtime/syntax/asm.vim
 share/nvim/runtime/syntax/asm68k.vim
@@ -1445,8 +1538,11 @@ share/nvim/runtime/syntax/b.vim
 share/nvim/runtime/syntax/baan.vim
 share/nvim/runtime/syntax/bash.vim
 share/nvim/runtime/syntax/basic.vim
+share/nvim/runtime/syntax/bats.vim
+share/nvim/runtime/syntax/bazelrc.vim
 share/nvim/runtime/syntax/bc.vim
 share/nvim/runtime/syntax/bdf.vim
+share/nvim/runtime/syntax/beancount.vim
 share/nvim/runtime/syntax/bib.vim
 share/nvim/runtime/syntax/bindzone.vim
 share/nvim/runtime/syntax/bitbake.vim
@@ -1541,6 +1637,7 @@ share/nvim/runtime/syntax/dictconf.vim
 share/nvim/runtime/syntax/dictdconf.vim
 share/nvim/runtime/syntax/diff.vim
 share/nvim/runtime/syntax/dircolors.vim
+share/nvim/runtime/syntax/directory.vim
 share/nvim/runtime/syntax/dirpager.vim
 share/nvim/runtime/syntax/diva.vim
 share/nvim/runtime/syntax/django.vim
@@ -1565,6 +1662,7 @@ share/nvim/runtime/syntax/dylan.vim
 share/nvim/runtime/syntax/dylanintr.vim
 share/nvim/runtime/syntax/dylanlid.vim
 share/nvim/runtime/syntax/ecd.vim
+share/nvim/runtime/syntax/ed.vim
 share/nvim/runtime/syntax/edif.vim
 share/nvim/runtime/syntax/editorconfig.vim
 share/nvim/runtime/syntax/eiffel.vim
@@ -1620,6 +1718,7 @@ share/nvim/runtime/syntax/gitconfig.vim
 share/nvim/runtime/syntax/gitignore.vim
 share/nvim/runtime/syntax/gitolite.vim
 share/nvim/runtime/syntax/gitrebase.vim
+share/nvim/runtime/syntax/gitrevlist.vim
 share/nvim/runtime/syntax/gitsendemail.vim
 share/nvim/runtime/syntax/gkrellmrc.vim
 share/nvim/runtime/syntax/gleam.vim
@@ -1660,7 +1759,9 @@ share/nvim/runtime/syntax/help_ru.vim
 share/nvim/runtime/syntax/hercules.vim
 share/nvim/runtime/syntax/hex.vim
 share/nvim/runtime/syntax/hgcommit.vim
+share/nvim/runtime/syntax/hip.vim
 share/nvim/runtime/syntax/hitest.vim
+share/nvim/runtime/syntax/hlsl.vim
 share/nvim/runtime/syntax/hlsplaylist.vim
 share/nvim/runtime/syntax/hog.vim
 share/nvim/runtime/syntax/hollywood.vim
@@ -1676,6 +1777,7 @@ share/nvim/runtime/syntax/hyprlang.vim
 share/nvim/runtime/syntax/i3config.vim
 share/nvim/runtime/syntax/ia64.vim
 share/nvim/runtime/syntax/ibasic.vim
+share/nvim/runtime/syntax/icalendar.vim
 share/nvim/runtime/syntax/icemenu.vim
 share/nvim/runtime/syntax/icon.vim
 share/nvim/runtime/syntax/idl.vim
@@ -1709,6 +1811,7 @@ share/nvim/runtime/syntax/jq.vim
 share/nvim/runtime/syntax/json.vim
 share/nvim/runtime/syntax/json5.vim
 share/nvim/runtime/syntax/jsonc.vim
+share/nvim/runtime/syntax/jsonld.vim
 share/nvim/runtime/syntax/jsp.vim
 share/nvim/runtime/syntax/julia.vim
 share/nvim/runtime/syntax/just.vim
@@ -1776,6 +1879,7 @@ share/nvim/runtime/syntax/manconf.vim
 share/nvim/runtime/syntax/manual.vim
 share/nvim/runtime/syntax/maple.vim
 share/nvim/runtime/syntax/markdown.vim
+share/nvim/runtime/syntax/marko.vim
 share/nvim/runtime/syntax/masm.vim
 share/nvim/runtime/syntax/mason.vim
 share/nvim/runtime/syntax/master.vim
@@ -1923,6 +2027,7 @@ share/nvim/runtime/syntax/r.vim
 share/nvim/runtime/syntax/racc.vim
 share/nvim/runtime/syntax/racket.vim
 share/nvim/runtime/syntax/radiance.vim
+share/nvim/runtime/syntax/radvd.vim
 share/nvim/runtime/syntax/raku.vim
 share/nvim/runtime/syntax/raml.vim
 share/nvim/runtime/syntax/rapid.vim
@@ -1977,6 +2082,7 @@ share/nvim/runtime/syntax/sensors.vim
 share/nvim/runtime/syntax/services.vim
 share/nvim/runtime/syntax/setserial.vim
 share/nvim/runtime/syntax/sexplib.vim
+share/nvim/runtime/syntax/sgf.vim
 share/nvim/runtime/syntax/sgml.vim
 share/nvim/runtime/syntax/sgmldecl.vim
 share/nvim/runtime/syntax/sgmllnx.vim
@@ -2038,8 +2144,12 @@ share/nvim/runtime/syntax/squirrel.vim
 share/nvim/runtime/syntax/srec.vim
 share/nvim/runtime/syntax/srt.vim
 share/nvim/runtime/syntax/ssa.vim
+share/nvim/runtime/syntax/sshallowedsigners.vim
+share/nvim/runtime/syntax/sshauthorizedkeys.vim
 share/nvim/runtime/syntax/sshconfig.vim
 share/nvim/runtime/syntax/sshdconfig.vim
+share/nvim/runtime/syntax/sshknownhosts.vim
+share/nvim/runtime/syntax/sshpublickey.vim
 share/nvim/runtime/syntax/st.vim
 share/nvim/runtime/syntax/stata.vim
 share/nvim/runtime/syntax/stp.vim
@@ -2047,6 +2157,7 @@ share/nvim/runtime/syntax/strace.vim
 share/nvim/runtime/syntax/structurizr.vim
 share/nvim/runtime/syntax/stylus.vim
 share/nvim/runtime/syntax/sudoers.vim
+share/nvim/runtime/syntax/svelte.vim
 share/nvim/runtime/syntax/svg.vim
 share/nvim/runtime/syntax/svn.vim
 share/nvim/runtime/syntax/swayconfig.vim
@@ -2085,6 +2196,7 @@ share/nvim/runtime/syntax/tidy.vim
 share/nvim/runtime/syntax/tilde.vim
 share/nvim/runtime/syntax/tli.vim
 share/nvim/runtime/syntax/tmux.vim
+share/nvim/runtime/syntax/tolk.vim
 share/nvim/runtime/syntax/toml.vim
 share/nvim/runtime/syntax/tpp.vim
 share/nvim/runtime/syntax/trasys.vim
@@ -2176,26 +2288,20 @@ share/nvim/runtime/syntax/z8a.vim
 share/nvim/runtime/syntax/zathurarc.vim
 share/nvim/runtime/syntax/zig.vim
 share/nvim/runtime/syntax/zimbu.vim
+share/nvim/runtime/syntax/zip.lua
 share/nvim/runtime/syntax/zir.vim
 share/nvim/runtime/syntax/zserio.vim
 share/nvim/runtime/syntax/zsh.vim
 share/nvim/runtime/tutor/
 share/nvim/runtime/tutor/en/
 share/nvim/runtime/tutor/en/vim-01-beginner.tutor
-share/nvim/runtime/tutor/en/vim-01-beginner.tutor.json
 share/nvim/runtime/tutor/en/vim-02-beginner.tutor
-share/nvim/runtime/tutor/en/vim-02-beginner.tutor.json
 share/nvim/runtime/tutor/ja/
 share/nvim/runtime/tutor/ja/vim-01-beginner.tutor
-share/nvim/runtime/tutor/ja/vim-01-beginner.tutor.json
 share/nvim/runtime/tutor/ja/vim-02-beginner.tutor
-share/nvim/runtime/tutor/ja/vim-02-beginner.tutor.json
 share/nvim/runtime/tutor/tutor.tutor
-share/nvim/runtime/tutor/tutor.tutor.json
 @tag update-desktop-database
 @tag gtk-update-icon-cache %D/share/icons/hicolor
 share/nvim/runtime/tutor/zh/
 share/nvim/runtime/tutor/zh/vim-01-beginner.tutor
-share/nvim/runtime/tutor/zh/vim-01-beginner.tutor.json
 share/nvim/runtime/tutor/zh/vim-02-beginner.tutor
-share/nvim/runtime/tutor/zh/vim-02-beginner.tutor.json
