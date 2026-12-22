@@ -2,6 +2,7 @@ COMMENT =		open source MPI-3.1 implementation
 
 V =			5.0.11
 DISTNAME =		openmpi-$V
+REVISION =		0
 
 SHARED_LIBS +=  hwloc			0.0 # 20.3
 SHARED_LIBS +=  mpi			10.0 # 70.6

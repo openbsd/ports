@@ -1,0 +1,13 @@
+Index: opal/util/opal_environ.c
+--- opal/util/opal_environ.c.orig
++++ opal/util/opal_environ.c
+@@ -266,5 +266,9 @@ const char *opal_home_directory(void)
+ {
+     char *home = getenv("HOME");
+ 
++    /* ports configure runs with env -i; don't fail without HOME */
++    if (NULL == home)
++        home = "";
++
+     return home;
+ }
