@@ -23,6 +23,7 @@ MODULES =		lang/python
 USE_GMAKE =		Yes
 
 BUILD_DEPENDS =		devel/gettext,-tools \
+			devel/py-build \
 			devel/py-setuptools \
 			shells/bash
 
