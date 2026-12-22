@@ -2,11 +2,11 @@ COMMENT=	C library to validate an Yubikey OTP against API servers
 
 YK_PROJECT=	yubico-c-client
 DISTNAME=	ykclient-2.15
-REVISION=	7
+REVISION=	8
 
 SHARED_LIBS +=	ykclient             0.0      # 9.0
 
-CATEGORIES=	security devel
+CATEGORIES=	devel
 
 MAINTAINER=	Stuart Henderson <stu.ports@spacehopper.org>
 
