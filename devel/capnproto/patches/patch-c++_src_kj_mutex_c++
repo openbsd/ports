@@ -1,7 +1,7 @@
 Index: c++/src/kj/mutex.c++
 --- c++/src/kj/mutex.c++.orig
 +++ c++/src/kj/mutex.c++
-@@ -871,11 +871,9 @@ void Once::reset() {
+@@ -874,11 +874,9 @@ void Once::reset() {
    }
  
  Mutex::Mutex(): mutex(PTHREAD_RWLOCK_INITIALIZER) {
@@ -13,7 +13,7 @@ Index: c++/src/kj/mutex.c++
  }
  Mutex::~Mutex() {
    KJ_PTHREAD_CLEANUP(pthread_rwlock_destroy(&mutex));
-@@ -957,12 +955,10 @@ void Mutex::wait(Predicate& predicate, Maybe<Duration>
+@@ -960,12 +958,10 @@ void Mutex::wait(Predicate& predicate, Maybe<Duration>
      PTHREAD_COND_INITIALIZER, PTHREAD_MUTEX_INITIALIZER
    };
  
@@ -26,7 +26,7 @@ Index: c++/src/kj/mutex.c++
  
    addWaiter(waiter);
  
-@@ -1074,11 +1070,9 @@ void Mutex::induceSpuriousWakeupForTest() {
+@@ -1077,11 +1073,9 @@ void Mutex::induceSpuriousWakeupForTest() {
  Once::Once(bool startInitialized)
      : state(startInitialized ? INITIALIZED : UNINITIALIZED),
        mutex(PTHREAD_MUTEX_INITIALIZER) {

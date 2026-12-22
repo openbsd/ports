@@ -2,7 +2,7 @@ COMMENT=	serialization/RPC system
 
 CATEGORIES =	devel
 
-VERSION =	1.5.0
+VERSION =	1.6.1
 DIST_TUPLE =	github capnproto capnproto v${VERSION} .
 
 HOMEPAGE =	https://capnproto.org
