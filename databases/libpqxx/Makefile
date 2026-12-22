@@ -4,6 +4,8 @@ GH_ACCOUNT=	jtv
 GH_PROJECT=	libpqxx
 GH_TAGNAME=	7.10.1
 
+REVISION=	0
+
 CATEGORIES=	databases devel
 
 SHARED_LIBS =	pqxx                 4.0      # .0.0
@@ -24,6 +26,8 @@ MODULES=	databases/postgresql \
 MODPY_RUNDEP=	No
 MODPY_ADJ_FILES=tools/splitconfig \
 		tools/template2mak.py
+
+CXXFLAGS+=	-std=c++17
 
 # "Yes" breaks tests
 SEPARATE_BUILD=	No
