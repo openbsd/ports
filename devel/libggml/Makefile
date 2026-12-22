@@ -3,6 +3,7 @@ COMMENT=		tensor library for machine learning
 GH_ACCOUNT=		ggml-org
 GH_PROJECT=		ggml
 GH_TAGNAME =		v1.3.0
+REVISION =		0
 PKGNAME=		lib${DISTNAME}
 
 SHARED_LIBS +=		ggml 8.1
@@ -15,7 +16,7 @@ MAINTAINER =		Kirill A. Korinsky <kirill@korins.ky>
 # MIT
 PERMIT_PACKAGE=	Yes
 
-WANTLIB += ${COMPILER_LIBCXX} m pthread shaderc_shared
+WANTLIB += ${COMPILER_LIBCXX} m pthread
 
 MODULES=	devel/cmake
 COMPILER=	base-clang ports-gcc
@@ -40,6 +41,7 @@ PKG_ARGS+=	-Dcpu=1
 .endif
 
 .if ${MACHINE_ARCH:Mamd64} || ${MACHINE_ARCH:Maarch64}
+WANTLIB += 	shaderc_shared
 CONFIGURE_ARGS+= -DGGML_VULKAN=on \
 		-DGGML_VULKAN_SHADERC_SYSTEM=on
 BUILD_DEPENDS+=	graphics/spirv-tools
