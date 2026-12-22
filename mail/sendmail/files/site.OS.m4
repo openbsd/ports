@@ -35,8 +35,7 @@ APPENDDEF(`conf_sendmail_ENVDEF', `-DMILTER')dnl
 APPENDDEF(`conf_sendmail_ENVDEF', `-D_FFR_BADRCPT_SHUTDOWN')dnl
 dnl (START)TLS
 APPENDDEF(`confENVDEF', `-DSTARTTLS')dnl
-APPENDDEF(`confENVDEF', `-D_FFR_TLS_EC')dnl
-APPENDDEF(`confENVDEF', `-D_FFR_TLS_SE_OPTS')dnl
+APPENDDEF(`confENVDEF', `-DTLS_EC=2')dnl
 APPENDDEF(`conf_sendmail_ENVDEF', `-D_FFR_TLS_USE_CERTIFICATE_CHAIN_FILE')dnl
 APPENDDEF(`confLIBS', `-lssl -lcrypto')dnl
 dnl Flavors
