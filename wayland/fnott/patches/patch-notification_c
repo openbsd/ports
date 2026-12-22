@@ -4,7 +4,7 @@ works fine.
 Index: notification.c
 --- notification.c.orig
 +++ notification.c
-@@ -898,7 +898,7 @@ notif_reload_timeout(struct notif *notif)
+@@ -917,7 +917,7 @@ notif_reload_timeout(struct notif *notif)
      }
  
      notif->timeout_fd = timerfd_create(

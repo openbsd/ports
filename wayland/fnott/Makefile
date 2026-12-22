@@ -1,8 +1,7 @@
 COMMENT =		lightweight Wayland notification daemon
 
-V =			1.8.0
+V =			1.9.0
 DISTNAME =		fnott-${V}
-REVISION =		0
 
 SITES =			https://codeberg.org/dnkl/fnott/releases/download/${V}/
 DISTFILES =		fnott-${V}${EXTRACT_SUFX}
