@@ -1,10 +1,10 @@
 COMMENT =	coturn STUN/TURN server
 
-V =		4.16.0-r0
+V =		4.19.2
 GH_ACCOUNT =	coturn
 GH_PROJECT =	coturn
-GH_TAGNAME =	docker/${V}
-DISTNAME =	turnserver-${V:S/-r/pl/}
+GH_TAGNAME =	${V}
+DISTNAME =	turnserver-${V}
 
 COMPILER =	base-clang ports-gcc
 COMPILER_LANGS = c

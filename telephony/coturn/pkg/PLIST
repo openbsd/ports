@@ -56,6 +56,12 @@ share/examples/turnserver/scripts/basic/tcp_client.sh
 share/examples/turnserver/scripts/basic/tcp_client_c2c_tcp_relay.sh
 share/examples/turnserver/scripts/basic/udp_c2c_client.sh
 share/examples/turnserver/scripts/basic/udp_client.sh
+share/examples/turnserver/scripts/dtls_half_open/
+share/examples/turnserver/scripts/dtls_half_open/dtls_holdopen.c
+share/examples/turnserver/scripts/dtls_half_open/dtls_per_source.c
+share/examples/turnserver/scripts/dtls_plaintext/
+share/examples/turnserver/scripts/dtls_plaintext/dtls_proxy.c
+share/examples/turnserver/scripts/dtls_plaintext/turn_over_dtls.py
 share/examples/turnserver/scripts/loadbalance/
 share/examples/turnserver/scripts/loadbalance/master_relay.sh
 share/examples/turnserver/scripts/loadbalance/slave_relay_1.sh
@@ -89,11 +95,13 @@ share/examples/turnserver/scripts/mobile/mobile_relay.sh
 share/examples/turnserver/scripts/mobile/mobile_tcp_client.sh
 share/examples/turnserver/scripts/mobile/mobile_tls_client_c2c_tcp_relay.sh
 share/examples/turnserver/scripts/mobile/mobile_udp_client.sh
+share/examples/turnserver/scripts/mobility_quota_flood.py
 share/examples/turnserver/scripts/mobility_resume_flood.py
 share/examples/turnserver/scripts/oauth.sh
 share/examples/turnserver/scripts/pack.sh
 share/examples/turnserver/scripts/peer.sh
 share/examples/turnserver/scripts/readme.txt
+share/examples/turnserver/scripts/relay_ttl_probe.py
 share/examples/turnserver/scripts/restapi/
 share/examples/turnserver/scripts/restapi/secure_relay_secret.sh
 share/examples/turnserver/scripts/restapi/secure_relay_secret_with_db_mongo.sh
@@ -106,6 +114,8 @@ share/examples/turnserver/scripts/restapi/shared_secret_maintainer.pl
 share/examples/turnserver/scripts/selfloadbalance/
 share/examples/turnserver/scripts/selfloadbalance/secure_dos_attack.sh
 share/examples/turnserver/scripts/selfloadbalance/secure_relay.sh
+share/examples/turnserver/scripts/stateless_binding_probe.py
+share/examples/turnserver/scripts/stateless_nonce_forged_mi.py
 share/examples/turnserver/turndb
 @mode 0640
 @owner _turnserver

@@ -1,0 +1,15 @@
+Index: src/apps/relay/dtls_listener.c
+--- src/apps/relay/dtls_listener.c.orig
++++ src/apps/relay/dtls_listener.c
+@@ -404,9 +404,8 @@ static ioa_socket_handle dtls_server_input_handler(dtl
+   BIO_set_mem_eof_return(rbio, -1);
+   SSL_set_bio(ssl, rbio, wbio); /* SSL owns both BIOs from here. */
+ 
+-  BIO_ADDR *bpeer = BIO_ADDR_new();
+-  const int lret = DTLSv1_listen(ssl, bpeer);
+-  BIO_ADDR_free(bpeer);
++  struct sockaddr_storage bpeer;
++  const int lret = DTLSv1_listen(ssl, &bpeer);
+ 
+   if (lret <= 0) {
+     /* 0: no valid cookie yet (HelloVerifyRequest sent). <0: listen error.

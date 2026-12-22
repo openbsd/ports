@@ -3,7 +3,7 @@
 Index: src/apps/relay/mainrelay.c
 --- src/apps/relay/mainrelay.c.orig
 +++ src/apps/relay/mainrelay.c
-@@ -134,7 +134,7 @@ turn_params_t turn_params = {
+@@ -130,7 +130,7 @@ turn_params_t turn_params = {
  
      false, /* do_not_use_config_file */
  
