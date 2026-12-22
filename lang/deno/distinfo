@@ -1045,7 +1045,7 @@ SHA256 (cargo/zstd-safe-7.4.2.tar.gz) = 3yV1aQsqPsytUJ/niYzd4ypa/KBqBkSf9Nz7MYx7
 SHA256 (cargo/zstd-sys-2.2.0+zstd.1.6.0.tar.gz) = w/QInNpt2k3EPEPdn4lkFABk/S91Lz2kbDpIPDwXUWA=
 SHA256 (cargo/zune-core-0.4.12.tar.gz) = P0I6LBcCmWSHDPqrsfE9+rfQkqYqKaiSZPTTaZDKQUo=
 SHA256 (cargo/zune-jpeg-0.4.13.tar.gz) = FgmUGGALTY8ChiL3P/bj3qq9/zMPuaKhMd6nge6LB2g=
-SHA256 (denoland-deno-v2.9.9.tar.gz) = w3k88n3jljp7J8EWO86kgbt03oN5HPNn9pkw88xEM68=
+SHA256 (denoland-deno-v2.9.10.tar.gz) = tRrwazkG0DBrJU95AkMDDRXHnsALgPU5KpGsEYPGlec=
 SIZE (cargo/addr2line-0.27.1.tar.gz) = 43584
 SIZE (cargo/adler-1.0.2.tar.gz) = 12778
 SIZE (cargo/adler2-2.0.1.tar.gz) = 13366
@@ -2093,4 +2093,4 @@ SIZE (cargo/zstd-safe-7.4.2.tar.gz) = 49217
 SIZE (cargo/zstd-sys-2.2.0+zstd.1.6.0.tar.gz) = 809185
 SIZE (cargo/zune-core-0.4.12.tar.gz) = 17355
 SIZE (cargo/zune-jpeg-0.4.13.tar.gz) = 62999
-SIZE (denoland-deno-v2.9.9.tar.gz) = 35539941
+SIZE (denoland-deno-v2.9.10.tar.gz) = 35489007
