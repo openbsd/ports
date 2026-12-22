@@ -1,10 +1,10 @@
 let us compilation choice to be honored.
-https://github.com/rust-lang/rust/issues/39900 
+https://github.com/rust-lang/rust/issues/39900
 
-Index: src/bootstrap/src/lib.rs
---- src/bootstrap/src/lib.rs.orig
-+++ src/bootstrap/src/lib.rs
-@@ -1232,7 +1232,6 @@ impl Build {
+Index: src/bootstrap/src/core/session.rs
+--- src/bootstrap/src/core/session.rs.orig
++++ src/bootstrap/src/core/session.rs
+@@ -1024,7 +1024,6 @@ impl Session {
          base.args()
              .iter()
              .map(|s| s.to_string_lossy().into_owned())

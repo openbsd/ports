@@ -13,10 +13,8 @@ COMMENT-bootstrap =	Rust binary bootstrap
 COMMENT-src =		Rust source component
 COMMENT-dev =		Rust dev component
 
-V =			1.99.1
+V =			1.100.1
 DISTNAME =		rustc-${V}-src
-REVISION =		1
-REVISION-dev =		2
 
 # always keep REVISION-bootstrap in sync with REVISION-main (if defined)
 # (setting only REVISION is also properly managed)
@@ -25,11 +23,11 @@ REVISION-bootstrap =	${REVISION-main}
 .endif
 
 # rustc bootstrap version
-BV-aarch64 =		1.98.1
-BV-amd64 =		1.99.0
+BV-aarch64 =		1.99.1
+BV-amd64 =		1.100.0
 BV-powerpc64 =		1.65.0-20221213
 BV-riscv64 =		1.99.1
-BV-sparc64 =		1.98.0
+BV-sparc64 =		1.99.1
 BV =			${BV-${MACHINE_ARCH}}
 
 PKGNAME =		rust-${V}
@@ -331,7 +329,7 @@ do-test:
 
 _regenerate-plist: fake
 .for _c in ${COMPONENTS}
-	tar ztf ${WRKBUILD}/build/dist/${_c}.tar.gz \
+	@tar ztf ${WRKBUILD}/build/dist/${_c}.tar.gz \
 	| sed  -ne 's,^[^/]*/[^/]*/,,p' \
 	| sed -e '/${PATCHORIG}$$/d' \
 	      -e '/^lib\\/rustlib\\/$$/d' \

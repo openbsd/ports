@@ -1,6 +1,6 @@
 # increment after rust compiler update to trigger updates of
 # all compiled rust packages (see arch-defines.mk)
-_SYSTEM_VERSION-rust =	27
+_SYSTEM_VERSION-rust =	28
 
 CATEGORIES +=		lang/rust
 

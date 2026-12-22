@@ -1,19 +1,22 @@
-Implement support of getexecpath()
+Use getexecpath() for current_exe() on OpenBSD
+
+Backport https://github.com/rust-lang/rust/commit/5fbbf4763a780f7512c4949360311e634b6a3a86
 
 Index: library/std/src/sys/paths/unix.rs
 --- library/std/src/sys/paths/unix.rs.orig
 +++ library/std/src/sys/paths/unix.rs
-@@ -231,36 +231,15 @@ pub fn current_exe() -> io::Result<PathBuf> {
+@@ -231,37 +231,17 @@ pub fn current_exe() -> io::Result<PathBuf> {
  
  #[cfg(target_os = "openbsd")]
  pub fn current_exe() -> io::Result<PathBuf> {
--    unsafe {
--        let mut mib = [libc::CTL_KERN, libc::KERN_PROC_ARGS, libc::getpid(), libc::KERN_PROC_ARGV];
--        let mib = mib.as_mut_ptr();
 +    unsafe extern "C" {
 +        fn getexecpath(buf: *mut c_char, bufsize: libc::size_t) -> c_int;
 +    }
- 
++    let mut path = vec![0u8; libc::PATH_MAX as usize];
+     unsafe {
+-        let mut mib = [libc::CTL_KERN, libc::KERN_PROC_ARGS, libc::getpid(), libc::KERN_PROC_ARGV];
+-        let mib = mib.as_mut_ptr();
+-
 -        // Determine the required size (in bytes) for the argument array ...
 -        let mut argv_size = 0;
 -        cvt(libc::sysctl(mib, 4, ptr::null_mut(), &mut argv_size, ptr::null_mut(), 0))?;
@@ -40,11 +43,12 @@ Index: library/std/src/sys/paths/unix.rs
 -            // return the program name – this function is best-effort anyway.
 -            Ok(PathBuf::from(OsStr::from_bytes(argv0)))
 -        }
-+    let mut path = vec![0; libc::PATH_MAX as usize];
-+    unsafe {
-+        cvt(getexecpath(path.as_mut_ptr(), path.len()))?;
-+        let path = CStr::from_ptr(path.as_ptr()).to_bytes();
-+        Ok(PathBuf::from(OsStr::from_bytes(path)))
++        cvt(getexecpath(path.as_mut_ptr().cast(), path.len()))?;
++        // SAFETY: getexecpath(3) NUL-terminates the buffer on success.
++        let len = CStr::from_ptr(path.as_ptr().cast()).count_bytes();
++        path.truncate(len);
      }
++    Ok(PathBuf::from(OsString::from_vec(path)))
  }
  
+ #[cfg(any(
