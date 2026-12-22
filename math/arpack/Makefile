@@ -7,7 +7,7 @@ PKGNAME =	arpack-${GH_TAGNAME}
 GH_ACCOUNT =	opencollab
 GH_PROJECT =	arpack-ng
 EPOCH =		0
-REVISION =	4
+REVISION =	5
 
 MULTI_PACKAGES =	-main -mpi
 FLAVORS =		no_mpi
@@ -40,9 +40,9 @@ WANTLIB +=	lapack blas m
 LIB_DEPENDS-mpi =	devel/openmpi \
 			math/arpack,-main
 
-WANTLIB-mpi +=	${WANTLIB} arpack execinfo pciaccess pthread util z
+WANTLIB-mpi +=	${WANTLIB} arpack pthread
 WANTLIB-mpi +=	mpi mpi_mpifh mpi_usempi_ignore_tkr
-WANTLIB-mpi +=	mpi_usempif08 open-pal open-rte
+WANTLIB-mpi +=	mpi_usempif08
 
 .include <bsd.port.arch.mk>
 .if ${BUILD_PACKAGES:M-mpi}
