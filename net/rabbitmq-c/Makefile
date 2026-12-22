@@ -2,9 +2,9 @@ COMMENT=	rabbitmq C library and commandline AMQP utilities
 
 GH_ACCOUNT=	alanxz
 GH_PROJECT=	rabbitmq-c
-GH_TAGNAME=	v0.18.1
+GH_TAGNAME=	v0.18.2
 
-SHARED_LIBS =	rabbitmq 2.1 # 4.7.1
+SHARED_LIBS =	rabbitmq 2.1 # 4.7.5
 
 CATEGORIES=	net
 
