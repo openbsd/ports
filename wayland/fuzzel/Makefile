@@ -1,6 +1,6 @@
 COMMENT =		app launcher and fuzzy finder for wayland
 
-V =			1.15.0
+V =			1.15.1
 DISTNAME=		fuzzel-${V}
 
 SITES =			https://codeberg.org/dnkl/fuzzel/releases/download/${V}/
