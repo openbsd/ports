@@ -1,0 +1,5 @@
+This package contains various tools that are distributed with libfido2.
+
+fido2-token - find and manage a FIDO2 authenticator
+fido2-assert - get/verify a FIDO2 assertion
+fido2-cred - make/verify a FIDO2 credential

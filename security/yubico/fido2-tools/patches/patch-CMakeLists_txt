@@ -1,0 +1,46 @@
+# Link tool dependencies when using the system libfido2.
+
+Index: CMakeLists.txt
+--- CMakeLists.txt.orig
++++ CMakeLists.txt
+@@ -41,6 +41,7 @@ option(BUILD_MANPAGES    "Build man pages"            
+ option(BUILD_SHARED_LIBS "Build a shared library"                  ON)
+ option(BUILD_STATIC_LIBS "Build a static library"                  ON)
+ option(BUILD_TOOLS       "Build tool programs"                     ON)
++option(USE_SYSTEM_FIDO2  "Link tools with the system libfido2"     OFF)
+ option(FUZZ              "Enable fuzzing instrumentation"          OFF)
+ option(USE_HIDAPI        "Use hidapi as the HID backend"           OFF)
+ option(USE_PCSC          "Enable experimental PCSC support"        OFF)
+@@ -51,7 +52,10 @@ add_definitions(-D_FIDO_MAJOR=${FIDO_MAJOR})
+ add_definitions(-D_FIDO_MINOR=${FIDO_MINOR})
+ add_definitions(-D_FIDO_PATCH=${FIDO_PATCH})
+ 
+-if(BUILD_SHARED_LIBS)
++if(USE_SYSTEM_FIDO2)
++	include(FindPkgConfig)
++	pkg_search_module(FIDO2 libfido2 REQUIRED)
++elseif(BUILD_SHARED_LIBS)
+ 	set(_FIDO2_LIBRARY fido2_shared)
+ elseif(BUILD_STATIC_LIBS)
+ 	set(_FIDO2_LIBRARY fido2)
+@@ -243,6 +247,9 @@ else()
+ 	if(NOT CRYPTO_LIBRARIES)
+ 		set(CRYPTO_LIBRARIES "crypto")
+ 	endif()
++	if(USE_SYSTEM_FIDO2)
++		set(_FIDO2_LIBRARY fido2 ${CRYPTO_LIBRARIES} ${CBOR_LIBRARIES} ${ZLIB_LIBRARIES})
++	endif()
+ 
+ 	if(CMAKE_SYSTEM_NAME STREQUAL "Linux")
+ 		pkg_search_module(UDEV libudev REQUIRED)
+@@ -482,7 +489,9 @@ if(BUILD_TESTS)
+ 	enable_testing()
+ endif()
+ 
+-add_subdirectory(src)
++if(NOT USE_SYSTEM_FIDO2)
++	add_subdirectory(src)
++endif()
+ 
+ if(BUILD_TESTS)
+ 	add_subdirectory(regress)
