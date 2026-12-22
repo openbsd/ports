@@ -2,11 +2,13 @@ bin/catfish
 lib/python${MODPY_VERSION}/site-packages/catfish/
 lib/python${MODPY_VERSION}/site-packages/catfish/CatfishPrefsDialog.py
 lib/python${MODPY_VERSION}/site-packages/catfish/CatfishSearchEngine.py
+lib/python${MODPY_VERSION}/site-packages/catfish/CatfishShortcutsDialog.py
 lib/python${MODPY_VERSION}/site-packages/catfish/CatfishWindow.py
 lib/python${MODPY_VERSION}/site-packages/catfish/__init__.py
 lib/python${MODPY_VERSION}/site-packages/catfish/${MODPY_PYCACHE}/
 lib/python${MODPY_VERSION}/site-packages/catfish/${MODPY_PYCACHE}CatfishPrefsDialog.${MODPY_PYC_MAGIC_TAG}pyc
 lib/python${MODPY_VERSION}/site-packages/catfish/${MODPY_PYCACHE}CatfishSearchEngine.${MODPY_PYC_MAGIC_TAG}pyc
+lib/python${MODPY_VERSION}/site-packages/catfish/${MODPY_PYCACHE}CatfishShortcutsDialog.${MODPY_PYC_MAGIC_TAG}pyc
 lib/python${MODPY_VERSION}/site-packages/catfish/${MODPY_PYCACHE}CatfishWindow.${MODPY_PYC_MAGIC_TAG}pyc
 lib/python${MODPY_VERSION}/site-packages/catfish/${MODPY_PYCACHE}__init__.${MODPY_PYC_MAGIC_TAG}pyc
 lib/python${MODPY_VERSION}/site-packages/catfish_lib/
@@ -80,10 +82,12 @@ share/locale/ie/LC_MESSAGES/catfish.mo
 share/locale/is/LC_MESSAGES/catfish.mo
 share/locale/it/LC_MESSAGES/catfish.mo
 share/locale/ja/LC_MESSAGES/catfish.mo
+share/locale/ka/LC_MESSAGES/catfish.mo
 share/locale/kab/LC_MESSAGES/catfish.mo
 share/locale/kk/LC_MESSAGES/catfish.mo
 share/locale/ko/LC_MESSAGES/catfish.mo
 share/locale/ku/LC_MESSAGES/catfish.mo
+share/locale/lo/LC_MESSAGES/catfish.mo
 share/locale/lt/LC_MESSAGES/catfish.mo
 share/locale/lv/LC_MESSAGES/catfish.mo
 share/locale/ml/LC_MESSAGES/catfish.mo
@@ -105,7 +109,9 @@ share/locale/sr/LC_MESSAGES/catfish.mo
 share/locale/sv/LC_MESSAGES/catfish.mo
 share/locale/th/LC_MESSAGES/catfish.mo
 share/locale/tr/LC_MESSAGES/catfish.mo
+share/locale/ug/LC_MESSAGES/catfish.mo
 share/locale/uk/LC_MESSAGES/catfish.mo
+share/locale/vi/LC_MESSAGES/catfish.mo
 share/locale/zh_CN/LC_MESSAGES/catfish.mo
 share/locale/zh_TW/LC_MESSAGES/catfish.mo
 share/metainfo/

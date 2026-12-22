@@ -1,7 +1,7 @@
 COMMENT =	versatile file searching tool
 
 XFCE_GOODIE =	catfish
-XFCE_VERSION =	4.20.1
+XFCE_VERSION =	4.20.2
 CATEGORIES =	textproc
 
 MAINTAINER =	Landry Breuil <landry@openbsd.org>
