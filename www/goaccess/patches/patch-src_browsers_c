@@ -12,7 +12,7 @@ Index: src/browsers.c
    {"pacman", "Others"},
    {"Pamac", "Others"},
    {"libwww-perl", "Others"},
-@@ -280,6 +282,7 @@ static const char *const browsers[][2] = {
+@@ -282,6 +284,7 @@ static const char *const browsers[][2] = {
    {"Microsoft-WebDAV", "Crawlers"},
    {"DuckDuckBot", "Crawlers"},
    {"bingbot", "Crawlers"},

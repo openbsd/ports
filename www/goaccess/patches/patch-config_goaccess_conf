@@ -18,7 +18,7 @@ Index: config/goaccess.conf
  ######################################
  # Date Format Options (required)
  ######################################
-@@ -767,27 +777,14 @@ static-file .zst
+@@ -797,27 +807,14 @@ static-file .zst
  #std-geoip false
  
  # === GeoIP2
