@@ -1,16 +1,16 @@
 Index: mesonbuild/build.py
 --- mesonbuild/build.py.orig
 +++ mesonbuild/build.py
-@@ -27,7 +27,7 @@ from .mesonlib import (
+@@ -28,7 +28,7 @@ from .mesonlib import (
      get_filenames_templates_dict, substitute_values, has_path_sep,
      is_parent_path, relpath, PerMachineDefaultable,
-     MesonBugException, EnvironmentVariables, pickle_load, lazy_property,
+     MesonBugException, EnvironmentVariables, lazy_property,
 -    unwrap,
 +    unwrap, is_openbsd
  )
  from .options import OptionKey
  
-@@ -2524,6 +2524,30 @@ class SharedLibrary(BuildTarget, LinkableTarget):
+@@ -2729,6 +2729,30 @@ class SharedLibrary(BuildTarget, LibTargetProto):
              if self.darwin_versions is None and self.soversion is not None:
                  # If unspecified, pick the soversion
                  self.darwin_versions = (self.soversion, self.soversion)
@@ -41,7 +41,7 @@ Index: mesonbuild/build.py
  
          self.win_subsystem = kwargs.get('win_subsystem') or 'console'
  
-@@ -2768,6 +2792,8 @@ class SharedLibrary(BuildTarget, LinkableTarget):
+@@ -2973,6 +2997,8 @@ class SharedLibrary(BuildTarget, LibTargetProto):
          # filename. If ltversion != soversion we create an soversion alias:
          # libfoo.so.0 -> libfoo.so.0.100.0
          # Where libfoo.so.0.100.0 is the actual library
