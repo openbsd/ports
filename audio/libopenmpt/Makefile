@@ -1,6 +1,6 @@
 COMMENT =	OpenMPT based module player library and command-line player
 
-DISTNAME =	libopenmpt-0.8.10+release.autotools
+DISTNAME =	libopenmpt-0.8.11+release.autotools
 PKGNAME =	${DISTNAME:S/+release.autotools//}
 
 SHARED_LIBS +=  openmpt              0.3      # 5.5
