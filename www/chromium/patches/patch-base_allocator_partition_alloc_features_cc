@@ -1,7 +1,7 @@
 Index: base/allocator/partition_alloc_features.cc
 --- base/allocator/partition_alloc_features.cc.orig
 +++ base/allocator/partition_alloc_features.cc
-@@ -132,7 +132,7 @@ constinit const FeatureParam<std::string>
+@@ -138,7 +138,7 @@ constinit const FeatureParam<std::string>
      kPartitionAllocSchedulerLoopQuarantineConfig{
          &kPartitionAllocSchedulerLoopQuarantine,
          "PartitionAllocSchedulerLoopQuarantineConfig",

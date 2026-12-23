@@ -29,8 +29,8 @@ Index: ui/ozone/platform/wayland/host/wayland_exchange_data_provider.cc
      mime_types.push_back(item.first);
    }
 @@ -273,7 +273,7 @@ void WaylandExchangeDataProvider::AddData(PlatformClip
-   DCHECK(data);
-   DCHECK(IsMimeTypeSupported(mime_type));
+   CHECK(data, base::NotFatalUntil::M163);
+   CHECK(IsMimeTypeSupported(mime_type), base::NotFatalUntil::M163);
  
 -#if BUILDFLAG(IS_LINUX)
 +#if BUILDFLAG(IS_LINUX) || BUILDFLAG(IS_BSD)

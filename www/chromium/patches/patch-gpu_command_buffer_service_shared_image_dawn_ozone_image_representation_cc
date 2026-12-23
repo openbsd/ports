@@ -9,7 +9,7 @@ Index: gpu/command_buffer/service/shared_image/dawn_ozone_image_representation.c
    wgpu::SharedTextureMemoryEndAccessState end_access_desc = {};
    wgpu::SharedTextureMemoryVkImageLayoutEndState end_layout{};
    end_access_desc.nextInChain = &end_layout;
-@@ -249,6 +250,12 @@ void DawnOzoneImageRepresentation::EndAccess() {
+@@ -246,6 +247,12 @@ void DawnOzoneImageRepresentation::EndAccess() {
  
    texture_.Destroy();
    texture_ = nullptr;

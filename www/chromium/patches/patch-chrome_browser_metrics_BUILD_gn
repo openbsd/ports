@@ -19,7 +19,7 @@ Index: chrome/browser/metrics/BUILD.gn
      public += [ "chrome_metrics_service_crash_reporter.h" ]
    }
  
-@@ -497,7 +497,7 @@ source_set("impl") {
+@@ -504,7 +504,7 @@ source_set("impl") {
      sources += [ "structured/chrome_structured_metrics_delegate.cc" ]
    }
  
@@ -28,7 +28,7 @@ Index: chrome/browser/metrics/BUILD.gn
      sources += [ "bluetooth_metrics_provider.cc" ]
    }
  
-@@ -516,7 +516,7 @@ source_set("impl") {
+@@ -523,7 +523,7 @@ source_set("impl") {
      deps += [ "//chrome/browser/default_browser:startup_metrics" ]
    }
  

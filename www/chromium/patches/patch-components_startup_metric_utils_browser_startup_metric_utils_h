@@ -1,7 +1,7 @@
 Index: components/startup_metric_utils/browser/startup_metric_utils.h
 --- components/startup_metric_utils/browser/startup_metric_utils.h.orig
 +++ components/startup_metric_utils/browser/startup_metric_utils.h
-@@ -206,7 +206,7 @@ class COMPONENT_EXPORT(STARTUP_METRIC_UTILS)
+@@ -194,7 +194,7 @@ class COMPONENT_EXPORT(STARTUP_METRIC_UTILS)
    // Only permit construction from within GetBrowser().
    BrowserStartupMetricRecorder();
  

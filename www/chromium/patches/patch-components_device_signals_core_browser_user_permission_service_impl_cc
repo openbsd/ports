@@ -1,7 +1,7 @@
 Index: components/device_signals/core/browser/user_permission_service_impl.cc
 --- components/device_signals/core/browser/user_permission_service_impl.cc.orig
 +++ components/device_signals/core/browser/user_permission_service_impl.cc
-@@ -87,7 +87,7 @@ bool UserPermissionServiceImpl::ShouldCollectConsent()
+@@ -102,7 +102,7 @@ bool UserPermissionServiceImpl::ShouldCollectConsent()
           consent_required_by_dependent_policy;
  }
  

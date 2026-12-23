@@ -1,6 +1,6 @@
-Index: chrome/browser/safe_browsing/safe_browsing_pref_change_handler.h
---- chrome/browser/safe_browsing/safe_browsing_pref_change_handler.h.orig
-+++ chrome/browser/safe_browsing/safe_browsing_pref_change_handler.h
+Index: chrome/browser/safe_browsing/settings/safe_browsing_pref_change_handler.h
+--- chrome/browser/safe_browsing/settings/safe_browsing_pref_change_handler.h.orig
++++ chrome/browser/safe_browsing/settings/safe_browsing_pref_change_handler.h
 @@ -21,7 +21,7 @@
  #endif
  

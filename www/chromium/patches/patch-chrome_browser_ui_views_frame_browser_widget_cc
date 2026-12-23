@@ -1,16 +1,16 @@
 Index: chrome/browser/ui/views/frame/browser_widget.cc
 --- chrome/browser/ui/views/frame/browser_widget.cc.orig
 +++ chrome/browser/ui/views/frame/browser_widget.cc
-@@ -51,7 +51,7 @@
+@@ -52,7 +52,7 @@
  #include "ui/aura/window.h"
  #endif
  
 -#if BUILDFLAG(IS_LINUX)
 +#if BUILDFLAG(IS_LINUX) || BUILDFLAG(IS_BSD)
  #include "ui/linux/linux_ui.h"
+ #include "ui/views/views_features.h"
  #endif
- 
-@@ -88,7 +88,7 @@ class ThemeChangedObserver : public views::WidgetObser
+@@ -89,7 +89,7 @@ class ThemeChangedObserver : public views::WidgetObser
  };
  
  bool IsUsingLinuxSystemTheme(Profile* profile) {
@@ -19,7 +19,7 @@ Index: chrome/browser/ui/views/frame/browser_widget.cc
    return ThemeServiceFactory::GetForProfile(profile)->UsingSystemTheme();
  #else
    return false;
-@@ -166,7 +166,7 @@ void BrowserWidget::InitBrowserWidget() {
+@@ -167,7 +167,7 @@ void BrowserWidget::InitBrowserWidget() {
  #endif
    }
  
@@ -28,16 +28,25 @@ Index: chrome/browser/ui/views/frame/browser_widget.cc
    params.startup_id =
        BrowserInitState::From(browser)->create_params().startup_id;
  #endif
-@@ -218,7 +218,7 @@ void BrowserWidget::InitBrowserWidget() {
+@@ -217,7 +217,7 @@ void BrowserWidget::InitBrowserWidget() {
+     }
+   }
+ 
+-#if BUILDFLAG(IS_LINUX)
++#if BUILDFLAG(IS_LINUX) || BUILDFLAG(IS_BSD)
+   // Pre-select the Linux native theme before `Init()` so initial view
+   // attachment uses the final `NativeTheme`.
+   if (base::FeatureList::IsEnabled(
+@@ -228,7 +228,7 @@ void BrowserWidget::InitBrowserWidget() {
  
    Init(std::move(params));
  
 -#if BUILDFLAG(IS_LINUX)
 +#if BUILDFLAG(IS_LINUX) || BUILDFLAG(IS_BSD)
-   SelectNativeTheme();
- #else
-   SetNativeTheme(ui::NativeTheme::GetInstanceForNativeUi());
-@@ -528,7 +528,7 @@ void BrowserWidget::OnMenuClosed() {
+   if (!base::FeatureList::IsEnabled(
+           views::features::kSkipRedundantSetNativeThemeUpdate)) {
+     SelectNativeTheme();
+@@ -560,7 +560,7 @@ void BrowserWidget::OnMenuClosed() {
  }
  
  void BrowserWidget::SelectNativeTheme() {
@@ -46,7 +55,7 @@ Index: chrome/browser/ui/views/frame/browser_widget.cc
    // Use the regular NativeTheme instance if running incognito mode or
    // enterprise isolated mode, regardless of system theme (gtk, qt etc).
    ui::NativeTheme* native_theme = ui::NativeTheme::GetInstanceForNativeUi();
-@@ -569,7 +569,7 @@ void BrowserWidget::OnTouchUiChanged() {
+@@ -601,7 +601,7 @@ void BrowserWidget::OnTouchUiChanged() {
  bool BrowserWidget::RegenerateFrameOnThemeChange(
      BrowserThemeChangeType theme_change_type) {
    bool need_regenerate = false;

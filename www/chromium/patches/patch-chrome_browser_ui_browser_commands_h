@@ -1,7 +1,7 @@
 Index: chrome/browser/ui/browser_commands.h
 --- chrome/browser/ui/browser_commands.h.orig
 +++ chrome/browser/ui/browser_commands.h
-@@ -352,7 +352,7 @@ void ToggleShowSearchTools(BrowserWindowInterface* bro
+@@ -356,7 +356,7 @@ void ToggleShowSearchTools(BrowserWindowInterface* bro
  void ShowAppMenu(BrowserWindowInterface* browser);
  void ShowAvatarMenu(BrowserWindowInterface* browser);
  void MaybeUpdateChrome(BrowserWindowInterface* browser);

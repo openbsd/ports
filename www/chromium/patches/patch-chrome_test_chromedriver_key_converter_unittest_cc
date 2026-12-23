@@ -10,7 +10,7 @@ Index: chrome/test/chromedriver/key_converter_unittest.cc
  // Fails on bots: crbug.com/40301345
  #define MAYBE_AllEnglishKeyboardSymbols DISABLED_AllEnglishKeyboardSymbols
  #else
-@@ -328,7 +328,7 @@ TEST(KeyConverter, AllEnglishKeyboardTextChars) {
+@@ -327,7 +327,7 @@ TEST(KeyConverter, AllEnglishKeyboardTextChars) {
  TEST(KeyConverter, AllSpecialWebDriverKeysOnEnglishKeyboard) {
    ui::ScopedKeyboardLayout keyboard_layout(ui::KEYBOARD_LAYOUT_ENGLISH_US);
    const auto kTextForKeys = std::to_array<char>({

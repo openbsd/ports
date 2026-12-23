@@ -1,7 +1,7 @@
 Index: ui/accessibility/accessibility_features.cc
 --- ui/accessibility/accessibility_features.cc.orig
 +++ ui/accessibility/accessibility_features.cc
-@@ -467,7 +467,7 @@ bool IsMacAccessibilityTextOperationEnabled() {
+@@ -462,7 +462,7 @@ bool IsMacAccessibilityTextOperationEnabled() {
  }
  #endif  // BUILDFLAG(IS_MAC)
  

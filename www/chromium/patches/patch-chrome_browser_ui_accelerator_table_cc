@@ -37,7 +37,7 @@ Index: chrome/browser/ui/accelerator_table.cc
  constexpr AcceleratorMapping kLinuxAcceleratorMap[] = {
      {ui::VKEY_BROWSER_FAVORITES, ui::EF_NONE, IDC_SHOW_BOOKMARK_BAR},
  };
-@@ -393,16 +393,16 @@ std::vector<AcceleratorMapping> GetAcceleratorList() {
+@@ -385,16 +385,16 @@ std::vector<AcceleratorMapping> GetAcceleratorList() {
  #if BUILDFLAG(IS_CHROMEOS)
          kChromeOSAcceleratorMap,
  #endif

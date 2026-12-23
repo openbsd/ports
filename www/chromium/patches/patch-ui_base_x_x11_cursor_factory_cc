@@ -17,5 +17,5 @@ Index: ui/base/x/x11_cursor_factory.cc
 -#if BUILDFLAG(IS_LINUX)
 +#if BUILDFLAG(IS_LINUX) || BUILDFLAG(IS_BSD)
    auto* linux_ui = LinuxUi::instance();
-   DCHECK(linux_ui);
+   CHECK(linux_ui, base::NotFatalUntil::M163);
    cursor_theme_observation_.Observe(linux_ui);

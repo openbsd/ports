@@ -16,10 +16,10 @@ Index: chrome/browser/headless/headless_mode_init.cc
  
 -#if BUILDFLAG(IS_LINUX)
 +#if BUILDFLAG(IS_LINUX) || BUILDFLAG(IS_BSD)
- #include "ui/gl/gl_switches.h"               // nogncheck
- #include "ui/ozone/public/ozone_switches.h"  // nogncheck
- #endif
-@@ -93,7 +93,7 @@ class HeadlessModeHandleImpl : public HeadlessModeHand
+ #include "components/headless/gpu_util/headless_gpu_util.h"  // nogncheck
+ #include "ui/gl/gl_switches.h"                               // nogncheck
+ #include "ui/ozone/public/ozone_switches.h"                  // nogncheck
+@@ -94,7 +94,7 @@ class HeadlessModeHandleImpl : public HeadlessModeHand
        command_line.AppendSwitchPath(switches::kUserDataDir, user_data_dir);
      }
  

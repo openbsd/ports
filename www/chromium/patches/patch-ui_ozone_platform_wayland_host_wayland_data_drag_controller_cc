@@ -28,7 +28,7 @@ Index: ui/ozone/platform/wayland/host/wayland_data_drag_controller.cc
    if (GetOfferedExchangeDataProvider()->HasFile()) {
      mime_types.push_back(kMimeTypePortalFileTransfer);
      mime_types.push_back(kMimeTypePortalFiles);
-@@ -625,7 +625,7 @@ void WaylandDataDragController::OnDataSourceSend(
+@@ -626,7 +626,7 @@ void WaylandDataDragController::OnDataSourceSend(
    CHECK_EQ(data_source_.get(), source);
    VLOG(1) << __FUNCTION__ << " mime=" << mime_type;
  
@@ -37,7 +37,7 @@ Index: ui/ozone/platform/wayland/host/wayland_data_drag_controller.cc
    if (mime_type == kMimeTypePortalFileTransfer ||
        mime_type == kMimeTypePortalFiles) {
      std::optional<std::vector<FileInfo>> filenames =
-@@ -751,7 +751,7 @@ void WaylandDataDragController::OnDataFetched(
+@@ -752,7 +752,7 @@ void WaylandDataDragController::OnDataFetched(
      return;
    }
  

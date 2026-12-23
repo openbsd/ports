@@ -37,7 +37,7 @@ Index: ui/base/ui_base_features.cc
               base::FEATURE_ENABLED_BY_DEFAULT
  #else
               base::FEATURE_DISABLED_BY_DEFAULT
-@@ -509,7 +509,7 @@ BASE_FEATURE(kChromeDarkNeutrals26, base::FEATURE_DISA
+@@ -521,7 +521,7 @@ BASE_FEATURE(kChromeDarkNeutrals26, base::FEATURE_DISA
  
  BASE_FEATURE(kDarkModeSurfaceTokens, base::FEATURE_DISABLED_BY_DEFAULT);
  

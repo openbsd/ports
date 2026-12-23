@@ -1,7 +1,7 @@
 Index: build/config/rust.gni
 --- build/config/rust.gni.orig
 +++ build/config/rust.gni
-@@ -82,7 +82,8 @@ declare_args() {
+@@ -83,7 +83,8 @@ declare_args() {
    # set this to the output of `rustc -V`. Changing this string will cause all
    # Rust targets to be rebuilt, which allows you to update your toolchain and
    # not break incremental builds.
@@ -11,7 +11,7 @@ Index: build/config/rust.gni
  
    # Whether artifacts produced by the Rust compiler can participate in ThinLTO.
    #
-@@ -172,6 +173,24 @@ if (enable_rust) {
+@@ -173,6 +174,24 @@ if (enable_rust) {
    } else {
      toolchain_has_rust = custom_toolchain_supports_platform
      rustc_revision = rustc_version
@@ -36,7 +36,7 @@ Index: build/config/rust.gni
    }
  
    # Trim down `rustc_revision`.  This is partially done for aesthetics and
-@@ -372,7 +391,11 @@ if (is_linux || is_chromeos) {
+@@ -373,7 +392,11 @@ if (is_linux || is_chromeos) {
    }
  }
  

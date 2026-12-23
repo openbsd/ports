@@ -17,5 +17,5 @@ Index: chrome/browser/web_applications/os_integration/web_app_shortcut.h
 -#if BUILDFLAG(IS_LINUX)
 +#if BUILDFLAG(IS_LINUX) || BUILDFLAG(IS_BSD)
    std::set<DesktopActionInfo> actions;
+   std::string portal_token;
  #endif  // BUILDFLAG(IS_LINUX)
- 

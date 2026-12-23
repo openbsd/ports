@@ -17,7 +17,7 @@ Index: ui/base/x/selection_owner.cc
 -#if BUILDFLAG(IS_LINUX)
 +#if BUILDFLAG(IS_LINUX) || BUILDFLAG(IS_BSD)
    // Lazily advertise portal atoms if we have a URI list.
-   if (format_map_.contains(x11::GetAtom(kMimeTypeUriList))) {
+   if (format_map_.contains(connection_->GetAtom(kMimeTypeUriList))) {
      for (const char* mime :
 @@ -162,7 +162,7 @@ void SelectionOwner::OnSelectionRequest(
    x11::Atom requested_target = request.target;

@@ -1,7 +1,7 @@
 Index: device/vr/openxr/openxr_graphics_binding.cc
 --- device/vr/openxr/openxr_graphics_binding.cc.orig
 +++ device/vr/openxr/openxr_graphics_binding.cc
-@@ -309,7 +309,7 @@ bool OpenXrGraphicsBinding::WaitOnBaseLayerFence(gfx::
+@@ -318,7 +318,7 @@ bool OpenXrGraphicsBinding::WaitOnBaseLayerFence(gfx::
    return WaitOnFence(*base_layer_, gpu_fence);
  }
  
@@ -10,7 +10,7 @@ Index: device/vr/openxr/openxr_graphics_binding.cc
  bool OpenXrGraphicsBinding::WaitOnImplicitFences(
      const std::vector<LayerId>& updated_layers) {
    if (layers_sequence_.empty()) {
-@@ -565,7 +565,7 @@ bool OpenXrGraphicsBinding::CreateCompositionLayer(
+@@ -574,7 +574,7 @@ bool OpenXrGraphicsBinding::CreateCompositionLayer(
    if (!SupportsLayers()) {
      return false;
    }

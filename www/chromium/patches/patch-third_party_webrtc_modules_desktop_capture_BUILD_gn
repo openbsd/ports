@@ -1,7 +1,7 @@
 Index: third_party/webrtc/modules/desktop_capture/BUILD.gn
 --- third_party/webrtc/modules/desktop_capture/BUILD.gn.orig
 +++ third_party/webrtc/modules/desktop_capture/BUILD.gn
-@@ -746,6 +746,8 @@ rtc_library("desktop_capture") {
+@@ -749,6 +749,8 @@ rtc_library("desktop_capture") {
  
        "Xrender",
        "Xtst",

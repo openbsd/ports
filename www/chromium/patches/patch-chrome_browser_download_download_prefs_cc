@@ -10,7 +10,7 @@ Index: chrome/browser/download/download_prefs.cc
  #include "base/files/file_util.h"
  #include "base/functional/bind.h"
 @@ -68,6 +69,10 @@
- #include "components/safe_browsing/content/common/file_type_policies.h"
+ #include "components/safe_browsing/content/common/file_type_policies/file_type_policies.h"
  #endif
  
 +#if BUILDFLAG(IS_BSD)
