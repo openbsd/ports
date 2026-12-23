@@ -1,24 +1,21 @@
-COMMENT =		powerful curses interface python file manager
+COMMENT=	powerful curses interface python file manager
 
-MODPY_DISTV =		3.1
-DISTNAME =		lfm-${MODPY_DISTV}
-REVISION =		7
+MODPY_DISTV=	3.1
+DISTNAME=	lfm-${MODPY_DISTV}
+REVISION=	8
 
-CATEGORIES =		misc
+CATEGORIES=	misc
 
-HOMEPAGE =		https://inigo.katxi.org/devel/lfm/
+HOMEPAGE=	https://inigo.katxi.org/devel/lfm/
 
 # GPLv3+
-PERMIT_PACKAGE =	Yes
+PERMIT_PACKAGE=	Yes
 
-MODULES =		lang/python
+MODULES=	lang/python
+MODPY_PYBUILD=	setuptools
+MODPY_PI=	Yes
 
-MODPY_PI =		Yes
-MODPY_PYBUILD =		setuptools
-
-RUN_DEPENDS =		sysutils/py-standard-pkg-resources
-
-NO_TEST =		Yes
+NO_TEST=	Yes
 
 # fix hardcoded paths
 pre-build:
@@ -26,9 +23,9 @@ pre-build:
 	${SUBST_CMD} ${WRKSRC}/lfm/actions.py
 
 post-install:
-	cd ${PREFIX}/lib/python${MODPY_VERSION}/site-packages/usr/local; \
-	mv man/man1/* ${PREFIX}/man/man1/; \
-	mv share/doc/* ${PREFIX}/share/doc/
-	find ${PREFIX}/lib/python${MODPY_VERSION}/site-packages/usr -type d -delete
+	cd ${WRKINST}${MODPY_SITEPKG}; \
+		mv usr/local/share/man/man1/lfm.1 ${PREFIX}/man/man1; \
+		rm -r usr; \
+		mv lfm/doc ${PREFIX}/share/doc/lfm
 
 .include <bsd.port.mk>

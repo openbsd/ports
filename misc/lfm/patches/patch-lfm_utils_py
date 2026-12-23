@@ -1,0 +1,36 @@
+https://hg.serna.eu/lfm3/changeset/9d7f64dd658e785718a523b6f3ee7863cdc55a07
+https://hg.serna.eu/lfm3/changeset/0e0f0d7dc484eea8c1369679eea1bec35488866f
+
+Index: lfm/utils.py
+--- lfm/utils.py.orig
++++ lfm/utils.py
+@@ -8,10 +8,10 @@ import grp
+ import difflib
+ import stat
+ import errno
+-import pkg_resources
+ from ctypes import CDLL
+ from datetime import datetime
+ from collections import OrderedDict
++from importlib.resources import files as lfm_files
+ from shutil import copytree, copy2, copystat, move, rmtree
+ from signal import SIGCONT, SIGKILL, SIGSTOP
+ from subprocess import check_output, Popen, PIPE, STDOUT
+@@ -32,7 +32,7 @@ use_wide_chars = False
+ ########################################################################
+ ###### LFM
+ def get_lfm_data_file_contents(filename):
+-    return str(pkg_resources.resource_string('lfm', 'etc/' + filename), 'UTF-8')
++    return lfm_files('lfm.etc').joinpath(filename).read_text(encoding='UTF-8')
+ 
+ 
+ ########################################################################
+@@ -740,7 +740,7 @@ def escape_str(buf):
+         return '"{}"'.format(buf)
+ 
+ def escape_command(cmd, filename, background):
+-    filename = filename.replace('$', '\$')
++    filename = filename.replace('$', '\\$')
+     return '{} {}{}'.format(cmd, escape_str(filename), ' >/dev/null 2>&1 &' if background else '')
+ 
+ def run_on_current_file(program, filename, background=False):

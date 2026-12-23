@@ -4,7 +4,15 @@ ${LOCALBASE}/share/doc/lfm
 Index: lfm/actions.py
 --- lfm/actions.py.orig
 +++ lfm/actions.py
-@@ -1111,11 +1111,13 @@ def help_menu():
+@@ -1,7 +1,6 @@
+ # -*- coding: utf-8 -*-
+ 
+ 
+-import pkg_resources
+ from glob import glob
+ from tempfile import mkdtemp
+ from os import sep, readlink, environ, uname
+@@ -1111,11 +1110,13 @@ def help_menu():
          else:
              docfile = {'r': 'README', 'n': 'NEWS', 't': 'TODO', 'l': 'COPYING'}.get(ret[0])
              try:

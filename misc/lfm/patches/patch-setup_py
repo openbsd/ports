@@ -1,15 +1,7 @@
-Install the manpage and docs according to our file hierarchy, otherwise:
-* the manpage was installed in /usr/share/man/man1
-* doc files were in sites-packages, now they're in ${LOCALBASE}/share/doc/lfm;
-  see also patch-lfm_actions_py
-* default config files are needed in sites-packages in case $HOME/.config/lfm
-is empty, and can be restored through a runtime option. There is no need for @sample
-entries in PLIST since lfm reads its configuration files in ~/.config/lfm only.
-
 Index: setup.py
 --- setup.py.orig
 +++ setup.py
-@@ -45,16 +45,9 @@ if ver < (3, 4):
+@@ -45,10 +45,6 @@ if ver < (3, 4):
      print('ERROR: Python 3.4 or higher is required to run lfm.')
      exit(-1)
  
@@ -20,25 +12,12 @@ Index: setup.py
  import shutil
  try:
      try:
--        os.mkdir('lfm/doc')
--        for f in DOC_FILES:
--            shutil.copy2(f, 'lfm/doc')
-         os.symlink('../etc', 'lfm/etc')
-     except:
-         pass
-@@ -71,11 +64,12 @@ try:
+@@ -67,7 +63,7 @@ try:
+           url='https://inigo.katxi.org/devel/lfm',
+           platforms='POSIX',
+           keywords=['file manager shell cli'],
+-          classifiers=filter(None, classifiers.split("\n")),
++          classifiers=list(filter(None, classifiers.split("\n"))),
            license='GPL3+',
            packages=['lfm'],
            scripts=['lfm/lfm'],
--          data_files=[(join(prefix, 'share/man/man1'), MAN_FILES)],
--          package_data={'': CONFIG_FILES + [join('doc', f) for f in DOC_FILES]},
-+          data_files=[(join(prefix, 'man/man1'), MAN_FILES),
-+                      (join(prefix, 'share/doc/lfm'), DOC_FILES),
-+                     ],
-+          package_data={'': CONFIG_FILES},
-     )
- finally:
--    shutil.rmtree('lfm/doc')
-     try:
-         os.unlink('lfm/etc')
-     except IsADirectoryError:
