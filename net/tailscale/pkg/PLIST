@@ -8,6 +8,7 @@
 @comment bin/connector-gen
 @bin bin/derper
 @bin bin/derpprobe
+@comment bin/pgproxy
 @comment bin/dist
 @comment bin/distsign
 @comment bin/fbstatus
@@ -27,7 +28,6 @@
 @comment bin/natc
 @comment bin/netlogfmt
 @comment bin/omitsize
-@comment bin/pgproxy
 @comment bin/printdep
 @comment bin/proxy-test-server
 @comment bin/proxy-to-grafana
