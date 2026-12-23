@@ -3,94 +3,18 @@ Use setusercontext(3) to set up the user session in dtlogin, like xenodm(1).
 Index: programs/dtlogin/session.c
 --- programs/dtlogin/session.c.orig
 +++ programs/dtlogin/session.c
-@@ -107,6 +107,12 @@
+@@ -107,6 +107,10 @@
  #include <Dt/SvcPam.h>
  #endif
  
 +#if defined(__OpenBSD__)
 +#include <login_cap.h>
-+#include <paths.h>
-+#include <util.h>
 +#endif
 +
  int ApplyFontPathMods(struct display *d, Display *dpy); // fontpath.c
  
  #ifdef SIA
-@@ -354,6 +360,62 @@ ErrorHandler( Display *dpy, XErrorEvent *event )
- 
-     Display 		*dpy;
- 
-+#if defined(__OpenBSD__)
-+static char	*consolePath = NULL;
-+
-+/*
-+ * xenodm(1) SetConsolePath(): console device of the X server, for
-+ * login_wscons.
-+ */
-+static void
-+SetConsolePath(Display *dpy)
-+{
-+	Atom prop;
-+	Atom actualtype;
-+	int actualformat;
-+	unsigned long nitems;
-+	unsigned long bytes_after;
-+	unsigned char *buf;
-+
-+	if (dpy == NULL)
-+		return;
-+
-+	prop = XInternAtom(dpy, "Xorg_Console", True);
-+	if (prop == None) {
-+		LogError((unsigned char *)"no Xorg_Console atom\n");
-+		return;
-+	}
-+	if (XGetWindowProperty(dpy, DefaultRootWindow(dpy), prop, 0,
-+		TTY_NAME_MAX << 2,
-+		False, AnyPropertyType, &actualtype, &actualformat,
-+		&nitems, &bytes_after, &buf)) {
-+		LogError((unsigned char *)"no Xorg_Console property\n");
-+		return;
-+	}
-+	if (actualtype != XA_STRING) {
-+		LogError((unsigned char *)"type %lx in Xorg_Console property!\n",
-+		    actualtype);
-+		XFree(buf);
-+		return;
-+	}
-+	if (actualformat != 8) {
-+		LogError((unsigned char *)"format %d in Xorg_Console property!\n",
-+		    actualformat);
-+		XFree(buf);
-+		return;
-+	}
-+	if (strncmp((char *)buf, _PATH_DEV, strlen(_PATH_DEV)) != 0) {
-+		LogError((unsigned char *)"bad Xorg_Console property: %s\n", buf);
-+		XFree(buf);
-+		return;
-+	}
-+	free(consolePath);
-+	consolePath = strdup((char *)buf + strlen(_PATH_DEV));
-+	Debug("consolePath: %s\n", consolePath ? consolePath : "(null)");
-+	XFree(buf);
-+}
-+#endif
-+
- void
- ManageSession( struct display *d )
- {
-@@ -405,6 +467,10 @@ ManageSession( struct display *d )
- 	 */
- 
- 	dpy = XOpenDisplay(d->name);
-+#if defined(__OpenBSD__)
-+	if (d->displayType.location == Local)
-+	    SetConsolePath(dpy);
-+#endif
- 	for (i = ScreenCount(dpy) - 1; i >= 0; i--)
- 	{
- 	    Window	tmproot = RootWindow(dpy, i);
-@@ -1392,7 +1458,41 @@ StartClient( struct verify_info *verify, struct displa
+@@ -1392,7 +1396,39 @@ StartClient( struct verify_info *verify, struct displa
  #endif /* SUNAUTH */
  
  
@@ -110,9 +34,7 @@ Index: programs/dtlogin/session.c
 +		exit(1);
 +	    }
 +	    if (setusercontext(NULL, pwd, pwd->pw_uid,
-+		LOGIN_SETALL|LOGIN_SETXDGENV|
-+		(consolePath && login_wscons(consolePath) ?
-+		LOGIN_SETWSCONSGROUP : 0)) == -1) {
++		LOGIN_SETALL|LOGIN_SETXDGENV) == -1) {
 +		LogError((unsigned char *)"setusercontext for \"%s\" failed: %s\n",
 +		    user, strerror(errno));
 +		exit(1);

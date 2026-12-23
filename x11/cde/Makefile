@@ -1,9 +1,8 @@
-BROKEN=			needs LOGIN_SETWSCONSGROUP
-
 COMMENT=		Common Desktop Environment
 
 # 2026-12-01, upstream Git commit b7480fe333ed78c4385cbd278c268565bc855c5e
 DISTNAME=		cde-2.5.4pre2
+REVISION=		0
 
 CATEGORIES=		x11
 
