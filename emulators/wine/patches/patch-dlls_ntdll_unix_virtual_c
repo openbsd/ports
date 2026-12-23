@@ -10,6 +10,9 @@ OpenBSD specific memory handling:
  create a section, map it, and then send APC_COPY_MEMORY. Target process maps
  same section and copies it. Server only passes the APC.
 
+Open win32u.so with RTLD_NODELETE
+https://github.com/NethIafin/wine/issues/46
+
 Index: dlls/ntdll/unix/virtual.c
 --- dlls/ntdll/unix/virtual.c.orig
 +++ dlls/ntdll/unix/virtual.c
@@ -41,7 +44,22 @@ Index: dlls/ntdll/unix/virtual.c
  #elif defined(__APPLE__)
      mach_vm_address_t result = (mach_vm_address_t)start;
      kern_return_t ret = mach_vm_map( mach_task_self(), &result, size, 0, VM_FLAGS_FIXED,
-@@ -2199,7 +2206,7 @@ static NTSTATUS map_file_into_view( struct file_view *
+@@ -792,7 +799,13 @@ static NTSTATUS load_builtin_unixlib( void *module, BO
+     {
+         if (builtin->unix_path && !builtin->unix_handle)
+         {
+-            builtin->unix_handle = dlopen( builtin->unix_path, RTLD_NOW );
++            int flags = RTLD_NOW;
++            const char *soname = strrchr( builtin->unix_path, '/' );
++
++            /* Like ntdll.so in wine loader, win32u.so is part of wine "core", not optional (has syscall stubs, etc.) */
++            if (soname && !strcmp( soname + 1, "win32u.so" ))
++                flags |= RTLD_NODELETE;
++            builtin->unix_handle = dlopen( builtin->unix_path, flags );
+             if (!builtin->unix_handle)
+                 WARN_(module)( "failed to load %s: %s\n", debugstr_a(builtin->unix_path), dlerror() );
+         }
+@@ -2199,7 +2212,7 @@ static NTSTATUS map_file_into_view( struct file_view *
      {
          /* changes to the file are not guaranteed to be visible in read-only MAP_PRIVATE mappings,
           * but they are on Linux so we take advantage of it */
@@ -50,7 +68,7 @@ Index: dlls/ntdll/unix/virtual.c
          flags |= MAP_PRIVATE;
  #else
          flags |= MAP_SHARED;
-@@ -2590,6 +2597,11 @@ static void *get_host_addr_space_limit(void)
+@@ -2590,6 +2603,11 @@ static void *get_host_addr_space_limit(void)
  #ifdef __APPLE__
      /* See MACH_VM_MAX_ADDRESS_RAW in xnu osfmk/mach/arm/vm_param.h */
      return (void *)0x7ffffe000000;
@@ -62,7 +80,7 @@ Index: dlls/ntdll/unix/virtual.c
  #elif defined _WIN64
      UINT_PTR addr = (UINT_PTR)1 << 63;
  
-@@ -2626,7 +2638,7 @@ static BOOL is_write_exec_disallowed( void *addr )
+@@ -2626,7 +2644,7 @@ static BOOL is_write_exec_disallowed( void *addr )
  {
      if (mprotect( addr, host_page_size, PROT_READ | PROT_WRITE | PROT_EXEC ))
      {
@@ -71,7 +89,7 @@ Index: dlls/ntdll/unix/virtual.c
          TRACE( "W^X detected, enabling workarounds\n" );
          return TRUE;
      }
-@@ -3140,15 +3152,14 @@ static void free_pe_mapping_info( struct pe_mapping_in
+@@ -3140,15 +3158,14 @@ static void free_pe_mapping_info( struct pe_mapping_in
  static unsigned int get_mapping_info( HANDLE handle, ACCESS_MASK access, unsigned int *sec_flags,
                                        mem_size_t *full_size, struct pe_mapping_info **info_ret )
  {
@@ -90,7 +108,7 @@ Index: dlls/ntdll/unix/virtual.c
          SERVER_START_REQ( get_mapping_info )
          {
              req->handle = wine_server_obj_handle( handle );
-@@ -3163,10 +3174,17 @@ static unsigned int get_mapping_info( HANDLE handle, A
+@@ -3163,10 +3180,17 @@ static unsigned int get_mapping_info( HANDLE handle, A
              info->nt_name.Length = info->nt_name.MaximumLength = reply->name_len;
          }
          SERVER_END_REQ;
@@ -110,7 +128,7 @@ Index: dlls/ntdll/unix/virtual.c
      }
  
      if (total)
-@@ -3974,8 +3992,41 @@ static void randomize_address_space(void)
+@@ -3974,8 +3998,41 @@ static void randomize_address_space(void)
      TRACE( "low %p high %p\n", low_range.start, high_range.end );
  }
  
@@ -152,7 +170,7 @@ Index: dlls/ntdll/unix/virtual.c
   *           virtual_alloc_first_thread_data
   */
  struct thread_data *virtual_alloc_first_thread_data(void)
-@@ -3998,9 +4049,13 @@ struct thread_data *virtual_alloc_first_thread_data(vo
+@@ -3998,9 +4055,13 @@ struct thread_data *virtual_alloc_first_thread_data(vo
      assert( ptr != MAP_FAILED );
      status = create_view( &view, ptr, size, VPROT_READ | VPROT_WRITE | VPROT_COMMITTED );
      assert( !status );
@@ -166,7 +184,7 @@ Index: dlls/ntdll/unix/virtual.c
      pthread_setspecific( thread_data_key, thread_data );
      return thread_data;
  }
-@@ -4106,12 +4161,17 @@ struct thread_data *virtual_alloc_thread_data(void)
+@@ -4106,12 +4167,17 @@ struct thread_data *virtual_alloc_thread_data(void)
      sigset_t sigset;
      struct file_view *view;
      struct thread_data *data = NULL;
@@ -184,7 +202,7 @@ Index: dlls/ntdll/unix/virtual.c
          data = init_thread_data( view->base );
          VIRTUAL_DEBUG_DUMP_VIEW( view );
      }
-@@ -4365,6 +4425,7 @@ NTSTATUS virtual_alloc_thread_stack( INITIAL_TEB *stac
+@@ -4365,6 +4431,7 @@ NTSTATUS virtual_alloc_thread_stack( INITIAL_TEB *stac
      status = map_view( &view, NULL, size, 0, VPROT_READ | VPROT_WRITE | VPROT_COMMITTED,
                         limit_low, limit_high, 0 );
      if (status != STATUS_SUCCESS) goto done;
@@ -192,7 +210,7 @@ Index: dlls/ntdll/unix/virtual.c
  
  #ifdef VALGRIND_STACK_REGISTER
      VALGRIND_STACK_REGISTER( view->base, (char *)view->base + view->size );
-@@ -4541,8 +4602,368 @@ static NTSTATUS grow_thread_stack( struct thread_data 
+@@ -4541,8 +4608,368 @@ static NTSTATUS grow_thread_stack( struct thread_data 
      return ret;
  }
  
@@ -561,7 +579,7 @@ Index: dlls/ntdll/unix/virtual.c
   *           virtual_handle_fault
   */
  NTSTATUS virtual_handle_fault( struct thread_data *data, EXCEPTION_RECORD *rec, void *stack )
-@@ -4611,6 +5032,11 @@ NTSTATUS virtual_handle_fault( struct thread_data *dat
+@@ -4611,6 +5038,11 @@ NTSTATUS virtual_handle_fault( struct thread_data *dat
              mprotect_range( page, host_page_size, 0, VPROT_WRITE | VPROT_WRITECOPY );
              ret = STATUS_SUCCESS;
          }
@@ -573,7 +591,7 @@ Index: dlls/ntdll/unix/virtual.c
      }
      mutex_unlock( &virtual_mutex );
      rec->ExceptionCode = ret;
-@@ -4728,8 +5154,13 @@ ssize_t virtual_locked_read( int fd, void *addr, size_
+@@ -4728,8 +5160,13 @@ ssize_t virtual_locked_read( int fd, void *addr, size_
      BOOL has_write_watch = FALSE;
      int err = EFAULT;
  
@@ -587,7 +605,7 @@ Index: dlls/ntdll/unix/virtual.c
  
      server_enter_uninterrupted_section( &virtual_mutex, &sigset );
      if (!check_write_access( addr, size, &has_write_watch ))
-@@ -4779,8 +5210,13 @@ ssize_t virtual_locked_recvmsg( int fd, struct msghdr 
+@@ -4779,8 +5216,13 @@ ssize_t virtual_locked_recvmsg( int fd, struct msghdr 
      BOOL has_write_watch = FALSE;
      int err = EFAULT;
  
@@ -601,7 +619,7 @@ Index: dlls/ntdll/unix/virtual.c
  
      server_enter_uninterrupted_section( &virtual_mutex, &sigset );
      for (i = 0; i < hdr->msg_iovlen; i++)
-@@ -6310,7 +6746,59 @@ NTSTATUS WINAPI NtMapViewOfSection( HANDLE handle, HAN
+@@ -6310,7 +6752,59 @@ NTSTATUS WINAPI NtMapViewOfSection( HANDLE handle, HAN
                                  offset_ptr, size_ptr, alloc_type, protect, 0 );
  }
  
@@ -661,7 +679,7 @@ Index: dlls/ntdll/unix/virtual.c
   *             NtMapViewOfSectionEx   (NTDLL.@)
   *             ZwMapViewOfSectionEx   (NTDLL.@)
   */
-@@ -6739,6 +7227,9 @@ NTSTATUS WINAPI NtReadVirtualMemory( HANDLE process, c
+@@ -6739,6 +7233,9 @@ NTSTATUS WINAPI NtReadVirtualMemory( HANDLE process, c
      }
      else
      {
@@ -671,7 +689,7 @@ Index: dlls/ntdll/unix/virtual.c
          SERVER_START_REQ( read_process_memory )
          {
              req->handle = wine_server_obj_handle( process );
-@@ -6747,6 +7238,7 @@ NTSTATUS WINAPI NtReadVirtualMemory( HANDLE process, c
+@@ -6747,6 +7244,7 @@ NTSTATUS WINAPI NtReadVirtualMemory( HANDLE process, c
              if ((status = wine_server_call( req ))) size = 0;
          }
          SERVER_END_REQ;
@@ -679,7 +697,7 @@ Index: dlls/ntdll/unix/virtual.c
      }
      if (bytes_read) *bytes_read = size;
      return status;
-@@ -6764,6 +7256,9 @@ NTSTATUS WINAPI NtWriteVirtualMemory( HANDLE process, 
+@@ -6764,6 +7262,9 @@ NTSTATUS WINAPI NtWriteVirtualMemory( HANDLE process, 
  
      if (virtual_check_buffer_for_read( buffer, size ))
      {
@@ -689,7 +707,7 @@ Index: dlls/ntdll/unix/virtual.c
          SERVER_START_REQ( write_process_memory )
          {
              req->handle     = wine_server_obj_handle( process );
-@@ -6773,6 +7268,7 @@ NTSTATUS WINAPI NtWriteVirtualMemory( HANDLE process, 
+@@ -6773,6 +7274,7 @@ NTSTATUS WINAPI NtWriteVirtualMemory( HANDLE process, 
              size = reply->written;
          }
          SERVER_END_REQ;
@@ -697,7 +715,7 @@ Index: dlls/ntdll/unix/virtual.c
      }
      else
      {
-@@ -7000,7 +7496,66 @@ NTSTATUS WINAPI NtFlushProcessWriteBuffers(void)
+@@ -7000,7 +7502,66 @@ NTSTATUS WINAPI NtFlushProcessWriteBuffers(void)
      return STATUS_SUCCESS;
  }
  

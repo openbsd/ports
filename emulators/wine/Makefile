@@ -5,7 +5,7 @@ USE_NOBTCFI =		Yes
 COMMENT =		compatibility layer to run Windows applications
 
 DISTNAME =		wine-11.23
-REVISION =		1
+REVISION =		2
 
 CATEGORIES =		emulators
 
