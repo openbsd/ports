@@ -1,0 +1,13 @@
+- std.Io.Threaded: use getexecpath() on OpenBSD
+
+Index: lib/std/c.zig
+--- lib/std/c.zig.orig
++++ lib/std/c.zig
+@@ -11728,6 +11728,7 @@ pub const bcrypt = openbsd.bcrypt;
+ pub const bcrypt_checkpass = openbsd.bcrypt_checkpass;
+ pub const bcrypt_gensalt = openbsd.bcrypt_gensalt;
+ pub const bcrypt_newhash = openbsd.bcrypt_newhash;
++pub const getexecpath = openbsd.getexecpath;
+ pub const getpwnam_shadow = openbsd.getpwnam_shadow;
+ pub const getpwuid_shadow = openbsd.getpwuid_shadow;
+ pub const getthrid = openbsd.getthrid;

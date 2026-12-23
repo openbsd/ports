@@ -1,12 +1,11 @@
 # should be fine for ${LLVM_ARCHS}, but it needs insane amount of datasize
-ONLY_FOR_ARCHS =	amd64 arm64 powerpc64
-
-BROKEN-powerpc64 =	ld: error: undefined symbol: __subkf3 (and others)
+ONLY_FOR_ARCHS =	aarch64 amd64 powerpc64 riscv64
 
 COMMENT =	zig compiler and toolchain
 
 V =		0.17.1
 DIST_TUPLE = 	codeberg ziglang zig ${V} .
+REVISION =	0
 
 # see https://codeberg.org/ziglang/zig/src/tag/0.17.1
 ZIG_COMMIT =	be248cc1fdc3cc654f9ec8ba68514bcb93b204fe
@@ -20,7 +19,7 @@ MAINTAINER =	Brandon Mercer <bmercer@openbsd.org>
 # MIT
 PERMIT_PACKAGE =	Yes
 
-WANTLIB +=	${COMPILER_LIBCXX} c
+WANTLIB +=	${COMPILER_LIBCXX} c m z
 
 # C++17
 COMPILER =	ports-clang
@@ -45,10 +44,8 @@ CONFIGURE_ARGS +=	\
 # disable some llvm protections in the compiler to regain performance
 XFLAGS-aarch64 =	-fno-ret-protector
 XFLAGS-amd64 =		-fno-ret-protector -mno-retpoline
-XFLAGS-i386 =		-fno-ret-protector -mno-retpoline
 XFLAGS-mips64 =		-fno-ret-protector -fomit-frame-pointer
 XFLAGS-mips64el =	-fno-ret-protector -fomit-frame-pointer
-XFLAGS-powerpc =	-fno-ret-protector
 
 CFLAGS +=		${XFLAGS-${MACHINE_ARCH}}
 CXXFLAGS +=		${XFLAGS-${MACHINE_ARCH}}
@@ -56,7 +53,7 @@ CXXFLAGS +=		${XFLAGS-${MACHINE_ARCH}}
 MAKE_ENV +=	ZIG_GLOBAL_CACHE_DIR=${WRKBUILD}/zig-global-cache \
 		ZIG_LOCAL_CACHE_DIR=${WRKBUILD}/zig-local-cache
 
-# set stacksize limit to 16M during the build
+# set stacksize limit to 16MB during the build
 do-build:
 	@ulimit -s 16384 && ${MODCMAKE_BUILD_TARGET}
 

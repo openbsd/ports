@@ -1,0 +1,51 @@
+- std.Io.Threaded: use getexecpath() on OpenBSD
+
+Index: lib/std/Io/Threaded.zig
+--- lib/std/Io/Threaded.zig.orig
++++ lib/std/Io/Threaded.zig
+@@ -169,7 +169,7 @@ pub const Csprng = struct {
+ };
+ 
+ pub const Argv0 = switch (native_os) {
+-    .openbsd, .haiku => struct {
++    .haiku => struct {
+         value: ?[*:0]const u8,
+ 
+         pub const empty: Argv0 = .{ .value = null };
+@@ -1638,11 +1638,11 @@ pub const InitOptions = struct {
+     /// After this number, calls to `Io.concurrent` return `error.ConcurrencyUnavailable`.
+     concurrent_limit: Io.Limit = .unlimited,
+     /// Affects the following operations:
+-    /// * `processExecutablePath` on OpenBSD and Haiku.
++    /// * `processExecutablePath` on Haiku.
+     argv0: Argv0 = .empty,
+     /// Affects the following operations:
+     /// * `fileIsTty`
+-    /// * `processExecutablePath` on OpenBSD and Haiku (observes "PATH").
++    /// * `processExecutablePath` on Haiku (observes "PATH").
+     /// * `processSpawn`, `processSpawnPath`, `processReplace`, `processReplacePath`
+     environ: process.Environ = .empty,
+     /// If set to `true`, `File.MemoryMap` APIs will always take the fallback path.
+@@ -10745,8 +10745,20 @@ fn processExecutablePath(userdata: ?*anyopaque, out_bu
+                 }
+             }
+         },
+-        .openbsd, .haiku => {
+-            // The best we can do on these operating systems is check based on
++        .openbsd => {
++            const syscall: Syscall = try .start();
++            switch (posix.errno(std.c.getexecpath(out_buffer.ptr, out_buffer.len))) {
++                .SUCCESS => {
++                    syscall.finish();
++                    return std.mem.sliceTo(out_buffer, 0).len;
++                },
++                .NOENT => return syscall.fail(error.FileNotFound),
++                .RANGE => return syscall.fail(error.NameTooLong),
++                else => |err| return syscall.unexpectedErrno(err),
++            }
++        },
++        .haiku => {
++            // The best we can do on this operating system is check based on
+             // the first process argument.
+             const argv0 = std.mem.span(t.argv0.value orelse return error.OperationUnsupported);
+             if (std.mem.findScalar(u8, argv0, '/') != null) {

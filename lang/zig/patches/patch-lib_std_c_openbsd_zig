@@ -1,0 +1,13 @@
+- std.Io.Threaded: use getexecpath() on OpenBSD
+
+Index: lib/std/c/openbsd.zig
+--- lib/std/c/openbsd.zig.orig
++++ lib/std/c/openbsd.zig
+@@ -23,6 +23,7 @@ pub const pthread_spinlock_t = extern struct {
+ pub extern "c" fn pledge(promises: ?[*:0]const u8, execpromises: ?[*:0]const u8) c_int;
+ pub extern "c" fn unveil(path: ?[*:0]const u8, permissions: ?[*:0]const u8) c_int;
+ pub extern "c" fn getthrid() pid_t;
++pub extern "c" fn getexecpath(buf: [*]u8, bufsize: usize) c_int;
+ 
+ pub const FUTEX = struct {
+     pub const WAIT = 1;
