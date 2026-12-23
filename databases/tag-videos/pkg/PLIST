@@ -1,0 +1,15 @@
+bin/display-videos-tags
+bin/merge-videos-tags
+bin/search-videos-tags
+bin/tag-videos
+libdata/perl5/site_perl/TagVideos/
+libdata/perl5/site_perl/TagVideos/Base.pm
+libdata/perl5/site_perl/TagVideos/Model.pm
+libdata/perl5/site_perl/TagVideos/Path.pm
+@man man/man1/display-videos-tags.1
+@man man/man1/merge-videos-tags.1
+@man man/man1/search-videos-tags.1
+@man man/man1/tag-videos.1
+share/examples/tag-videos/
+share/examples/tag-videos/display-videos-tags.lua
+share/examples/tag-videos/input.conf
