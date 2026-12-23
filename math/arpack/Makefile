@@ -1,6 +1,9 @@
 COMMENT-main =	F77 subroutines for solving large scale eigenvalue problems
 COMMENT-mpi =	openmpi for arpack
 
+# openmpi is 64-bit only
+ONLY_FOR_ARCHS-mpi = ${LP64_ARCHS}
+
 GH_TAGNAME =	3.8.0
 DISTNAME =	arpack-ng-${GH_TAGNAME}
 PKGNAME =	arpack-${GH_TAGNAME}
