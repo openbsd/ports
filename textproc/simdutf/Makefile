@@ -2,8 +2,9 @@ COMMENT =	unicode validator and transcoder with SIMD
 
 VERSION =	9.6.0
 DIST_TUPLE +=	github simdutf simdutf v${VERSION} .
+REVISION =	0
 
-SHARED_LIBS =	simdutf 2.0 # 40.0.0
+SHARED_LIBS =	simdutf 2.1 # 40.0.0
 
 CATEGORIES =	textproc devel
 
@@ -24,7 +25,8 @@ MODULES =		lang/python \
 			devel/cmake
 MODPY_RUNDEP =		No
 CONFIGURE_STYLE =	cmake
-CONFIGURE_ARGS +=	-DBUILD_SHARED_LIBS=ON
+CONFIGURE_ARGS +=	-DBUILD_SHARED_LIBS=ON \
+			-DSIMDUTF_CXX_STANDARD=20
 
 # bundled tools don't build on gcc archs
 .include <bsd.port.arch.mk>
