@@ -231,6 +231,7 @@
      SUBDIR += sqlitebrowser,sqlcipher
      SUBDIR += sqlports
      SUBDIR += sqsh
+     SUBDIR += tag-videos
      SUBDIR += tdb
      SUBDIR += tdbc
      SUBDIR += tdbc-mysql
