@@ -1,3 +1,5 @@
+ONLY_FOR_ARCHS =	${LP64_ARCHS}
+
 COMMENT =		open source MPI-3.1 implementation
 
 V =			5.0.11
