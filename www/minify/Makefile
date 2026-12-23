@@ -1,7 +1,7 @@
 COMMENT =	minifiers for web formats
 
 MODGO_MODNAME =	github.com/tdewolff/minify/v2
-MODGO_VERSION =	v2.24.25
+MODGO_VERSION =	v2.25.0
 
 DISTNAME =	minify-${MODGO_VERSION}
 
