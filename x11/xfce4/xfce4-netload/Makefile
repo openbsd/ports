@@ -1,6 +1,6 @@
 COMMENT=	Xfce4 network load monitor panel plugin
 
-XFCE_VERSION=	1.5.0
+XFCE_VERSION=	1.5.1
 XFCE_PLUGIN=	netload
 
 # GPLv2
