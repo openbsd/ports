@@ -1,6 +1,6 @@
 COMMENT=	Xfce4 sticky notes panel plugin
 
-XFCE_VERSION=	1.12.0
+XFCE_VERSION=	1.12.1
 XFCE_PLUGIN=	notes
 
 # GPLv2
