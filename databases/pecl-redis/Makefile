@@ -1,7 +1,6 @@
 COMMENT=	PHP interface to redis
 
-DISTNAME=	redis-6.3.0
-REVISION=	1
+DISTNAME=	redis-6.4.0
 
 CATEGORIES=	databases
 
@@ -18,5 +17,8 @@ MODULES=	lang/php/pecl
 
 CONFIGURE_STYLE= gnu
 CONFIGURE_ARGS=	--enable-redis
+
+TEST_DEPENDS=	lang/php/${MODPHP_VERSION},-cgi \
+		lang/php/${MODPHP_VERSION},-dbg
 
 .include <bsd.port.mk>

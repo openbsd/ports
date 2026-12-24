@@ -1,12 +1,12 @@
 Index: library.c
 --- library.c.orig
 +++ library.c
-@@ -3380,7 +3380,7 @@ PHP_REDIS_API int redis_sock_connect(RedisSock *redis_
+@@ -3545,7 +3545,7 @@ static int redis_sock_connect_impl(RedisSock *redis_so
              }
  
              gettimeofday(&tv, NULL);
--            persistent_id = strpprintf(0, "phpredis_%ld%ld", tv.tv_sec, (long)tv.tv_usec);
-+            persistent_id = strpprintf(0, "phpredis_%lld%ld", (long long)tv.tv_sec, (long)tv.tv_usec);
+-            persistent_id = strpprintf(0, "phpredis_%ld%ld:%llu", tv.tv_sec,
++            persistent_id = strpprintf(0, "phpredis_%lld%ld:%llu", (long long)tv.tv_sec,
+                                        (long)tv.tv_usec, ++counter);
          } else {
              if (redis_sock->persistent_id) {
-                 persistent_id = strpprintf(0, "phpredis:%s:%s", host, ZSTR_VAL(redis_sock->persistent_id));
