@@ -1,6 +1,6 @@
 COMMENT=	brace expanding library
 
-MODPY_DISTV=	3.2.2
+MODPY_DISTV=	3.4
 DISTNAME=	bracex-${MODPY_DISTV}
 PKGNAME=	py-bracex-${MODPY_DISTV}
 
