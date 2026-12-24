@@ -1,6 +1,6 @@
 COMMENT=	Xfce4 places panel plugin
 
-XFCE_VERSION=	1.9.0
+XFCE_VERSION=	1.9.1
 XFCE_PLUGIN=	places
 
 # GPLv2

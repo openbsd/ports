@@ -11,6 +11,7 @@ share/locale/da/LC_MESSAGES/xfce4-places-plugin.mo
 share/locale/de/LC_MESSAGES/xfce4-places-plugin.mo
 share/locale/el/LC_MESSAGES/xfce4-places-plugin.mo
 share/locale/en_AU/LC_MESSAGES/xfce4-places-plugin.mo
+share/locale/en_CA/LC_MESSAGES/xfce4-places-plugin.mo
 share/locale/en_GB/LC_MESSAGES/xfce4-places-plugin.mo
 share/locale/es/LC_MESSAGES/xfce4-places-plugin.mo
 share/locale/et/LC_MESSAGES/xfce4-places-plugin.mo
@@ -27,8 +28,10 @@ share/locale/ie/LC_MESSAGES/xfce4-places-plugin.mo
 share/locale/is/LC_MESSAGES/xfce4-places-plugin.mo
 share/locale/it/LC_MESSAGES/xfce4-places-plugin.mo
 share/locale/ja/LC_MESSAGES/xfce4-places-plugin.mo
+share/locale/ka/LC_MESSAGES/xfce4-places-plugin.mo
 share/locale/kk/LC_MESSAGES/xfce4-places-plugin.mo
 share/locale/ko/LC_MESSAGES/xfce4-places-plugin.mo
+share/locale/lo/LC_MESSAGES/xfce4-places-plugin.mo
 share/locale/lt/LC_MESSAGES/xfce4-places-plugin.mo
 share/locale/lv/LC_MESSAGES/xfce4-places-plugin.mo
 share/locale/ms/LC_MESSAGES/xfce4-places-plugin.mo
