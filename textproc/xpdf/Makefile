@@ -1,5 +1,6 @@
 COMMENT =		PDF viewer for X11
 DISTNAME =		xpdf-4.06
+REVISION =		0
 CATEGORIES =		textproc x11
 EPOCH =			0
 

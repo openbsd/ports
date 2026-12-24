@@ -1,3 +1,6 @@
 Xpdf is an open source viewer for Portable Document Format (PDF) files.
 This package also provides pdfdetach(1), a PDF document embedded file
 extractor.
+
+Note that the older (lighter-weight) Motif-based version is also available
+in the "xpdf3" package.
