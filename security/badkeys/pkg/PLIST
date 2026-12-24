@@ -52,6 +52,14 @@ lib/python${MODPY_VERSION}/site-packages/badkeys/dsakeys/${MODPY_PYCACHE}dsawarn
 lib/python${MODPY_VERSION}/site-packages/badkeys/dsakeys/${MODPY_PYCACHE}dsawarnings.${MODPY_PYC_MAGIC_TAG}pyc
 lib/python${MODPY_VERSION}/site-packages/badkeys/dsakeys/dsasparse.py
 lib/python${MODPY_VERSION}/site-packages/badkeys/dsakeys/dsawarnings.py
+lib/python${MODPY_VERSION}/site-packages/badkeys/eckeys/
+lib/python${MODPY_VERSION}/site-packages/badkeys/eckeys/__init__.py
+lib/python${MODPY_VERSION}/site-packages/badkeys/eckeys/${MODPY_PYCACHE}/
+lib/python${MODPY_VERSION}/site-packages/badkeys/eckeys/${MODPY_PYCACHE}__init__.${MODPY_PYC_MAGIC_TAG}${MODPY_PYOEXTENSION}
+lib/python${MODPY_VERSION}/site-packages/badkeys/eckeys/${MODPY_PYCACHE}__init__.${MODPY_PYC_MAGIC_TAG}pyc
+lib/python${MODPY_VERSION}/site-packages/badkeys/eckeys/${MODPY_PYCACHE}ecwarnings.${MODPY_PYC_MAGIC_TAG}${MODPY_PYOEXTENSION}
+lib/python${MODPY_VERSION}/site-packages/badkeys/eckeys/${MODPY_PYCACHE}ecwarnings.${MODPY_PYC_MAGIC_TAG}pyc
+lib/python${MODPY_VERSION}/site-packages/badkeys/eckeys/ecwarnings.py
 lib/python${MODPY_VERSION}/site-packages/badkeys/jwk.py
 lib/python${MODPY_VERSION}/site-packages/badkeys/keydata/
 lib/python${MODPY_VERSION}/site-packages/badkeys/keydata/__init__.py
