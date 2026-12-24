@@ -38,6 +38,12 @@ You are free to edit local.d/redis.conf to make changes as necessary
 (i.e. the above warning about editing existing files doesn't apply
 here).
 
+If you see "ERR max number of clients reached" in rspamd logs when making
+a connection to redis (probably associated with bayes learning failures),
+increase "maxclients" in redis.conf. You may also need to increase redis
+openfiles limits if you do this (either create a new "redis" class,
+or adjust the "daemon" class).
+
 Integration with MTAs and using sockets
 ---------------------------------------
 For OpenSMTPd, you can either use the opensmtpd-filter-rspamd package which
