@@ -4,7 +4,7 @@ CATEGORIES=	textproc
 
 GH_ACCOUNT=	brofield
 GH_PROJECT=	simpleini
-GH_TAGNAME=	v4.25
+GH_TAGNAME=	v4.28
 
 # MIT
 PERMIT_PACKAGE=	Yes
