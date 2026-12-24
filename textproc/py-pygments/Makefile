@@ -1,6 +1,6 @@
 COMMENT=	Python syntax highlighter
 
-MODPY_DISTV=	2.21.0
+MODPY_DISTV=	2.21.1
 DISTNAME=	pygments-${MODPY_DISTV}
 PKGNAME=	py-${DISTNAME}
 CATEGORIES=	textproc devel
