@@ -1,6 +1,6 @@
 COMMENT=	Xfce4 task manager and system monitor
 
-XFCE_VERSION=	1.6.0
+XFCE_VERSION=	1.6.1
 XFCE_GOODIE=	xfce4-taskmanager
 
 # GPLv2
