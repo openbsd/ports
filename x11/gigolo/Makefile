@@ -1,6 +1,6 @@
 COMMENT =	GVfs mountpoint manager
 
-XFCE_VERSION =	0.6.0
+XFCE_VERSION =	0.6.1
 XFCE_GOODIE =	gigolo
 
 CATEGORIES =	x11

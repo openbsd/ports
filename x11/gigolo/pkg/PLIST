@@ -50,8 +50,10 @@ share/locale/ie/LC_MESSAGES/gigolo.mo
 share/locale/is/LC_MESSAGES/gigolo.mo
 share/locale/it/LC_MESSAGES/gigolo.mo
 share/locale/ja/LC_MESSAGES/gigolo.mo
+share/locale/ka/LC_MESSAGES/gigolo.mo
 share/locale/kk/LC_MESSAGES/gigolo.mo
 share/locale/ko/LC_MESSAGES/gigolo.mo
+share/locale/lo/LC_MESSAGES/gigolo.mo
 share/locale/lt/LC_MESSAGES/gigolo.mo
 share/locale/lv/LC_MESSAGES/gigolo.mo
 share/locale/ms/LC_MESSAGES/gigolo.mo
@@ -77,6 +79,7 @@ share/locale/ur/LC_MESSAGES/gigolo.mo
 share/locale/ur_PK/
 share/locale/ur_PK/LC_MESSAGES/
 share/locale/ur_PK/LC_MESSAGES/gigolo.mo
+share/locale/vi/LC_MESSAGES/gigolo.mo
 share/locale/zh_CN/LC_MESSAGES/gigolo.mo
 share/locale/zh_TW/LC_MESSAGES/gigolo.mo
 @tag update-desktop-database
