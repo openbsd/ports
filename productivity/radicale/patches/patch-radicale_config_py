@@ -10,7 +10,7 @@ Index: radicale/config.py
      "?~/.config/radicale/config"])
  
  PROFILING: Sequence[str] = ("per_request", "per_request_method", "none")
-@@ -315,12 +315,12 @@ DEFAULT_CONFIG_SCHEMA: types.CONFIG_SCHEMA = OrderedDi
+@@ -327,12 +327,12 @@ DEFAULT_CONFIG_SCHEMA: types.CONFIG_SCHEMA = OrderedDi
              "help": "SSL/TLS Cipher Suite (OpenSSL cipher list format)",
              "type": str}),
          ("certificate", {
@@ -25,7 +25,7 @@ Index: radicale/config.py
              "help": "set private key file",
              "aliases": ("-k", "--key",),
              "type": filepath}),
-@@ -401,7 +401,7 @@ DEFAULT_CONFIG_SCHEMA: types.CONFIG_SCHEMA = OrderedDi
+@@ -413,7 +413,7 @@ DEFAULT_CONFIG_SCHEMA: types.CONFIG_SCHEMA = OrderedDi
              "help": "maximum that a request is allowed to stay blocked while waiting to enter backend authentication",
              "type": float}),
          ("htpasswd_filename", {
@@ -34,7 +34,7 @@ Index: radicale/config.py
              "help": "htpasswd filename",
              "type": filepath}),
          ("htpasswd_encryption", {
-@@ -418,7 +418,7 @@ DEFAULT_CONFIG_SCHEMA: types.CONFIG_SCHEMA = OrderedDi
+@@ -430,7 +430,7 @@ DEFAULT_CONFIG_SCHEMA: types.CONFIG_SCHEMA = OrderedDi
              "type": str_or_callable,
              "internal": auth.AUTH_SOCKET_FAMILY}),
          ("dovecot_socket", {
@@ -43,7 +43,7 @@ Index: radicale/config.py
              "help": "dovecot auth AF_UNIX socket",
              "type": str}),
          ("dovecot_host", {
-@@ -596,7 +596,7 @@ DEFAULT_CONFIG_SCHEMA: types.CONFIG_SCHEMA = OrderedDi
+@@ -612,7 +612,7 @@ DEFAULT_CONFIG_SCHEMA: types.CONFIG_SCHEMA = OrderedDi
              "help": "permit overwrite of a collection",
              "type": bool}),
          ("file", {
@@ -52,7 +52,7 @@ Index: radicale/config.py
              "help": "file for rights management from_file",
              "type": filepath})])),
      ("storage", OrderedDict([
-@@ -606,7 +606,7 @@ DEFAULT_CONFIG_SCHEMA: types.CONFIG_SCHEMA = OrderedDi
+@@ -622,7 +622,7 @@ DEFAULT_CONFIG_SCHEMA: types.CONFIG_SCHEMA = OrderedDi
              "type": str_or_callable,
              "internal": storage.INTERNAL_TYPES}),
          ("filesystem_folder", {
