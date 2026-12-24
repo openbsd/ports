@@ -594,8 +594,9 @@ SHA256 (cargo/zmij-1.0.23.tar.gz) = KWZtCrv60ePcTc9hRHMN06OrIlu72sgzGTRbG0TM/Bs=
 SHA256 (cargo/zstd-0.13.3.tar.gz) = 6R7jEaVpwycXFlFWbgeXIgDnb8/iJCpPpEYUmjiBwIo=
 SHA256 (cargo/zstd-safe-7.2.4.tar.gz) = j0nE1fCrtgKpP7hzavKk9N2VEuNvf1cNZuZf+GftO50=
 SHA256 (cargo/zstd-sys-2.0.16+zstd.1.5.7.tar.gz) = keGevCrcj4PkMDnnl3bj/ajKkZEy1oof7WpfrKJoN0g=
+SHA256 (deltarocks-jrsonnet-b9d891c46e9e7d87e9aeb0765b44c416bae7645b.tar.gz) = xvcPD0dbDM75n8oR+ah5DLJyMq5gJG1P95ZM/7cCGKE=
+SHA256 (ppom0-ipset-02e0bc80dfbef274c23d4b614bd2ba17e62e9454.tar.gz) = WIDguYgum7XbTeEK4+K5qiR+YFa29OnAmuh4T3L/m2I=
 SHA256 (reaction-v2.7.1.tar.gz) = nk7rgPDVdC0gK1aNFm/DxKoFBDT2sJY3cFMTGEPMM3o=
-SHA256 (reaction-vendor-v2.7.1.tgz) = tHia5hfmSaccvKNAnxxE7oRTEjdIWGLMsTIboh3KkZU=
 SIZE (cargo/addr2line-0.25.1.tar.gz) = 43134
 SIZE (cargo/adler2-2.0.1.tar.gz) = 13366
 SIZE (cargo/aead-0.5.2.tar.gz) = 15509
@@ -1192,5 +1193,6 @@ SIZE (cargo/zmij-1.0.23.tar.gz) = 28612
 SIZE (cargo/zstd-0.13.3.tar.gz) = 30514
 SIZE (cargo/zstd-safe-7.2.4.tar.gz) = 29350
 SIZE (cargo/zstd-sys-2.0.16+zstd.1.5.7.tar.gz) = 775620
+SIZE (deltarocks-jrsonnet-b9d891c46e9e7d87e9aeb0765b44c416bae7645b.tar.gz) = 399601
+SIZE (ppom0-ipset-02e0bc80dfbef274c23d4b614bd2ba17e62e9454.tar.gz) = 16630
 SIZE (reaction-v2.7.1.tar.gz) = 240965
-SIZE (reaction-vendor-v2.7.1.tgz) = 247181

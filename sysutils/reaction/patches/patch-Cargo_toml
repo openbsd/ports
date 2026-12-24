@@ -1,0 +1,22 @@
+Index: Cargo.toml
+--- Cargo.toml.orig
++++ Cargo.toml
+@@ -47,8 +47,8 @@ serde.workspace = true
+ serde-saphyr = "0.0.25"
+ serde_json.workspace = true
+ serde_json_borrow = "0.9.0"
+-jrsonnet-evaluator = { git = "https://github.com/deltarocks/jrsonnet", branch = "master" }
+-jrsonnet-stdlib = { git = "https://github.com/deltarocks/jrsonnet", branch = "master" }
++jrsonnet-evaluator = { path = "jrsonnet/crates/jrsonnet-evaluator" }
++jrsonnet-stdlib = { path = "jrsonnet/crates/jrsonnet-stdlib" }
+ # Error macro
+ thiserror.workspace = true
+ # Async runtime & helpers
+@@ -80,6 +80,7 @@ assert_cmd = "2.0.17"
+ predicates = "3.1.3"
+ 
+ [workspace]
++exclude = ["jrsonnet"]
+ members = [
+ 	"crates/treedb",
+ 	"plugins/reaction-plugin",
