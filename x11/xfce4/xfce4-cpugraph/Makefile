@@ -1,6 +1,6 @@
 COMMENT=	Xfce4 cpu usage graph panel plugin
 
-XFCE_VERSION=	1.3.0
+XFCE_VERSION=	1.3.1
 XFCE_PLUGIN=	cpugraph
 
 # GPLv2+
