@@ -51,8 +51,10 @@ share/locale/ie/LC_MESSAGES/parole.mo
 share/locale/is/LC_MESSAGES/parole.mo
 share/locale/it/LC_MESSAGES/parole.mo
 share/locale/ja/LC_MESSAGES/parole.mo
+share/locale/ka/LC_MESSAGES/parole.mo
 share/locale/kk/LC_MESSAGES/parole.mo
 share/locale/ko/LC_MESSAGES/parole.mo
+share/locale/lo/LC_MESSAGES/parole.mo
 share/locale/lt/LC_MESSAGES/parole.mo
 share/locale/lv/LC_MESSAGES/parole.mo
 share/locale/ms/LC_MESSAGES/parole.mo
@@ -75,9 +77,11 @@ share/locale/th/LC_MESSAGES/parole.mo
 share/locale/tr/LC_MESSAGES/parole.mo
 share/locale/ug/LC_MESSAGES/parole.mo
 share/locale/uk/LC_MESSAGES/parole.mo
+share/locale/vi/LC_MESSAGES/parole.mo
 share/locale/zh_CN/LC_MESSAGES/parole.mo
 share/locale/zh_TW/LC_MESSAGES/parole.mo
-share/metainfo/parole.appdata.xml
+share/metainfo/
+share/metainfo/org.xfce.Parole.appdata.xml
 share/parole/
 share/parole/parole-plugins-0/
 share/parole/parole-plugins-0/mpris2.desktop

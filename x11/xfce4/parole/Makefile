@@ -1,6 +1,7 @@
 COMMENT =	Xfce4 media player
 
 XFCE_GOODIE =	parole
+XFCE_VERSION =	4.20.1
 
 CATEGORIES +=	audio
 
