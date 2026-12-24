@@ -1,8 +1,7 @@
 COMMENT=	Xfce4 xkb layout switcher panel plugin
 
-XFCE_VERSION=	0.9.0
+XFCE_VERSION=	0.9.1
 XFCE_PLUGIN=	xkb
-REVISION=	0
 
 # BSD
 PERMIT_PACKAGE=	Yes
