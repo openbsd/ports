@@ -1,6 +1,6 @@
 COMMENT=	Xfce4 mailboxes monitor panel plugin
 
-XFCE_VERSION=	1.4.0
+XFCE_VERSION=	1.4.1
 XFCE_PLUGIN=	mailwatch
 
 # GPLv2
