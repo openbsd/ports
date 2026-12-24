@@ -22,8 +22,10 @@ MODULES =		lang/python
 
 USE_GMAKE =		Yes
 
+# upstream Makefile runs py-build/py-installer directly so not MODPY_PYBUILD
 BUILD_DEPENDS =		devel/gettext,-tools \
 			devel/py-build \
+			devel/py-installer \
 			devel/py-setuptools \
 			shells/bash
 
