@@ -12,11 +12,17 @@ share/examples/xfce4-clipman/xfce4-clipman-actions.xml
 share/examples/xfce4-clipman/xfce4-clipman-plugin-autostart.desktop
 @sample ${SYSCONFDIR}/xdg/autostart/xfce4-clipman-plugin-autostart.desktop
 share/icons/hicolor/16x16/apps/clipman-symbolic.svg
+share/icons/hicolor/16x16/apps/clipman.png
 share/icons/hicolor/16x16/apps/xfce4-clipman-plugin.png
+share/icons/hicolor/24x24/apps/clipman.png
 share/icons/hicolor/24x24/apps/xfce4-clipman-plugin.png
+share/icons/hicolor/32x32/apps/clipman.png
 share/icons/hicolor/32x32/apps/xfce4-clipman-plugin.png
+share/icons/hicolor/48x48/apps/clipman.png
 share/icons/hicolor/48x48/apps/xfce4-clipman-plugin.png
+share/icons/hicolor/64x64/apps/clipman.png
 share/icons/hicolor/64x64/apps/xfce4-clipman-plugin.png
+share/icons/hicolor/scalable/apps/clipman.svg
 share/icons/hicolor/scalable/apps/xfce4-clipman-plugin.svg
 share/locale/ar/LC_MESSAGES/xfce4-clipman-plugin.mo
 share/locale/ast/LC_MESSAGES/xfce4-clipman-plugin.mo
@@ -28,6 +34,7 @@ share/locale/da/LC_MESSAGES/xfce4-clipman-plugin.mo
 share/locale/de/LC_MESSAGES/xfce4-clipman-plugin.mo
 share/locale/el/LC_MESSAGES/xfce4-clipman-plugin.mo
 share/locale/en_AU/LC_MESSAGES/xfce4-clipman-plugin.mo
+share/locale/en_CA/LC_MESSAGES/xfce4-clipman-plugin.mo
 share/locale/en_GB/LC_MESSAGES/xfce4-clipman-plugin.mo
 share/locale/es/LC_MESSAGES/xfce4-clipman-plugin.mo
 share/locale/et/LC_MESSAGES/xfce4-clipman-plugin.mo
@@ -45,8 +52,10 @@ share/locale/ie/LC_MESSAGES/xfce4-clipman-plugin.mo
 share/locale/is/LC_MESSAGES/xfce4-clipman-plugin.mo
 share/locale/it/LC_MESSAGES/xfce4-clipman-plugin.mo
 share/locale/ja/LC_MESSAGES/xfce4-clipman-plugin.mo
+share/locale/ka/LC_MESSAGES/xfce4-clipman-plugin.mo
 share/locale/kk/LC_MESSAGES/xfce4-clipman-plugin.mo
 share/locale/ko/LC_MESSAGES/xfce4-clipman-plugin.mo
+share/locale/lo/LC_MESSAGES/xfce4-clipman-plugin.mo
 share/locale/lt/LC_MESSAGES/xfce4-clipman-plugin.mo
 share/locale/lv/LC_MESSAGES/xfce4-clipman-plugin.mo
 share/locale/ms/LC_MESSAGES/xfce4-clipman-plugin.mo
@@ -72,6 +81,7 @@ share/locale/ur_PK/LC_MESSAGES/xfce4-clipman-plugin.mo
 share/locale/vi/LC_MESSAGES/xfce4-clipman-plugin.mo
 share/locale/zh_CN/LC_MESSAGES/xfce4-clipman-plugin.mo
 share/locale/zh_TW/LC_MESSAGES/xfce4-clipman-plugin.mo
+share/metainfo/
 share/metainfo/xfce4-clipman.appdata.xml
 share/xfce4/panel/plugins/xfce4-clipman-plugin.desktop
 @tag gtk-update-icon-cache %D/share/icons/hicolor

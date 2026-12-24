@@ -1,6 +1,6 @@
 COMMENT=	Xfce4 clipboard history panel plugin
 
-XFCE_VERSION=	1.7.0
+XFCE_VERSION=	1.7.1
 XFCE_PLUGIN=	clipman
 
 # GPLv2
