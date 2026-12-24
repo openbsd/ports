@@ -1,14 +1,14 @@
 COMMENT =	reliable event logging protocol library
 
-DISTNAME =	librelp-1.14.0
+DISTNAME =	librelp-2.0.0
 
-SHARED_LIBS +=  relp                      6.1 # 5.2
+SHARED_LIBS +=  relp                      6.2 # 6.0
 
 CATEGORIES =	sysutils
 
 HOMEPAGE =	https://www.rsyslog.com/librelp/
 
-# GPLv3+
+# Apache 2.0
 PERMIT_PACKAGE =	Yes
 
 WANTLIB =  gmp gnutls hogweed iconv idn2 intl nettle p11-kit pthread
@@ -22,7 +22,7 @@ TEST_DEPENDS =	shells/bash \
 		sysutils/ggrep \
 		lang/python/3
 
-SEPARATE_BUILD =	Yes
+SEPARATE_BUILD = Yes
 
 CONFIGURE_STYLE = gnu
 CONFIGURE_ARGS =  --disable-valgrind
