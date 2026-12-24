@@ -1,6 +1,6 @@
 COMMENT=	module to create simple ASCII tables
 
-MODPY_DISTV=	1.7.3
+MODPY_DISTV=	1.7.6
 DISTNAME=	texttable-${MODPY_DISTV}
 PKGNAME=	py-texttable-${MODPY_DISTV}
 
