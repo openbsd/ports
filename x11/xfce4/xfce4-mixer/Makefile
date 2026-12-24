@@ -1,7 +1,7 @@
 COMMENT=	Xfce4 volume mixer
 
 XFCE_GOODIE=	xfce4-mixer
-REVISION=	0
+XFCE_VERSION=	4.20.1
 
 # GPLv2
 PERMIT_PACKAGE=	Yes

@@ -1,6 +1,5 @@
 @bin bin/xfce4-mixer
 @so lib/xfce4/panel/plugins/libmixer.so
-@man man/man1/xfce4-mixer.1
 share/applications/xfce4-mixer.desktop
 share/locale/ar/LC_MESSAGES/xfce4-mixer.mo
 share/locale/ast/LC_MESSAGES/xfce4-mixer.mo
@@ -31,8 +30,10 @@ share/locale/ie/LC_MESSAGES/xfce4-mixer.mo
 share/locale/is/LC_MESSAGES/xfce4-mixer.mo
 share/locale/it/LC_MESSAGES/xfce4-mixer.mo
 share/locale/ja/LC_MESSAGES/xfce4-mixer.mo
+share/locale/ka/LC_MESSAGES/xfce4-mixer.mo
 share/locale/kk/LC_MESSAGES/xfce4-mixer.mo
 share/locale/ko/LC_MESSAGES/xfce4-mixer.mo
+share/locale/lo/LC_MESSAGES/xfce4-mixer.mo
 share/locale/lt/LC_MESSAGES/xfce4-mixer.mo
 share/locale/lv/LC_MESSAGES/xfce4-mixer.mo
 share/locale/ms/LC_MESSAGES/xfce4-mixer.mo
@@ -57,6 +58,7 @@ share/locale/ug/LC_MESSAGES/xfce4-mixer.mo
 share/locale/uk/LC_MESSAGES/xfce4-mixer.mo
 share/locale/ur/LC_MESSAGES/xfce4-mixer.mo
 share/locale/ur_PK/LC_MESSAGES/xfce4-mixer.mo
+share/locale/vi/LC_MESSAGES/xfce4-mixer.mo
 share/locale/zh_CN/LC_MESSAGES/xfce4-mixer.mo
 share/locale/zh_HK/LC_MESSAGES/xfce4-mixer.mo
 share/locale/zh_TW/LC_MESSAGES/xfce4-mixer.mo
