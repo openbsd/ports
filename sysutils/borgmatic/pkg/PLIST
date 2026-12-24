@@ -14,8 +14,12 @@ lib/python${MODPY_VERSION}/site-packages/borgmatic/__init__.py
 lib/python${MODPY_VERSION}/site-packages/borgmatic/${MODPY_PYCACHE}/
 lib/python${MODPY_VERSION}/site-packages/borgmatic/${MODPY_PYCACHE}__init__.${MODPY_PYC_MAGIC_TAG}${MODPY_PYOEXTENSION}
 lib/python${MODPY_VERSION}/site-packages/borgmatic/${MODPY_PYCACHE}__init__.${MODPY_PYC_MAGIC_TAG}pyc
+lib/python${MODPY_VERSION}/site-packages/borgmatic/${MODPY_PYCACHE}descriptor.${MODPY_PYC_MAGIC_TAG}${MODPY_PYOEXTENSION}
+lib/python${MODPY_VERSION}/site-packages/borgmatic/${MODPY_PYCACHE}descriptor.${MODPY_PYC_MAGIC_TAG}pyc
 lib/python${MODPY_VERSION}/site-packages/borgmatic/${MODPY_PYCACHE}execute.${MODPY_PYC_MAGIC_TAG}${MODPY_PYOEXTENSION}
 lib/python${MODPY_VERSION}/site-packages/borgmatic/${MODPY_PYCACHE}execute.${MODPY_PYC_MAGIC_TAG}pyc
+lib/python${MODPY_VERSION}/site-packages/borgmatic/${MODPY_PYCACHE}limits.${MODPY_PYC_MAGIC_TAG}${MODPY_PYOEXTENSION}
+lib/python${MODPY_VERSION}/site-packages/borgmatic/${MODPY_PYCACHE}limits.${MODPY_PYC_MAGIC_TAG}pyc
 lib/python${MODPY_VERSION}/site-packages/borgmatic/${MODPY_PYCACHE}logger.${MODPY_PYC_MAGIC_TAG}${MODPY_PYOEXTENSION}
 lib/python${MODPY_VERSION}/site-packages/borgmatic/${MODPY_PYCACHE}logger.${MODPY_PYC_MAGIC_TAG}pyc
 lib/python${MODPY_VERSION}/site-packages/borgmatic/${MODPY_PYCACHE}signals.${MODPY_PYC_MAGIC_TAG}${MODPY_PYOEXTENSION}
@@ -363,6 +367,7 @@ lib/python${MODPY_VERSION}/site-packages/borgmatic/config/paths.py
 lib/python${MODPY_VERSION}/site-packages/borgmatic/config/schema.py
 lib/python${MODPY_VERSION}/site-packages/borgmatic/config/schema.yaml
 lib/python${MODPY_VERSION}/site-packages/borgmatic/config/validate.py
+lib/python${MODPY_VERSION}/site-packages/borgmatic/descriptor.py
 lib/python${MODPY_VERSION}/site-packages/borgmatic/execute.py
 lib/python${MODPY_VERSION}/site-packages/borgmatic/hooks/
 lib/python${MODPY_VERSION}/site-packages/borgmatic/hooks/__init__.py
@@ -412,8 +417,6 @@ lib/python${MODPY_VERSION}/site-packages/borgmatic/hooks/data_source/${MODPY_PYC
 lib/python${MODPY_VERSION}/site-packages/borgmatic/hooks/data_source/${MODPY_PYCACHE}dump.${MODPY_PYC_MAGIC_TAG}pyc
 lib/python${MODPY_VERSION}/site-packages/borgmatic/hooks/data_source/${MODPY_PYCACHE}influxdb.${MODPY_PYC_MAGIC_TAG}${MODPY_PYOEXTENSION}
 lib/python${MODPY_VERSION}/site-packages/borgmatic/hooks/data_source/${MODPY_PYCACHE}influxdb.${MODPY_PYC_MAGIC_TAG}pyc
-lib/python${MODPY_VERSION}/site-packages/borgmatic/hooks/data_source/${MODPY_PYCACHE}limits.${MODPY_PYC_MAGIC_TAG}${MODPY_PYOEXTENSION}
-lib/python${MODPY_VERSION}/site-packages/borgmatic/hooks/data_source/${MODPY_PYCACHE}limits.${MODPY_PYC_MAGIC_TAG}pyc
 lib/python${MODPY_VERSION}/site-packages/borgmatic/hooks/data_source/${MODPY_PYCACHE}lvm.${MODPY_PYC_MAGIC_TAG}${MODPY_PYOEXTENSION}
 lib/python${MODPY_VERSION}/site-packages/borgmatic/hooks/data_source/${MODPY_PYCACHE}lvm.${MODPY_PYC_MAGIC_TAG}pyc
 lib/python${MODPY_VERSION}/site-packages/borgmatic/hooks/data_source/${MODPY_PYCACHE}mariadb.${MODPY_PYC_MAGIC_TAG}${MODPY_PYOEXTENSION}
@@ -439,7 +442,6 @@ lib/python${MODPY_VERSION}/site-packages/borgmatic/hooks/data_source/btrfs.py
 lib/python${MODPY_VERSION}/site-packages/borgmatic/hooks/data_source/config.py
 lib/python${MODPY_VERSION}/site-packages/borgmatic/hooks/data_source/dump.py
 lib/python${MODPY_VERSION}/site-packages/borgmatic/hooks/data_source/influxdb.py
-lib/python${MODPY_VERSION}/site-packages/borgmatic/hooks/data_source/limits.py
 lib/python${MODPY_VERSION}/site-packages/borgmatic/hooks/data_source/lvm.py
 lib/python${MODPY_VERSION}/site-packages/borgmatic/hooks/data_source/mariadb.py
 lib/python${MODPY_VERSION}/site-packages/borgmatic/hooks/data_source/mongodb.py
@@ -495,6 +497,7 @@ lib/python${MODPY_VERSION}/site-packages/borgmatic/hooks/monitoring/sentry.py
 lib/python${MODPY_VERSION}/site-packages/borgmatic/hooks/monitoring/uptime_kuma.py
 lib/python${MODPY_VERSION}/site-packages/borgmatic/hooks/monitoring/watchgoose.py
 lib/python${MODPY_VERSION}/site-packages/borgmatic/hooks/monitoring/zabbix.py
+lib/python${MODPY_VERSION}/site-packages/borgmatic/limits.py
 lib/python${MODPY_VERSION}/site-packages/borgmatic/logger.py
 lib/python${MODPY_VERSION}/site-packages/borgmatic/signals.py
 lib/python${MODPY_VERSION}/site-packages/borgmatic/verbosity.py
