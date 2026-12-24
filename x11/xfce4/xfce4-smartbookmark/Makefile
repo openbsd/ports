@@ -1,6 +1,6 @@
 COMMENT=	Xfce4 web search panel plugin
 
-XFCE_VERSION=	0.6.0
+XFCE_VERSION=	0.6.1
 XFCE_PLUGIN=	smartbookmark
 
 # GPLv2
