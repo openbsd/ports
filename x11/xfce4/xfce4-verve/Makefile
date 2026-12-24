@@ -1,6 +1,6 @@
 COMMENT=	Xfce4 command line panel plugin
 
-XFCE_VERSION=	2.1.0
+XFCE_VERSION=	2.1.1
 XFCE_PLUGIN=	verve
 
 # GPLv2
