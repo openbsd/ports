@@ -59,6 +59,7 @@ include/libspreadsheet-${GNUMERIC_API_VERSION}/spreadsheet/go-data-slicer.h
 include/libspreadsheet-${GNUMERIC_API_VERSION}/spreadsheet/go-val.h
 include/libspreadsheet-${GNUMERIC_API_VERSION}/spreadsheet/graph.h
 include/libspreadsheet-${GNUMERIC_API_VERSION}/spreadsheet/gui-clipboard.h
+include/libspreadsheet-${GNUMERIC_API_VERSION}/spreadsheet/gui-debug.h
 include/libspreadsheet-${GNUMERIC_API_VERSION}/spreadsheet/gui-file.h
 include/libspreadsheet-${GNUMERIC_API_VERSION}/spreadsheet/gui-util.h
 include/libspreadsheet-${GNUMERIC_API_VERSION}/spreadsheet/gutils.h
@@ -124,11 +125,9 @@ include/libspreadsheet-${GNUMERIC_API_VERSION}/spreadsheet/stf.h
 include/libspreadsheet-${GNUMERIC_API_VERSION}/spreadsheet/style-border.h
 include/libspreadsheet-${GNUMERIC_API_VERSION}/spreadsheet/style-color.h
 include/libspreadsheet-${GNUMERIC_API_VERSION}/spreadsheet/style-conditions.h
-include/libspreadsheet-${GNUMERIC_API_VERSION}/spreadsheet/style-font.h
 include/libspreadsheet-${GNUMERIC_API_VERSION}/spreadsheet/style.h
 include/libspreadsheet-${GNUMERIC_API_VERSION}/spreadsheet/tools/
 include/libspreadsheet-${GNUMERIC_API_VERSION}/spreadsheet/tools/analysis-anova.h
-include/libspreadsheet-${GNUMERIC_API_VERSION}/spreadsheet/tools/analysis-auto-expression.h
 include/libspreadsheet-${GNUMERIC_API_VERSION}/spreadsheet/tools/analysis-chi-squared.h
 include/libspreadsheet-${GNUMERIC_API_VERSION}/spreadsheet/tools/analysis-exp-smoothing.h
 include/libspreadsheet-${GNUMERIC_API_VERSION}/spreadsheet/tools/analysis-frequency.h
