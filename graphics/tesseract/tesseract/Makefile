@@ -2,9 +2,9 @@
 COMMENT=	OCR Engine developed at HP Labs
 
 GH_PROJECT=	tesseract
-GH_TAGNAME=	5.5.4
+GH_TAGNAME=	5.5.6
 
-SHARED_LIBS +=  tesseract            9.0      # 5.5
+SHARED_LIBS +=  tesseract            10.0      # 5.5
 
 WANTLIB += ${COMPILER_LIBCXX}
 WANTLIB += X11 Xau Xdmcp Xext Xrender archive b2 bz2 c cairo crypto
