@@ -1,6 +1,6 @@
 COMMENT=	Xfce4 timer/timeout plugin
 
-XFCE_VERSION=	1.8.0
+XFCE_VERSION=	1.8.1
 XFCE_PLUGIN=	timer
 
 # GPLv2

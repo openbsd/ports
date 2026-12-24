@@ -1,5 +1,8 @@
 @tag gtk-update-icon-cache %D/share/icons/hicolor
 @so lib/xfce4/panel/plugins/libxfcetimer.so
+share/icons/hicolor/16x16/apps/xfce4-timer-plugin.png
+share/icons/hicolor/22x22/apps/xfce4-timer-plugin.png
+share/icons/hicolor/24x24/apps/xfce4-timer-plugin.png
 share/icons/hicolor/32x32/apps/xfce4-timer-plugin.png
 share/icons/hicolor/48x48/apps/xfce4-timer-plugin.png
 share/icons/hicolor/scalable/apps/xfce4-timer-plugin.svg
@@ -13,6 +16,7 @@ share/locale/da/LC_MESSAGES/xfce4-timer-plugin.mo
 share/locale/de/LC_MESSAGES/xfce4-timer-plugin.mo
 share/locale/el/LC_MESSAGES/xfce4-timer-plugin.mo
 share/locale/en_AU/LC_MESSAGES/xfce4-timer-plugin.mo
+share/locale/en_CA/LC_MESSAGES/xfce4-timer-plugin.mo
 share/locale/en_GB/LC_MESSAGES/xfce4-timer-plugin.mo
 share/locale/eo/LC_MESSAGES/xfce4-timer-plugin.mo
 share/locale/es/LC_MESSAGES/xfce4-timer-plugin.mo
@@ -31,7 +35,10 @@ share/locale/ie/LC_MESSAGES/xfce4-timer-plugin.mo
 share/locale/is/LC_MESSAGES/xfce4-timer-plugin.mo
 share/locale/it/LC_MESSAGES/xfce4-timer-plugin.mo
 share/locale/ja/LC_MESSAGES/xfce4-timer-plugin.mo
+share/locale/ka/LC_MESSAGES/xfce4-timer-plugin.mo
+share/locale/kk/LC_MESSAGES/xfce4-timer-plugin.mo
 share/locale/ko/LC_MESSAGES/xfce4-timer-plugin.mo
+share/locale/lo/LC_MESSAGES/xfce4-timer-plugin.mo
 share/locale/lt/LC_MESSAGES/xfce4-timer-plugin.mo
 share/locale/lv/LC_MESSAGES/xfce4-timer-plugin.mo
 share/locale/ms/LC_MESSAGES/xfce4-timer-plugin.mo
@@ -54,6 +61,7 @@ share/locale/ug/LC_MESSAGES/xfce4-timer-plugin.mo
 share/locale/uk/LC_MESSAGES/xfce4-timer-plugin.mo
 share/locale/ur/LC_MESSAGES/xfce4-timer-plugin.mo
 share/locale/ur_PK/LC_MESSAGES/xfce4-timer-plugin.mo
+share/locale/vi/LC_MESSAGES/xfce4-timer-plugin.mo
 share/locale/zh_CN/LC_MESSAGES/xfce4-timer-plugin.mo
 share/locale/zh_TW/LC_MESSAGES/xfce4-timer-plugin.mo
 share/xfce4/panel/plugins/xfce4-timer-plugin.desktop
