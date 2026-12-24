@@ -1,4 +1,4 @@
-V =	3.7.0
+V =	3.7.1
 COMMENT=	geographic objects support for PostgreSQL
 DISTNAME=	postgis-${V}
 CATEGORIES=	geo databases
@@ -17,9 +17,9 @@ WANTLIB += hdf5 hdf5_hl minizip netcdf rttopo execinfo fontconfig freetype lcms2
 WANTLIB += nghttp3 ngtcp2 ngtcp2_crypto_libressl jxl jxl_cms jxl_threads zip
 WANTLIB += archive b2 brotlicommon brotlidec brotlienc bz2 hwy sharpyuv blosc deflate
 WANTLIB += Lerc aom arrow arrow_acero arrow_compute arrow_dataset avif dav1d parquet snappy thrift
-WANTLIB += boost_atomic-mt boost_chrono-mt boost_container-mt boost_date_time-mt boost_filesystem-mt
+WANTLIB += boost_atomic-mt boost_chrono-mt boost_container-mt boost_date_time-mt
 WANTLIB += boost_program_options-mt boost_regex-mt boost_serialization-mt
-WANTLIB += boost_thread-mt boost_timer-mt boost_unit_test_framework-mt
+WANTLIB += boost_thread-mt boost_unit_test_framework-mt
 WANTLIB += icudata icui18n icuuc muparser glib-2.0 graphite2 harfbuzz harfbuzz-subset
 
 WANTLIB += SFCGAL gmp gmpxx mpfr aec sz

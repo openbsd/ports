@@ -223,9 +223,9 @@ share/postgresql/extension/postgis--3.6.2--ANY.sql
 share/postgresql/extension/postgis--3.6.3--ANY.sql
 share/postgresql/extension/postgis--3.6.4--ANY.sql
 share/postgresql/extension/postgis--3.6.5--ANY.sql
+share/postgresql/extension/postgis--3.7.0--ANY.sql
 share/postgresql/extension/postgis--${V}--ANY.sql
 share/postgresql/extension/postgis--${V}.sql
-share/postgresql/extension/postgis--${V}rc3--ANY.sql
 share/postgresql/extension/postgis--ANY--${V}.sql
 share/postgresql/extension/postgis--TEMPLATED--TO--ANY.sql
 share/postgresql/extension/postgis--unpackaged--${V}.sql
@@ -365,9 +365,9 @@ share/postgresql/extension/postgis_raster--3.6.2--ANY.sql
 share/postgresql/extension/postgis_raster--3.6.3--ANY.sql
 share/postgresql/extension/postgis_raster--3.6.4--ANY.sql
 share/postgresql/extension/postgis_raster--3.6.5--ANY.sql
+share/postgresql/extension/postgis_raster--3.7.0--ANY.sql
 share/postgresql/extension/postgis_raster--${V}--ANY.sql
 share/postgresql/extension/postgis_raster--${V}.sql
-share/postgresql/extension/postgis_raster--${V}rc3--ANY.sql
 share/postgresql/extension/postgis_raster--ANY--${V}.sql
 share/postgresql/extension/postgis_raster--TEMPLATED--TO--ANY.sql
 share/postgresql/extension/postgis_raster--unpackaged--${V}.sql
@@ -507,9 +507,9 @@ share/postgresql/extension/postgis_sfcgal--3.6.2--ANY.sql
 share/postgresql/extension/postgis_sfcgal--3.6.3--ANY.sql
 share/postgresql/extension/postgis_sfcgal--3.6.4--ANY.sql
 share/postgresql/extension/postgis_sfcgal--3.6.5--ANY.sql
+share/postgresql/extension/postgis_sfcgal--3.7.0--ANY.sql
 share/postgresql/extension/postgis_sfcgal--${V}--ANY.sql
 share/postgresql/extension/postgis_sfcgal--${V}.sql
-share/postgresql/extension/postgis_sfcgal--${V}rc3--ANY.sql
 share/postgresql/extension/postgis_sfcgal--ANY--${V}.sql
 share/postgresql/extension/postgis_sfcgal--TEMPLATED--TO--ANY.sql
 share/postgresql/extension/postgis_sfcgal--unpackaged--${V}.sql
@@ -649,9 +649,9 @@ share/postgresql/extension/postgis_topology--3.6.2--ANY.sql
 share/postgresql/extension/postgis_topology--3.6.3--ANY.sql
 share/postgresql/extension/postgis_topology--3.6.4--ANY.sql
 share/postgresql/extension/postgis_topology--3.6.5--ANY.sql
+share/postgresql/extension/postgis_topology--3.7.0--ANY.sql
 share/postgresql/extension/postgis_topology--${V}--ANY.sql
 share/postgresql/extension/postgis_topology--${V}.sql
-share/postgresql/extension/postgis_topology--${V}rc3--ANY.sql
 share/postgresql/extension/postgis_topology--ANY--${V}.sql
 share/postgresql/extension/postgis_topology--TEMPLATED--TO--ANY.sql
 share/postgresql/extension/postgis_topology--unpackaged--${V}.sql
