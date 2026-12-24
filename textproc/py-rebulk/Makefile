@@ -1,6 +1,6 @@
 COMMENT=	define simple search patterns in bulk to perform
 
-MODPY_DISTV=	6.0.1
+MODPY_DISTV=	6.0.6
 DISTNAME=	rebulk-${MODPY_DISTV}
 PKGNAME=	py-${DISTNAME}
 
