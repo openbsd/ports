@@ -4,7 +4,7 @@ COMMENT=	develop crates with pyo3, rust-cpython and cffi bindings
 
 GH_ACCOUNT=	PyO3
 GH_PROJECT=	maturin
-GH_TAGNAME=	v1.16.0
+GH_TAGNAME=	v1.17.0
 
 CATEGORIES=	devel
 
@@ -24,5 +24,4 @@ MODCARGO_FEATURES=	cli-completion native-tls scaffolding upload
 MODCARGO_CRATES_KEEP=	zstd-sys
 
 .include "crates.inc"
-
 .include <bsd.port.mk>
