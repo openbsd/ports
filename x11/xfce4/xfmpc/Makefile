@@ -1,6 +1,6 @@
 COMMENT=	Xfce4 Music Player Daemon client
 
-XFCE_VERSION=	0.4.0
+XFCE_VERSION=	0.4.1
 XFCE_GOODIE=	xfmpc
 
 # GPLv2
