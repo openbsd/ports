@@ -35,7 +35,7 @@ Index: Makefile
  ifneq ($(findstring CYGWIN,$(OS)),CYGWIN)
  	LIBS += -ldl
  endif
-@@ -139,6 +141,7 @@ uninstall:
+@@ -140,6 +142,7 @@ uninstall:
  	rm -f $(DESTDIR)$(BINDIR)/sslscan
  	rm -f $(DESTDIR)$(MAN1DIR)/sslscan.1
  
@@ -43,7 +43,7 @@ Index: Makefile
  .openssl.is.fresh: opensslpull
  	@true
  
-@@ -151,9 +154,15 @@ opensslpull:
+@@ -152,9 +155,15 @@ opensslpull:
  	else \
  		git clone --depth 1 -b $$upstream https://github.com/openssl/openssl ./openssl && cd ./openssl && touch ../.openssl.is.fresh ; \
  	fi

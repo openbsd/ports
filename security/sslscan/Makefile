@@ -6,8 +6,7 @@ USE_NOEXECONLY=	Yes
 
 GH_ACCOUNT=	rbsec
 GH_PROJECT=	sslscan
-GH_TAGNAME=	2.2.4
-REVISION=	0
+GH_TAGNAME=	2.2.5
 
 CATEGORIES=	security net
 
