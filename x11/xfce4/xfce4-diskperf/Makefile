@@ -1,6 +1,6 @@
 COMMENT=	Xfce4 disk performance panel plugin
 
-XFCE_VERSION=	2.8.0
+XFCE_VERSION=	2.8.1
 XFCE_PLUGIN=	diskperf
 
 # BSD
