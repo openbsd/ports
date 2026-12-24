@@ -30,8 +30,10 @@ share/locale/ie/LC_MESSAGES/xfce4-time-out-plugin.mo
 share/locale/is/LC_MESSAGES/xfce4-time-out-plugin.mo
 share/locale/it/LC_MESSAGES/xfce4-time-out-plugin.mo
 share/locale/ja/LC_MESSAGES/xfce4-time-out-plugin.mo
+share/locale/ka/LC_MESSAGES/xfce4-time-out-plugin.mo
 share/locale/kk/LC_MESSAGES/xfce4-time-out-plugin.mo
 share/locale/ko/LC_MESSAGES/xfce4-time-out-plugin.mo
+share/locale/lo/LC_MESSAGES/xfce4-time-out-plugin.mo
 share/locale/lt/LC_MESSAGES/xfce4-time-out-plugin.mo
 share/locale/lv/LC_MESSAGES/xfce4-time-out-plugin.mo
 share/locale/ms/LC_MESSAGES/xfce4-time-out-plugin.mo
@@ -48,11 +50,13 @@ share/locale/sl/LC_MESSAGES/xfce4-time-out-plugin.mo
 share/locale/sq/LC_MESSAGES/xfce4-time-out-plugin.mo
 share/locale/sr/LC_MESSAGES/xfce4-time-out-plugin.mo
 share/locale/sv/LC_MESSAGES/xfce4-time-out-plugin.mo
+share/locale/th/LC_MESSAGES/xfce4-time-out-plugin.mo
 share/locale/tr/LC_MESSAGES/xfce4-time-out-plugin.mo
 share/locale/ug/LC_MESSAGES/xfce4-time-out-plugin.mo
 share/locale/uk/LC_MESSAGES/xfce4-time-out-plugin.mo
 share/locale/ur/LC_MESSAGES/xfce4-time-out-plugin.mo
 share/locale/ur_PK/LC_MESSAGES/xfce4-time-out-plugin.mo
+share/locale/vi/LC_MESSAGES/xfce4-time-out-plugin.mo
 share/locale/zh_CN/LC_MESSAGES/xfce4-time-out-plugin.mo
 share/locale/zh_TW/LC_MESSAGES/xfce4-time-out-plugin.mo
 share/xfce4/panel/plugins/xfce4-time-out-plugin.desktop

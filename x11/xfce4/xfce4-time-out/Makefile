@@ -1,6 +1,6 @@
 COMMENT=	Xfce4 periodical screen locker panel plugin
 
-XFCE_VERSION=	1.2.0
+XFCE_VERSION=	1.2.1
 XFCE_PLUGIN=	time-out
 
 # GPLv2
