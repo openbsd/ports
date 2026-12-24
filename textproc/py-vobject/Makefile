@@ -1,6 +1,6 @@
 COMMENT=	iCalendar library for Python
 
-MODPY_DISTV=	0.9.12
+MODPY_DISTV=	0.9.13
 DISTNAME=	vobject-${MODPY_DISTV}
 PKGNAME=	py-${DISTNAME}
 
