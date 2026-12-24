@@ -1,6 +1,6 @@
 COMMENT=	Xfce4 mpd client panel plugin
 
-XFCE_VERSION=	0.6.0
+XFCE_VERSION=	0.6.1
 XFCE_PLUGIN=	mpc
 
 # BSD-ISC
