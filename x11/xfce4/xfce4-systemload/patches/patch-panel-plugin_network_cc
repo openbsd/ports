@@ -1,0 +1,17 @@
+dont call proc codepath, segfaults for some weird reason
+
+Index: panel-plugin/network.cc
+--- panel-plugin/network.cc.orig
++++ panel-plugin/network.cc
+@@ -115,9 +115,8 @@ read_netload (gulong *net, gulong *NTotal)
+ 
+     time[1] = g_get_monotonic_time ();
+ 
+-    if (read_netload_proc (&bytes[1]) != 0)
+-        if (read_netload_libgtop (&bytes[1]) != 0)
+-            return -1;
++    if (read_netload_libgtop (&bytes[1]) != 0)
++        return -1;
+ 
+     if (time[0] != 0 && G_LIKELY (time[1] > time[0]) && G_LIKELY (bytes[1] >= bytes[0]))
+     {
