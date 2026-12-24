@@ -1,8 +1,7 @@
 COMMENT =	Xfce4 screensaver
 
 XFCE_GOODIE =	xfce4-screensaver
-XFCE_VERSION =	4.20.2
-REVISION =	1
+XFCE_VERSION =	4.20.3
 
 # GPLv2
 PERMIT_PACKAGE =	Yes
