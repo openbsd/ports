@@ -1,9 +1,9 @@
 COMMENT=	Xfce4 simple text editor
 
-XFCE_VERSION=	0.7.0
+XFCE_VERSION=	0.7.1
 XFCE_GOODIE=	mousepad
 
-SHARED_LIBS +=	mousepad	1.0 # 0.0
+SHARED_LIBS +=	mousepad	2.0 # 0.0
 
 # GPLv2
 PERMIT_PACKAGE=	Yes
