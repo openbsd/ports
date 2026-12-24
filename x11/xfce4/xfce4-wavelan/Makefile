@@ -1,6 +1,6 @@
 COMMENT=	Xfce4 wireless interface monitor panel plugin
 
-XFCE_VERSION=	0.7.0
+XFCE_VERSION=	0.7.1
 XFCE_PLUGIN=	wavelan
 
 # BSD

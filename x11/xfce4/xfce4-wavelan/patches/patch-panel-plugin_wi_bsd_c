@@ -1,0 +1,14 @@
+for g_clear_pointer since https://gitlab.xfce.org/panel-plugins/xfce4-wavelan-plugin/-/commit/91cb8bdcf900994389072771386fef66493d2871
+
+Index: panel-plugin/wi_bsd.c
+--- panel-plugin/wi_bsd.c.orig
++++ panel-plugin/wi_bsd.c
+@@ -92,6 +92,8 @@
+ 
+ #include <wi.h>
+ 
++#include <glib.h>
++
+ struct wi_device
+ {
+   char interface[WI_MAXSTRLEN];
