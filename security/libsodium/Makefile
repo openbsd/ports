@@ -1,9 +1,9 @@
 COMMENT=	library for network communications and cryptography
 
-DISTNAME=	libsodium-1.0.22
+DISTNAME=	libsodium-1.0.23
 
 # grep ^SODIUM_LIBRARY_VERSION_M `make show=WRKSRC`/configure.ac
-SHARED_LIBS +=  sodium               11.1     # 26.4
+SHARED_LIBS +=  sodium               11.2     # 26.5
 
 CATEGORIES=	security net
 
