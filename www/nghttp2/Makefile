@@ -1,9 +1,9 @@
 COMMENT=	library for HTTP/2
 
-V=		1.71.0
+V=		1.72.0
 DISTNAME=	nghttp2-$V
 
-SHARED_LIBS +=	nghttp2              0.25     # 44.0
+SHARED_LIBS +=	nghttp2              0.26 # 45.0
 
 CATEGORIES=	www
 
@@ -12,7 +12,7 @@ HOMEPAGE=	https://nghttp2.org/
 # MIT
 PERMIT_PACKAGE=	Yes
 
-SITES=		https://github.com/tatsuhiro-t/nghttp2/releases/download/v$V/
+SITES=		https://github.com/nghttp2/nghttp2/releases/download/v$V/
 
 SEPARATE_BUILD=		Yes
 DEBUG_PACKAGES=		${BUILD_PACKAGES}
