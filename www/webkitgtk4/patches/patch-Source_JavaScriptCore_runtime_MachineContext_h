@@ -88,11 +88,11 @@ Index: Source/JavaScriptCore/runtime/MachineContext.h
 +#elif OS(OPENBSD)
 +
 +#if CPU(X86_64)
-+    return reinterpret_cast<void*&>((uintptr_t&) machineContext.sc_rbx);
++    return reinterpret_cast<void*>((uintptr_t) machineContext.sc_rbx);
 +#elif CPU(ARM64)
-+    return reinterpret_cast<void*&>((uintptr_t&) machineContext.sc_x[19]);
++    return reinterpret_cast<void*>((uintptr_t) machineContext.sc_x[19]);
 +#elif CPU(RISCV64)
-+    return reinterpret_cast<void*&>((uintptr_t&) machineContext.sc_s[1]);
++    return reinterpret_cast<void*>((uintptr_t) machineContext.sc_s[1]);
 +#else
 +#error Unknown Architecture
 +#endif

@@ -1,0 +1,23 @@
+Report OpenBSD in navigator.userAgentData.platform, matching NavigatorBase.cpp.
+
+Index: Source/WebCore/page/NavigatorUAData.cpp
+--- Source/WebCore/page/NavigatorUAData.cpp.orig
++++ Source/WebCore/page/NavigatorUAData.cpp
+@@ -46,7 +46,7 @@
+ #include <wtf/glib/ChassisType.h>
+ #endif
+ 
+-#if OS(LINUX)
++#if OS(LINUX) || OS(OPENBSD)
+ #include "sys/utsname.h"
+ #include <wtf/StdLibExtras.h>
+ #endif
+@@ -135,7 +135,7 @@ String NavigatorUAData::platform() const
+     if (overrideFromUserAgentString)
+         return platformOverride;
+ 
+-#if OS(LINUX)
++#if OS(LINUX) || OS(OPENBSD)
+     static NeverDestroyed<String> platformName = [] {
+         struct utsname osname;
+         return uname(&osname) >= 0 ? makeString(unsafeSpan(osname.sysname)) : emptyString();

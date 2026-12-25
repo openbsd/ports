@@ -1,0 +1,23 @@
+Use arc4random_buf(3) instead of keeping /dev/urandom open.
+
+Index: Source/WTF/wtf/RandomDevice.h
+--- Source/WTF/wtf/RandomDevice.h.orig
++++ Source/WTF/wtf/RandomDevice.h
+@@ -36,7 +36,7 @@ class RandomDevice {
+     WTF_MAKE_NONCOPYABLE(RandomDevice);
+     WTF_DEPRECATED_MAKE_FAST_ALLOCATED(RandomDevice);
+ public:
+-#if OS(DARWIN) || OS(FUCHSIA) || OS(WINDOWS)
++#if OS(DARWIN) || OS(FUCHSIA) || OS(OPENBSD) || OS(WINDOWS)
+     RandomDevice() = default;
+ #else
+     RandomDevice();
+@@ -49,7 +49,7 @@ class RandomDevice {
+     void cryptographicallyRandomValues(std::span<uint8_t> buffer);
+ 
+ private:
+-#if OS(DARWIN) || OS(FUCHSIA) || OS(WINDOWS)
++#if OS(DARWIN) || OS(FUCHSIA) || OS(OPENBSD) || OS(WINDOWS)
+ #elif OS(UNIX)
+     int m_fd { -1 };
+ #else

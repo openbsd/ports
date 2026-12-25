@@ -1,0 +1,18 @@
+Move the write end of the pipe into IPC::Signal so IPC::Event wakes with
+POLLHUP if the remote process terminates.
+
+Index: Source/WebKit/Platform/IPC/IPCEvent.h
+--- Source/WebKit/Platform/IPC/IPCEvent.h.orig
++++ Source/WebKit/Platform/IPC/IPCEvent.h
+@@ -150,8 +150,10 @@ inline std::optional<EventSignalPair> createEventSigna
+     Semaphore event;
+ #if PLATFORM(WIN)
+     Semaphore signal(Win32Handle { event.m_semaphoreHandle });
+-#else
++#elif OS(LINUX)
+     Semaphore signal(event.m_fd.duplicate());
++#else
++    Semaphore signal({ }, WTF::move(event.m_writeFd));
+ #endif
+     return EventSignalPair { Event { WTF::move(event) }, Signal { WTF::move(signal) } };
+ }

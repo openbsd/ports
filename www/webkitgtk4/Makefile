@@ -17,7 +17,7 @@ V =			2.54.6
 DISTNAME =		webkitgtk-${V}
 PKGNAME =		webkitgtk${API:S/.//}-${V}
 FULLPKGNAME =		${PKGNAME}
-REVISION =		0
+REVISION =		1
 
 EXTRACT_SUFX =		.tar.xz
 SUBST_VARS =		API
@@ -37,7 +37,7 @@ MAINTAINER =		Antoine Jacoutot <ajacoutot@openbsd.org>
 PERMIT_PACKAGE =	Yes
 
 WANTLIB += ${COMPILER_LIBCXX} X11 avif c cairo cairo-gobject drm
-WANTLIB += enchant-2 epoll-shim epoxy expat fontconfig freetype gbm
+WANTLIB += enchant-2 epoxy execinfo expat fontconfig freetype gbm
 WANTLIB += gcrypt gdk_pixbuf-2.0 gio-2.0 glib-2.0 gmodule-2.0
 WANTLIB += gobject-2.0 gpg-error gstallocators-1.0 gstapp-1.0
 WANTLIB += gstaudio-1.0 gstbase-1.0 gstfft-1.0 gstgl-1.0 gstpbutils-1.0
@@ -48,10 +48,6 @@ WANTLIB += wayland-client wayland-egl wayland-server webp webpdemux
 WANTLIB += webpmux woff2dec xml2 xslt z
 
 SITES =			https://webkitgtk.org/releases/
-
-COMPILER =		base-clang ports-gcc
-
-CXXFLAGS_ports-gcc =	-fdelete-null-pointer-checks
 
 MODULES =		devel/cmake \
 			lang/python \
@@ -72,10 +68,8 @@ BUILD_DEPENDS =		devel/bison \
 			geo/geoclue2 \
 			wayland/wayland-protocols
 
-# XXX LDEP or RDEP?
-BUILD_DEPENDS +=	multimedia/gstreamer1/plugins-bad
-
 RUN_DEPENDS =		geo/geoclue2 \
+			multimedia/gstreamer1/plugins-bad \
 			multimedia/gstreamer1/plugins-good
 
 LIB_DEPENDS =		archivers/woff2 \
@@ -100,17 +94,14 @@ CONFIGURE_ARGS =	-DPORT=GTK \
 			-DUSE_FLITE=OFF \
 			-DRUBY_EXECUTABLE=${RUBY}
 
-# XXX revisit at next release if execinfo can be used
+# GNU libbacktrace (<backtrace.h>), not base execinfo(3) (enabled via PlatformHave.h)
 CONFIGURE_ARGS +=	-DUSE_LIBBACKTRACE=OFF
-
-# XXX broken at runtime
-#CONFIGURE_ARGS +=	-DUSE_SYSTEM_MALLOC=ON
 
 # required for faking a better user-agent
 .if ${MACHINE_ARCH} == "amd64"
 CPUARCH =		x86_64
 .else
-CPUARCH =		${ARCH}
+CPUARCH =		${MACHINE_ARCH}
 .endif
 CONFIGURE_ARGS +=	-DUSER_AGENT_BRANDING="Linux ${CPUARCH}"
 
@@ -123,24 +114,15 @@ CONFIGURE_ARGS +=	-DENABLE_GAMEPAD=OFF
 CXXFLAGS +=		-DFIXED_EXECUTABLE_MEMORY_POOL_SIZE_IN_MB=512
 .endif
 
+# default pthread stack on 64-bit OpenBSD is 512KB (384KB after JSC's 128KB
+# softReservedZoneSize); match musl's 1MB worker stack default in
+# Source/WTF/wtf/Threading.cpp
+CXXFLAGS +=		-DDEFAULT_THREAD_STACK_SIZE_IN_KB=1024
+
 # X11/Xlib.h
 CXXFLAGS +=		-I${X11BASE}/include
 
-# needs sys/eventfd.h
-# patch-Source_WebKit_PlatformGTK_cmake
-LIB_DEPENDS +=		devel/epoll-shim
-CXXFLAGS +=		$$(pkg-config --cflags epoll-shim)
-
 .include <bsd.port.arch.mk>
-
-# disable thin archives for bfd;
-# and set DEBUG=-g1 for GNU ar(1) arches (libWebCoreGTK.a is too big (4.1G)):
-# ../../lib/libWebCoreGTK.a: could not read symbols: Malformed archive
-# https://bugs.webkit.org/show_bug.cgi?id=140384
-.if !${PROPERTIES:Mlld}
-CONFIGURE_ARGS +=	-DUSE_THIN_ARCHIVES=FALSE
-DEBUG =			-g1
-.endif
 
 FLAVORS =		webkitgtk60
 FLAVOR ?=

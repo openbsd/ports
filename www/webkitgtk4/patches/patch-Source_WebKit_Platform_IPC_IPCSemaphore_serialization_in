@@ -1,0 +1,18 @@
+Serialize both pipe descriptors of IPC::Semaphore on non-Linux UNIX.
+
+Index: Source/WebKit/Platform/IPC/IPCSemaphore.serialization.in
+--- Source/WebKit/Platform/IPC/IPCSemaphore.serialization.in.orig
++++ Source/WebKit/Platform/IPC/IPCSemaphore.serialization.in
+@@ -29,7 +29,11 @@ webkit_platform_header: "IPCSemaphore.h"
+ #if OS(WINDOWS)
+     Win32Handle win32Handle();
+ #endif
+-#if USE(UNIX_DOMAIN_SOCKETS)
++#if OS(LINUX)
+     UnixFileDescriptor duplicateDescriptor();
++#endif
++#if USE(UNIX_DOMAIN_SOCKETS) && !OS(LINUX)
++    UnixFileDescriptor duplicateReadDescriptor();
++    UnixFileDescriptor duplicateWriteDescriptor();
+ #endif
+ };

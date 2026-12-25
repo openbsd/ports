@@ -1,0 +1,15 @@
+Enable inline-asm math thunks on amd64, wiring up GLOBAL_REFERENCE() from
+patches/patch-Source_WTF_wtf_InlineASM_h.
+
+Index: Source/JavaScriptCore/jit/ThunkGenerators.cpp
+--- Source/JavaScriptCore/jit/ThunkGenerators.cpp.orig
++++ Source/JavaScriptCore/jit/ThunkGenerators.cpp
+@@ -1008,7 +1008,7 @@ MacroAssemblerCodeRef<JITThunkPtrTag> sqrtThunkGenerat
+ enum MathThunkCallingConvention { };
+ typedef MathThunkCallingConvention(*MathThunk)(MathThunkCallingConvention);
+ 
+-#if CPU(X86_64) && COMPILER(GCC_COMPATIBLE) && (OS(DARWIN) || OS(LINUX))
++#if CPU(X86_64) && COMPILER(GCC_COMPATIBLE) && (OS(DARWIN) || OS(LINUX) || OS(OPENBSD))
+ 
+ #define defineUnaryDoubleOpWrapper(function) \
+     __asm__( \

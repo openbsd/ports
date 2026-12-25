@@ -1,4 +1,4 @@
-Enable libpas on amd64 and arm64; riscv64 gets plain bmalloc, see
+Enable libpas on amd64 and arm64; riscv64 uses system malloc, see
 patches/patch-Source_cmake_WebKitFeatures_cmake.
 
 Index: Source/bmalloc/bmalloc/BPlatform.h

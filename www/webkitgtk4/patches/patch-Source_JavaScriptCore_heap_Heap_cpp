@@ -1,0 +1,15 @@
+Enable Heap::overCriticalMemoryThreshold(); see
+patches/patch-Source_JavaScriptCore_heap_Heap_h.
+
+Index: Source/JavaScriptCore/heap/Heap.cpp
+--- Source/JavaScriptCore/heap/Heap.cpp.orig
++++ Source/JavaScriptCore/heap/Heap.cpp
+@@ -716,7 +716,7 @@ void Heap::deprecatedReportExtraMemorySlowCase(size_t 
+ 
+ bool Heap::overCriticalMemoryThreshold(MemoryThresholdCallType memoryThresholdCallType)
+ {
+-#if USE(MEMORY_FOOTPRINT_API)
++#if USE(MEMORY_FOOTPRINT_API) || OS(OPENBSD)
+     if (memoryThresholdCallType == MemoryThresholdCallType::Direct || ++m_percentAvailableMemoryCachedCallCount >= 100) {
+         m_overCriticalMemoryThreshold = WTF::percentAvailableMemoryInUse() > Options::criticalGCMemoryThreshold();
+         m_percentAvailableMemoryCachedCallCount = 0;

@@ -12,11 +12,10 @@ Index: Source/bmalloc/libpas/src/libpas/pas_monotonic_time.c
  #include <time.h>
  #endif
  
-@@ -85,6 +85,15 @@ uint64_t pas_get_current_monotonic_time_nanoseconds(vo
- {
+@@ -86,6 +86,15 @@ uint64_t pas_get_current_monotonic_time_nanoseconds(vo
      struct timespec ts;
      clock_gettime(CLOCK_MONOTONIC_COARSE, &ts);
-+    return ts.tv_sec * 1.0e9 + ts.tv_nsec;
+     return ts.tv_sec * 1.0e9 + ts.tv_nsec;
 +}
 +
 +#elif PAS_OS(OPENBSD)
@@ -25,6 +24,7 @@ Index: Source/bmalloc/libpas/src/libpas/pas_monotonic_time.c
 +{
 +    struct timespec ts;
 +    clock_gettime(CLOCK_MONOTONIC, &ts);
-     return ts.tv_sec * 1.0e9 + ts.tv_nsec;
++    return (uint64_t)ts.tv_sec * 1000000000ULL + (uint64_t)ts.tv_nsec;
  }
  
+ #elif PAS_PLATFORM(PLAYSTATION)

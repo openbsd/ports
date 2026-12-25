@@ -1,7 +1,9 @@
-OSAllocator::decommit() and hintMemoryNotNeededSoon() in
+Hunks 1-2: OSAllocator::decommit() and hintMemoryNotNeededSoon() in
 wtf/posix/OSAllocatorPOSIX.cpp were doing nothing at all, so WTF never
 returned any physical memory.  MADV_FREE is uvm_map_clean(PGO_FREE) and
 really frees; MADV_DONTNEED only deactivates.
+
+Hunk 3: Enable crash/assertion backtraces via base libexecinfo and dladdr(3).
 
 Index: Source/WTF/wtf/PlatformHave.h
 --- Source/WTF/wtf/PlatformHave.h.orig
@@ -22,5 +24,20 @@ Index: Source/WTF/wtf/PlatformHave.h
 -#if OS(DARWIN) || OS(HAIKU) || OS(QNX)
 +#if OS(DARWIN) || OS(HAIKU) || OS(QNX) || OS(OPENBSD)
  #define HAVE_MADV_DONTNEED 1
+ #endif
+ 
+@@ -241,12 +241,12 @@
+ #define HAVE_MACHINE_CONTEXT 1
+ #endif
+ 
+-#if OS(DARWIN) || OS(HAIKU) || ((OS(LINUX) || OS(HURD)) && defined(__GLIBC__) && !defined(__UCLIBC__) && !CPU(MIPS))
++#if OS(DARWIN) || OS(HAIKU) || OS(OPENBSD) || ((OS(LINUX) || OS(HURD)) && defined(__GLIBC__) && !defined(__UCLIBC__) && !CPU(MIPS))
+ #define HAVE_BACKTRACE 1
+ #define HAVE_BACKTRACE_SYMBOLS 1
+ #endif
+ 
+-#if OS(DARWIN) || OS(HAIKU) || OS(LINUX) || OS(HURD)
++#if OS(DARWIN) || OS(HAIKU) || OS(OPENBSD) || OS(LINUX) || OS(HURD)
+ #define HAVE_DLADDR 1
  #endif
  

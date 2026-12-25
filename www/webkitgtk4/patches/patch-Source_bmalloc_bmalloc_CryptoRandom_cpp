@@ -1,0 +1,40 @@
+Use arc4random_buf(3) instead of reading /dev/urandom into userspace RC4.
+
+Index: Source/bmalloc/bmalloc/CryptoRandom.cpp
+--- Source/bmalloc/bmalloc/CryptoRandom.cpp.orig
++++ Source/bmalloc/bmalloc/CryptoRandom.cpp
+@@ -37,7 +37,9 @@
+ #include "VMAllocate.h"
+ #include <mutex>
+ 
+-#if !BOS(DARWIN) && !BOS(WINDOWS)
++#if BOS(OPENBSD)
++#include <stdlib.h>
++#elif !BOS(DARWIN) && !BOS(WINDOWS)
+ #include <errno.h>
+ #include <fcntl.h>
+ #include <unistd.h>
+@@ -50,6 +52,7 @@
+ 
+ namespace bmalloc {
+ 
++#if !BOS(OPENBSD)
+ class ARC4Stream {
+ public:
+     ARC4Stream();
+@@ -179,10 +182,15 @@ void ARC4RandomNumberGenerator::randomValues(void* buf
+         result[length] = getByte();
+     }
+ }
++#endif // !BOS(OPENBSD)
+ 
+ void cryptoRandom(void* buffer, size_t length)
+ {
++#if BOS(OPENBSD)
++    arc4random_buf(buffer, length);
++#else
+     ARC4RandomNumberGenerator::get()->randomValues(buffer, length);
++#endif
+ }
+ 
+ } // namespace bmalloc

@@ -1,6 +1,6 @@
-riscv64 JIT/Wasm support isn't ready for prime time: run the C loop instead.
-Keep USE_SYSTEM_MALLOC off, it is broken at runtime for us; with USE_MIMALLOC
-off too and BENABLE_LIBPAS not covering riscv64, riscv64 gets plain bmalloc.
+riscv64 JIT/Wasm support isn't ready for prime time: run the C loop instead,
+and use system malloc rather than bundled mimalloc (upstream does not enable
+libpas on riscv64).
 
 Index: Source/cmake/WebKitFeatures.cmake
 --- Source/cmake/WebKitFeatures.cmake.orig
@@ -11,11 +11,12 @@ Index: Source/cmake/WebKitFeatures.cmake
      elseif (WTF_CPU_RISCV64)
 -        set(ENABLE_JIT_DEFAULT ON)
 -        set(ENABLE_FTL_DEFAULT ON)
-+        set(ENABLE_JIT_DEFAULT OFF)
-+        set(ENABLE_FTL_DEFAULT OFF)
-         set(USE_SYSTEM_MALLOC_DEFAULT OFF)
+-        set(USE_SYSTEM_MALLOC_DEFAULT OFF)
 -        set(USE_MIMALLOC_DEFAULT ON)
 -        set(ENABLE_C_LOOP_DEFAULT OFF)
++        set(ENABLE_JIT_DEFAULT OFF)
++        set(ENABLE_FTL_DEFAULT OFF)
++        set(USE_SYSTEM_MALLOC_DEFAULT ON)
 +        set(USE_MIMALLOC_DEFAULT OFF)
 +        set(ENABLE_C_LOOP_DEFAULT ON)
          set(ENABLE_SAMPLING_PROFILER_DEFAULT OFF)

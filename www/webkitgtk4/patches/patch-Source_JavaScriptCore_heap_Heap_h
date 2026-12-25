@@ -1,0 +1,16 @@
+Enable Heap::overCriticalMemoryThreshold() using AvailableMemory.cpp without
+raising Options.cpp's smallHeapRAMFraction/mediumHeapRAMFraction against
+RLIMIT_DATA.
+
+Index: Source/JavaScriptCore/heap/Heap.h
+--- Source/JavaScriptCore/heap/Heap.h.orig
++++ Source/JavaScriptCore/heap/Heap.h
+@@ -1042,7 +1042,7 @@ class Heap { (private)
+     CurrentThreadState* m_currentThreadState { nullptr };
+     Thread* m_currentThread { nullptr }; // It's OK if this becomes a dangling pointer.
+ 
+-#if USE(MEMORY_FOOTPRINT_API)
++#if USE(MEMORY_FOOTPRINT_API) || OS(OPENBSD)
+     unsigned m_percentAvailableMemoryCachedCallCount { 0 };
+     bool m_overCriticalMemoryThreshold { false };
+ #endif

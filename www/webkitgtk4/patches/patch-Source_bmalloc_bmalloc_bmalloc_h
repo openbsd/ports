@@ -1,0 +1,67 @@
+aligned_alloc(3) strictly enforces C11 (size must be a multiple of alignment
+and alignment >= sizeof(void*)), returning NULL on unaligned sizes and hitting
+RELEASE_BASSERT when USE_SYSTEM_MALLOC is enabled.  Use posix_memalign(3).
+
+Index: Source/bmalloc/bmalloc/bmalloc.h
+--- Source/bmalloc/bmalloc/bmalloc.h.orig
++++ Source/bmalloc/bmalloc/bmalloc.h
+@@ -31,12 +31,14 @@
+ 
+ BALLOW_UNSAFE_BUFFER_USAGE_BEGIN
+ 
++#include "Algorithm.h"
+ #include "AllocationCounts.h"
+ #include "CompactAllocationMode.h"
+ #include "Gigacage.h"
+ #include "HeapKind.h"
+ #include "Mutex.h"
+ #include "SystemHeap.h"
++#include <stdlib.h>
+ 
+ #if BUSE(LIBPAS)
+ #include "bmalloc_heap_inlines.h"
+@@ -155,7 +157,10 @@ BINLINE void* tryMemalign(size_t alignment, size_t siz
+ #else
+     BUNUSED(mode);
+     BUNUSED(kind);
+-    return ::aligned_alloc(alignment, size);
++    void* memory = nullptr;
++    if (posix_memalign(&memory, bmalloc::max(alignment, sizeof(void*)), size))
++        return nullptr;
++    return memory;
+ #endif
+ }
+ 
+@@ -176,7 +181,9 @@ BINLINE void* memalign(size_t alignment, size_t size, 
+ #else
+     BUNUSED(mode);
+     BUNUSED(kind);
+-    void* memory = ::aligned_alloc(alignment, size);
++    void* memory = nullptr;
++    if (posix_memalign(&memory, bmalloc::max(alignment, sizeof(void*)), size))
++        memory = nullptr;
+     RELEASE_BASSERT(memory);
+     return memory;
+ #endif
+@@ -197,7 +204,9 @@ BINLINE void* tryZeroedMemalign(size_t alignment, size
+ #else
+     BUNUSED(mode);
+     BUNUSED(kind);
+-    void* memory = ::aligned_alloc(alignment, size);
++    void* memory = nullptr;
++    if (posix_memalign(&memory, bmalloc::max(alignment, sizeof(void*)), size))
++        return nullptr;
+     if (memory) [[likely]]
+         memset(memory, 0, size);
+     return memory;
+@@ -221,7 +230,9 @@ BINLINE void* zeroedMemalign(size_t alignment, size_t 
+ #else
+     BUNUSED(mode);
+     BUNUSED(kind);
+-    void* memory = ::aligned_alloc(alignment, size);
++    void* memory = nullptr;
++    if (posix_memalign(&memory, bmalloc::max(alignment, sizeof(void*)), size))
++        memory = nullptr;
+     RELEASE_BASSERT(memory);
+     memset(memory, 0, size);
+     return memory;

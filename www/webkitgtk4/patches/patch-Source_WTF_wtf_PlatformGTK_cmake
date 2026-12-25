@@ -1,3 +1,6 @@
+Build MemoryFootprintGeneric.cpp and MemoryPressureHandlerUnix.cpp, and link
+base libexecinfo for WTFGetBacktrace().
+
 Index: Source/WTF/wtf/PlatformGTK.cmake
 --- Source/WTF/wtf/PlatformGTK.cmake.orig
 +++ Source/WTF/wtf/PlatformGTK.cmake
@@ -10,3 +13,14 @@ Index: Source/WTF/wtf/PlatformGTK.cmake
      list(APPEND WTF_SOURCES
          generic/MemoryFootprintGeneric.cpp
  
+@@ -88,6 +88,10 @@ list(APPEND WTF_LIBRARIES
+     Threads::Threads
+     ZLIB::ZLIB
+ )
++
++if (CMAKE_SYSTEM_NAME MATCHES "OpenBSD")
++    list(APPEND WTF_LIBRARIES execinfo)
++endif ()
+ 
+ if (ENABLE_JOURNALD_LOG)
+     list(APPEND WTF_LIBRARIES Journald::Journald)

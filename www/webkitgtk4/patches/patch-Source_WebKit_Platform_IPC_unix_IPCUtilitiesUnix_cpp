@@ -1,0 +1,14 @@
+Use atomic SOCK_CLOEXEC in socketpair(2).
+
+Index: Source/WebKit/Platform/IPC/unix/IPCUtilitiesUnix.cpp
+--- Source/WebKit/Platform/IPC/unix/IPCUtilitiesUnix.cpp.orig
++++ Source/WebKit/Platform/IPC/unix/IPCUtilitiesUnix.cpp
+@@ -35,7 +35,7 @@ SocketPair createPlatformConnection(int socketType, un
+ {
+     std::array<int, 2> sockets;
+ 
+-#if OS(LINUX)
++#if OS(LINUX) || OS(OPENBSD)
+     if ((options & SetCloexecOnServer) || (options & SetCloexecOnClient)) {
+         RELEASE_ASSERT(socketpair(AF_UNIX, socketType | SOCK_CLOEXEC, 0, sockets.data()) != -1);
+ 

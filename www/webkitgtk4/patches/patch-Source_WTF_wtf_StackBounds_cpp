@@ -1,0 +1,15 @@
+Check pthread_stackseg_np(3) return value.
+
+Index: Source/WTF/wtf/StackBounds.cpp
+--- Source/WTF/wtf/StackBounds.cpp.orig
++++ Source/WTF/wtf/StackBounds.cpp
+@@ -100,7 +100,8 @@ WTF_ALLOW_UNSAFE_BUFFER_USAGE_END
+ StackBounds StackBounds::newThreadStackBounds(PlatformThreadHandle thread)
+ {
+     stack_t stack;
+-    pthread_stackseg_np(thread, &stack);
++    int rc = pthread_stackseg_np(thread, &stack);
++    RELEASE_ASSERT(!rc);
+     void* origin = stack.ss_sp;
+ WTF_ALLOW_UNSAFE_BUFFER_USAGE_BEGIN
+     void* bound = static_cast<char*>(origin) - stack.ss_size;

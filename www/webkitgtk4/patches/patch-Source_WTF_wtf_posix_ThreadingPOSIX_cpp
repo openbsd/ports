@@ -4,18 +4,7 @@ upstream left the threads unnamed.
 Index: Source/WTF/wtf/posix/ThreadingPOSIX.cpp
 --- Source/WTF/wtf/posix/ThreadingPOSIX.cpp.orig
 +++ Source/WTF/wtf/posix/ThreadingPOSIX.cpp
-@@ -49,6 +49,10 @@
- #include <OS.h>
- #endif
- 
-+#if OS(OPENBSD)
-+#include <pthread_np.h>
-+#endif
-+
- #if OS(LINUX)
- #include <sched.h>
- #include <sys/prctl.h>
-@@ -464,6 +468,8 @@ void Thread::initializeCurrentThreadInternal(const cha
+@@ -464,6 +464,8 @@ void Thread::initializeCurrentThreadInternal(const cha
  {
  #if HAVE(PTHREAD_SETNAME_NP)
      pthread_setname_np(normalizeThreadName(threadName));

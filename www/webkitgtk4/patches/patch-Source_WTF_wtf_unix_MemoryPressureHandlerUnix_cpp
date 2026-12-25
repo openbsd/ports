@@ -1,4 +1,4 @@
-Process footprint (RSS minus text) from KERN_PROC.  struct kinfo_proc is in
+Process footprint (RSS) from KERN_PROC.  struct kinfo_proc is in
 <sys/sysctl.h>; <sys/user.h> is a kernel header here.  <malloc.h> is only
 there for malloc_trim(3), which is already behind HAVE(MALLOC_TRIM).
 
@@ -38,10 +38,10 @@ Index: Source/WTF/wtf/unix/MemoryPressureHandlerUnix.cpp
 +    std::array<int, 6> mib { CTL_KERN, KERN_PROC, KERN_PROC_PID, getpid(),
 +        static_cast<int>(sizeof(struct kinfo_proc)), 1 };
 +
-+    if (sysctl(mib.data(), mib.size(), &info, &infolen, nullptr, 0))
++    if (sysctl(mib.data(), mib.size(), &info, &infolen, nullptr, 0) || info.p_vm_rssize <= 0)
 +        return 0;
 +
-+    return static_cast<size_t>(info.p_vm_rssize - info.p_vm_tsize) * pageSize;
++    return static_cast<size_t>(info.p_vm_rssize) * pageSize;
  #elif OS(FREEBSD)
      static size_t pageSize = sysconf(_SC_PAGE_SIZE);
      struct kinfo_proc info;

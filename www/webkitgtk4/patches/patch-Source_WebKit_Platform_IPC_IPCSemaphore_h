@@ -1,0 +1,36 @@
+Implement IPC::Semaphore with pipe2(2) on non-Linux UNIX: eventfd(2) is
+Linux-only and kqueue-backed shims cannot pass over SCM_RIGHTS.
+
+Index: Source/WebKit/Platform/IPC/IPCSemaphore.h
+--- Source/WebKit/Platform/IPC/IPCSemaphore.h.orig
++++ Source/WebKit/Platform/IPC/IPCSemaphore.h
+@@ -76,10 +76,15 @@ class Semaphore { (public)
+     explicit Semaphore(Win32Handle&&);
+     Win32Handle win32Handle() const { return Win32Handle { m_semaphoreHandle }; }
+ 
+-#elif USE(UNIX_DOMAIN_SOCKETS)
++#elif OS(LINUX)
+     explicit Semaphore(UnixFileDescriptor&&);
+     UnixFileDescriptor duplicateDescriptor() const;
+     explicit operator bool() const { return !!m_fd; }
++#elif USE(UNIX_DOMAIN_SOCKETS)
++    Semaphore(UnixFileDescriptor&& readFd, UnixFileDescriptor&& writeFd);
++    UnixFileDescriptor duplicateReadDescriptor() const;
++    UnixFileDescriptor duplicateWriteDescriptor() const;
++    explicit operator bool() const { return !!m_readFd || !!m_writeFd; }
+ #else
+     explicit operator bool() const { return true; }
+ #endif
+@@ -92,8 +97,11 @@ class Semaphore { (public)
+     semaphore_t m_semaphore { SEMAPHORE_NULL };
+ #elif OS(WINDOWS)
+     Win32Handle m_semaphoreHandle;
+-#elif USE(UNIX_DOMAIN_SOCKETS)
++#elif OS(LINUX)
+     UnixFileDescriptor m_fd;
++#elif USE(UNIX_DOMAIN_SOCKETS)
++    UnixFileDescriptor m_readFd;
++    UnixFileDescriptor m_writeFd;
+ #endif
+ };
+ 
