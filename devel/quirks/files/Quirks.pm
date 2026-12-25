@@ -1,7 +1,7 @@
 #! /usr/bin/perl
 
 # ex:ts=8 sw=4:
-# $OpenBSD: Quirks.pm,v 1.1877 2026/12/11 13:33:26 sthen Exp $
+# $OpenBSD: Quirks.pm,v 1.1878 2026/12/25 13:57:16 kn Exp $
 #
 # Copyright (c) 2009 Marc Espie <espie@openbsd.org>
 #
@@ -693,6 +693,8 @@ setup_obsolete_reason(
 	8 => 'mailman',
 	5 => 'py-dnspython',
 	0 => 'p5-X-Osd',
+	19 => 'libdigidocpp',
+	19 => 'qdigidoc4',
 );
 # beware, if ports with an RDEP on Python 3 are removed in a release where
 # the Python major version has changed (e.g. 3.13->3.14 between 7.9 and 8.0)
@@ -757,6 +759,7 @@ my $obsolete_message = {
 	16 => "dependencies for recent versions can't be met",
 	17 => "outdated port, security problems in the last ported version",
 	18 => "outdated, broken and/or dangerous setuid-root port",
+	19 => "outdated and unmaintained, newer versions are incompatible with LibreSSL (web-eid-native may still be useful)",
 	45 => "doesn't handle OpenBSD's bpf_timeval properly",
 	46 => "setuid-root software with a track record of security issues",
 	47 => "DNS network daemon running as root and not using random source ports. use DNS64 support in unbound or isc-bind",

@@ -101,7 +101,6 @@
      SUBDIR += libassuan
      SUBDIR += libb2
      SUBDIR += libbde
-     SUBDIR += libdigidocpp
      SUBDIR += libewf
      SUBDIR += libfprint
      SUBDIR += libfprint2
@@ -350,7 +349,6 @@
      SUBDIR += py-zxcvbn
      SUBDIR += qca-qt5
      SUBDIR += qca-qt6
-     SUBDIR += qdigidoc4
      SUBDIR += qgpgme
      SUBDIR += qtkeychain
      SUBDIR += qtpass
