@@ -23,6 +23,7 @@ lib/cmake/Blosc2/Modules/merge_static_libs.cmake
 lib/cmake/Blosc2/Modules/toolchain-aarch64.cmake
 lib/cmake/Blosc2/Modules/toolchain-armhf.cmake
 lib/cmake/Blosc2/Modules/toolchain-armsf.cmake
+lib/cmake/Blosc2/Modules/toolchain-s390x.cmake
 @static-lib lib/libblosc2.a
 @lib lib/libblosc2.so.${LIBblosc2_VERSION}
 lib/pkgconfig/blosc2.pc
