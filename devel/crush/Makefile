@@ -1,9 +1,11 @@
 COMMENT =		coding agent with a rich terminal UI
 
 MODGO_MODNAME =		github.com/charmbracelet/crush
-MODGO_VERSION =		v1.1.0
+MODGO_VERSION =		v1.2.1
 
 DISTNAME =		crush-${MODGO_VERSION}
+
+MAINTAINER =		Kirill A. Korinsky <kirill@korins.ky>
 
 CATEGORIES =		devel
 
@@ -26,8 +28,6 @@ RUN_DEPENDS =		textproc/ripgrep
 
 # Upstream release binaries inject the tag version into internal/version.
 MODGO_LDFLAGS +=	-X github.com/charmbracelet/crush/internal/version.Version=${MODGO_VERSION}
-
-RUN_DEPENDS =		textproc/ripgrep
 
 .include "modules.inc"
 .include <bsd.port.mk>

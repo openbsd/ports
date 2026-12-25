@@ -2,17 +2,17 @@ MODGO_MODULES =	\
 	cel.dev/expr										 v0.26.0 \
 	charm.land/bubbles/v2									 v2.2.1 \
 	charm.land/bubbletea/v2									 v2.4.1 \
-	charm.land/catwalk/v3									 v3.9.0 \
-	charm.land/cvt										 v1.0.0 \
+	charm.land/catwalk/v3									 v3.14.0 \
+	charm.land/cvt										 v1.0.2-0.20261217112832-40baa3907c27 \
 	charm.land/fang/v2									 v2.0.1 \
-	charm.land/fantasy									 v0.48.5 \
+	charm.land/fantasy									 v0.48.6 \
 	charm.land/glamour/v2									 v2.0.1 \
 	charm.land/lipgloss/v2									 v2.0.6 \
 	charm.land/log/v2									 v2.0.1 \
 	charm.land/tone										 v0.1.0 \
-	charm.land/turtle/coreutils								 v0.3.2 \
-	charm.land/turtle/fsx									 v0.2.0 \
-	charm.land/turtle/shcoreutils								 v0.2.4 \
+	charm.land/turtle/coreutils								 v0.4.0 \
+	charm.land/turtle/fsx									 v0.3.0 \
+	charm.land/turtle/shcoreutils								 v0.3.0 \
 	charm.land/x/nerdfont									 v0.1.0 \
 	charm.land/x/vcr									 v0.1.1 \
 	cloud.google.com/go									 v0.123.0 \
@@ -89,8 +89,8 @@ MODGO_MODULES =	\
 	github.com/charmbracelet/colorprofile							 v0.4.3 \
 	github.com/charmbracelet/harmonica							 v0.2.0 \
 	github.com/charmbracelet/openai-go							 v0.0.0-20260921175203-216db9e71b83 \
-	github.com/charmbracelet/ultraviolet							 v0.0.0-20261204153200-39a299002c94 \
-	github.com/charmbracelet/x/ansi								 v0.12.0 \
+	github.com/charmbracelet/ultraviolet							 v0.0.0-20261216112014-4a8c41abade1 \
+	github.com/charmbracelet/x/ansi								 v0.12.1 \
 	github.com/charmbracelet/x/conpty							 v0.2.0 \
 	github.com/charmbracelet/x/editor							 v0.2.0 \
 	github.com/charmbracelet/x/etag								 v0.2.0 \
@@ -111,11 +111,12 @@ MODGO_MODULES =	\
 	github.com/cloudflare/circl								 v1.6.3 \
 	github.com/cncf/xds/go									 v0.0.0-20260202195803-dba9d589def2 \
 	github.com/cockroachdb/apd/v3								 v3.2.3 \
+	github.com/coder/acp-go-sdk								 v0.20.0 \
 	github.com/coder/websocket								 v1.8.15 \
 	github.com/containerd/errdefs								 v1.0.0 \
 	github.com/containerd/errdefs/pkg							 v0.3.0 \
 	github.com/cpuguy83/go-md2man/v2							 v2.0.7 \
-	github.com/creack/pty									 v1.1.24 \
+	github.com/creack/pty									 v1.1.25-0.20260601142114-9246436fffe8 \
 	github.com/cyphar/filepath-securejoin							 v0.6.1 \
 	github.com/davecgh/go-spew								 v1.1.1 \
 	github.com/dchest/siphash								 v1.2.3 \
@@ -395,6 +396,7 @@ MODGO_MODFILES =	\
 	cel.dev/expr										 v0.24.0 \
 	cel.dev/expr										 v0.25.3 \
 	charm.land/bubbletea/v2									 v2.0.8 \
+	charm.land/cvt										 v1.0.0 \
 	charm.land/lipgloss/v2									 v2.0.1 \
 	charm.land/lipgloss/v2									 v2.0.4 \
 	charm.land/lipgloss/v2									 v2.0.5 \
@@ -463,11 +465,12 @@ MODGO_MODFILES =	\
 	github.com/charmbracelet/ultraviolet							 v0.0.0-20260205113103-524a6607adb8 \
 	github.com/charmbracelet/ultraviolet							 v0.0.0-20260703014108-f5a850f9c2b7 \
 	github.com/charmbracelet/ultraviolet							 v0.0.0-20260811164956-006e29f97886 \
-	github.com/charmbracelet/ultraviolet							 v0.0.0-20261125122737-8ed499892fb4 \
+	github.com/charmbracelet/ultraviolet							 v0.0.0-20261204153200-39a299002c94 \
 	github.com/charmbracelet/x/ansi								 v0.11.6 \
 	github.com/charmbracelet/x/ansi								 v0.11.7 \
 	github.com/charmbracelet/x/ansi								 v0.11.8 \
 	github.com/charmbracelet/x/ansi								 v0.11.9 \
+	github.com/charmbracelet/x/ansi								 v0.12.0 \
 	github.com/charmbracelet/x/exp/golden							 v0.0.0-20241212170349-ad4b7ae0f25f \
 	github.com/charmbracelet/x/exp/golden							 v0.0.0-20250806222409-83e3a29d542f \
 	github.com/charmbracelet/x/exp/slice							 v0.0.0-20250327172914-2fdc97757edf \
@@ -476,6 +479,7 @@ MODGO_MODFILES =	\
 	github.com/clipperhouse/uax29/v2							 v2.5.0 \
 	github.com/cncf/xds/go									 v0.0.0-20250501225837-2ac532fd4443 \
 	github.com/cpuguy83/go-md2man/v2							 v2.0.6 \
+	github.com/creack/pty									 v1.1.24 \
 	github.com/davecgh/go-spew								 v1.1.0 \
 	github.com/dustin/go-humanize								 v1.0.1 \
 	github.com/ebitengine/purego								 v0.10.1 \
