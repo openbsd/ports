@@ -2,9 +2,9 @@ COMMENT=	fast BSD-licensed data compression
 
 GH_ACCOUNT=	lz4
 GH_PROJECT=	lz4
-GH_TAGNAME=	v1.11.1
+GH_TAGNAME=	v1.12.0
 
-SHARED_LIBS=	lz4                       3.3
+SHARED_LIBS=	lz4	3.4
 
 CATEGORIES=	archivers
 

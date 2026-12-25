@@ -4,7 +4,7 @@ must produce exit status 54.
 Index: tests/cli/test-lz4-multithread.sh
 --- tests/cli/test-lz4-multithread.sh.orig
 +++ tests/cli/test-lz4-multithread.sh
-@@ -165,7 +165,7 @@ compressModified() {
+@@ -192,7 +192,7 @@ compressModified() {
  # content already read is rewritten : memory-mapped input, read again, would be inconsistent (error 54) ;
  # except on macOS, where a private mapping keeps the content as opened : then the output is valid
  compressModified "" rewriteStart
