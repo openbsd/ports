@@ -4,8 +4,8 @@ https://github.com/openai/codex/issues/48050
 Index: codex-rs/features/src/lib.rs
 --- codex-rs/features/src/lib.rs.orig
 +++ codex-rs/features/src/lib.rs
-@@ -1280,7 +1280,7 @@ pub const FEATURES: &[FeatureSpec] = &[
-         id: Feature::DaemonAutoStart,
+@@ -1298,7 +1298,7 @@ pub const FEATURES: &[FeatureSpec] = &[
+         audience: Audience::General,
          key: "daemon_auto_start",
          stage: Stage::Stable,
 -        default_enabled: true,
