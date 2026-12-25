@@ -421,10 +421,12 @@ libexec/git/mergetools/xxdiff
 @man man/man7/giteveryday.7
 @man man/man7/gitfaq.7
 @man man/man7/gitglossary.7
+@man man/man7/gitmergeconflicts.7
 @man man/man7/gitnamespaces.7
 @man man/man7/gitpacking.7
 @man man/man7/gitremote-helpers.7
 @man man/man7/gitrevisions.7
+@man man/man7/gitsecurityboundary.7
 @man man/man7/gitsubmodules.7
 @man man/man7/gittutorial-2.7
 @man man/man7/gittutorial.7
@@ -453,6 +455,8 @@ share/git-core/templates/hooks/sendemail-validate.sample
 share/git-core/templates/hooks/update.sample
 share/git-core/templates/info/
 share/git-core/templates/info/exclude
+share/git-gui/lib/msgs/af.msg
+share/gitk/lib/msgs/af.msg
 share/gitweb/
 share/gitweb/README
 share/gitweb/gitweb.cgi
@@ -476,6 +480,7 @@ share/locale/is/
 share/locale/is/LC_MESSAGES/
 share/locale/is/LC_MESSAGES/git.mo
 share/locale/it/LC_MESSAGES/git.mo
+share/locale/ja/LC_MESSAGES/git.mo
 share/locale/ko/LC_MESSAGES/git.mo
 share/locale/pl/LC_MESSAGES/git.mo
 share/locale/pt_BR/LC_MESSAGES/git.mo

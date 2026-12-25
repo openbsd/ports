@@ -2,7 +2,7 @@ COMMENT-main =	distributed version control system
 COMMENT-svn =	subversion interoperability tools
 COMMENT-x11 =	graphical tools
 
-V =		2.56.1
+V =		2.98.0
 DISTNAME =	git-${V}
 CATEGORIES =	devel
 
