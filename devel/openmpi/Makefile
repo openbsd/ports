@@ -4,7 +4,7 @@ COMMENT =		open source MPI-3.1 implementation
 
 V =			5.0.11
 DISTNAME =		openmpi-$V
-REVISION =		0
+REVISION =		1
 
 SHARED_LIBS +=  hwloc			0.0 # 20.3
 SHARED_LIBS +=  mpi			10.0 # 70.6
@@ -50,6 +50,7 @@ CONFIGURE_ARGS +=	--enable-mca-no-build=op-avx \
 CONFIGURE_ENV +=	CPPFLAGS="-I${WRKDIR}/evcompat -I${LOCALBASE}/include" \
 			LDFLAGS="-L${LOCALBASE}/lib" \
 			enable_cairo=no \
+			enable_cpuid=no \
 			enable_gl=no \
 			enable_libudev=no \
 			enable_libxml2=no \

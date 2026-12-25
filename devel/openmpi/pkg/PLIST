@@ -4,7 +4,6 @@
 bin/hwloc-compress-dir
 @bin bin/hwloc-diff
 @bin bin/hwloc-distrib
-@bin bin/hwloc-gather-cpuid
 @bin bin/hwloc-info
 bin/hwloc-ls
 @bin bin/hwloc-patch
@@ -25,6 +24,8 @@ bin/mpifort
 bin/oshrun
 @bin bin/palloc
 @bin bin/pattrs
+@comment conflicts with lang/pcc/pcc
+@comment bin/pcc
 @bin bin/pctrl
 @bin bin/pevent
 @bin bin/plookup
@@ -395,7 +396,6 @@ lib/pmpi_f08_interfaces.mod
 @man man/man1/hwloc-compress-dir.1
 @man man/man1/hwloc-diff.1
 @man man/man1/hwloc-distrib.1
-@man man/man1/hwloc-gather-cpuid.1
 @man man/man1/hwloc-info.1
 @man man/man1/hwloc-ls.1
 @man man/man1/hwloc-patch.1
