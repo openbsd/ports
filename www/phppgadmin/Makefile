@@ -1,6 +1,6 @@
 COMMENT=	tool to handle the administration of PostgreSQL over the web
 
-V=		7.14.8
+V=		7.14.9
 GH_ACCOUNT=	ReimuHakurei
 GH_PROJECT=	phpPgAdmin
 GH_TAGNAME=	v$V-mod
@@ -26,8 +26,6 @@ RUN_DEPENDS=	lang/php/${MODPHP_VERSION},-pgsql
 do-install:
 	@cp -Rp ${WRKDIST} ${INSTDIR}
 	@chown -R ${SHAREOWN}:${SHAREGRP} ${INSTDIR}
-
-post-install:
 	@rm -fr ${PREFIX}/phpPgAdmin/tests
 
 .include <bsd.port.mk>
