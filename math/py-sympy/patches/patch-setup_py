@@ -1,9 +1,7 @@
-Manual patch
-
 Index: setup.py
 --- setup.py.orig
 +++ setup.py
-@@ -328,7 +328,7 @@ if __name__ == '__main__':
+@@ -339,7 +339,7 @@ if __name__ == '__main__':
                'sympy.plotting.tests': ['test_region_*.png'],
                'sympy': ['py.typed']
                },

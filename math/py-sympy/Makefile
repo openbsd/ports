@@ -1,9 +1,8 @@
 COMMENT =		computer algebra system (CAS) in Python
 
-MODPY_DISTV =	1.12
+MODPY_DISTV =		1.14.0
 DISTNAME =		sympy-${MODPY_DISTV}
 PKGNAME =		py-${DISTNAME}
-REVISION =		3
 
 CATEGORIES =		math
 
@@ -20,8 +19,7 @@ MODPY_PYBUILD =		setuptools
 RUN_DEPENDS =		devel/ipython \
 			math/py-mpmath
 
-TEST_DEPENDS =		devel/py-test \
-			graphics/py-matplotlib \
+TEST_DEPENDS =		graphics/py-matplotlib \
 			math/py-numpy
 
 TEST_IS_INTERACTIVE =	X11
