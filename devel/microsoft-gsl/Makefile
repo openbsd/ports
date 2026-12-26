@@ -1,5 +1,5 @@
 COMMENT =		guidelines support library
-DIST_TUPLE =		github	microsoft	GSL	v5.0.0	.
+DIST_TUPLE =		github	microsoft	GSL	v5.0.1	.
 # must not be gsl-*, devel/gsl already exists
 PKGNAME =		microsoft-${DISTNAME:L}
 CATEGORIES =		devel
