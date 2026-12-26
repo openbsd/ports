@@ -29,7 +29,7 @@ Index: src/Makefile
  ifeq ($(uname_S),SunOS)
  	# SunOS
  	ifeq ($(findstring -m32,$(FINAL_CFLAGS)),)
-@@ -527,7 +517,7 @@ distclean: clean
+@@ -539,7 +529,7 @@ distclean: clean
  .PHONY: distclean
  
  test: $(REDIS_SERVER_NAME) $(REDIS_CHECK_AOF_NAME) $(REDIS_CLI_NAME) $(REDIS_BENCHMARK_NAME) module_tests

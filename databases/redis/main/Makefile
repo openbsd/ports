@@ -1,7 +1,6 @@
 COMMENT=	persistent key-value database
 
-DISTNAME=	redis-8.10.3
-REVISION=	0
+DISTNAME=	redis-8.12.2
 
 FIX_EXTRACT_PERMISSIONS= Yes
 
@@ -23,8 +22,11 @@ MAKE_FLAGS=	BUILD_TLS=yes \
 MAKE_FLAGS +=	CCCOLOR= LINKCOLOR= SRCCOLOR= \
 		BINCOLOR= MAKECOLOR= ENDCOLOR=
 
-# otherwise it tries to build modules with extra deps, and fails the build
+FAKE_FLAGS=	PREFIX=${TRUEPREFIX}
+
+# otherwise it tries to build/install modules with extra deps, and fails
 ALL_TARGET=	build redis
+FAKE_TARGET=	deploy redis
 
 post-install:
 	${INSTALL_DATA_DIR} ${PREFIX}/share/examples/redis

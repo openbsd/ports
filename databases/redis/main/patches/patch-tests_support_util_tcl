@@ -1,7 +1,7 @@
 Index: tests/support/util.tcl
 --- tests/support/util.tcl.orig
 +++ tests/support/util.tcl
-@@ -776,7 +776,7 @@ proc get_proc_job {pid} {
+@@ -1022,7 +1022,7 @@ proc get_proc_job {pid} {
      if {[get_system_name] eq {sunos}} {
          return [exec ps -l -p $pid]
      } else {
@@ -10,7 +10,7 @@ Index: tests/support/util.tcl
      }
  }
  
-@@ -815,7 +815,7 @@ proc resume_process {pid} {
+@@ -1061,7 +1061,7 @@ proc resume_process {pid} {
          [string match "R*" [exec ps -o state= -p $pid]] ||
          [string match "S*" [exec ps -o state= -p $pid]]
      } else {
