@@ -1,13 +1,15 @@
 COMMENT =		low-calorie MIME generator
 
-DISTNAME =		MIME-Lite-3.033
+CPAN_AUTHOR =		RJBS
+DISTNAME =		MIME-Lite-3.039
 CATEGORIES =		mail
 
 PERMIT_PACKAGE =	Yes
 
 RUN_DEPENDS =		mail/p5-Email-Date-Format \
 			mail/p5-MIME-Types \
-			mail/p5-Mail-Tools
+			mail/p5-Mail-Tools \
+			security/p5-Crypt-SysRandom
 
 BUILD_DEPENDS =		${RUN_DEPENDS}
 
