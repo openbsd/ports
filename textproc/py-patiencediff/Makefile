@@ -2,13 +2,12 @@ COMMENT=	Python implementation of the patiencediff algorithm
 
 ONLY_FOR_ARCHS=	${RUST_ARCHS}
 
-MODPY_DISTV=	0.2.19
+MODPY_DISTV=	1.0.2
 # use github; sdist is missing Cargo.lock
 GH_ACCOUNT=	breezy-team
 GH_PROJECT=	patiencediff
 GH_TAGNAME=	v${MODPY_DISTV}
 PKGNAME=	py-${DISTNAME}
-REVISION=	0
 
 CATEGORIES=	textproc
 
