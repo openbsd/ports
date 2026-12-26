@@ -1,6 +1,6 @@
 COMMENT =	open decentralized synchronization utility
 
-V =		2.1.5
+V =		2.2.0
 DISTNAME =	syncthing-${V}
 DISTFILES =	syncthing-source-v${V}${EXTRACT_SUFX}
 
