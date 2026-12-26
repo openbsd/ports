@@ -1,6 +1,7 @@
-COMMENT = 	interface to RSS and Atom feeds
+COMMENT =	interface to RSS and Atom feeds
 
-DISTNAME =	XML-Feed-1.0.1
+DISTNAME =	XML-Feed-v1.0.2
+PKGNAME =	p5-${DISTNAME:S/v//}
 CPAN_AUTHOR =	DAVECROSS
 
 CATEGORIES =	www textproc
