@@ -1,6 +1,6 @@
 COMMENT =	modules to parse and extract information from HTML
 
-DISTNAME =	HTML-Parser-3.86
+DISTNAME =	HTML-Parser-3.87
 CPAN_AUTHOR =	OALDERS
 
 CATEGORIES =	www
