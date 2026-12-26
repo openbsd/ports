@@ -1,6 +1,6 @@
 COMMENT=	GUI for Borg Backup
 
-MODPY_DISTV=	0.12.2
+MODPY_DISTV=	0.12.3
 DISTNAME=	vorta-${MODPY_DISTV}
 
 CATEGORIES=	sysutils
