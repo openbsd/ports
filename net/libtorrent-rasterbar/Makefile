@@ -1,16 +1,13 @@
 COMMENT =		C++ library implementing a BitTorrent client
 
-V =			2.0.11
+V =			2.1.3
 DISTNAME =		libtorrent-rasterbar-${V}
-REVISION =		0
 
-SHARED_LIBS +=		torrent-rasterbar 10.0
+SHARED_LIBS +=		torrent-rasterbar 11.0
 
 CATEGORIES =		net devel
 
 HOMEPAGE =		https://libtorrent.org/
-
-MAINTAINER =		Klemens Nanni <kn@openbsd.org>
 
 # BSD3
 PERMIT_PACKAGE =	Yes
@@ -33,7 +30,8 @@ COMPILER =		base-clang ports-gcc
 
 CONFIGURE_STYLE =	cmake
 CONFIGURE_ARGS =	-Dpython-bindings=ON \
-			-Dbuild_tests=ON
+			-Dbuild_tests=ON \
+			-Dwebtorrent=OFF
 
 # everything (shared library, python module/bindings) except tests
 ALL_TARGET =		torrent-rasterbar \
