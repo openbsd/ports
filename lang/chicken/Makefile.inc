@@ -1,6 +1,6 @@
 COMMENT=	practical and portable Scheme system
 
-V=		6.0.0
+V=		6.1.0
 DISTNAME=	chicken-${V}
 
 MAINTAINER=	Timo Myyra <timo.myyra@bittivirhe.fi>

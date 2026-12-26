@@ -1,4 +1,4 @@
-SHARED_LIBS=	chicken	9.0 # 12
+SHARED_LIBS=	chicken	10.0 # 12
 
 TEST_TARGET=	check
 TEST_DEPENDS=	${BUILD_PKGPATH}
