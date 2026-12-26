@@ -1,6 +1,6 @@
 COMMENT=	Python binding of libdiscid
 
-MODPY_DISTV=	1.4.2
+MODPY_DISTV=	1.5.0
 DISTNAME=	discid-${MODPY_DISTV}
 PKGNAME=	py-${DISTNAME}
 
