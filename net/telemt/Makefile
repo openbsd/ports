@@ -1,6 +1,6 @@
 COMMENT =		MTProxy for Telegram
 CATEGORIES =		net
-DIST_TUPLE =		github	telemt	telemt	3.5.14	.
+DIST_TUPLE =		github	telemt	telemt	3.5.17	.
 
 MAINTAINER =		Klemens Nanni <kn@openbsd.org>
 
