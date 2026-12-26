@@ -1,6 +1,6 @@
 COMMENT =		securely transfer data between computers
 
-DIST_TUPLE =		github	magic-wormhole	magic-wormhole	0.24.0	.
+DIST_TUPLE =		github	magic-wormhole	magic-wormhole	0.25.0	.
 
 HOMEPAGE =		https://magic-wormhole.readthedocs.io
 
@@ -8,8 +8,6 @@ CATEGORIES =		net
 
 # MIT
 PERMIT_PACKAGE =	Yes
-
-MAINTAINER =		Klemens Nanni <kn@openbsd.org>
 
 MODULES =		lang/python
 MODPY_PYBUILD =		setuptools
@@ -41,11 +39,5 @@ RUN_DEPENDS =		archivers/py-zipstream-ng \
 TEST_DEPENDS =		devel/py-mock \
 			devel/py-txaio \
 			devel/pyflakes
-
-post-install:
-	${INSTALL_DATA} -D ${PREFIX}/{wormhole_complete.bash,share/bash-completion/completions/wormhole}
-	${INSTALL_DATA} -D ${PREFIX}/{wormhole_complete.fish,share/fish/vendor_completions.d/wormhole.fish}
-	${INSTALL_DATA} -D ${PREFIX}/{wormhole_complete.zsh,share/zsh/site-functions/_wormhole}
-	rm -f ${PREFIX}/wormhole_complete.*sh
 
 .include <bsd.port.mk>
