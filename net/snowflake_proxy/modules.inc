@@ -63,7 +63,7 @@ MODGO_MODULES =	\
 	github.com/onsi/gomega							 v1.17.0 \
 	github.com/patrickmn/go-cache						 v2.1.0+incompatible \
 	github.com/pion/datachannel						 v1.6.2 \
-	github.com/pion/dtls/v3							 v3.1.5 \
+	github.com/pion/dtls/v3							 v3.1.14 \
 	github.com/pion/ice/v4							 v4.4.1 \
 	github.com/pion/interceptor						 v0.1.47 \
 	github.com/pion/logging							 v0.2.4 \
@@ -77,6 +77,7 @@ MODGO_MODULES =	\
 	github.com/pion/stun/v3							 v3.1.6 \
 	github.com/pion/transport/v3						 v3.1.1 \
 	github.com/pion/transport/v4						 v4.1.0 \
+	github.com/pion/transport/v5						 v5.0.0 \
 	github.com/pion/turn/v5							 v5.0.12 \
 	github.com/pion/webrtc/v4						 v4.2.18 \
 	github.com/pkg/errors							 v0.9.1 \
@@ -95,8 +96,8 @@ MODGO_MODULES =	\
 	github.com/smartystreets/goconvey					 v1.8.1 \
 	github.com/spf13/cobra							 v1.9.1 \
 	github.com/spf13/pflag							 v1.0.6 \
-	github.com/stretchr/objx						 v0.5.2 \
-	github.com/stretchr/testify						 v1.11.1 \
+	github.com/stretchr/objx						 v0.5.3 \
+	github.com/stretchr/testify						 v1.12.1 \
 	github.com/theodorsm/covert-dtls					 v1.5.1 \
 	github.com/tjfoc/gmsm							 v1.4.1 \
 	github.com/txthinking/runnergroup					 v0.0.0-20250224021307-5864ffeb65ae \
@@ -113,11 +114,12 @@ MODGO_MODULES =	\
 	gitlab.torproject.org/tpo/anti-censorship/pluggable-transports/ptutil	 v0.0.0-20250815012447-418f76dcf315 \
 	go.uber.org/goleak							 v1.3.0 \
 	go.yaml.in/yaml/v2							 v2.4.4 \
-	golang.org/x/crypto							 v0.59.0 \
+	go.yaml.in/yaml/v3							 v3.0.5 \
+	golang.org/x/crypto							 v0.60.0 \
 	golang.org/x/exp							 v0.0.0-20190121172915-509febef88a4 \
 	golang.org/x/lint							 v0.0.0-20190313153728-d0100b6bd8b3 \
 	golang.org/x/mod							 v0.42.0 \
-	golang.org/x/net							 v0.62.0 \
+	golang.org/x/net							 v0.64.0 \
 	golang.org/x/oauth2							 v0.36.0 \
 	golang.org/x/sync							 v0.25.0 \
 	golang.org/x/sys							 v0.50.0 \
@@ -178,6 +180,7 @@ MODGO_MODFILES =	\
 	github.com/miekg/dns								 v1.1.51 \
 	github.com/pion/dtls/v3								 v3.1.2 \
 	github.com/pion/dtls/v3								 v3.1.4 \
+	github.com/pion/dtls/v3								 v3.1.5 \
 	github.com/pion/ice/v4								 v4.4.0 \
 	github.com/pion/sctp								 v1.10.0 \
 	github.com/pion/srtp/v3								 v3.0.12 \
@@ -194,6 +197,7 @@ MODGO_MODFILES =	\
 	github.com/smarty/assertions							 v1.15.0 \
 	github.com/smartystreets/goconvey						 v1.6.4 \
 	github.com/stretchr/testify							 v1.10.0 \
+	github.com/stretchr/testify							 v1.11.1 \
 	github.com/stretchr/testify							 v1.6.1 \
 	github.com/txthinking/runnergroup						 v0.0.0-20210608031112-152c7c4432bf \
 	github.com/yuin/goldmark							 v1.3.5 \
@@ -207,7 +211,6 @@ MODGO_MODFILES =	\
 	golang.org/x/crypto								 v0.36.0 \
 	golang.org/x/crypto								 v0.45.0 \
 	golang.org/x/crypto								 v0.48.0 \
-	golang.org/x/crypto								 v0.58.0 \
 	golang.org/x/lint								 v0.0.0-20181026193005-c67002cb31c3 \
 	golang.org/x/lint								 v0.0.0-20190227174305-5b3e6a55c961 \
 	golang.org/x/mod								 v0.20.0 \
@@ -237,6 +240,7 @@ MODGO_MODFILES =	\
 	golang.org/x/net								 v0.50.0 \
 	golang.org/x/net								 v0.57.0 \
 	golang.org/x/net								 v0.61.0 \
+	golang.org/x/net								 v0.63.0 \
 	golang.org/x/oauth2								 v0.0.0-20180821212333-d2e6202438be \
 	golang.org/x/sync								 v0.0.0-20180314180146-1d60e4601c6f \
 	golang.org/x/sync								 v0.0.0-20181108010431-42b317875d0f \
@@ -274,7 +278,6 @@ MODGO_MODFILES =	\
 	golang.org/x/term								 v0.0.0-20210927222741-03fcf44c2211 \
 	golang.org/x/term								 v0.0.0-20220411215600-e5f449aeb171 \
 	golang.org/x/term								 v0.2.0 \
-	golang.org/x/term								 v0.47.0 \
 	golang.org/x/text								 v0.19.0 \
 	golang.org/x/text								 v0.23.0 \
 	golang.org/x/text								 v0.3.0 \
@@ -282,7 +285,6 @@ MODGO_MODFILES =	\
 	golang.org/x/text								 v0.3.7 \
 	golang.org/x/text								 v0.4.0 \
 	golang.org/x/text								 v0.40.0 \
-	golang.org/x/text								 v0.43.0 \
 	golang.org/x/time								 v0.14.0 \
 	golang.org/x/tools								 v0.0.0-20180917221912-90fa682c2a6e \
 	golang.org/x/tools								 v0.0.0-20190114222345-bf090417da8b \
@@ -314,6 +316,5 @@ MODGO_MODFILES =	\
 	google.golang.org/protobuf							 v1.23.0 \
 	google.golang.org/protobuf							 v1.34.2 \
 	google.golang.org/protobuf							 v1.36.6 \
-	gopkg.in/check.v1								 v0.0.0-20161208181325-20d25e280405 \
 	honnef.co/go/tools								 v0.0.0-20190102054323-c2f93a96b099
 
