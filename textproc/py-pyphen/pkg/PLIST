@@ -5,9 +5,6 @@ lib/python${MODPY_VERSION}/site-packages/pyphen-${MODPY_DISTV}.dist-info/METADAT
 lib/python${MODPY_VERSION}/site-packages/pyphen-${MODPY_DISTV}.dist-info/RECORD
 lib/python${MODPY_VERSION}/site-packages/pyphen-${MODPY_DISTV}.dist-info/WHEEL
 lib/python${MODPY_VERSION}/site-packages/pyphen-${MODPY_DISTV}.dist-info/licenses/
-lib/python${MODPY_VERSION}/site-packages/pyphen-${MODPY_DISTV}.dist-info/licenses/COPYING.GPL
-lib/python${MODPY_VERSION}/site-packages/pyphen-${MODPY_DISTV}.dist-info/licenses/COPYING.LGPL
-lib/python${MODPY_VERSION}/site-packages/pyphen-${MODPY_DISTV}.dist-info/licenses/COPYING.MPL
 lib/python${MODPY_VERSION}/site-packages/pyphen-${MODPY_DISTV}.dist-info/licenses/LICENSE
 lib/python${MODPY_VERSION}/site-packages/pyphen/__init__.py
 lib/python${MODPY_VERSION}/site-packages/pyphen/${MODPY_PYCACHE}/
@@ -33,6 +30,7 @@ lib/python${MODPY_VERSION}/site-packages/pyphen/dictionaries/README_hyph_hr_HR.t
 lib/python${MODPY_VERSION}/site-packages/pyphen/dictionaries/README_hyph_hu_HU.txt
 lib/python${MODPY_VERSION}/site-packages/pyphen/dictionaries/README_hyph_is.txt
 lib/python${MODPY_VERSION}/site-packages/pyphen/dictionaries/README_hyph_it_IT.txt
+lib/python${MODPY_VERSION}/site-packages/pyphen/dictionaries/README_hyph_lij_IT.txt
 lib/python${MODPY_VERSION}/site-packages/pyphen/dictionaries/README_hyph_lt_LT.txt
 lib/python${MODPY_VERSION}/site-packages/pyphen/dictionaries/README_hyph_lv_LV.txt
 lib/python${MODPY_VERSION}/site-packages/pyphen/dictionaries/README_hyph_pl_PL.txt
@@ -72,6 +70,7 @@ lib/python${MODPY_VERSION}/site-packages/pyphen/dictionaries/hyph_id_ID.dic
 lib/python${MODPY_VERSION}/site-packages/pyphen/dictionaries/hyph_is.dic
 lib/python${MODPY_VERSION}/site-packages/pyphen/dictionaries/hyph_it_IT.dic
 lib/python${MODPY_VERSION}/site-packages/pyphen/dictionaries/hyph_kn_IN.dic
+lib/python${MODPY_VERSION}/site-packages/pyphen/dictionaries/hyph_lij_IT.dic
 lib/python${MODPY_VERSION}/site-packages/pyphen/dictionaries/hyph_lt.dic
 lib/python${MODPY_VERSION}/site-packages/pyphen/dictionaries/hyph_lv_LV.dic
 lib/python${MODPY_VERSION}/site-packages/pyphen/dictionaries/hyph_mn_MN.dic
