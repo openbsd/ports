@@ -1,11 +1,12 @@
 Index: Makefile
 --- Makefile.orig
 +++ Makefile
-@@ -43,6 +43,7 @@ CPPFLAGS += -DVERSION=\"$(VERSION)\"
+@@ -38,7 +38,7 @@ VERSION=$(shell sed -n <NEWS.adoc '/::/s/^\([0-9][^:]*
  
- # Enable this for multithreading.
- CFLAGS += -pthread
-+LDFLAGS += -pthread
- CPPFLAGS += -DTHREADS
+ all: cvs-fast-export man html
  
- # Optimizing for speed. Un-comment for testing Linux build
+-GOFLAGS=-ldflags='-X main.version=$(VERSION)'
++GOFLAGS=-ldflags='-X main.version=$(VERSION)' -p=1 -v
+ cvs-fast-export: cvs-fast-export.go go.mod go.sum
+ 	go build $(GOFLAGS) -o cvs-fast-export cvs-fast-export.go
+ 
