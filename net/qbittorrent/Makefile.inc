@@ -1,4 +1,4 @@
-VER =		5.3.0
+VER =		5.3.2
 DISTNAME =	qbittorrent-${VER}
 
 DIST_SUBDIR =	qbittorrent
@@ -6,8 +6,6 @@ DIST_SUBDIR =	qbittorrent
 CATEGORIES ?=	net
 
 HOMEPAGE ?=	https://www.qbittorrent.org
-
-MAINTAINER =	Klemens Nanni <kn@openbsd.org>
 
 # GPLv2
 PERMIT_PACKAGE =	Yes
