@@ -416,7 +416,7 @@ SHA256 (cargo/zopfli-0.8.4.tar.gz) = qvf8XTDChIPZOAXEpeErBbu1JAf6Z8X4vVUjdM0B+xE
 SHA256 (cargo/zstd-0.14.5.tar.gz) = RlywgcrDooqE71R3Atuh/g9KnyLk5XoLZ1zu4CjCr4A=
 SHA256 (cargo/zstd-safe-8.4.0.tar.gz) = mwm93ZLFO5GDP03wPg6gfgLYNnz80Vo7ms2pT8Jz95M=
 SHA256 (cargo/zstd-sys-2.2.0+zstd.1.6.0.tar.gz) = w/QInNpt2k3EPEPdn4lkFABk/S91Lz2kbDpIPDwXUWA=
-SHA256 (maturin-1.17.0.tar.gz) = dyCITWBKK8+i/BunrxYLWTfvV0abWMbjW348lIQn3yo=
+SHA256 (maturin-1.17.1.tar.gz) = +VH3R37xBUTzGZPHmTvi4SBpCeNBlBhwy1jxlnorR10=
 SIZE (cargo/adler2-2.0.1.tar.gz) = 13366
 SIZE (cargo/aho-corasick-1.1.5.tar.gz) = 184315
 SIZE (cargo/allocator-api2-0.2.22.tar.gz) = 64324
@@ -835,4 +835,4 @@ SIZE (cargo/zopfli-0.8.4.tar.gz) = 52551
 SIZE (cargo/zstd-0.14.5.tar.gz) = 63923
 SIZE (cargo/zstd-safe-8.4.0.tar.gz) = 77114
 SIZE (cargo/zstd-sys-2.2.0+zstd.1.6.0.tar.gz) = 809185
-SIZE (maturin-1.17.0.tar.gz) = 964820
+SIZE (maturin-1.17.1.tar.gz) = 965257
