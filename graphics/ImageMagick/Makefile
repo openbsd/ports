@@ -2,7 +2,7 @@ COMMENT=	image processing tools
 
 GH_ACCOUNT=	ImageMagick
 GH_PROJECT=	ImageMagick6
-GH_TAGNAME=	6.9.13-63
+GH_TAGNAME=	6.9.13-64
 # move to ${GH_TAGNAME:S/-/pl/} with 6.9.14+?
 PKGNAME=	ImageMagick-${GH_TAGNAME:S/-/./}
 
