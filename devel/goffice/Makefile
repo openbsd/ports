@@ -1,3 +1,5 @@
+ONLY_FOR_ARCHS= ${RUST_ARCHS}
+
 COMMENT=	document centric objects and utilities
 
 GNOME_PROJECT=	goffice
