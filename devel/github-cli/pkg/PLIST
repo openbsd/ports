@@ -54,6 +54,13 @@
 @man man/man1/gh-discussion-list.1
 @man man/man1/gh-discussion-view.1
 @man man/man1/gh-discussion.1
+@man man/man1/gh-event-listen.1
+@man man/man1/gh-event-subscription-create.1
+@man man/man1/gh-event-subscription-delete.1
+@man man/man1/gh-event-subscription-list.1
+@man man/man1/gh-event-subscription-view.1
+@man man/man1/gh-event-subscription.1
+@man man/man1/gh-event.1
 @man man/man1/gh-extension-browse.1
 @man man/man1/gh-extension-create.1
 @man man/man1/gh-extension-exec.1
@@ -75,6 +82,13 @@
 @man man/man1/gh-gpg-key-delete.1
 @man man/man1/gh-gpg-key-list.1
 @man man/man1/gh-gpg-key.1
+@man man/man1/gh-issue-artifact-create.1
+@man man/man1/gh-issue-artifact-delete.1
+@man man/man1/gh-issue-artifact-download.1
+@man man/man1/gh-issue-artifact-edit.1
+@man man/man1/gh-issue-artifact-list.1
+@man man/man1/gh-issue-artifact-view.1
+@man man/man1/gh-issue-artifact.1
 @man man/man1/gh-issue-close.1
 @man man/man1/gh-issue-comment.1
 @man man/man1/gh-issue-create.1
