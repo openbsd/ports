@@ -2,7 +2,7 @@ Unbreak CMake config file.
 Index: gwenhywfar-config.cmake.in
 --- gwenhywfar-config.cmake.in.orig
 +++ gwenhywfar-config.cmake.in
-@@ -28,7 +28,7 @@ if(WIN32)
+@@ -29,7 +29,7 @@ if(WIN32)
  elseif(APPLE)
      set_and_check(GWENHYWFAR_LIBRARIES "@libdir@/libgwenhywfar.@GWENHYWFAR_SO_EFFECTIVE@.dylib")
  else()

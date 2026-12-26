@@ -1,7 +1,7 @@
 Index: gui/cpp/gwengui-cpp-config.cmake.in
 --- gui/cpp/gwengui-cpp-config.cmake.in.orig
 +++ gui/cpp/gwengui-cpp-config.cmake.in
-@@ -30,7 +30,7 @@ if(WIN32)
+@@ -31,7 +31,7 @@ if(WIN32)
  elseif(APPLE)
      set_and_check(GWENGUI_CPP_LIBRARIES "@libdir@/libgwengui-cpp.dylib")
  else()

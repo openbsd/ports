@@ -2,7 +2,7 @@ COMMENT-main=	helper library for networking and security applications
 COMMENT-gtk3=	gwenhywfar GTK+3 support library
 COMMENT-qt6=	gwenhywfar Qt6 support library
 
-V=		5.14.4
+V=		5.14.6
 DISTNAME=	gwenhywfar-${V}
 
 PKGNAME-gtk3=	gwenhywfar-gtk3-${V}
@@ -54,13 +54,13 @@ WANTLIB-qt6 += ogg opus p11-kit pciaccess pcre2-16 pcre2-8 png proxy
 WANTLIB-qt6 += pulse sndfile ssl tasn1 unistring vorbis vorbisenc
 WANTLIB-qt6 += xcb xcb-dri2 xcb-dri3 xcb-glx xcb-present xcb-randr
 WANTLIB-qt6 += xcb-shm xcb-sync xcb-xfixes xkbcommon xshmfence z zstd
-WANTLIB-qt6 += Qt6SerialPort
+WANTLIB-qt6 += Qt6SerialPort va va-drm
 
 .if ${MACHINE_ARCH} == "amd64" || ${MACHINE_ARCH} == "i386"
 WANTLIB-qt6 += drm_amdgpu drm_intel
 .endif
 
-SITES=			https://www.aquamaniac.de/rdm/attachments/download/664/
+SITES=			https://www.aquamaniac.de/rdm/attachments/download/672/
 
 MODULES=		x11/qt6
 
