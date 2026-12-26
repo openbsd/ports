@@ -1,5 +1,6 @@
---- index.html.orig	Wed May 26 22:40:45 2004
-+++ index.html	Thu Sep 23 10:17:05 2004
+Index: index.html
+--- index.html.orig
++++ index.html
 @@ -5,9 +5,11 @@
  <center>
  <table border="0">
@@ -20,7 +21,7 @@
  <ul>
  <table border="0">
    <tr><td><a href="OSDevWithCVS_3E.pdf"
-@@ -32,6 +35,7 @@ is available under the <a href="http://w
+@@ -32,6 +35,7 @@ is available under the <a href="http://www.gnu.org/cop
    </tr>
  </table>
  </ul>
@@ -28,7 +29,7 @@
  
  <p>Thanks to Jan Wolff for transforming the original PDFs from <a
  href="http://www.paraglyphpress.com">Paraglyph Press</a> into this
-@@ -126,7 +130,7 @@ able to offer it in several formats besi
+@@ -126,7 +130,7 @@ able to offer it in several formats besides PDF:
  <p>
  <li> On-line <a href="cvsbook.html">HTML</a>.
  </p>
@@ -37,7 +38,7 @@
  <p>
  <li> Downloadable <a href="cvsbook.html.gz">HTML</a> (single .gz file)
  <li> Downloadable <a href="cvsbook.html.zip">HTML</a> (single .zip file)
-@@ -159,7 +163,7 @@ able to offer it in several formats besi
+@@ -159,7 +163,7 @@ able to offer it in several formats besides PDF:
  <li> <a href="cvsbook-1.21-all.zip">Everything</a> (.zip)
       (Same as above, but in Zip format.) </li>
  </p>

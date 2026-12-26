@@ -1,15 +1,14 @@
 COMMENT=	the definitive guide to CVS
 
 V=		1.21
-DISTNAME=	cvsbook-${V}-all
-PKGNAME=	cvs-guide-${V}
-REVISION=	0
+DISTFILES=	cvsbook-${V}{cvsbook-${V}-1}-all.tar.gz
+PKGNAME=	cvs-guide-${V}pl1
 CATEGORIES=	books
 SITES=		http://cvsbook.red-bean.com/
 
 HOMEPAGE=	http://cvsbook.red-bean.com/
 
-# GPL
+# GPLv2
 PERMIT_PACKAGE=	Yes
 
 WRKDIST=	${WRKDIR}/cvsbook-${V}
@@ -33,5 +32,5 @@ do-install:
 .for i in ${PRINT_DOCS}
 	${INSTALL_DATA} ${WRKSRC}/${i} ${INSTALL_LOC}/print
 .endfor
-	
+
 .include <bsd.port.mk>
