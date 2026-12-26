@@ -19,40 +19,7 @@ Index: doc/screen.1
  This can also be defined through the \*Qdeflogin\*U .screenrc command.
  .TP 5
  .BR \-ls " [" \fImatch ]
-@@ -787,7 +787,7 @@ in the environment variable $SCREENDIR.
- When
- .I screen
- is invoked, it executes initialization commands from the files
--\*Q/usr/local/etc/screenrc\*U and
-+\*Q${SYSCONFDIR}/screenrc\*U and
- \*Q.screenrc\*U in the user's home directory. These are the \*Qprogrammer's
- defaults\*U that can be overridden in the following ways: for the
- global screenrc file 
-@@ -2052,7 +2052,7 @@ when seeing proper escape sequence. See also "TITLES (
- The echo command may be used to annoy 
- .I screen
- users with a 'message of the
--day'. Typically installed in a global /local/etc/screenrc. 
-+day'. Typically installed in a global ${SYSCONFDIR}/screenrc.
- The option \*Q\-n\*U may be used to suppress the line feed.
- See also \*Qsleep\*U.
- Echo is also useful for online checking of environment variables.
-@@ -5200,12 +5200,12 @@ Examples in the 
- .I screen
- distribution package for private and global initialization files.
- .IP $SYSSCREENRC
--.IP /usr/local/etc/screenrc
-+.IP ${SYSCONFDIR}/screenrc
- .I screen
- initialization commands
- .IP $SCREENRC
- .IP $HOME/.screenrc
--Read in after /usr/local/etc/screenrc
-+Read in after ${SYSCONFDIR}/screenrc
- .IP $SCREENDIR/S\-<login>
- .IP $HOME/.screen
- Socket directories (default)
-@@ -5226,7 +5226,7 @@ Output log files created by the log function
+@@ -5249,7 +5249,7 @@ Output log files created by the log function
  or
  .IP /etc/termcap
  Terminal capability databases
@@ -61,7 +28,7 @@ Index: doc/screen.1
  Login records
  .IP $LOCKPRG
  Program that locks a terminal.
-@@ -5344,9 +5344,9 @@ does not make use of hardware tabs.
+@@ -5370,9 +5370,9 @@ does not make use of hardware tabs.
  must be installed as set-uid with owner root on most systems in order
  to be able to correctly change the owner of the tty device file for
  each window.

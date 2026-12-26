@@ -1,6 +1,6 @@
 COMMENT=	multi-screen window manager
 
-DISTNAME=	screen-5.0.3
+DISTNAME=	screen-5.0.4
 CATEGORIES=	misc
 SITES=		${SITE_GNU:=screen/}
 
@@ -38,7 +38,6 @@ NO_TEST=	Yes
 
 pre-build:
 	ln -s ${LOCALBASE}/bin/gmakeinfo ${WRKDIR}/bin/makeinfo
-	${SUBST_CMD} ${WRKSRC}/doc/screen.1
 
 post-install:
 	cd ${PREFIX}/bin && mv -f screen-* screen
