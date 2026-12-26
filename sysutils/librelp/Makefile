@@ -1,8 +1,9 @@
 COMMENT =	reliable event logging protocol library
 
-DISTNAME =	librelp-2.0.0
+V =		2.0.1
+DISTNAME =	librelp-$V
 
-SHARED_LIBS +=  relp                      6.2 # 6.0
+SHARED_LIBS +=  relp                      6.3 # 7.0
 
 CATEGORIES =	sysutils
 
@@ -14,7 +15,7 @@ PERMIT_PACKAGE =	Yes
 WANTLIB =  gmp gnutls hogweed iconv idn2 intl nettle p11-kit pthread
 WANTLIB += tasn1 unistring crypto ssl
 
-SITES =		http://download.rsyslog.com/librelp/
+SITES =		https://github.com/rsyslog/librelp/releases/download/v$V/
 
 LIB_DEPENDS =	security/gnutls
 TEST_DEPENDS =	shells/bash \
