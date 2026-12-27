@@ -12,7 +12,7 @@ HOMEPAGE=	https://python-discid.readthedocs.org/
 PERMIT_PACKAGE=	Yes
 
 MODULES=	lang/python
-MODPY_PYBUILD=	setuptools
+MODPY_PYBUILD=	hatchling
 MODPY_PI=	Yes
 
 RUN_DEPENDS=	audio/libdiscid
