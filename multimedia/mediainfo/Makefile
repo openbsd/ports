@@ -1,6 +1,6 @@
 COMMENT=	utility for reading information from audio/video files
 
-VERSION=	26.10
+VERSION=	26.12
 PKGNAME=	mediainfo-${VERSION}
 CATEGORIES=	multimedia
 
@@ -31,6 +31,8 @@ AUTOCONF_DIR=	${WRKBUILD}
 
 WRKDIST=	${WRKDIR}/MediaInfo
 WRKBUILD=	${WRKSRC}/Project/GNU/CLI
+
+TEST_DEPENDS=	shells/bash
 
 post-build:
 	pod2man ${WRKSRC}/debian/mediainfo.pod ${WRKBUILD}/mediainfo.1
