@@ -1,7 +1,7 @@
 #! /usr/bin/perl
 
 # ex:ts=8 sw=4:
-# $OpenBSD: Quirks.pm,v 1.1879 2026/12/27 17:07:30 stsp Exp $
+# $OpenBSD: Quirks.pm,v 1.1880 2026/12/27 23:11:59 stsp Exp $
 #
 # Copyright (c) 2009 Marc Espie <espie@openbsd.org>
 #
@@ -63,6 +63,10 @@ my $base_exceptions = {
 	'pkgconf' => '/usr/bin/pkg-config',
 # 8.1
 	'got' => '/usr/bin/got',
+	'gotd' => '/usr/sbin/gotd',
+	'gotsysd' => '/usr/sbin/gotsysd',
+	'gotwebd' => '/usr/sbin/gotwebd',
+	'gitwrapper' => '/usr/bin/gitwrapper',
 };
 
 my $stem_extensions = {

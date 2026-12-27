@@ -3,7 +3,7 @@ CATEGORIES =	devel databases
 DISTFILES =
 
 # API.rev
-PKGNAME =	quirks-8.3
+PKGNAME =	quirks-8.4
 PKG_ARCH =	*
 MAINTAINER =	Marc Espie <espie@openbsd.org>
 
