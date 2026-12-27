@@ -3,6 +3,7 @@ COMMENT =		free live streaming and screen recording
 V =			32.2.2
 DIST_TUPLE =		github obsproject obs-studio ${V} .
 DIST_TUPLE +=		github simd-everywhere simde v0.8.2 simde
+REVISION =		0
 
 CATEGORIES =		multimedia x11
 
