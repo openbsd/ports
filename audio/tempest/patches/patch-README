@@ -1,23 +1,25 @@
---- README.orig	Sat Dec  1 18:45:25 2001
-+++ README	Mon Mar 18 08:20:34 2002
-@@ -112,15 +112,8 @@ o The Complete, Unofficial TEMPEST Infor
+Index: README
+--- README.orig
++++ README
+@@ -112,16 +112,9 @@ o The Complete, Unofficial TEMPEST Information Page, a
  
          http://www.eskimo.com/~joelm/tempest.html
  
 -Compiling and runnning
 -----------------------
--
++Running
++-------
+ 
 -you must have libSDL installed.
 -see http://www.devolution.com/~slouken/SDL/
 -
 -type
 -  ./configure
 -  make
-+Running
-+-------
- 
+-
  now start X11. make sure that you choose low colordepth this gives much higher speed !!!
  8 bpp is optimal.
+ if the cpu runs at 100% the music will slow down, i.e. short tunes will get longer than they
 @@ -140,7 +133,7 @@ dial close to 10 Megahertz
  
  now start

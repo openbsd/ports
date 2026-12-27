@@ -3,7 +3,9 @@ COMMENT=	sends AM radio signals using a monitor
 VERSION=	1.0.5
 DISTNAME=	tempest_for_eliza-${VERSION}
 PKGNAME=	tempest-${VERSION}
-REVISION=	6
+REVISION=	7
+# redirects for all of tempest_for_eliza-1.0.*.tar.gz
+PORTROACH=	ignore=1
 CATEGORIES=	audio
 
 HOMEPAGE=	http://www.erikyyy.de/tempest/
