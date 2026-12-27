@@ -1,7 +1,10 @@
+hunk 1: OpenBSD spells getspnam() "getpwnam_shadow()"
+others: cast and %lld to handle 64-bit time_t on ILP32 archs
+
 Index: conserver/group.c
 --- conserver/group.c.orig
 +++ conserver/group.c
-@@ -725,9 +725,9 @@ int CheckPass(char *pcUser, const char *pcWord, FLAG e
+@@ -714,9 +714,9 @@ int CheckPass(char *pcUser, const char *pcWord, FLAG e
      struct spwd *spwd;
  #endif
  
@@ -13,7 +16,7 @@ Index: conserver/group.c
          retval = AUTH_NOUSER;
          goto finished_pass;
      }
-@@ -2320,8 +2320,8 @@ void CommandInfo(GRPENT *pGE, CONSCLIENT *pCLServing, 
+@@ -2254,8 +2254,8 @@ void CommandInfo(GRPENT *pGE, CONSCLIENT *pCLServing, 
              break;
          }
          if (pCE->pCLwr) {
@@ -24,7 +27,7 @@ Index: conserver/group.c
              comma = 1;
          }
  
-@@ -2331,12 +2331,12 @@ void CommandInfo(GRPENT *pGE, CONSCLIENT *pCLServing, 
+@@ -2265,12 +2265,12 @@ void CommandInfo(GRPENT *pGE, CONSCLIENT *pCLServing, 
              if (comma)
                  FilePrint(pCLServing->fd, FLAGTRUE, ",");
              if (pCL->fcon)

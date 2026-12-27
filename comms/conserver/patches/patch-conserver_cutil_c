@@ -3,18 +3,18 @@ handle usb serial devices via ucomnames
 Index: conserver/cutil.c
 --- conserver/cutil.c.orig
 +++ conserver/cutil.c
-@@ -5,6 +5,7 @@
-  */
+@@ -14,6 +14,7 @@
+ #include <grp.h>
  
- #include <compat.h>
+ #include <net/if.h>
 +#include <sys/sysctl.h>
- 
- #include <cutil.h>
- #include <time.h>
-@@ -3093,4 +3094,74 @@ void Sleep(useconds_t usec) {
- #else
-     usleep(usec);
+ #if USE_IPV6
+ #include <ifaddrs.h>
  #endif
+@@ -3133,4 +3134,74 @@ void StrCpy(char *dst, const char *src, unsigned int s
+ void Sleep(useconds_t usec) {
+     struct timespec ts = {0, usec * 1000};
+     nanosleep(&ts, NULL);
 +}
 +
 +char *

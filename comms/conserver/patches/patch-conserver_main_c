@@ -1,4 +1,4 @@
-- enable "setproctitle" option by default, for more information in ps listings
+enable "setproctitle" option by default, for more information in ps listings
 
 Index: conserver/main.c
 --- conserver/main.c.orig
