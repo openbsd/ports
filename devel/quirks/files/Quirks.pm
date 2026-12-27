@@ -1,7 +1,7 @@
 #! /usr/bin/perl
 
 # ex:ts=8 sw=4:
-# $OpenBSD: Quirks.pm,v 1.1878 2026/12/25 13:57:16 kn Exp $
+# $OpenBSD: Quirks.pm,v 1.1879 2026/12/27 17:07:30 stsp Exp $
 #
 # Copyright (c) 2009 Marc Espie <espie@openbsd.org>
 #
@@ -61,6 +61,8 @@ my $base_exceptions = {
 	'p5-Test2-Suite' => '/usr/libdata/perl5/Test2/Suite.pm',
 	'p5-Term-Table' => '/usr/libdata/perl5/Term/Table.pm',
 	'pkgconf' => '/usr/bin/pkg-config',
+# 8.1
+	'got' => '/usr/bin/got',
 };
 
 my $stem_extensions = {
