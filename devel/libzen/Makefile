@@ -1,8 +1,8 @@
 COMMENT=	C++ utility library
 
-VERSION=	0.4.41
+VERSION=	0.4.42
 PKGNAME=	libzen-${VERSION}
-SHARED_LIBS=	zen		0.0 # 0.0
+SHARED_LIBS=	zen		0.1 # 0.0
 CATEGORIES=	devel
 
 HOMEPAGE=	https://mediaarea.net/en/MediaInfo
@@ -24,11 +24,13 @@ CONFIGURE_ARGS=	--enable-static
 
 DEBUG_PACKAGES=	${BUILD_PACKAGES}
 
-AUTOCONF_VERSION=2.69
+AUTOCONF_VERSION=2.71
 AUTOMAKE_VERSION=1.16
 AUTOCONF_DIR=	${WRKBUILD}
 
 WRKDIST=	${WRKDIR}/ZenLib
 WRKBUILD=	${WRKSRC}/Project/GNU/Library
+
+TEST_DEPENDS=	shells/bash
 
 .include <bsd.port.mk>
