@@ -212,7 +212,6 @@
      SUBDIR += goopy
      SUBDIR += gopls
      SUBDIR += goreleaser
-     SUBDIR += got
      SUBDIR += gpatch
      SUBDIR += gperf
      SUBDIR += gputils
