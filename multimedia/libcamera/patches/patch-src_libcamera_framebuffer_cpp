@@ -1,0 +1,22 @@
+The planes of a contiguous buffer need not start at offset 0. On
+OpenBSD they reference the video(4) device fd at the mmap offset of
+the buffer, so every buffer but the first was taken as not
+contiguous and could not be queued for single-planar NV12.
+
+Index: src/libcamera/framebuffer.cpp
+--- src/libcamera/framebuffer.cpp.orig
++++ src/libcamera/framebuffer.cpp
+@@ -325,6 +325,13 @@ FrameBuffer::FrameBuffer(std::unique_ptr<Private> d)
+ 	bool isContiguous = true;
+ 	ino_t inode = 0;
+ 
++	/*
++	 * The planes need not start at offset 0, for instance when they
++	 * reference a V4L2 video device fd at the mmap offset of the buffer.
++	 */
++	if (!_d()->planes_.empty())
++		offset = _d()->planes_[0].offset;
++
+ 	for (const auto &plane : _d()->planes_) {
+ 		ASSERT(plane.offset != Plane::kInvalidOffset);
+ 

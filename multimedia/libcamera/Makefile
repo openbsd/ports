@@ -8,6 +8,7 @@ PKGNAME-tools=	libcamera-tools-${V}
 PKGNAME-qcam=	libcamera-qcam-${V}
 WRKDIST=	${WRKDIR}/libcamera-v${V}-df8e348d64b4932a0676256ed24f0da3ee9438bc
 
+REVISION-main=	1
 REVISION-qcam=	0
 
 SHARED_LIBS += camera-base               0.0 # 0.7.2

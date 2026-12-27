@@ -102,7 +102,7 @@ Index: src/libcamera/v4l2_device.cpp
  
  		/* Generic validation error. */
  		if (errorIdx >= v4l2Ctrls.size()) {
-@@ -708,11 +764,49 @@ void V4L2Device::listControls()
+@@ -708,11 +764,46 @@ void V4L2Device::listControls()
  	ControlInfoMap::Map ctrls;
  	struct v4l2_query_ext_ctrl ctrl = {};
  
@@ -125,9 +125,6 @@ Index: src/libcamera/v4l2_device.cpp
 +
 +		qc.id = id;
 +		if (ioctl(VIDIOC_QUERYCTRL, &qc))
-+			continue;
-+
-+		if (qc.flags & V4L2_CTRL_FLAG_DISABLED)
 +			continue;
 +
 +		ctrl = {};
