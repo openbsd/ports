@@ -6,6 +6,8 @@ V =		2.98.0
 DISTNAME =	git-${V}
 CATEGORIES =	devel
 
+REVISION =	0
+
 HOMEPAGE =	https://git-scm.com/
 
 MAINTAINER =	Benoit Lecocq <benoit@openbsd.org>, \
@@ -38,7 +40,6 @@ MULTI_PACKAGES =	-main -svn -x11
 WANTLIB-main =		c crypto curl expat iconv intl pthread ssl z
 
 RUN_DEPENDS-main =	devel/cvsps \
-			devel/got,-gitwrapper \
 			devel/p5-Error \
 			mail/p5-Mail-Tools
 

@@ -4,6 +4,8 @@ CATEGORIES =	security
 HOMEPAGE =	https://projects.omarpolo.com/plass.html
 MAINTAINER =	Omar Polo <op@openbsd.org>
 
+REVISION =	0
+
 # ISC
 PERMIT_PACKAGE = Yes
 
@@ -14,8 +16,7 @@ SITES =		https://ftp.omarpolo.com/
 MAKE_FLAGS =	CFLAGS="${CFLAGS}"
 FAKE_FLAGS =	PREFIX="${TRUEPREFIX}"
 
-RUN_DEPENDS =	devel/got \
-		security/gnupg \
+RUN_DEPENDS =	security/gnupg \
 		textproc/p5-Encode-Locale
 
 NO_TEST =	Yes
