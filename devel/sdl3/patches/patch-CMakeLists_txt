@@ -4,7 +4,7 @@
 Index: CMakeLists.txt
 --- CMakeLists.txt.orig
 +++ CMakeLists.txt
-@@ -1159,6 +1159,7 @@ if(SDL_LIBC)
+@@ -1153,6 +1153,7 @@ if(SDL_LIBC)
  
    if(NOT WINDOWS)
      check_symbol_exists(fdatasync "unistd.h" HAVE_FDATASYNC)
