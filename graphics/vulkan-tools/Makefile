@@ -1,6 +1,6 @@
 COMMENT =	Vulkan Utilities and Tools
 
-V =		1.4.363.0
+V =		1.4.370.0
 PKGNAME =	vulkan-tools-${V}
 GH_TAGNAME =	vulkan-sdk-${V}
 GH_ACCOUNT =	KhronosGroup
@@ -30,6 +30,8 @@ BUILD_DEPENDS =	graphics/glslang \
 		graphics/vulkan-headers \
 		wayland/libinput-openbsd \
 		wayland/wayland-protocols
+RUN_DEPENDS =	devel/desktop-file-utils \
+		x11/gtk+4,-guic
 LIB_DEPENDS =	graphics/vulkan-loader \
 		wayland/wayland
 

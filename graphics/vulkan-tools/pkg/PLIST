@@ -1,3 +1,14 @@
 @bin bin/vkcube
 @bin bin/vkcubepp
 @bin bin/vulkaninfo
+share/applications/
+share/applications/vkcube.desktop
+share/applications/vkcubepp.desktop
+share/icons/
+share/icons/hicolor/
+share/icons/hicolor/256x256/
+share/icons/hicolor/256x256/apps/
+share/icons/hicolor/256x256/apps/vkcube.png
+share/icons/hicolor/256x256/apps/vkcubepp.png
+@tag gtk-update-icon-cache %D/share/icons/hicolor
+@tag update-desktop-database

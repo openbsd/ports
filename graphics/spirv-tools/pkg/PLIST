@@ -13,6 +13,7 @@ include/spirv-tools/
 include/spirv-tools/libspirv.h
 include/spirv-tools/libspirv.hpp
 include/spirv-tools/linker.hpp
+include/spirv-tools/linter.hpp
 include/spirv-tools/optimizer.hpp
 lib/cmake/
 lib/cmake/SPIRV-Tools/
@@ -34,15 +35,15 @@ lib/cmake/SPIRV-Tools-opt/SPIRV-Tools-optTargets${MODCMAKE_BUILD_SUFFIX}
 lib/cmake/SPIRV-Tools-opt/SPIRV-Tools-optTargets.cmake
 lib/cmake/SPIRV-Tools-reduce/
 lib/cmake/SPIRV-Tools-reduce/SPIRV-Tools-reduceConfig.cmake
-lib/cmake/SPIRV-Tools-reduce/SPIRV-Tools-reduceTarget${MODCMAKE_BUILD_SUFFIX}
-lib/cmake/SPIRV-Tools-reduce/SPIRV-Tools-reduceTarget.cmake
+lib/cmake/SPIRV-Tools-reduce/SPIRV-Tools-reduceTargets${MODCMAKE_BUILD_SUFFIX}
+lib/cmake/SPIRV-Tools-reduce/SPIRV-Tools-reduceTargets.cmake
 lib/cmake/SPIRV-Tools-tools/
 lib/cmake/SPIRV-Tools-tools/SPIRV-Tools-toolsConfig.cmake
 lib/cmake/SPIRV-Tools-tools/SPIRV-Tools-toolsTargets${MODCMAKE_BUILD_SUFFIX}
 lib/cmake/SPIRV-Tools-tools/SPIRV-Tools-toolsTargets.cmake
 lib/cmake/SPIRV-Tools/SPIRV-ToolsConfig.cmake
-lib/cmake/SPIRV-Tools/SPIRV-ToolsTarget${MODCMAKE_BUILD_SUFFIX}
-lib/cmake/SPIRV-Tools/SPIRV-ToolsTarget.cmake
+lib/cmake/SPIRV-Tools/SPIRV-ToolsTargets${MODCMAKE_BUILD_SUFFIX}
+lib/cmake/SPIRV-Tools/SPIRV-ToolsTargets.cmake
 @static-lib lib/libSPIRV-Tools-diff.a
 @static-lib lib/libSPIRV-Tools-link.a
 @static-lib lib/libSPIRV-Tools-lint.a
