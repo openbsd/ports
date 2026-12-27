@@ -202,6 +202,8 @@ lib/python${MODPY_VERSION}/site-packages/redis/commands/${MODPY_PYCACHE}core.${M
 lib/python${MODPY_VERSION}/site-packages/redis/commands/${MODPY_PYCACHE}core.${MODPY_PYC_MAGIC_TAG}pyc
 lib/python${MODPY_VERSION}/site-packages/redis/commands/${MODPY_PYCACHE}helpers.${MODPY_PYC_MAGIC_TAG}${MODPY_PYOEXTENSION}
 lib/python${MODPY_VERSION}/site-packages/redis/commands/${MODPY_PYCACHE}helpers.${MODPY_PYC_MAGIC_TAG}pyc
+lib/python${MODPY_VERSION}/site-packages/redis/commands/${MODPY_PYCACHE}metadata.${MODPY_PYC_MAGIC_TAG}${MODPY_PYOEXTENSION}
+lib/python${MODPY_VERSION}/site-packages/redis/commands/${MODPY_PYCACHE}metadata.${MODPY_PYC_MAGIC_TAG}pyc
 lib/python${MODPY_VERSION}/site-packages/redis/commands/${MODPY_PYCACHE}policies.${MODPY_PYC_MAGIC_TAG}${MODPY_PYOEXTENSION}
 lib/python${MODPY_VERSION}/site-packages/redis/commands/${MODPY_PYCACHE}policies.${MODPY_PYC_MAGIC_TAG}pyc
 lib/python${MODPY_VERSION}/site-packages/redis/commands/${MODPY_PYCACHE}redismodules.${MODPY_PYC_MAGIC_TAG}${MODPY_PYOEXTENSION}
@@ -239,6 +241,7 @@ lib/python${MODPY_VERSION}/site-packages/redis/commands/json/_util.py
 lib/python${MODPY_VERSION}/site-packages/redis/commands/json/commands.py
 lib/python${MODPY_VERSION}/site-packages/redis/commands/json/decoders.py
 lib/python${MODPY_VERSION}/site-packages/redis/commands/json/path.py
+lib/python${MODPY_VERSION}/site-packages/redis/commands/metadata.py
 lib/python${MODPY_VERSION}/site-packages/redis/commands/policies.py
 lib/python${MODPY_VERSION}/site-packages/redis/commands/redismodules.py
 lib/python${MODPY_VERSION}/site-packages/redis/commands/search/

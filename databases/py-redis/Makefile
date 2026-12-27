@@ -1,7 +1,7 @@
 COMMENT =		Python interface to Redis
 
 # https://github.com/redis/redis-py#supported-redis-versions
-MODPY_DISTV =		8.1.0
+MODPY_DISTV =		8.2.1
 GH_ACCOUNT =		redis
 GH_PROJECT =		redis-py
 GH_TAGNAME =		v${MODPY_DISTV}
