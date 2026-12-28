@@ -2,7 +2,7 @@ COMMENT =		Spotify TUI client
 
 GH_ACCOUNT =		aome510
 GH_PROJECT =		spotify-player
-GH_TAGNAME =		v0.25.2
+GH_TAGNAME =		v0.26.0
 
 CATEGORIES =		audio
 
