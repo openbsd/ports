@@ -1,7 +1,6 @@
 COMMENT=		simple encrypted backup tool for GNOME
-REVISION=		0
 
-DIST_TUPLE=		gnome World deja-dup 50.2 .
+DIST_TUPLE=		gnome World deja-dup 50.3 .
 
 CATEGORIES=		sysutils
 
