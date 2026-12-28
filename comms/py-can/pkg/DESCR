@@ -1,0 +1,7 @@
+python-can provides common abstractions to different hardware devices
+and a suite of utilities for sending and receiving messages on a
+Controller Area Network (CAN) bus.
+
+On OpenBSD there is no SocketCAN; use serial-line adapters instead,
+e.g. a CANable with slcan firmware (interface "slcan", channel
+/dev/cuaUx), or the "virtual" and "udp_multicast" interfaces.
