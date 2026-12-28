@@ -44,9 +44,12 @@
      SUBDIR += p5-SendPage
      SUBDIR += picocom
      SUBDIR += pterm
+     SUBDIR += py-can
+     SUBDIR += py-can-isotp
      SUBDIR += py-dmr_utils3
      SUBDIR += py-gammu		# py2
      SUBDIR += py-serial-asyncio
+     SUBDIR += py-udsoncan
      SUBDIR += qodem
      SUBDIR += qpage
      SUBDIR += qrq

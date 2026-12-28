@@ -593,6 +593,7 @@
      SUBDIR += py-dns
      SUBDIR += py-dnslib
      SUBDIR += py-dnspython
+     SUBDIR += py-doipclient
      SUBDIR += py-dpkt
      SUBDIR += py-eapi
      SUBDIR += py-ephemeral_port_reserve
