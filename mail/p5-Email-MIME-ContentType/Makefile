@@ -2,7 +2,8 @@ COMMENT=	parse MIME Content-Type or Content-Disposition headers
 
 MODULES=	cpan
 PKG_ARCH=	*
-DISTNAME=	Email-MIME-ContentType-1.028
+DISTNAME=	Email-MIME-ContentType-1.030
+CPAN_AUTHOR=	RJBS
 CATEGORIES=	mail
 
 # GPL
