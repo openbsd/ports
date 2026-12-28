@@ -1,6 +1,6 @@
 COMMENT=	lightweight image viewer
 
-DISTNAME=	feh-3.13.1
+DISTNAME=	feh-3.14
 EXTRACT_SUFX=	.tar.bz2
 CATEGORIES=	graphics
 FIX_EXTRACT_PERMISSIONS= Yes
@@ -28,7 +28,7 @@ LDFLAGS+=	-L${LOCALBASE}/lib -L${X11BASE}/lib
 MAKE_FLAGS=	LDFLAGS="${LDFLAGS}" \
 		man_dir="${DESTDIR}${PREFIX}/man" \
 		example_dir="${DESTDIR}${PREFIX}/share/examples/feh" \
-		exif=1 verscmp=0
+		exif=1 verscmp=0 wayland=0
 FAKE_FLAGS=	PREFIX="${PREFIX}"
 
 USE_GMAKE=	Yes
