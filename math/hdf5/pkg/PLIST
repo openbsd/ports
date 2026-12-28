@@ -10,6 +10,7 @@ bin/h5cc
 @bin bin/h5dump
 bin/h5fc
 @bin bin/h5format_convert
+bin/h5fuse
 @bin bin/h5import
 @bin bin/h5jam
 @bin bin/h5ls
@@ -104,6 +105,7 @@ include/H5Spublic.h
 include/H5StrType.h
 include/H5TBpublic.h
 include/H5TSdevelop.h
+include/H5TSpublic.h
 include/H5Tdevelop.h
 include/H5Tpublic.h
 include/H5VLconnector.h
