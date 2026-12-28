@@ -1,0 +1,4 @@
+udsoncan is a Python implementation of the Unified Diagnostic Services
+(UDS) protocol defined by ISO 14229, used to talk to automotive and
+heating-system ECUs. Combined with can-isotp and python-can it can
+talk over a CAN bus, e.g. via an slcan adapter.
