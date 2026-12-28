@@ -1,0 +1,12 @@
+Index: src/js/mujs/urlsearchparams.cpp
+--- src/js/mujs/urlsearchparams.cpp.orig
++++ src/js/mujs/urlsearchparams.cpp
+@@ -275,7 +275,7 @@ parse_text(std::vector<std::string>* map, const char *
+ 	}
+ 
+ 	char *kvpairs[1024];
+-	int i = qs_parse(str, kvpairs, 1024);
++	int i = qs_parse((char *)str, kvpairs, 1024);
+ 	int j;
+ 
+ 	for (j = 0; j < i; j++) {

@@ -1,6 +1,6 @@
 COMMENT =		advanced text mode web browser
 
-V =			0.20.0
+V =			0.20.1.1
 GH_ACCOUNT =		rkd77
 GH_PROJECT =		elinks
 GH_TAGNAME =		v$V
