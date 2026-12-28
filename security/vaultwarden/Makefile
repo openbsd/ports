@@ -8,7 +8,9 @@ BROKEN-i386 =		raw-cpuid-10.2.0/src/lib.rs:80:37 "could not find `arch` in `self
 
 COMMENT =		unofficial bitwarden compatible server
 
-DIST_TUPLE =		github dani-garcia vaultwarden 1.37.5 .
+DIST_TUPLE =		github dani-garcia vaultwarden 1.38.0 . \
+			github microsoft mimalloc 1c842769cd1ef35f044f659804806505b58f0b48 mimalloc \
+			github ramosbugs openidconnect-rs 9edc936b331641cf3e4841bd192c9268ad70e004 openidconnect-rs
 
 CATEGORIES =		security
 
@@ -18,7 +20,7 @@ MAINTAINER =		Aisha Tammy <aisha@openbsd.org>, \
 # AGPLv3 only
 PERMIT_PACKAGE =	Yes
 
-WANTLIB =		${MODCARGO_WANTLIB} crypto m sqlite3 zstd
+WANTLIB =		${MODCARGO_WANTLIB} m sqlite3 zstd
 
 MODULES =		devel/cargo
 MODCARGO_FEATURES =	s3 sqlite_system
