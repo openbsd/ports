@@ -1,7 +1,7 @@
 Index: extern/CMakeLists.txt
 --- extern/CMakeLists.txt.orig
 +++ extern/CMakeLists.txt
-@@ -159,13 +159,7 @@ if(NOT OPENMW_USE_SYSTEM_RECASTNAVIGATION)
+@@ -158,13 +158,7 @@ if(NOT OPENMW_USE_SYSTEM_RECASTNAVIGATION)
      set(RECASTNAVIGATION_TESTS OFF CACHE BOOL "")
      set(RECASTNAVIGATION_EXAMPLES OFF CACHE BOOL "")
  

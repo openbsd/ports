@@ -4,7 +4,7 @@ ONLY_FOR_ARCHS =	amd64 i386
 
 COMMENT =		open source implementation of TES III: Morrowind
 
-V =			0.51.0
+V =			0.52.0
 GH_ACCOUNT =		OpenMW
 GH_PROJECT =		openmw
 GH_TAGNAME =		openmw-$V
@@ -27,7 +27,7 @@ WANTLIB += ${COMPILER_LIBCXX} BulletCollision GL LinearMath MyGUIEngine
 WANTLIB += OpenThreads Qt6Core Qt6Gui Qt6Network Qt6OpenGL Qt6OpenGLWidgets
 WANTLIB += Qt6Svg Qt6Widgets SDL2 avcodec avformat avutil boost_container-mt
 WANTLIB += boost_iostreams-mt boost_program_options-mt boost_random-mt
-WANTLIB += boost_regex-mt c collada-dom2.4-dp icudata icui18n
+WANTLIB += boost_regex-mt c icudata icui18n
 WANTLIB += icuuc luajit-5.1 lz4 m openal osg osgAnimation osgDB
 WANTLIB += osgFX osgGA osgParticle osgShadow osgSim osgText osgUtil
 WANTLIB += osgViewer sqlite3 swresample swscale tinyxml unshield
@@ -58,8 +58,8 @@ RUN_DEPENDS  =		devel/desktop-file-utils
 
 CONFIGURE_ARGS +=	-DBINDIR=${LOCALBASE}/bin \
 			-DDATADIR:PATH=${LOCALBASE}/share/openmw \
-			-DSYSCONFDIR=${PREFIX}/share/examples/openmw \
-			-DGLOBAL_CONFIG_PATH="${SYSCONFDIR}" \
+			-DCMAKE_INSTALL_SYSCONFDIR=${PREFIX}/share/examples \
+			-DGLOBAL_CONFIG_PATH="${SYSCONFDIR}/openmw" \
 			-DOPENMW_RESOURCE_FILES="${LOCALBASE}/share/openmw/resources" \
 			-DCMAKE_PREFIX_PATH="${LOCALBASE}/lib/qt5/cmake:${LOCALBASE}" \
 			-DCMAKE_DISABLE_FIND_PACKAGE_Doxygen=ON \
