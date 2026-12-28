@@ -1,0 +1,2 @@
+A pure Python Diagnostic over IP (DoIP, ISO 13400) client, mostly used
+together with udsoncan to send UDS requests to ECUs over Ethernet.
