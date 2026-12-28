@@ -1,6 +1,6 @@
 COMMENT=	open source clone of the game Transport Tycoon Deluxe
 
-V =		15.3
+V =		16.0
 DISTNAME =	openttd-$V-source
 PKGNAME =	openttd-$V
 
@@ -14,7 +14,7 @@ HOMEPAGE=	https://www.openttd.org/
 PERMIT_PACKAGE=	Yes
 
 WANTLIB += ${COMPILER_LIBCXX}
-WANTLIB += c curl fluidsynth fontconfig freetype harfbuzz icudata
+WANTLIB += c curl fluidsynth fontconfig freetype harfbuzz
 WANTLIB += icui18n icuuc lzma lzo2 m ogg opus opusfile png z
 
 COMPILER =		base-clang ports-gcc
