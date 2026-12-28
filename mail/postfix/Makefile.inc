@@ -76,7 +76,8 @@ USE_NOEXECONLY=	Yes
 BUILD_DEPENDS+=	security/openssl/3.5
 MAKE_CCARGS+=	-I${LOCALBASE}/include/eopenssl35
 MAKE_AUXLIBS+=	${LOCALBASE}/lib/eopenssl35/libssl.a \
-		${LOCALBASE}/lib/eopenssl35/libcrypto.a
+		${LOCALBASE}/lib/eopenssl35/libcrypto.a \
+		-Wl,--exclude-libs,libssl.a:libcrypto.a
 .else
 MAKE_AUXLIBS+=	-lssl -lcrypto
 WANTLIB+=	crypto ssl

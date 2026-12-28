@@ -1,5 +1,6 @@
 VERSION=	3.11.8
 
+REVISION=	0
 EPOCH=		0
 
 PORTROACH=	site:https://ftp.fu-berlin.de/unix/mail/postfix/official/
