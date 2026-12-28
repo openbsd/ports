@@ -1,3 +1,3 @@
-OH_VERSION=	5.2.4
+OH_VERSION=	5.3.0
 
 .include <bsd.port.mk>
