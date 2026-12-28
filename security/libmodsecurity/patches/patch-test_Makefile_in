@@ -1,7 +1,7 @@
 Index: test/Makefile.in
 --- test/Makefile.in.orig
 +++ test/Makefile.in
-@@ -569,7 +569,6 @@ unit_tests_LDFLAGS = \
+@@ -598,7 +598,6 @@ unit_tests_LDFLAGS = \
  	-lmodsecurity \
  	-lpthread \
  	-lm \
@@ -9,7 +9,7 @@ Index: test/Makefile.in
  	$(MAXMIND_LDFLAGS) \
  	$(LMDB_LDFLAGS) \
  	$(LUA_LDFLAGS) \
-@@ -619,7 +618,6 @@ regression_tests_LDFLAGS = \
+@@ -648,7 +647,6 @@ regression_tests_LDFLAGS = \
  	-lmodsecurity \
  	-lpthread \
  	-lm \
@@ -17,7 +17,7 @@ Index: test/Makefile.in
  	$(MAXMIND_LDFLAGS) \
  	$(YAJL_LDFLAGS) \
  	$(LMDB_LDFLAGS) \
-@@ -666,7 +664,6 @@ rules_optimization_LDFLAGS = \
+@@ -707,7 +705,6 @@ rules_optimization_LDFLAGS = \
  	-lmodsecurity \
  	-lpthread \
  	-lm \
