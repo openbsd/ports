@@ -1,6 +1,6 @@
 COMMENT=	script to update an OpenBSD CVS repository via rsync
 
-DISTNAME=	reposync-20261223
+DISTNAME=	reposync-20261228
 
 HOMEPAGE=	https://github.com/sthen/reposync
 SITES=		https://spacehopper.org/mirrors/
