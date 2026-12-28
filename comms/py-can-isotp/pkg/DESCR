@@ -1,0 +1,4 @@
+A Python package implementing the ISO-TP protocol (ISO 15765-2) for
+transmitting data blocks larger than 8 bytes over a CAN bus.
+The pure Python transport layer works with any python-can bus;
+the Linux kernel isotp socket wrapper is not usable on OpenBSD.
