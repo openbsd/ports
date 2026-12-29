@@ -1,6 +1,6 @@
 COMMENT=	fast C based HTML 5 parsing for python
 
-MODPY_DISTV=	0.5.0
+MODPY_DISTV=	0.5.1
 DISTNAME=	html5_parser-${MODPY_DISTV}
 PKGNAME=	py-html5-parser-${MODPY_DISTV}
 
