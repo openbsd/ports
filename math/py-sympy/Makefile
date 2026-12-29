@@ -1,29 +1,29 @@
-COMMENT =		computer algebra system (CAS) in Python
+COMMENT=	computer algebra system (CAS) in Python
 
-MODPY_DISTV =		1.14.0
-DISTNAME =		sympy-${MODPY_DISTV}
-PKGNAME =		py-${DISTNAME}
+MODPY_DISTV=	1.14.0
+REVISION=	0
+DISTNAME=	sympy-${MODPY_DISTV}
+PKGNAME=	py-${DISTNAME}
 
-CATEGORIES =		math
+CATEGORIES=	math
 
-HOMEPAGE =		https://www.sympy.org
+HOMEPAGE=	https://www.sympy.org
 
 # New BSD
-PERMIT_PACKAGE =	Yes
+PERMIT_PACKAGE=	Yes
 
-MODULES =		lang/python
+MODULES=	lang/python
+MODPY_PYBUILD=	setuptools
+MODPY_PI=	Yes
 
-MODPY_PI =		Yes
-MODPY_PYBUILD =		setuptools
+RUN_DEPENDS=	devel/ipython \
+		math/py-mpmath<1.4 # spec in setup.py
 
-RUN_DEPENDS =		devel/ipython \
-			math/py-mpmath
+TEST_DEPENDS=	graphics/py-matplotlib \
+		math/py-numpy
 
-TEST_DEPENDS =		graphics/py-matplotlib \
-			math/py-numpy
+TEST_IS_INTERACTIVE=X11
 
-TEST_IS_INTERACTIVE =	X11
-
-PORTHOME =		${WRKSRC}
+PORTHOME=	${WRKSRC}
 
 .include <bsd.port.mk>
