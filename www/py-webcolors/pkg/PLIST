@@ -26,3 +26,4 @@ lib/python${MODPY_VERSION}/site-packages/webcolors/_definitions.py
 lib/python${MODPY_VERSION}/site-packages/webcolors/_html5.py
 lib/python${MODPY_VERSION}/site-packages/webcolors/_normalization.py
 lib/python${MODPY_VERSION}/site-packages/webcolors/_types.py
+lib/python${MODPY_VERSION}/site-packages/webcolors/py.typed
