@@ -15,8 +15,8 @@ PERMIT_PACKAGE=	Yes
 SITES=		${SITE_SOURCEFORGE:=enlightenment/}
 
 WANTLIB += ${COMPILER_LIBCXX} Lerc X11 X11-xcb Xau Xdmcp Xext
-WANTLIB += aom brotlicommon brotlidec brotlienc bz2 c dav1d de265
-WANTLIB += freetype fribidi gif graphite2 heif hwy id3tag jpeg
+WANTLIB += aom brotlicommon brotlidec brotlienc bz2 c de265
+WANTLIB += freetype gif heif hwy id3tag jpeg
 WANTLIB += jxl jxl_cms jxl_threads lcms2 lzma m openh264 openjp2
 WANTLIB += png raw sharpyuv tiff webp webpdemux x264 x265 xcb
 WANTLIB += xcb-shm z zstd
@@ -47,8 +47,8 @@ CONFIGURE_ARGS+= --disable-mmx
 .include <bsd.port.arch.mk>
 .if ${PROPERTIES:Mrust}
 # We have librsvg-2.0 >= 2.46 only for rust archs.
-WANTLIB += Xrender cairo expat ffi fontconfig gdk_pixbuf-2.0
-WANTLIB += gio-2.0 glib-2.0 gmodule-2.0 gobject-2.0 harfbuzz iconv
+WANTLIB += Xrender cairo dav1d expat ffi fontconfig fribidi gdk_pixbuf-2.0
+WANTLIB += gio-2.0 glib-2.0 gmodule-2.0 gobject-2.0 graphite2 harfbuzz iconv
 WANTLIB += intl pango-1.0 pangocairo-1.0 pangoft2-1.0 pcre2-8
 WANTLIB += pixman-1 rsvg-2 xcb-render xml2
 LIB_DEPENDS+=		x11/gnome/librsvg
