@@ -3,6 +3,14 @@
 @newgroup _rrdcached:726
 @newuser _rrdcached:726:_rrdcached::rrdcached user:/nonexistent:/sbin/nologin
 @extraunexec rm -f /var/db/rrd/*.rrd /var/db/rrd/journal/*
+@mode 770
+@owner _rrdcached
+@group _rrdcached
+@sample /var/db/rrd/
+@sample /var/db/rrd/journal/
+@mode
+@owner
+@group
 @rcscript ${RCDIR}/rrdcached
 @bin bin/rrdcached
 @bin bin/rrdcgi
@@ -71,8 +79,4 @@ share/examples/rrdtool/stripes.pl
 share/examples/rrdtool/stripes.py
 share/locale/fr/LC_MESSAGES/rrdtool.mo
 share/locale/hu/LC_MESSAGES/rrdtool.mo
-@mode 770
-@owner _rrdcached
-@group _rrdcached
-@sample /var/db/rrd/
-@sample /var/db/rrd/journal/
+share/locale/ka/LC_MESSAGES/rrdtool.mo

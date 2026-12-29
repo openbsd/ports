@@ -4,14 +4,10 @@ COMMENT-ruby=	ruby interface to librrd
 
 # check rrdoffset in nfsen if updating; needs adjusting if layout of
 # graph images changes
-V=		1.9.0
+V=		1.11.0
 DISTNAME=	rrdtool-$V
-PKGNAME-main=	${DISTNAME}
 PKGNAME-update=	rrdupdate-$V
 PKGNAME-ruby=	ruby${MODRUBY_BINREV}-rrd-$V
-REVISION-main=	0
-REVISION-ruby=	0
-REVISION-update=0
 
 SHARED_LIBS +=	rrd                  6.0      # 11.0
 
@@ -43,8 +39,8 @@ LDFLAGS+=	-L${LOCALBASE}/lib -L${X11BASE}/lib
 
 CONFIGURE_ARGS+= --disable-libdbi \
 		--disable-lua \
-		--disable-python \
 		--disable-tcl \
+		--disable-python \
 		--enable-perl-site-install
 
 .include <bsd.port.arch.mk>
@@ -66,16 +62,15 @@ CONFIGURE_ENV+=	NROFF="/usr/bin/true" \
 		TROFF="/usr/bin/true"
 
 cWANTLIB=	pthread
-WANTLIB-update=	${cWANTLIB} c glib-2.0 iconv intl m
-WANTLIB-ruby=	${cWANTLIB} ${MODRUBY_WANTLIB} c gmp m rrd
+WANTLIB-update=	c glib-2.0 iconv intl m pthread
+WANTLIB-ruby=	${MODRUBY_WANTLIB} c c++abi m pthread rrd
 # depends on Perl ABI
-WANTLIB-main=	${cWANTLIB} ${COMPILER_LIBCXX} perl
-WANTLIB-main += X11 Xext Xrender c cairo expat ffi fontconfig freetype
-WANTLIB-main += glib-2.0 gobject-2.0 graphite2
-WANTLIB-main += harfbuzz iconv intl lzma m pango-1.0 pangocairo-1.0
-WANTLIB-main += pangoft2-1.0 pcre2-8 pixman-1 png xcb
-WANTLIB-main += xcb-render xcb-shm xml2 z fribidi
-WANTLIB-main += Xau Xdmcp gio-2.0 gmodule-2.0
+WANTLIB-main=	${COMPILER_LIBCXX} perl pthread
+WANTLIB-main += X11 Xau Xdmcp Xext Xrender c cairo expat ffi fontconfig
+WANTLIB-main += freetype fribidi gio-2.0 glib-2.0 gmodule-2.0 gobject-2.0
+WANTLIB-main += graphite2 harfbuzz iconv intl m pango-1.0 pangocairo-1.0
+WANTLIB-main += pangoft2-1.0 pcre2-8 pixman-1 png xcb xcb-render xcb-shm
+WANTLIB-main += xml2 z
 
 LIB_DEPENDS-main=	devel/glib2 \
 			devel/pango \

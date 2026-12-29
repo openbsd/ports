@@ -1,7 +1,7 @@
 Index: examples/rrdcached/Makefile.in
 --- examples/rrdcached/Makefile.in.orig
 +++ examples/rrdcached/Makefile.in
-@@ -368,7 +368,7 @@ target_vendor = @target_vendor@
+@@ -373,7 +373,7 @@ target_vendor = @target_vendor@
  top_build_prefix = @top_build_prefix@
  top_builddir = @top_builddir@
  top_srcdir = @top_srcdir@

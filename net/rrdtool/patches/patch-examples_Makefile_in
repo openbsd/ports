@@ -1,7 +1,7 @@
 Index: examples/Makefile.in
 --- examples/Makefile.in.orig
 +++ examples/Makefile.in
-@@ -431,7 +431,7 @@ top_builddir = @top_builddir@
+@@ -434,7 +434,7 @@ top_builddir = @top_builddir@
  top_srcdir = @top_srcdir@
  SUBDIRS = rrdcached
  EXTRA_DIST = cgi-demo.cgi.in stripes.py

@@ -1,14 +1,14 @@
 Index: configure
 --- configure.orig
 +++ configure
-@@ -28915,23 +28915,6 @@ $as_echo "$as_me: WARNING: unrecognized options: $ac_u
+@@ -30591,23 +30591,6 @@ printf "%s\n" "$as_me: WARNING: unrecognized options: 
  fi
  
  
--{ $as_echo "$as_me:${as_lineno-$LINENO}: checking in" >&5
--$as_echo_n "checking in... " >&6; }
--{ $as_echo "$as_me:${as_lineno-$LINENO}: result: and out again" >&5
--$as_echo "and out again" >&6; }
+-{ printf "%s\n" "$as_me:${as_lineno-$LINENO}: checking in" >&5
+-printf %s "checking in... " >&6; }
+-{ printf "%s\n" "$as_me:${as_lineno-$LINENO}: result: and out again" >&5
+-printf "%s\n" "and out again" >&6; }
 -
 -echo $ECHO_N "ordering CD from https://tobi.oetiker.ch/wish $ECHO_C" 1>&6
 -sleep 1
@@ -20,8 +20,8 @@ Index: configure
 -sleep 1
 -echo $ECHO_N ".$ECHO_C" 1>&6
 -sleep 1
--{ $as_echo "$as_me:${as_lineno-$LINENO}: result:  just kidding ;-)" >&5
--$as_echo " just kidding ;-)" >&6; }
+-{ printf "%s\n" "$as_me:${as_lineno-$LINENO}: result:  just kidding ;-)" >&5
+-printf "%s\n" " just kidding ;-)" >&6; }
  echo
  echo "----------------------------------------------------------------"
  echo "Config is DONE!"
