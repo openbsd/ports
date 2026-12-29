@@ -204,7 +204,6 @@ MODGO_MODULES =	\
 	github.com/bwesterb/go-ristretto								 v1.2.3 \
 	github.com/cenkalti/backoff/v5									 v5.0.3 \
 	github.com/cespare/xxhash/v2									 v2.3.0 \
-	github.com/cheggaaa/pb										 v1.0.27 \
 	github.com/chzyer/logex										 v1.2.1 \
 	github.com/chzyer/readline									 v1.5.1 \
 	github.com/chzyer/test										 v1.0.0 \
@@ -266,7 +265,6 @@ MODGO_MODULES =	\
 	github.com/hashicorp/consul/sdk									 v0.18.1 \
 	github.com/hashicorp/errwrap									 v1.1.0 \
 	github.com/hashicorp/go-cleanhttp								 v0.5.2 \
-	github.com/hashicorp/go-getter									 v1.8.8 \
 	github.com/hashicorp/go-hclog									 v1.6.3 \
 	github.com/hashicorp/go-immutable-radix								 v1.3.1 \
 	github.com/hashicorp/go-metrics									 v0.6.0 \
@@ -320,7 +318,6 @@ MODGO_MODULES =	\
 	github.com/mailru/easyjson									 v0.7.7 \
 	github.com/mattn/go-colorable									 v0.1.15 \
 	github.com/mattn/go-isatty									 v0.0.24 \
-	github.com/mattn/go-runewidth									 v0.0.4 \
 	github.com/mattn/go-shellwords									 v1.0.14 \
 	github.com/matttproud/golang_protobuf_extensions						 v1.0.1 \
 	github.com/miekg/dns										 v1.1.72 \
@@ -469,7 +466,6 @@ MODGO_MODULES =	\
 	google.golang.org/protobuf									 v1.36.12 \
 	gopkg.in/alecthomas/kingpin.v2									 v2.2.6 \
 	gopkg.in/check.v1										 v1.0.0-20201130134442-10cb98267c6c \
-	gopkg.in/cheggaaa/pb.v1										 v1.0.27 \
 	gopkg.in/evanphx/json-patch.v4									 v4.13.0 \
 	gopkg.in/inf.v0											 v0.9.1 \
 	gopkg.in/ini.v1											 v1.67.0 \
@@ -499,7 +495,6 @@ MODGO_MODFILES =	\
 	cloud.google.com/go/auth								 v0.16.4 \
 	cloud.google.com/go/auth								 v0.18.2 \
 	cloud.google.com/go/auth								 v0.20.0 \
-	cloud.google.com/go/auth								 v0.22.0 \
 	cloud.google.com/go/auth								 v0.3.0 \
 	cloud.google.com/go/auth/oauth2adapt							 v0.2.2 \
 	cloud.google.com/go/compute/metadata							 v0.3.0 \
@@ -514,7 +509,6 @@ MODGO_MODFILES =	\
 	cloud.google.com/go/monitoring								 v1.24.2 \
 	cloud.google.com/go/monitoring								 v1.29.0 \
 	cloud.google.com/go/storage								 v1.56.0 \
-	cloud.google.com/go/storage								 v1.64.0 \
 	cloud.google.com/go/translate								 v1.10.3 \
 	github.com/!azure!a!d/microsoft-authentication-library-for-go				 v1.1.1 \
 	github.com/!azure!a!d/microsoft-authentication-library-for-go				 v1.4.2 \
@@ -551,7 +545,6 @@ MODGO_MODFILES =	\
 	github.com/aws/aws-sdk-go-v2								 v1.43.1 \
 	github.com/aws/aws-sdk-go-v2								 v1.43.4 \
 	github.com/aws/aws-sdk-go-v2/aws/protocol/eventstream					 v1.7.15 \
-	github.com/aws/aws-sdk-go-v2/aws/protocol/eventstream					 v1.7.16 \
 	github.com/aws/aws-sdk-go-v2/config							 v1.32.32 \
 	github.com/aws/aws-sdk-go-v2/credentials						 v1.19.31 \
 	github.com/aws/aws-sdk-go-v2/feature/ec2/imds						 v1.18.32 \
@@ -570,15 +563,12 @@ MODGO_MODFILES =	\
 	github.com/aws/aws-sdk-go-v2/service/internal/accept-encoding				 v1.13.15 \
 	github.com/aws/aws-sdk-go-v2/service/internal/accept-encoding				 v1.13.9 \
 	github.com/aws/aws-sdk-go-v2/service/internal/checksum					 v1.9.25 \
-	github.com/aws/aws-sdk-go-v2/service/internal/checksum					 v1.9.28 \
 	github.com/aws/aws-sdk-go-v2/service/internal/endpoint-discovery			 v1.12.0 \
 	github.com/aws/aws-sdk-go-v2/service/internal/endpoint-discovery			 v1.12.9 \
 	github.com/aws/aws-sdk-go-v2/service/internal/presigned-url				 v1.13.32 \
 	github.com/aws/aws-sdk-go-v2/service/internal/presigned-url				 v1.13.35 \
 	github.com/aws/aws-sdk-go-v2/service/internal/s3shared					 v1.19.33 \
-	github.com/aws/aws-sdk-go-v2/service/internal/s3shared					 v1.19.36 \
 	github.com/aws/aws-sdk-go-v2/service/s3							 v1.106.1 \
-	github.com/aws/aws-sdk-go-v2/service/s3							 v1.106.5 \
 	github.com/aws/aws-sdk-go-v2/service/signin						 v1.5.1 \
 	github.com/aws/aws-sdk-go-v2/service/sqs						 v1.42.27 \
 	github.com/aws/aws-sdk-go-v2/service/sso						 v1.33.1 \
@@ -645,7 +635,6 @@ MODGO_MODFILES =	\
 	github.com/googleapis/enterprise-certificate-proxy					 v0.3.11 \
 	github.com/googleapis/enterprise-certificate-proxy					 v0.3.15 \
 	github.com/googleapis/enterprise-certificate-proxy					 v0.3.17 \
-	github.com/googleapis/enterprise-certificate-proxy					 v0.3.19 \
 	github.com/googleapis/enterprise-certificate-proxy					 v0.3.2 \
 	github.com/googleapis/enterprise-certificate-proxy					 v0.3.5 \
 	github.com/googleapis/enterprise-certificate-proxy					 v0.3.6 \
@@ -967,7 +956,6 @@ MODGO_MODFILES =	\
 	google.golang.org/api									 v0.280.0 \
 	google.golang.org/api									 v0.287.1 \
 	google.golang.org/api									 v0.288.0 \
-	google.golang.org/api									 v0.292.0 \
 	google.golang.org/genproto								 v0.0.0-20250603155806-513f23925822 \
 	google.golang.org/genproto								 v0.0.0-20260319201613-d00831a3d3e7 \
 	google.golang.org/genproto								 v0.0.0-20260519071638-aa98bba5eb94 \
