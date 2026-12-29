@@ -54,7 +54,6 @@ share/doc/xmlsec1/api/xmlsec_nss_x509.md
 share/doc/xmlsec1/api/xmlsec_openssl.md
 share/doc/xmlsec1/api/xmlsec_openssl_app.md
 share/doc/xmlsec1/api/xmlsec_openssl_crypto.md
-share/doc/xmlsec1/api/xmlsec_openssl_evp.md
 share/doc/xmlsec1/api/xmlsec_openssl_keysstore.md
 share/doc/xmlsec1/api/xmlsec_openssl_x509.md
 share/doc/xmlsec1/bugs.md

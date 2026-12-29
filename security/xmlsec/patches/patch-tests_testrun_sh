@@ -13,7 +13,7 @@ Index: tests/testrun.sh
  
  #
  # Get command line params
-@@ -413,11 +413,7 @@ if [ -n "$PERF_TEST" ] ; then
+@@ -415,11 +415,7 @@ if [ -n "$PERF_TEST" ] ; then
      xmlsec_params="$xmlsec_params --repeat $PERF_TEST"
  fi
  
@@ -26,7 +26,7 @@ Index: tests/testrun.sh
  
  
  #
-@@ -520,7 +516,7 @@ extra_message=""
+@@ -522,7 +518,7 @@ extra_message=""
  rm -rf $tmpfile $tmpfile.2 $tmpfile.3
  
  # run tests

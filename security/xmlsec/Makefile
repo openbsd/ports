@@ -1,16 +1,15 @@
 COMMENT-main=	XML security library
 COMMENT-docs=	XML security library documentation
 
-VERSION=	1.3.13
+VERSION=	1.3.14
 DISTNAME=	xmlsec1-${VERSION}
 PKGNAME-main=	xmlsec-${VERSION}
 PKGNAME-docs=	xmlsec-docs-${VERSION}
-REVISION=	0
 
 CATEGORIES=	security
-SHARED_LIBS=	xmlsec1-gnutls	8.0 \
-		xmlsec1-openssl	8.0 \
-		xmlsec1		12.0
+SHARED_LIBS=	xmlsec1-gnutls	9.0 \
+		xmlsec1-openssl	9.0 \
+		xmlsec1		13.0
 
 HOMEPAGE=	https://www.aleksey.com/xmlsec/
 
@@ -20,9 +19,8 @@ PERMIT_PACKAGE=	Yes
 COMPILER=	base-clang ports-gcc
 COMPILER_LANGS=	c
 
-WANTLIB-main += c crypto gmp gnutls hogweed iconv idn2 intl ltdl
-WANTLIB-main += m nettle p11-kit pthread ssl tasn1 unistring xml2 xslt
-WANTLIB-main += z
+WANTLIB-main += c crypto gmp gnutls hogweed iconv idn2 intl ltdl m
+WANTLIB-main += nettle p11-kit pthread ssl tasn1 unistring xml2 xslt z
 
 SITES=		https://www.aleksey.com/xmlsec/download/ \
 		https://www.aleksey.com/xmlsec/download/older-releases/
