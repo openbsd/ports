@@ -2,7 +2,7 @@ COMMENT=	threaded NNTP- and spool-based UseNet newsreader
 
 DISTNAME=	tin-${MAJORVERSION}.${PATCHLEVEL}
 MAJORVERSION=	2.6
-PATCHLEVEL=	5
+PATCHLEVEL=	7
 CATEGORIES=	news
 
 # stable first will allow pprtroach to find updates for a new major version,
@@ -19,8 +19,8 @@ HOMEPAGE=	http://www.tin.org/
 # vms/vms.c
 PERMIT_PACKAGE=	Yes
 
-WANTLIB += c crypto curses iconv icui18n icuuc idn2 intl pcre2-8 
-WANTLIB += tls uriparser z
+WANTLIB += c crypto curses exttextcat-2.0 iconv icui18n icuuc
+WANTLIB += idn2 intl pcre2-8 tls uriparser z
 
 CONFIGURE_STYLE=	gnu
 
@@ -54,6 +54,7 @@ LIB_DEPENDS=	devel/pcre2 \
 		devel/gettext,-runtime \
 		devel/libidn2 \
 		textproc/icu4c \
+		textproc/libexttextcat \
 		www/uriparser
 
 ALL_TARGET=	build
