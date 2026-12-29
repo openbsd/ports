@@ -38,6 +38,10 @@ lib/python${MODPY_VERSION}/site-packages/tg/${MODPY_PYCACHE}msg.${MODPY_PYC_MAGI
 lib/python${MODPY_VERSION}/site-packages/tg/${MODPY_PYCACHE}msg.${MODPY_PYC_MAGIC_TAG}pyc
 lib/python${MODPY_VERSION}/site-packages/tg/${MODPY_PYCACHE}player.${MODPY_PYC_MAGIC_TAG}${MODPY_PYOEXTENSION}
 lib/python${MODPY_VERSION}/site-packages/tg/${MODPY_PYCACHE}player.${MODPY_PYC_MAGIC_TAG}pyc
+lib/python${MODPY_VERSION}/site-packages/tg/${MODPY_PYCACHE}storage.${MODPY_PYC_MAGIC_TAG}${MODPY_PYOEXTENSION}
+lib/python${MODPY_VERSION}/site-packages/tg/${MODPY_PYCACHE}storage.${MODPY_PYC_MAGIC_TAG}pyc
+lib/python${MODPY_VERSION}/site-packages/tg/${MODPY_PYCACHE}stream.${MODPY_PYC_MAGIC_TAG}${MODPY_PYOEXTENSION}
+lib/python${MODPY_VERSION}/site-packages/tg/${MODPY_PYCACHE}stream.${MODPY_PYC_MAGIC_TAG}pyc
 lib/python${MODPY_VERSION}/site-packages/tg/${MODPY_PYCACHE}tdlib.${MODPY_PYC_MAGIC_TAG}${MODPY_PYOEXTENSION}
 lib/python${MODPY_VERSION}/site-packages/tg/${MODPY_PYCACHE}tdlib.${MODPY_PYC_MAGIC_TAG}pyc
 lib/python${MODPY_VERSION}/site-packages/tg/${MODPY_PYCACHE}update_handlers.${MODPY_PYC_MAGIC_TAG}${MODPY_PYOEXTENSION}
@@ -76,6 +80,8 @@ lib/python${MODPY_VERSION}/site-packages/tg/resources/
 lib/python${MODPY_VERSION}/site-packages/tg/resources/skill/
 lib/python${MODPY_VERSION}/site-packages/tg/resources/skill/SKILL.md
 lib/python${MODPY_VERSION}/site-packages/tg/resources/tg.png
+lib/python${MODPY_VERSION}/site-packages/tg/storage.py
+lib/python${MODPY_VERSION}/site-packages/tg/stream.py
 lib/python${MODPY_VERSION}/site-packages/tg/tdlib.py
 lib/python${MODPY_VERSION}/site-packages/tg/update_handlers.py
 lib/python${MODPY_VERSION}/site-packages/tg/utils.py
