@@ -1,9 +1,9 @@
 COMMENT =	reliable event logging protocol library
 
-V =		2.0.1
+V =		2.0.2
 DISTNAME =	librelp-$V
 
-SHARED_LIBS +=  relp                      6.3 # 7.0
+SHARED_LIBS +=  relp                      6.4 # 7.1
 
 CATEGORIES =	sysutils
 
