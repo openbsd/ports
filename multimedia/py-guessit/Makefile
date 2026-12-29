@@ -1,6 +1,6 @@
 COMMENT=	guess information from video filenames
 
-MODPY_DISTV=	4.5.3
+MODPY_DISTV=	4.5.5
 DISTNAME=	guessit-${MODPY_DISTV}
 PKGNAME=	py-${DISTNAME}
 
