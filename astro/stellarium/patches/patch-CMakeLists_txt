@@ -1,7 +1,7 @@
 Index: CMakeLists.txt
 --- CMakeLists.txt.orig
 +++ CMakeLists.txt
-@@ -26,7 +26,7 @@ SET(STELLARIUM_RELEASE_BUILD 1 CACHE BOOL "Set 1 to bu
+@@ -29,7 +29,7 @@ SET(STELLARIUM_RELEASE_BUILD 1 CACHE BOOL "Set 1 to bu
  ########### Detect Qt version
  SET(ENABLE_QT6 1 CACHE BOOL "Whether to try building with Qt6. If Qt6 is not found, Qt5 will be used.")
  IF(ENABLE_QT6)
