@@ -1,6 +1,6 @@
 COMMENT =		versatile Commodore emulator
 
-DISTNAME =		vice-3.10
+DISTNAME =		vice-3.11
 
 CATEGORIES =		emulators
 
@@ -24,6 +24,8 @@ LIB_DEPENDS =		devel/gettext,-runtime \
 			devel/sdl2 \
 			devel/sdl2-image \
 			graphics/png
+
+USE_GMAKE =		Yes
 
 CONFIGURE_STYLE =	autoconf
 AUTOCONF_VERSION =	2.71
