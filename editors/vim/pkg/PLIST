@@ -985,6 +985,7 @@ share/vim/${P}/ftplugin/gleam.vim
 share/vim/${P}/ftplugin/go.vim
 share/vim/${P}/ftplugin/goaccess.vim
 share/vim/${P}/ftplugin/gomod.vim
+share/vim/${P}/ftplugin/gowork.vim
 share/vim/${P}/ftplugin/gpg.vim
 share/vim/${P}/ftplugin/gprof.vim
 share/vim/${P}/ftplugin/graphql.vim
@@ -1941,8 +1942,6 @@ share/vim/${P}/pack/dist/opt/editorconfig/autoload/editorconfig_core/util.vim
 share/vim/${P}/pack/dist/opt/editorconfig/doc/
 share/vim/${P}/pack/dist/opt/editorconfig/doc/editorconfig.txt
 share/vim/${P}/pack/dist/opt/editorconfig/doc/tags
-share/vim/${P}/pack/dist/opt/editorconfig/ftdetect/
-share/vim/${P}/pack/dist/opt/editorconfig/ftdetect/editorconfig.vim
 share/vim/${P}/pack/dist/opt/editorconfig/plugin/
 share/vim/${P}/pack/dist/opt/editorconfig/plugin/editorconfig.vim
 share/vim/${P}/pack/dist/opt/helpcurwin/
