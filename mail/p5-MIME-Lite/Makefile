@@ -1,7 +1,7 @@
 COMMENT =		low-calorie MIME generator
 
 CPAN_AUTHOR =		RJBS
-DISTNAME =		MIME-Lite-3.039
+DISTNAME =		MIME-Lite-3.040
 CATEGORIES =		mail
 
 PERMIT_PACKAGE =	Yes
