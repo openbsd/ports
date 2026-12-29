@@ -1,5 +1,4 @@
-MODPY_DISTV=	8.6.2
-REVISION=	0
+MODPY_DISTV=	8.7.0
 COMMENT=	pipe video streams into a video player
 DISTNAME=	streamlink-${MODPY_DISTV}
 CATEGORIES=	multimedia net

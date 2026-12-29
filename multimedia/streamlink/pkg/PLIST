@@ -192,6 +192,8 @@ lib/python${MODPY_VERSION}/site-packages/streamlink/plugins/${MODPY_PYCACHE}kick
 lib/python${MODPY_VERSION}/site-packages/streamlink/plugins/${MODPY_PYCACHE}kick.${MODPY_PYC_MAGIC_TAG}pyc
 lib/python${MODPY_VERSION}/site-packages/streamlink/plugins/${MODPY_PYCACHE}kugou.${MODPY_PYC_MAGIC_TAG}${MODPY_PYOEXTENSION}
 lib/python${MODPY_VERSION}/site-packages/streamlink/plugins/${MODPY_PYCACHE}kugou.${MODPY_PYC_MAGIC_TAG}pyc
+lib/python${MODPY_VERSION}/site-packages/streamlink/plugins/${MODPY_PYCACHE}la7tv.${MODPY_PYC_MAGIC_TAG}${MODPY_PYOEXTENSION}
+lib/python${MODPY_VERSION}/site-packages/streamlink/plugins/${MODPY_PYCACHE}la7tv.${MODPY_PYC_MAGIC_TAG}pyc
 lib/python${MODPY_VERSION}/site-packages/streamlink/plugins/${MODPY_PYCACHE}livestream.${MODPY_PYC_MAGIC_TAG}${MODPY_PYOEXTENSION}
 lib/python${MODPY_VERSION}/site-packages/streamlink/plugins/${MODPY_PYCACHE}livestream.${MODPY_PYC_MAGIC_TAG}pyc
 lib/python${MODPY_VERSION}/site-packages/streamlink/plugins/${MODPY_PYCACHE}lnk.${MODPY_PYC_MAGIC_TAG}${MODPY_PYOEXTENSION}
@@ -272,6 +274,8 @@ lib/python${MODPY_VERSION}/site-packages/streamlink/plugins/${MODPY_PYCACHE}show
 lib/python${MODPY_VERSION}/site-packages/streamlink/plugins/${MODPY_PYCACHE}showroom.${MODPY_PYC_MAGIC_TAG}pyc
 lib/python${MODPY_VERSION}/site-packages/streamlink/plugins/${MODPY_PYCACHE}soop.${MODPY_PYC_MAGIC_TAG}${MODPY_PYOEXTENSION}
 lib/python${MODPY_VERSION}/site-packages/streamlink/plugins/${MODPY_PYCACHE}soop.${MODPY_PYC_MAGIC_TAG}pyc
+lib/python${MODPY_VERSION}/site-packages/streamlink/plugins/${MODPY_PYCACHE}sport1.${MODPY_PYC_MAGIC_TAG}${MODPY_PYOEXTENSION}
+lib/python${MODPY_VERSION}/site-packages/streamlink/plugins/${MODPY_PYCACHE}sport1.${MODPY_PYC_MAGIC_TAG}pyc
 lib/python${MODPY_VERSION}/site-packages/streamlink/plugins/${MODPY_PYCACHE}sportal.${MODPY_PYC_MAGIC_TAG}${MODPY_PYOEXTENSION}
 lib/python${MODPY_VERSION}/site-packages/streamlink/plugins/${MODPY_PYCACHE}sportal.${MODPY_PYC_MAGIC_TAG}pyc
 lib/python${MODPY_VERSION}/site-packages/streamlink/plugins/${MODPY_PYCACHE}sportschau.${MODPY_PYC_MAGIC_TAG}${MODPY_PYOEXTENSION}
@@ -409,6 +413,7 @@ lib/python${MODPY_VERSION}/site-packages/streamlink/plugins/huya.py
 lib/python${MODPY_VERSION}/site-packages/streamlink/plugins/invintus.py
 lib/python${MODPY_VERSION}/site-packages/streamlink/plugins/kick.py
 lib/python${MODPY_VERSION}/site-packages/streamlink/plugins/kugou.py
+lib/python${MODPY_VERSION}/site-packages/streamlink/plugins/la7tv.py
 lib/python${MODPY_VERSION}/site-packages/streamlink/plugins/livestream.py
 lib/python${MODPY_VERSION}/site-packages/streamlink/plugins/lnk.py
 lib/python${MODPY_VERSION}/site-packages/streamlink/plugins/lrt.py
@@ -449,6 +454,7 @@ lib/python${MODPY_VERSION}/site-packages/streamlink/plugins/ruv.py
 lib/python${MODPY_VERSION}/site-packages/streamlink/plugins/sbscokr.py
 lib/python${MODPY_VERSION}/site-packages/streamlink/plugins/showroom.py
 lib/python${MODPY_VERSION}/site-packages/streamlink/plugins/soop.py
+lib/python${MODPY_VERSION}/site-packages/streamlink/plugins/sport1.py
 lib/python${MODPY_VERSION}/site-packages/streamlink/plugins/sportal.py
 lib/python${MODPY_VERSION}/site-packages/streamlink/plugins/sportschau.py
 lib/python${MODPY_VERSION}/site-packages/streamlink/plugins/ssh101.py
@@ -749,6 +755,8 @@ lib/python${MODPY_VERSION}/site-packages/streamlink_cli/${MODPY_PYCACHE}exceptio
 lib/python${MODPY_VERSION}/site-packages/streamlink_cli/${MODPY_PYCACHE}exceptions.${MODPY_PYC_MAGIC_TAG}pyc
 lib/python${MODPY_VERSION}/site-packages/streamlink_cli/${MODPY_PYCACHE}main.${MODPY_PYC_MAGIC_TAG}${MODPY_PYOEXTENSION}
 lib/python${MODPY_VERSION}/site-packages/streamlink_cli/${MODPY_PYCACHE}main.${MODPY_PYC_MAGIC_TAG}pyc
+lib/python${MODPY_VERSION}/site-packages/streamlink_cli/${MODPY_PYCACHE}setup_args.${MODPY_PYC_MAGIC_TAG}${MODPY_PYOEXTENSION}
+lib/python${MODPY_VERSION}/site-packages/streamlink_cli/${MODPY_PYCACHE}setup_args.${MODPY_PYC_MAGIC_TAG}pyc
 lib/python${MODPY_VERSION}/site-packages/streamlink_cli/${MODPY_PYCACHE}show_matchers.${MODPY_PYC_MAGIC_TAG}${MODPY_PYOEXTENSION}
 lib/python${MODPY_VERSION}/site-packages/streamlink_cli/${MODPY_PYCACHE}show_matchers.${MODPY_PYC_MAGIC_TAG}pyc
 lib/python${MODPY_VERSION}/site-packages/streamlink_cli/${MODPY_PYCACHE}streamrunner.${MODPY_PYC_MAGIC_TAG}${MODPY_PYOEXTENSION}
@@ -804,6 +812,7 @@ lib/python${MODPY_VERSION}/site-packages/streamlink_cli/output/file.py
 lib/python${MODPY_VERSION}/site-packages/streamlink_cli/output/http.py
 lib/python${MODPY_VERSION}/site-packages/streamlink_cli/output/player.py
 lib/python${MODPY_VERSION}/site-packages/streamlink_cli/py.typed
+lib/python${MODPY_VERSION}/site-packages/streamlink_cli/setup_args.py
 lib/python${MODPY_VERSION}/site-packages/streamlink_cli/show_matchers.py
 lib/python${MODPY_VERSION}/site-packages/streamlink_cli/streamrunner.py
 lib/python${MODPY_VERSION}/site-packages/streamlink_cli/utils/
