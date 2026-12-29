@@ -1,6 +1,6 @@
 COMMENT=	minimal low-level HTTP client
 
-MODPY_DISTV=	2.17.1
+MODPY_DISTV=	2.18.4
 GH_ACCOUNT=	pydantic
 # this is a monorepo, containing both httpcore2 and httpx2
 GH_PROJECT=	httpx2
