@@ -46,6 +46,7 @@ ${P5ARCH}/Template/Plugin/Format.pm
 ${P5ARCH}/Template/Plugin/HTML.pm
 ${P5ARCH}/Template/Plugin/Image.pm
 ${P5ARCH}/Template/Plugin/Iterator.pm
+${P5ARCH}/Template/Plugin/List.pm
 ${P5ARCH}/Template/Plugin/Math.pm
 ${P5ARCH}/Template/Plugin/Pod.pm
 ${P5ARCH}/Template/Plugin/Procedural.pm

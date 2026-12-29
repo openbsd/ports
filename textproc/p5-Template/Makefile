@@ -1,7 +1,8 @@
 COMMENT =	template processing system
 
-VERSION =	3.102
+VERSION =	3.107
 DISTNAME =	Template-Toolkit-${VERSION}
+CPAN_AUTHOR =	ATOOMIC
 PKGNAME =	p5-Template-${VERSION}
 
 CATEGORIES =	textproc
