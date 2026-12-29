@@ -17,6 +17,7 @@ PKGNAME-mysql=		bacula-mysql-$V
 PKGNAME-pgsql=		bacula-pgsql-$V
 PKGNAME-sqlite3=	bacula-sqlite3-$V
 REVISION=		1
+REVISION-main=		2
 
 CATEGORIES=		sysutils
 

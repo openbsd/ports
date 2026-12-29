@@ -3,12 +3,14 @@
 # "meta" script running the following rc.d(8) scripts with the given argument;
 # note that "daemon_*" variables are not passed to the child scripts.
 
-if [[ $1 == restart ]]; then
-	$0 stop && $0 start
+_args="$*"
+
+if [[ ${_args} == *restart ]]; then
+	$0 ${_args%restart} stop && $0 ${_args%restart} start
 	exit
 fi
 
-if [[ $1 == stop ]]; then
+if [[ ${_args} == *stop ]]; then
 	# stop the FD first so that SD will fail jobs and update catalog
 	_pkg_scripts="bacula_fd bacula_sd bacula_dir"
 else
@@ -17,6 +19,6 @@ fi
 
 for _i in ${_pkg_scripts}; do
 	if [[ -x ${RCDIR}/${_i} ]]; then
-		${RCDIR}/${_i} $@ || exit $?
+		${RCDIR}/${_i} ${_args} || exit $?
 	fi
 done

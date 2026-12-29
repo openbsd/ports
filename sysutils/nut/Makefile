@@ -5,6 +5,7 @@ COMMENT-snmp=	driver for monitoring UPS via SNMP
 COMMENT-xml=	driver for monitoring UPS via XML/HTTP
 
 V=		2.8.5
+REVISION-main=	0
 REVISION-snmp=	0
 DISTNAME=	nut-${V:C/-rc.*//}
 PKGNAME=	nut-${V:S/-rc/rc/}

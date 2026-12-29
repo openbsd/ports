@@ -4,18 +4,20 @@
 # note that "daemon_*" variables are not passed to the child scripts.
 _pkg_scripts="smbd nmbd"
 
-if [[ $1 == restart ]]; then
-	$0 stop && $0 start
+_args="$*"
+
+if [[ ${_args} == *restart ]]; then
+	$0 ${_args%restart} stop && $0 ${_args%restart} start
 	exit
 fi
 
-if [[ $1 == stop ]]; then
+if [[ ${_args} == *stop ]]; then
 	for _i in ${_pkg_scripts}; do _l="${_i} ${_l}"; done
 	_pkg_scripts=${_l% }
 fi
 
 for _i in ${_pkg_scripts}; do
 	if [[ -x ${RCDIR}/${_i} ]]; then
-		${RCDIR}/${_i} $@ || exit $?
+		${RCDIR}/${_i} ${_args} || exit $?
 	fi
 done
