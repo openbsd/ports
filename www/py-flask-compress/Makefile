@@ -1,6 +1,6 @@
 COMMENT=	compress Flask app responses
 
-MODPY_DISTV=	1.25
+MODPY_DISTV=	1.26
 DISTNAME=	flask_compress-${MODPY_DISTV}
 PKGNAME=	py-${DISTNAME:S/_/-/}
 
@@ -16,6 +16,6 @@ MODPY_PI=	Yes
 RUN_DEPENDS=	archivers/py-brotli \
 		www/py-flask
 
-TEST_DEPENDS =	www/py-flask-caching
+TEST_DEPENDS=	www/py-flask-caching
 
 .include <bsd.port.mk>
