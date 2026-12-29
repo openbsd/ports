@@ -27,9 +27,8 @@ include/libpcp_ext.h
 include/pcp.h
 include/pool_process_reporting.h
 include/pool_type.h
-@static-lib lib/libpcp.a
-lib/libpcp.la
-@lib lib/libpcp.so.${LIBpcp_VERSION}
+lib/libpgpoolpcp.la
+@lib lib/libpgpoolpcp.so.${LIBpgpoolpcp_VERSION}
 @so lib/postgresql/pgpool-regclass.so
 @man man/man8/pgpool.8
 share/examples/pgpool-II/

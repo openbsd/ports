@@ -1,12 +1,12 @@
 COMMENT=	connection pool server for PostgreSQL
 
-DISTNAME=	pgpool-II-4.6.8
+DISTNAME=	pgpool-II-4.8.0
 
 CATEGORIES=	databases
 
 HOMEPAGE=	https://www.pgpool.net/
 
-SHARED_LIBS=  pcp	0.0
+SHARED_LIBS +=  pgpoolpcp            0.0      # 3.0
 
 # BSD
 PERMIT_PACKAGE=	Yes
@@ -22,7 +22,8 @@ COMPILER_LANGS=	c
 CONFIGURE_STYLE= gnu
 CONFIGURE_ARGS=	--with-openssl
 
-CFLAGS+=	-Wno-unknown-warning-option
+CFLAGS +=	-Wno-unknown-warning-option
+LIBTOOL_FLAGS=	--tag=disable-static
 
 USE_GMAKE=	Yes
 FAKE_FLAGS=	sysconfdir=${PREFIX}/share/examples/pgpool-II/
