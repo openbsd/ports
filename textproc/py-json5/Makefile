@@ -1,10 +1,12 @@
 COMMENT=	Python implementation of json5
 
-MODPY_DISTV=	0.12.1
+MODPY_DISTV=	0.18.0
 # N.B. there is also textproc/py-pyjson5, which is different
 DISTNAME=	json5-${MODPY_DISTV}
 PKGNAME=	py-${DISTNAME}
-REVISION=	0
+
+# changelog in readme
+HOMEPAGE=	https://github.com/dpranke/pyjson5
 
 CATEGORIES=	textproc
 
