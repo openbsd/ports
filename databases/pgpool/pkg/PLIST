@@ -1,5 +1,6 @@
 @newgroup _pgpool:690
 @newuser _pgpool:690:_pgpool::pgpool daemon:/nonexistent:/sbin/nologin
+@conflict pgpool-II-*
 @rcscript ${RCDIR}/pgpool
 @bin bin/pcp_attach_node
 @bin bin/pcp_detach_node

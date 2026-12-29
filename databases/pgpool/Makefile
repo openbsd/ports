@@ -1,6 +1,8 @@
 COMMENT=	connection pool server for PostgreSQL
 
 DISTNAME=	pgpool-II-4.8.0
+PKGNAME=	${DISTNAME:S/-II//}
+REVISION=	0
 
 CATEGORIES=	databases
 
