@@ -2,22 +2,22 @@ MODGO_MODULES =	\
 	cloud.google.com/go								 v0.26.0 \
 	filippo.io/edwards25519								 v1.2.0 \
 	github.com/!burnt!sushi/toml							 v0.3.1 \
-	github.com/andybalholm/brotli							 v1.2.2 \
-	github.com/aws/aws-sdk-go-v2							 v1.43.4 \
+	github.com/andybalholm/brotli							 v1.2.7 \
+	github.com/aws/aws-sdk-go-v2							 v1.48.0 \
 	github.com/aws/aws-sdk-go-v2/config						 v1.32.35 \
-	github.com/aws/aws-sdk-go-v2/credentials					 v1.19.34 \
-	github.com/aws/aws-sdk-go-v2/feature/ec2/imds					 v1.18.35 \
-	github.com/aws/aws-sdk-go-v2/internal/configsources				 v1.4.35 \
-	github.com/aws/aws-sdk-go-v2/internal/endpoints/v2				 v2.7.35 \
-	github.com/aws/aws-sdk-go-v2/internal/v4a					 v1.4.36 \
-	github.com/aws/aws-sdk-go-v2/service/internal/accept-encoding			 v1.13.15 \
-	github.com/aws/aws-sdk-go-v2/service/internal/presigned-url			 v1.13.35 \
-	github.com/aws/aws-sdk-go-v2/service/signin					 v1.5.4 \
+	github.com/aws/aws-sdk-go-v2/credentials					 v1.21.0 \
+	github.com/aws/aws-sdk-go-v2/feature/ec2/imds					 v1.20.9 \
+	github.com/aws/aws-sdk-go-v2/internal/configsources				 v1.5.12 \
+	github.com/aws/aws-sdk-go-v2/internal/endpoints/v2				 v2.8.12 \
+	github.com/aws/aws-sdk-go-v2/internal/v4a					 v1.5.12 \
+	github.com/aws/aws-sdk-go-v2/service/internal/accept-encoding			 v1.13.25 \
+	github.com/aws/aws-sdk-go-v2/service/internal/presigned-url			 v1.14.12 \
+	github.com/aws/aws-sdk-go-v2/service/signin					 v1.13.1 \
 	github.com/aws/aws-sdk-go-v2/service/sqs					 v1.46.4 \
-	github.com/aws/aws-sdk-go-v2/service/sso					 v1.33.4 \
-	github.com/aws/aws-sdk-go-v2/service/ssooidc					 v1.38.4 \
-	github.com/aws/aws-sdk-go-v2/service/sts					 v1.45.4 \
-	github.com/aws/smithy-go							 v1.27.6 \
+	github.com/aws/aws-sdk-go-v2/service/sso					 v1.39.5 \
+	github.com/aws/aws-sdk-go-v2/service/ssooidc					 v1.44.5 \
+	github.com/aws/aws-sdk-go-v2/service/sts					 v1.52.0 \
+	github.com/aws/smithy-go							 v1.28.9 \
 	github.com/beorn7/perks								 v1.0.1 \
 	github.com/census-instrumentation/opencensus-proto				 v0.2.1 \
 	github.com/cespare/xxhash/v2							 v2.3.0 \
@@ -38,7 +38,7 @@ MODGO_MODULES =	\
 	github.com/gopherjs/gopherjs							 v1.21.0 \
 	github.com/gorilla/websocket							 v1.5.3 \
 	github.com/jtolds/gls								 v4.20.0+incompatible \
-	github.com/klauspost/compress							 v1.19.2 \
+	github.com/klauspost/compress							 v1.20.2 \
 	github.com/klauspost/cpuid/v2							 v2.4.0 \
 	github.com/klauspost/reedsolomon						 v1.14.1 \
 	github.com/kr/pretty								 v0.1.0 \
@@ -49,7 +49,7 @@ MODGO_MODULES =	\
 	github.com/onsi/gomega								 v1.17.0 \
 	github.com/patrickmn/go-cache							 v2.1.0+incompatible \
 	github.com/pion/datachannel							 v1.6.2 \
-	github.com/pion/dtls/v3								 v3.1.5 \
+	github.com/pion/dtls/v3								 v3.1.14 \
 	github.com/pion/ice/v4								 v4.4.1 \
 	github.com/pion/interceptor							 v0.1.47 \
 	github.com/pion/logging								 v0.2.4 \
@@ -63,6 +63,7 @@ MODGO_MODULES =	\
 	github.com/pion/stun/v3								 v3.1.6 \
 	github.com/pion/transport/v3							 v3.1.1 \
 	github.com/pion/transport/v4							 v4.1.0 \
+	github.com/pion/transport/v5							 v5.0.0 \
 	github.com/pion/turn/v5								 v5.0.12 \
 	github.com/pion/webrtc/v4							 v4.2.18 \
 	github.com/pkg/errors								 v0.9.1 \
@@ -76,7 +77,7 @@ MODGO_MODULES =	\
 	github.com/sclevine/agouti							 v3.0.0+incompatible \
 	github.com/smarty/assertions							 v1.16.0 \
 	github.com/smartystreets/goconvey						 v1.8.1 \
-	github.com/stretchr/testify							 v1.11.1 \
+	github.com/stretchr/testify							 v1.12.1 \
 	github.com/theodorsm/covert-dtls						 v1.5.1 \
 	github.com/tjfoc/gmsm								 v1.4.1 \
 	github.com/txthinking/runnergroup						 v0.0.0-20250224021307-5864ffeb65ae \
@@ -91,21 +92,22 @@ MODGO_MODULES =	\
 	gitlab.torproject.org/tpo/anti-censorship/geoip					 v0.0.0-20210928150955-7ce4b3d98d01 \
 	gitlab.torproject.org/tpo/anti-censorship/pluggable-transports/goptlib		 v1.6.0 \
 	gitlab.torproject.org/tpo/anti-censorship/pluggable-transports/ptutil		 v0.0.0-20250815012447-418f76dcf315 \
-	gitlab.torproject.org/tpo/anti-censorship/pluggable-transports/snowflake/v2	 v2.15.3 \
+	gitlab.torproject.org/tpo/anti-censorship/pluggable-transports/snowflake/v2	 v2.15.5 \
 	gitlab.torproject.org/tpo/anti-censorship/pluggable-transports/webtunnel	 v0.0.7 \
-	golang.org/x/crypto								 v0.57.0 \
+	go.yaml.in/yaml/v3								 v3.0.5 \
+	golang.org/x/crypto								 v0.60.0 \
 	golang.org/x/exp								 v0.0.0-20190121172915-509febef88a4 \
 	golang.org/x/lint								 v0.0.0-20190313153728-d0100b6bd8b3 \
-	golang.org/x/mod								 v0.41.0 \
-	golang.org/x/net								 v0.59.0 \
+	golang.org/x/mod								 v0.42.0 \
+	golang.org/x/net								 v0.64.0 \
 	golang.org/x/oauth2								 v0.0.0-20180821212333-d2e6202438be \
-	golang.org/x/sync								 v0.23.0 \
-	golang.org/x/sys								 v0.48.0 \
-	golang.org/x/telemetry								 v0.0.0-20260811182544-a038080d80e5 \
-	golang.org/x/term								 v0.46.0 \
-	golang.org/x/text								 v0.42.0 \
+	golang.org/x/sync								 v0.25.0 \
+	golang.org/x/sys								 v0.50.0 \
+	golang.org/x/telemetry								 v0.0.0-20261009151841-97e8ea77aa2a \
+	golang.org/x/term								 v0.48.0 \
+	golang.org/x/text								 v0.44.0 \
 	golang.org/x/time								 v0.15.0 \
-	golang.org/x/tools								 v0.49.0 \
+	golang.org/x/tools								 v0.52.0 \
 	golang.org/x/xerrors								 v0.0.0-20200804184101-5ec99f83aff1 \
 	google.golang.org/appengine							 v1.4.0 \
 	google.golang.org/genproto							 v0.0.0-20190819201941-24fa4b261c55 \
@@ -118,6 +120,19 @@ MODGO_MODULES =	\
 MODGO_MODFILES =	\
 	filippo.io/edwards25519								 v1.0.0 \
 	github.com/andybalholm/brotli							 v1.0.6 \
+	github.com/aws/aws-sdk-go-v2							 v1.43.4 \
+	github.com/aws/aws-sdk-go-v2/credentials					 v1.19.34 \
+	github.com/aws/aws-sdk-go-v2/feature/ec2/imds					 v1.18.35 \
+	github.com/aws/aws-sdk-go-v2/internal/configsources				 v1.4.35 \
+	github.com/aws/aws-sdk-go-v2/internal/endpoints/v2				 v2.7.35 \
+	github.com/aws/aws-sdk-go-v2/internal/v4a					 v1.4.36 \
+	github.com/aws/aws-sdk-go-v2/service/internal/accept-encoding			 v1.13.15 \
+	github.com/aws/aws-sdk-go-v2/service/internal/presigned-url			 v1.13.35 \
+	github.com/aws/aws-sdk-go-v2/service/signin					 v1.5.4 \
+	github.com/aws/aws-sdk-go-v2/service/sso					 v1.33.4 \
+	github.com/aws/aws-sdk-go-v2/service/ssooidc					 v1.38.4 \
+	github.com/aws/aws-sdk-go-v2/service/sts					 v1.45.4 \
+	github.com/aws/smithy-go							 v1.27.6 \
 	github.com/davecgh/go-spew							 v1.1.0 \
 	github.com/envoyproxy/go-control-plane						 v0.9.0 \
 	github.com/golang/mock								 v1.1.1 \
@@ -142,6 +157,7 @@ MODGO_MODFILES =	\
 	github.com/miekg/dns								 v1.1.51 \
 	github.com/pion/dtls/v3								 v3.1.2 \
 	github.com/pion/dtls/v3								 v3.1.4 \
+	github.com/pion/dtls/v3								 v3.1.5 \
 	github.com/pion/ice/v4								 v4.4.0 \
 	github.com/pion/sctp								 v1.10.0 \
 	github.com/pion/srtp/v3								 v3.0.12 \
@@ -155,6 +171,7 @@ MODGO_MODFILES =	\
 	github.com/refraction-networking/utls						 v1.6.7 \
 	github.com/smarty/assertions							 v1.15.0 \
 	github.com/stretchr/testify							 v1.10.0 \
+	github.com/stretchr/testify							 v1.11.1 \
 	github.com/stretchr/testify							 v1.6.1 \
 	github.com/txthinking/runnergroup						 v0.0.0-20210608031112-152c7c4432bf \
 	github.com/yuin/goldmark							 v1.3.5 \
@@ -169,12 +186,9 @@ MODGO_MODFILES =	\
 	golang.org/x/crypto								 v0.36.0 \
 	golang.org/x/crypto								 v0.45.0 \
 	golang.org/x/crypto								 v0.48.0 \
-	golang.org/x/crypto								 v0.54.0 \
 	golang.org/x/lint								 v0.0.0-20181026193005-c67002cb31c3 \
 	golang.org/x/lint								 v0.0.0-20190227174305-5b3e6a55c961 \
 	golang.org/x/mod								 v0.31.0 \
-	golang.org/x/mod								 v0.38.0 \
-	golang.org/x/mod								 v0.39.0 \
 	golang.org/x/mod								 v0.4.2 \
 	golang.org/x/mod								 v0.6.0-dev.0.20220419223038-86c51ed26bb4 \
 	golang.org/x/mod								 v0.7.0 \
@@ -199,9 +213,9 @@ MODGO_MODFILES =	\
 	golang.org/x/net								 v0.48.0 \
 	golang.org/x/net								 v0.49.0 \
 	golang.org/x/net								 v0.50.0 \
-	golang.org/x/net								 v0.57.0 \
-	golang.org/x/net								 v0.58.0 \
 	golang.org/x/net								 v0.6.0 \
+	golang.org/x/net								 v0.61.0 \
+	golang.org/x/net								 v0.63.0 \
 	golang.org/x/sync								 v0.0.0-20180314180146-1d60e4601c6f \
 	golang.org/x/sync								 v0.0.0-20181108010431-42b317875d0f \
 	golang.org/x/sync								 v0.0.0-20190423024810-112230192c58 \
@@ -209,7 +223,7 @@ MODGO_MODFILES =	\
 	golang.org/x/sync								 v0.0.0-20220722155255-886fb9371eb4 \
 	golang.org/x/sync								 v0.1.0 \
 	golang.org/x/sync								 v0.19.0 \
-	golang.org/x/sync								 v0.22.0 \
+	golang.org/x/sync								 v0.24.0 \
 	golang.org/x/sys								 v0.0.0-20180830151530-49385e6e1522 \
 	golang.org/x/sys								 v0.0.0-20190215142949-d0b11bdaac8a \
 	golang.org/x/sys								 v0.0.0-20190412213103-97732733099d \
@@ -228,7 +242,7 @@ MODGO_MODFILES =	\
 	golang.org/x/sys								 v0.38.0 \
 	golang.org/x/sys								 v0.39.0 \
 	golang.org/x/sys								 v0.41.0 \
-	golang.org/x/sys								 v0.47.0 \
+	golang.org/x/sys								 v0.49.0 \
 	golang.org/x/sys								 v0.5.0 \
 	golang.org/x/sys								 v0.8.0 \
 	golang.org/x/term								 v0.0.0-20201126162022-7de9c90e9dd1 \
@@ -244,7 +258,6 @@ MODGO_MODFILES =	\
 	golang.org/x/text								 v0.3.3 \
 	golang.org/x/text								 v0.3.7 \
 	golang.org/x/text								 v0.4.0 \
-	golang.org/x/text								 v0.40.0 \
 	golang.org/x/text								 v0.7.0 \
 	golang.org/x/text								 v0.9.0 \
 	golang.org/x/time								 v0.14.0 \
@@ -258,7 +271,7 @@ MODGO_MODFILES =	\
 	golang.org/x/tools								 v0.1.12 \
 	golang.org/x/tools								 v0.3.0 \
 	golang.org/x/tools								 v0.40.0 \
-	golang.org/x/tools								 v0.48.0 \
+	golang.org/x/tools								 v0.51.0 \
 	golang.org/x/tools								 v0.6.0 \
 	golang.org/x/xerrors								 v0.0.0-20190717185122-a985d3407aa7 \
 	golang.org/x/xerrors								 v0.0.0-20191011141410-1b5146add898 \

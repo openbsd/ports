@@ -2,11 +2,9 @@ COMMENT =		look-like-nothing obfuscation protocol
 
 MODGO_MODNAME =		gitlab.torproject.org/tpo/anti-censorship/pluggable-transports/lyrebird
 
-MODGO_VERSION =		v0.0.0-20261104192811-59ac7e400c38
+MODGO_VERSION =		v0.0.0-20261217175654-0b5d00a0abb2
 
-REVISION =			0
-
-V =			0.10.0
+V =			0.10.2
 
 DISTNAME =		lyrebird-${MODGO_VERSION}
 
