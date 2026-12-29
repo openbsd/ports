@@ -68,6 +68,9 @@ BUILD_DEPENDS =		devel/bison \
 			geo/geoclue2 \
 			wayland/wayland-protocols
 
+# FindGStreamer.cmake treats OPTIONAL_COMPONENTS (mpegts) as required
+BUILD_DEPENDS +=	multimedia/gstreamer1/plugins-bad
+
 RUN_DEPENDS =		geo/geoclue2 \
 			multimedia/gstreamer1/plugins-bad \
 			multimedia/gstreamer1/plugins-good
