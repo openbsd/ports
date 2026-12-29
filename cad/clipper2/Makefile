@@ -1,13 +1,13 @@
 COMMENT =	library to perform boolean operations on polygons
 
-V =		1.5.4
+V =		2.0.1
 PKGNAME =	clipper2-${V}
-GH_ACCOUNT =	AngusJohnson
+GH_ACCOUNT =	PolyClipping
 GH_PROJECT =	Clipper2
 GH_TAGNAME =	Clipper2_${V}
 
-SHARED_LIBS +=	Clipper2                  0.0 # 0.0
-SHARED_LIBS +=	Clipper2Z                 0.0 # 0.0
+SHARED_LIBS +=	Clipper2                  1.0 # 0.0
+SHARED_LIBS +=	Clipper2Z                 1.0 # 0.0
 
 CATEGORIES =	cad
 
