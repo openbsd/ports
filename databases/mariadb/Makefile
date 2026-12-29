@@ -7,7 +7,7 @@ COMMENT-tests=	multithreaded SQL database (regression test suite/benchmark)
 VERSION=	12.3.4
 DISTNAME=	mariadb-${VERSION}
 PKGNAME-main=	mariadb-client-${VERSION}
-REVISION=	1
+REVISION=	2
 EPOCH=		1
 
 CATEGORIES=	databases

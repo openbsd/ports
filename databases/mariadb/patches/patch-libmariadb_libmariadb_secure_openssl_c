@@ -1,22 +1,57 @@
-Avoid use of long-deprecated functions.
+- CONC-920: Remove outdated LibreSSL exclusions- #349
+  https://github.com/mariadb-corporation/mariadb-connector-c/pull/349
+- CONC-921: Report the reason when TLS setup fails
+  https://github.com/mariadb-corporation/mariadb-connector-c/pull/350
 
 Index: libmariadb/libmariadb/secure/openssl.c
 --- libmariadb/libmariadb/secure/openssl.c.orig
 +++ libmariadb/libmariadb/secure/openssl.c
-@@ -397,7 +397,6 @@ void ma_tls_end()
-     {
-       int i;
-       CRYPTO_set_locking_callback(NULL);
--      CRYPTO_THREADID_set_callback(NULL);
+@@ -39,12 +39,12 @@
+ #include <openssl/applink.c>
+ #endif
  
-       for (i=0; i < CRYPTO_num_locks(); i++)
-         pthread_mutex_destroy(&LOCK_crypto[i]);
-@@ -910,7 +909,7 @@ int ma_tls_verify_server_cert(MARIADB_TLS *ctls, unsig
-       goto error;
-     }
+-#if OPENSSL_VERSION_NUMBER >= 0x10002000L && !defined(LIBRESSL_VERSION_NUMBER)
++#if OPENSSL_VERSION_NUMBER >= 0x10002000L
+ #include <openssl/x509v3.h>
+ #define HAVE_OPENSSL_CHECK_HOST 1
+ #endif
  
--    cn_str = (char *)ASN1_STRING_data(cn_asn1);
-+    cn_str = (char *)ASN1_STRING_get0_data(cn_asn1);
+-#if OPENSSL_VERSION_NUMBER >= 0x10100000L && !defined(LIBRESSL_VERSION_NUMBER)
++#if OPENSSL_VERSION_NUMBER >= 0x10100000L
+ #define HAVE_OPENSSL_1_1_API
+ #endif
  
-     /* Make sure there is no embedded \0 in the CN */
-     if ((size_t)ASN1_STRING_length(cn_asn1) != strlen(cn_str))
+@@ -547,7 +547,7 @@ void *ma_tls_init(MYSQL *mysql)
+ #else
+   if (!(ctx= SSL_CTX_new(SSLv23_client_method())))
+ #endif
+-    goto error;
++    goto set_error;
+   if (mysql->options.extension) 
+     options= ma_tls_version_options(mysql->options.extension->tls_version);
+   SSL_CTX_set_options(ctx, options ? options : default_options);
+@@ -558,19 +558,21 @@ void *ma_tls_init(MYSQL *mysql)
+   }
+ 
+   if (!(ssl= SSL_new(ctx)))
+-    goto error;
++    goto set_error;
+ 
+ #if !defined(OPENSSL_NO_TLSEXT)
+   if (mysql->host && !ma_is_ip_address(mysql->host))
+     if (!SSL_set_tlsext_host_name(ssl, mysql->host))
+-      goto error;
++      goto set_error;
+ #endif
+ 
+   if (!SSL_set_app_data(ssl, mysql))
+-    goto error;
++    goto set_error;
+ 
+   pthread_mutex_unlock(&LOCK_openssl_config);
+   return (void *)ssl;
++set_error:
++  ma_tls_set_error(mysql);
+ error:
+   pthread_mutex_unlock(&LOCK_openssl_config);
+   if (ctx)
