@@ -49,6 +49,7 @@
      SUBDIR += imath
      SUBDIR += isl
      SUBDIR += jacal
+     SUBDIR += kissfft
      SUBDIR += kst
      SUBDIR += labplot
      SUBDIR += lapack
