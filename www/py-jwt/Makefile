@@ -1,6 +1,6 @@
 COMMENT =	JSON Web Token implementation in Python
 
-MODPY_DISTV =	2.10.1
+MODPY_DISTV =	2.15.1
 DISTNAME =	pyjwt-${MODPY_DISTV}
 PKGNAME =	py-jwt-${MODPY_DISTV}
 CATEGORIES =	www
