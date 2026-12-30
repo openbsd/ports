@@ -1,7 +1,7 @@
 COMMENT =		dotfiles manager across multiple diverse machines
 
 MODGO_MODNAME =		chezmoi.io/chezmoi/v2
-MODGO_VERSION =		v2.75.0
+MODGO_VERSION =		v2.75.1
 
 DISTNAME =		chezmoi-${MODGO_VERSION}
 
