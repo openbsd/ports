@@ -1,6 +1,6 @@
 COMMENT =	various text handling addons
 
-DISTNAME =	ktextaddons-2.3.0
+DISTNAME =	ktextaddons-2.3.1
 
 SHARED_LIBS +=  KF6TextAddonsWidgets      4.0 # 0.0
 SHARED_LIBS +=  KF6TextAutoCorrectionCore 0.2 # 0.0
