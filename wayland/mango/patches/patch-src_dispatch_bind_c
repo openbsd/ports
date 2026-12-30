@@ -14,7 +14,7 @@ Index: src/dispatch/bind.c
  
  int32_t bind_to_view(const Arg *arg) {
  	if (!server.selected_monitor)
-@@ -1349,6 +1354,7 @@ int32_t spawn(const Arg *arg) {
+@@ -1356,6 +1361,7 @@ int32_t spawn(const Arg *arg) {
  
  	// hand the child an activation token so it can request activation
  	const char *activation_token = xdg_activation_v1_export_token();
@@ -22,7 +22,7 @@ Index: src/dispatch/bind.c
  	// wordexp allocates memory, so expand before forking.
  	wordexp_t p = {0};
  	int ret = wordexp(arg->v, &p, 0);
-@@ -1390,6 +1396,78 @@ int32_t spawn(const Arg *arg) {
+@@ -1397,6 +1403,78 @@ int32_t spawn(const Arg *arg) {
  		_exit(EXIT_FAILURE);
  	}
  	wordfree(&p);

@@ -1,6 +1,6 @@
 COMMENT =		lightweight, high-performance Wayland compositor
 
-V =			0.19.20
+V =			0.19.23
 DIST_TUPLE =		github mangowm mango ${V} .
 
 CATEGORIES =		wayland
