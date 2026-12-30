@@ -81,6 +81,7 @@ lib/mlt-7/
 @so lib/mlt-7/libmltmovit.so
 @so lib/mlt-7/libmltoldfilm.so
 @so lib/mlt-7/libmltopenfx.so
+@so lib/mlt-7/libmltplacebo.so
 @so lib/mlt-7/libmltplus.so
 @so lib/mlt-7/libmltrnnoise.so
 @so lib/mlt-7/libmltsdl2.so
@@ -221,6 +222,9 @@ share/mlt-7/oldfilm/tcolor.svg
 share/mlt-7/oldfilm/vignette.svg
 share/mlt-7/openfx/
 share/mlt-7/openfx/filter_openfx.yml
+share/mlt-7/placebo/
+share/mlt-7/placebo/filter_placebo_render.yml
+share/mlt-7/placebo/filter_placebo_shader.yml
 share/mlt-7/plus/
 share/mlt-7/plus/consumer_blipflash.yml
 share/mlt-7/plus/filter_affine.yml
