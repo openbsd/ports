@@ -1,6 +1,6 @@
 COMMENT = 	web based groupware server
 
-VERSION =	5.12.14
+VERSION =	5.12.15
 DISTNAME =	SOGo-${VERSION}
 PKGNAME =	sogo-${VERSION}
 
