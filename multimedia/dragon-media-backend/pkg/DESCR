@@ -1,0 +1,13 @@
+A Qt C++ library intended for desktop music players with the following features
+
+- Can play any audio ffmpeg decodes (~everything)
+- Plugin system for audio output, with support for:
+  - PipeWire
+  - PulseAudio
+  - SDL
+- Calculates FFTs for audio visualizations
+- Can play music over KDE's KIO system
+- Can play audio CDs and provide basic audio CD track information
+- Supports ICY metadata for radio streams
+- ReplayGain 2.0 loudness normalization
+- A QWidget-based desktop example app and a QML-based Android example app

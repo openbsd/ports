@@ -1,0 +1,38 @@
+include/DragonMediaBackend/
+include/DragonMediaBackend/DragonAudioOutput
+include/DragonMediaBackend/DragonCdToc
+include/DragonMediaBackend/DragonCdTocReader
+include/DragonMediaBackend/DragonCdTrack
+include/DragonMediaBackend/DragonFftFrame
+include/DragonMediaBackend/DragonIcyMetadata
+include/DragonMediaBackend/DragonPlayer
+include/DragonMediaBackend/DragonSpectrumAnalyzer
+include/DragonMediaBackend/dragonaudiooutput.h
+include/DragonMediaBackend/dragoncdtoc.h
+include/DragonMediaBackend/dragoncdtocreader.h
+include/DragonMediaBackend/dragoncdtrack.h
+include/DragonMediaBackend/dragonfftframe.h
+include/DragonMediaBackend/dragonicymetadata.h
+include/DragonMediaBackend/dragonmediabackend_export.h
+include/DragonMediaBackend/dragonmediabackend_version.h
+include/DragonMediaBackend/dragonplayer.h
+include/DragonMediaBackend/dragonspectrumanalyzer.h
+lib/cmake/DragonMediaBackend/
+lib/cmake/DragonMediaBackend/DragonMediaBackend-targets${MODCMAKE_BUILD_SUFFIX}
+lib/cmake/DragonMediaBackend/DragonMediaBackend-targets.cmake
+lib/cmake/DragonMediaBackend/DragonMediaBackendConfig.cmake
+lib/cmake/DragonMediaBackend/DragonMediaBackendConfigVersion.cmake
+@lib lib/libDragonMediaBackend.so.${LIBDragonMediaBackend_VERSION}
+lib/qt6/plugins/DragonMediaBackend/
+lib/qt6/plugins/DragonMediaBackend/AudioSink/
+@so lib/qt6/plugins/DragonMediaBackend/AudioSink/dragonpipewireaudiosink.so
+@so lib/qt6/plugins/DragonMediaBackend/AudioSink/dragonpulseaudiosink.so
+@so lib/qt6/plugins/DragonMediaBackend/AudioSink/dragonsdlaudiosink.so
+lib/qt6/qml/org/kde/dragonmediabackend/
+lib/qt6/qml/org/kde/dragonmediabackend/DragonMediaBackend.qmltypes
+lib/qt6/qml/org/kde/dragonmediabackend/kde-qmlmodule.version
+@so lib/qt6/qml/org/kde/dragonmediabackend/libdragonmediabackendplugin.so
+lib/qt6/qml/org/kde/dragonmediabackend/qmldir
+share/metainfo/
+share/metainfo/org.kde.dragonmediabackend.metainfo.xml
+share/qlogging-categories6/dragonmediabackend.categories

@@ -1,0 +1,19 @@
+Index: src/threadname.h
+--- src/threadname.h.orig
++++ src/threadname.h
+@@ -33,4 +33,15 @@ inline void set(std::string_view name)
+     pthread_setname_np(pthread_self(), std::string(name).c_str());
+ }
+ }
++#elif defined(__OpenBSD__)
++#include <pthread_np.h>
++#include <string>
++
++namespace ThreadName
++{
++inline void set(std::string_view name)
++{
++    pthread_set_name_np(pthread_self(), std::string(name).c_str());
++}
++}
+ #endif
