@@ -1,7 +1,6 @@
 COMMENT =	library for parsing CSS using the Rust cssparser crate
-VERSION =	1.0.0
+VERSION =	1.1.0
 DISTNAME =	cxx-rust-cssparser-${VERSION}
-REVISION =	0
 
 SHARED_LIBS +=	cxx-rust-cssparser        0.0 # 0.0
 
@@ -28,9 +27,9 @@ BUILD_DEPENDS =		devel/corrosion \
 CONFIGURE_ENV +=	CARGO_HOME=${WRKDIR}/cargo-home
 MAKE_ENV +=		CARGO_HOME=${WRKDIR}/cargo-home
 
-WRKDIST =		${WRKDIR}/cxx-rust-cssparser-v${VERSION}-2c5cd92c14164e6da2b98beba1edeaecdc1445d1
+WRKDIST =		${WRKDIR}/cxx-rust-cssparser-v${VERSION}-d7bd0b6a6ca1db88a8189aee81498f194f1e45a5
 
-CXXBRIDGE_V =		1.0.194
+CXXBRIDGE_V =		1.0.199
 CXXBRIDGE_LOCKFILE =	cxxbridge-cargo.lock
 
 pre-configure:
