@@ -9,7 +9,7 @@ approach than trying to whitelist them...)
 Index: ansible_collections/ansible/posix/plugins/modules/authorized_key.py
 --- ansible_collections/ansible/posix/plugins/modules/authorized_key.py.orig
 +++ ansible_collections/ansible/posix/plugins/modules/authorized_key.py
-@@ -423,6 +423,13 @@ def parsekey(module, raw_key, rank=None):
+@@ -423,6 +423,15 @@ def parsekey(module, raw_key, rank=None):
      '''
  
      VALID_SSH2_KEY_TYPES = [
@@ -17,6 +17,8 @@ Index: ansible_collections/ansible/posix/plugins/modules/authorized_key.py
 +        'sk-ecdsa-sha2-nistp384@openssh.com',
 +        'ssh-mldsa44-ed25519',
 +        'ssh-mldsa44-ed25519-cert',
++        'ssh-mldsa87-p384',
++        'ssh-mldsa87-p384-cert',
 +        'webauthn-sk-ecdsa-sha2-nistp256-cert-v01@openssh.com',
 +        'webauthn-sk-ecdsa-sha2-nistp384-cert-v01@openssh.com',
 +        'webauthn-sk-ecdsa-sha2-nistp384@openssh.com',

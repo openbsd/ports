@@ -1,7 +1,7 @@
 COMMENT =		radically simple IT automation
 
 MODPY_DISTV =		15.0.0
-REVISION =		0
+REVISION =		1
 DISTNAME =		ansible-${MODPY_DISTV}
 
 CATEGORIES =		sysutils
