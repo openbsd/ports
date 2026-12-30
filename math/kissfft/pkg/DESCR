@@ -1,0 +1,6 @@
+KISS FFT - A mixed-radix Fast Fourier Transform based up on the principle
+"Keep It Simple, Stupid."
+
+Kiss FFT is not trying to be better than any other fft library.
+It only attempts to be a reasonably efficient, moderately useful FFT that can
+use fixed or floating data types.

@@ -1,0 +1,18 @@
+@bin bin/fastconv-float
+@bin bin/fastconvr-float
+@bin bin/fft-float
+@bin bin/psdpng-float
+include/kissfft/
+include/kissfft/kiss_fft.h
+include/kissfft/kiss_fftnd.h
+include/kissfft/kiss_fftndr.h
+include/kissfft/kiss_fftr.h
+include/kissfft/kissfft.hh
+lib/cmake/
+lib/cmake/kissfft/
+lib/cmake/kissfft/kissfft-config-version.cmake
+lib/cmake/kissfft/kissfft-config.cmake
+lib/cmake/kissfft/kissfft-float-shared-targets${MODCMAKE_BUILD_SUFFIX}
+lib/cmake/kissfft/kissfft-float-shared-targets.cmake
+@lib lib/libkissfft-float.so.${LIBkissfft-float_VERSION}
+lib/pkgconfig/kissfft-float.pc
