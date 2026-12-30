@@ -3,17 +3,6 @@
 @bin bin/tellico
 share/applications/org.kde.tellico.desktop
 share/config.kcfg/tellico_config.kcfg
-share/doc/HTML/ar/tellico/
-share/doc/HTML/ar/tellico/advanced.docbook
-share/doc/HTML/ar/tellico/configuration.docbook
-share/doc/HTML/ar/tellico/details.docbook
-share/doc/HTML/ar/tellico/faqs.docbook
-share/doc/HTML/ar/tellico/fundamentals.docbook
-share/doc/HTML/ar/tellico/hacking.docbook
-share/doc/HTML/ar/tellico/importing-exporting.docbook
-share/doc/HTML/ar/tellico/index.cache.bz2
-share/doc/HTML/ar/tellico/index.docbook
-share/doc/HTML/ar/tellico/menus.docbook
 share/doc/HTML/ca/tellico/
 share/doc/HTML/ca/tellico/advanced.docbook
 share/doc/HTML/ca/tellico/configuration.docbook
