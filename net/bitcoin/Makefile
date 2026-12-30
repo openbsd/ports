@@ -1,6 +1,6 @@
 COMMENT =		P2P payment system
 
-V =			32.1
+V =			32.2
 
 DISTNAME =		bitcoin-${V}
 
