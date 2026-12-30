@@ -1,0 +1,25 @@
+re https://github.com/ansible-collections/ansible.posix/pull/819
+
+this was partly committed upstream in
+https://github.com/ansible-collections/ansible.posix/commit/a0612e841a6f3aaf8a128cb8b08013f9bf85e130
+but they missed sk-ecdsa-sha2-nistp384 and webauthn, so if merging
+please retain those (unless they decide to go for a more sensible
+approach than trying to whitelist them...)
+
+Index: ansible_collections/ansible/posix/plugins/modules/authorized_key.py
+--- ansible_collections/ansible/posix/plugins/modules/authorized_key.py.orig
++++ ansible_collections/ansible/posix/plugins/modules/authorized_key.py
+@@ -423,6 +423,13 @@ def parsekey(module, raw_key, rank=None):
+     '''
+ 
+     VALID_SSH2_KEY_TYPES = [
++        'sk-ecdsa-sha2-nistp384-cert-v01@openssh.com',
++        'sk-ecdsa-sha2-nistp384@openssh.com',
++        'ssh-mldsa44-ed25519',
++        'ssh-mldsa44-ed25519-cert',
++        'webauthn-sk-ecdsa-sha2-nistp256-cert-v01@openssh.com',
++        'webauthn-sk-ecdsa-sha2-nistp384-cert-v01@openssh.com',
++        'webauthn-sk-ecdsa-sha2-nistp384@openssh.com',
+         'sk-ecdsa-sha2-nistp256@openssh.com',
+         'sk-ecdsa-sha2-nistp256-cert-v01@openssh.com',
+         'webauthn-sk-ecdsa-sha2-nistp256@openssh.com',
