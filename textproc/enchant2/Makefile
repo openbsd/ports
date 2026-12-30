@@ -1,10 +1,10 @@
 COMMENT=		generic spell checking library
 
-V=			2.8.22
+V=			2.8.23
 DISTNAME=		enchant-${V}
 PKGNAME=		enchant2-${V}
 
-SHARED_LIBS +=  enchant-2            1.2      # 10.21
+SHARED_LIBS +=  enchant-2            1.2      # 10.23
 
 CATEGORIES=		textproc
 
