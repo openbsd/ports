@@ -67,6 +67,30 @@ lib/qt6/qml/org/kde/kirigamiaddons/components/private/ActionMenuItem.qml
 lib/qt6/qml/org/kde/kirigamiaddons/components/private/ActionsMenu.qml
 lib/qt6/qml/org/kde/kirigamiaddons/components/private/ContextMenuPage.qml
 lib/qt6/qml/org/kde/kirigamiaddons/components/qmldir
+lib/qt6/qml/org/kde/kirigamiaddons/components/styles/
+lib/qt6/qml/org/kde/kirigamiaddons/components/styles/Material/
+lib/qt6/qml/org/kde/kirigamiaddons/components/styles/Material/BottomDrawer.qml
+lib/qt6/qml/org/kde/kirigamiaddons/components/styles/Material/DialogRoundedBackground.qml
+lib/qt6/qml/org/kde/kirigamiaddons/components/styles/Material/DoubleFloatingButton.qml
+lib/qt6/qml/org/kde/kirigamiaddons/components/styles/Material/FloatingButton.qml
+lib/qt6/qml/org/kde/kirigamiaddons/components/styles/Material/FloatingToolBar.qml
+lib/qt6/qml/org/kde/kirigamiaddons/components/styles/Material/MessageDialog.qml
+lib/qt6/qml/org/kde/kirigamiaddons/components/styles/Material/RadioSelector.qml
+lib/qt6/qml/org/kde/kirigamiaddons/components/styles/Material/SegmentedButton.qml
+lib/qt6/qml/org/kde/kirigamiaddons/components/templates/
+lib/qt6/qml/org/kde/kirigamiaddons/components/templates/BottomDrawer.qml
+lib/qt6/qml/org/kde/kirigamiaddons/components/templates/DoubleFloatingButton.qml
+lib/qt6/qml/org/kde/kirigamiaddons/components/templates/FloatingButton.qml
+lib/qt6/qml/org/kde/kirigamiaddons/components/templates/FloatingToolBar.qml
+lib/qt6/qml/org/kde/kirigamiaddons/components/templates/MessageDialog.qml
+lib/qt6/qml/org/kde/kirigamiaddons/components/templates/RadioSelector.qml
+lib/qt6/qml/org/kde/kirigamiaddons/components/templates/SegmentedButton.qml
+lib/qt6/qml/org/kde/kirigamiaddons/components/templates/componentstemplatesplugin.qmltypes
+lib/qt6/qml/org/kde/kirigamiaddons/components/templates/kde-qmlmodule.version
+@so lib/qt6/qml/org/kde/kirigamiaddons/components/templates/libcomponentstemplatesplugin.so
+lib/qt6/qml/org/kde/kirigamiaddons/components/templates/private/
+lib/qt6/qml/org/kde/kirigamiaddons/components/templates/private/RadioSelectorButton.qml
+lib/qt6/qml/org/kde/kirigamiaddons/components/templates/qmldir
 lib/qt6/qml/org/kde/kirigamiaddons/dateandtime/
 lib/qt6/qml/org/kde/kirigamiaddons/dateandtime/DatePopup.qml
 lib/qt6/qml/org/kde/kirigamiaddons/dateandtime/TimePicker.qml
@@ -91,6 +115,12 @@ lib/qt6/qml/org/kde/kirigamiaddons/delegates/delegatesplugin.qmltypes
 lib/qt6/qml/org/kde/kirigamiaddons/delegates/kde-qmlmodule.version
 @so lib/qt6/qml/org/kde/kirigamiaddons/delegates/libdelegatesplugin.so
 lib/qt6/qml/org/kde/kirigamiaddons/delegates/qmldir
+lib/qt6/qml/org/kde/kirigamiaddons/delegates/styles/
+lib/qt6/qml/org/kde/kirigamiaddons/delegates/styles/Material/
+lib/qt6/qml/org/kde/kirigamiaddons/delegates/styles/Material/CheckDelegate.qml
+lib/qt6/qml/org/kde/kirigamiaddons/delegates/styles/Material/IndicatorItemDelegate.qml
+lib/qt6/qml/org/kde/kirigamiaddons/delegates/styles/Material/RadioDelegate.qml
+lib/qt6/qml/org/kde/kirigamiaddons/delegates/styles/Material/RoundedItemDelegate.qml
 lib/qt6/qml/org/kde/kirigamiaddons/formcard/
 lib/qt6/qml/org/kde/kirigamiaddons/formcard/AboutKDE.qml
 lib/qt6/qml/org/kde/kirigamiaddons/formcard/AboutKDEPage.qml
@@ -129,6 +159,9 @@ lib/qt6/qml/org/kde/kirigamiaddons/formcard/formcardplugin.qmltypes
 lib/qt6/qml/org/kde/kirigamiaddons/formcard/kde-qmlmodule.version
 @so lib/qt6/qml/org/kde/kirigamiaddons/formcard/libformcardplugin.so
 lib/qt6/qml/org/kde/kirigamiaddons/formcard/private/
+lib/qt6/qml/org/kde/kirigamiaddons/formcard/private/AboutDialog.qml
+lib/qt6/qml/org/kde/kirigamiaddons/formcard/private/AboutLicenseDialog.qml
+lib/qt6/qml/org/kde/kirigamiaddons/formcard/private/AboutReleaseDialog.qml
 lib/qt6/qml/org/kde/kirigamiaddons/formcard/private/ContentItemLoader.qml
 lib/qt6/qml/org/kde/kirigamiaddons/formcard/private/FormCardBackground.qml
 lib/qt6/qml/org/kde/kirigamiaddons/formcard/private/FormCardUnits.qml
@@ -138,6 +171,24 @@ lib/qt6/qml/org/kde/kirigamiaddons/formcard/private/FormInfoGrid.qml
 lib/qt6/qml/org/kde/kirigamiaddons/formcard/private/FormInlineMessage.qml
 lib/qt6/qml/org/kde/kirigamiaddons/formcard/private/FormPathCompletion.qml
 lib/qt6/qml/org/kde/kirigamiaddons/formcard/qmldir
+lib/qt6/qml/org/kde/kirigamiaddons/formcard/styles/
+lib/qt6/qml/org/kde/kirigamiaddons/formcard/styles/Material/
+lib/qt6/qml/org/kde/kirigamiaddons/formcard/styles/Material/FormCard.qml
+lib/qt6/qml/org/kde/kirigamiaddons/formcard/styles/Material/FormCardDialog.qml
+lib/qt6/qml/org/kde/kirigamiaddons/formcard/styles/Material/FormDelegateBackground.qml
+lib/qt6/qml/org/kde/kirigamiaddons/formcard/styles/Material/FormGridContainer.qml
+lib/qt6/qml/org/kde/kirigamiaddons/formcard/styles/Material/FormHeader.qml
+lib/qt6/qml/org/kde/kirigamiaddons/formcard/styles/Material/MaterialCardBackground.qml
+lib/qt6/qml/org/kde/kirigamiaddons/formcard/templates/
+lib/qt6/qml/org/kde/kirigamiaddons/formcard/templates/FormCard.qml
+lib/qt6/qml/org/kde/kirigamiaddons/formcard/templates/FormCardDialog.qml
+lib/qt6/qml/org/kde/kirigamiaddons/formcard/templates/FormDelegateBackground.qml
+lib/qt6/qml/org/kde/kirigamiaddons/formcard/templates/FormGridContainer.qml
+lib/qt6/qml/org/kde/kirigamiaddons/formcard/templates/FormHeader.qml
+lib/qt6/qml/org/kde/kirigamiaddons/formcard/templates/formcardtemplatesplugin.qmltypes
+lib/qt6/qml/org/kde/kirigamiaddons/formcard/templates/kde-qmlmodule.version
+@so lib/qt6/qml/org/kde/kirigamiaddons/formcard/templates/libformcardtemplatesplugin.so
+lib/qt6/qml/org/kde/kirigamiaddons/formcard/templates/qmldir
 lib/qt6/qml/org/kde/kirigamiaddons/labs/
 lib/qt6/qml/org/kde/kirigamiaddons/labs/components/
 lib/qt6/qml/org/kde/kirigamiaddons/labs/components/AbstractMaximizeComponent.qml
@@ -163,6 +214,12 @@ lib/qt6/qml/org/kde/kirigamiaddons/onboarding/private/
 lib/qt6/qml/org/kde/kirigamiaddons/onboarding/private/OnboardingEffect.qml
 lib/qt6/qml/org/kde/kirigamiaddons/onboarding/private/OnboardingOverlay.qml
 lib/qt6/qml/org/kde/kirigamiaddons/onboarding/qmldir
+lib/qt6/qml/org/kde/kirigamiaddons/private/
+lib/qt6/qml/org/kde/kirigamiaddons/private/I18n.qml
+lib/qt6/qml/org/kde/kirigamiaddons/private/kde-qmlmodule.version
+lib/qt6/qml/org/kde/kirigamiaddons/private/kirigamiaddonsprivateplugin.qmltypes
+@so lib/qt6/qml/org/kde/kirigamiaddons/private/libkirigamiaddonsprivateplugin.so
+lib/qt6/qml/org/kde/kirigamiaddons/private/qmldir
 lib/qt6/qml/org/kde/kirigamiaddons/settings/
 lib/qt6/qml/org/kde/kirigamiaddons/settings/CategorizedSettings.qml
 lib/qt6/qml/org/kde/kirigamiaddons/settings/ConfigurationModule.qml
@@ -176,6 +233,7 @@ lib/qt6/qml/org/kde/kirigamiaddons/settings/private/
 lib/qt6/qml/org/kde/kirigamiaddons/settings/private/ActionIconGroup.qml
 lib/qt6/qml/org/kde/kirigamiaddons/settings/private/ConfigMobilePage.qml
 lib/qt6/qml/org/kde/kirigamiaddons/settings/private/ConfigWindow.qml
+lib/qt6/qml/org/kde/kirigamiaddons/settings/private/ConfigurationSearch.qml
 lib/qt6/qml/org/kde/kirigamiaddons/settings/private/SonnetConfigPage.qml
 lib/qt6/qml/org/kde/kirigamiaddons/settings/private/kde-qmlmodule.version
 @so lib/qt6/qml/org/kde/kirigamiaddons/settings/private/libsettingsprivateplugin.so
@@ -278,6 +336,10 @@ share/locale/ru/LC_MESSAGES/kirigami-addons6.mo
 share/locale/sa/LC_MESSAGES/kirigami-addons6.mo
 share/locale/sk/LC_MESSAGES/kirigami-addons6.mo
 share/locale/sl/LC_MESSAGES/kirigami-addons6.mo
+share/locale/sr/LC_MESSAGES/kirigami-addons6.mo
+share/locale/sr@ijekavian/LC_MESSAGES/kirigami-addons6.mo
+share/locale/sr@ijekavianlatin/LC_MESSAGES/kirigami-addons6.mo
+share/locale/sr@latin/LC_MESSAGES/kirigami-addons6.mo
 share/locale/sv/LC_MESSAGES/kirigami-addons6.mo
 share/locale/ta/LC_MESSAGES/kirigami-addons6.mo
 share/locale/tr/LC_MESSAGES/kirigami-addons6.mo

@@ -1,8 +1,8 @@
 COMMENT =	add-ons for the kirigami frameworks
 
-DISTNAME =	kirigami-addons-1.15.0
+DISTNAME =	kirigami-addons-1.16.2
 
-SHARED_LIBS +=	KirigamiAddonsStatefulApp 1.0 # 0.0
+SHARED_LIBS +=	KirigamiAddonsStatefulApp 1.1 # 0.0
 SHARED_LIBS +=	KirigamiApp               0.1 # 0.0
 SHARED_LIBS +=	KirigamiAddonsComponents  0.0 # 0.0
 
@@ -17,9 +17,9 @@ PERMIT_PACKAGE=	Yes
 
 WANTLIB += ${COMPILER_LIBCXX} GL KF6ColorScheme KF6ConfigCore
 WANTLIB += KF6ConfigGui KF6CoreAddons KF6Crash KF6GlobalAccel
-WANTLIB += KF6GuiAddons KF6I18n KF6IconThemes Qt6Core Qt6DBus
-WANTLIB += Qt6Gui Qt6Network Qt6OpenGL Qt6Qml Qt6Quick Qt6QuickControls2
-WANTLIB += Qt6Widgets m
+WANTLIB += KF6GuiAddons KF6I18n KF6IconThemes KirigamiPlatform
+WANTLIB += Qt6Core Qt6DBus Qt6Gui Qt6Network Qt6OpenGL Qt6Qml
+WANTLIB += Qt6Quick Qt6QuickControls2 Qt6Widgets m
 
 SITES =			${SITE_KDE:=stable/kirigami-addons/}
 EXTRACT_SUFX =		.tar.xz
@@ -27,13 +27,12 @@ EXTRACT_SUFX =		.tar.xz
 MODULES =		devel/kf6
 
 BUILD_DEPENDS =		archivers/gtar \
-			devel/gettext,-tools \
-			devel/kf6/kirigami
+			devel/gettext,-tools
 
-RUN_DEPENDS =		devel/kf6/qqc2-desktop-style \
-			devel/kf6/kirigami
+RUN_DEPENDS =		devel/kf6/qqc2-desktop-style
 
 LIB_DEPENDS =		devel/kf6/ki18n \
+			devel/kf6/kirigami \
 			devel/kf6/kcolorscheme \
 			devel/kf6/kconfig \
 			devel/kf6/kcoreaddons \
