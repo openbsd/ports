@@ -9,6 +9,9 @@ share/dbus-1/interfaces/org.kde.kmplot.KmPlot.xml
 share/dbus-1/interfaces/org.kde.kmplot.MainDlg.xml
 share/dbus-1/interfaces/org.kde.kmplot.Parser.xml
 share/dbus-1/interfaces/org.kde.kmplot.View.xml
+share/doc/HTML/ar/kmplot/
+share/doc/HTML/ar/kmplot/index.cache.bz2
+share/doc/HTML/ar/kmplot/index.docbook
 share/doc/HTML/ca/kmplot/
 share/doc/HTML/ca/kmplot/index.cache.bz2
 share/doc/HTML/ca/kmplot/index.docbook

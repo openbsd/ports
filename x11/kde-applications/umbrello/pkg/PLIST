@@ -3,6 +3,20 @@
 @bin bin/umbrello6
 @bin bin/xmi2pot6
 share/applications/org.kde.umbrello.desktop
+share/doc/HTML/ar/umbrello/
+share/doc/HTML/ar/umbrello/apphelp/
+share/doc/HTML/ar/umbrello/apphelp/index.cache.bz2
+share/doc/HTML/ar/umbrello/apphelp/index.docbook
+share/doc/HTML/ar/umbrello/authors.docbook
+share/doc/HTML/ar/umbrello/code_import_and_generation.docbook
+share/doc/HTML/ar/umbrello/credits.docbook
+share/doc/HTML/ar/umbrello/index.cache.bz2
+share/doc/HTML/ar/umbrello/index.docbook
+share/doc/HTML/ar/umbrello/introduction.docbook
+share/doc/HTML/ar/umbrello/other_features.docbook
+share/doc/HTML/ar/umbrello/settings.docbook
+share/doc/HTML/ar/umbrello/uml_basics.docbook
+share/doc/HTML/ar/umbrello/working_with_umbrello.docbook
 share/doc/HTML/ca/umbrello/
 share/doc/HTML/ca/umbrello/apphelp/
 share/doc/HTML/ca/umbrello/apphelp/index.cache.bz2

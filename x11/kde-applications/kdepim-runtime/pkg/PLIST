@@ -5,6 +5,8 @@
 @bin bin/akonadi_ews_resource
 @bin bin/akonadi_ewsmta_resource
 @bin bin/akonadi_google_resource
+@bin bin/akonadi_graph_resource
+@bin bin/akonadi_graphmta_resource
 @bin bin/akonadi_ical_resource
 @bin bin/akonadi_icaldir_resource
 @bin bin/akonadi_imap_resource
@@ -31,6 +33,7 @@
 @so lib/qt6/plugins/pim6/akonadi/config/contactsconfig.so
 @so lib/qt6/plugins/pim6/akonadi/config/davgroupwareconfig.so
 @so lib/qt6/plugins/pim6/akonadi/config/googleconfig.so
+@so lib/qt6/plugins/pim6/akonadi/config/graphconfig.so
 @so lib/qt6/plugins/pim6/akonadi/config/icalconfig.so
 @so lib/qt6/plugins/pim6/akonadi/config/icaldirconfig.so
 @so lib/qt6/plugins/pim6/akonadi/config/imapconfig.so
@@ -53,6 +56,8 @@ share/akonadi/agents/davgroupwareresource.desktop
 share/akonadi/agents/ewsmtaresource.desktop
 share/akonadi/agents/ewsresource.desktop
 share/akonadi/agents/googleresource.desktop
+share/akonadi/agents/graphmtaresource.desktop
+share/akonadi/agents/graphresource.desktop
 share/akonadi/agents/icaldirresource.desktop
 share/akonadi/agents/icalresource.desktop
 share/akonadi/agents/imapresource.desktop
@@ -191,6 +196,7 @@ share/locale/ar/LC_MESSAGES/akonadi_davgroupware_resource.mo
 share/locale/ar/LC_MESSAGES/akonadi_etesync_resource.mo
 share/locale/ar/LC_MESSAGES/akonadi_ews_resource.mo
 share/locale/ar/LC_MESSAGES/akonadi_google_resource.mo
+share/locale/ar/LC_MESSAGES/akonadi_graph_resource.mo
 share/locale/ar/LC_MESSAGES/akonadi_ical_resource.mo
 share/locale/ar/LC_MESSAGES/akonadi_icaldir_resource.mo
 share/locale/ar/LC_MESSAGES/akonadi_imap_resource.mo
@@ -239,6 +245,7 @@ share/locale/bg/LC_MESSAGES/akonadi_davgroupware_resource.mo
 share/locale/bg/LC_MESSAGES/akonadi_etesync_resource.mo
 share/locale/bg/LC_MESSAGES/akonadi_ews_resource.mo
 share/locale/bg/LC_MESSAGES/akonadi_google_resource.mo
+share/locale/bg/LC_MESSAGES/akonadi_graph_resource.mo
 share/locale/bg/LC_MESSAGES/akonadi_ical_resource.mo
 share/locale/bg/LC_MESSAGES/akonadi_icaldir_resource.mo
 share/locale/bg/LC_MESSAGES/akonadi_imap_resource.mo
@@ -285,6 +292,7 @@ share/locale/ca/LC_MESSAGES/akonadi_davgroupware_resource.mo
 share/locale/ca/LC_MESSAGES/akonadi_etesync_resource.mo
 share/locale/ca/LC_MESSAGES/akonadi_ews_resource.mo
 share/locale/ca/LC_MESSAGES/akonadi_google_resource.mo
+share/locale/ca/LC_MESSAGES/akonadi_graph_resource.mo
 share/locale/ca/LC_MESSAGES/akonadi_ical_resource.mo
 share/locale/ca/LC_MESSAGES/akonadi_icaldir_resource.mo
 share/locale/ca/LC_MESSAGES/akonadi_imap_resource.mo
@@ -309,6 +317,7 @@ share/locale/ca@valencia/LC_MESSAGES/akonadi_davgroupware_resource.mo
 share/locale/ca@valencia/LC_MESSAGES/akonadi_etesync_resource.mo
 share/locale/ca@valencia/LC_MESSAGES/akonadi_ews_resource.mo
 share/locale/ca@valencia/LC_MESSAGES/akonadi_google_resource.mo
+share/locale/ca@valencia/LC_MESSAGES/akonadi_graph_resource.mo
 share/locale/ca@valencia/LC_MESSAGES/akonadi_ical_resource.mo
 share/locale/ca@valencia/LC_MESSAGES/akonadi_icaldir_resource.mo
 share/locale/ca@valencia/LC_MESSAGES/akonadi_imap_resource.mo
@@ -380,6 +389,7 @@ share/locale/de/LC_MESSAGES/akonadi_davgroupware_resource.mo
 share/locale/de/LC_MESSAGES/akonadi_etesync_resource.mo
 share/locale/de/LC_MESSAGES/akonadi_ews_resource.mo
 share/locale/de/LC_MESSAGES/akonadi_google_resource.mo
+share/locale/de/LC_MESSAGES/akonadi_graph_resource.mo
 share/locale/de/LC_MESSAGES/akonadi_ical_resource.mo
 share/locale/de/LC_MESSAGES/akonadi_icaldir_resource.mo
 share/locale/de/LC_MESSAGES/akonadi_imap_resource.mo
@@ -474,6 +484,7 @@ share/locale/es/LC_MESSAGES/akonadi_davgroupware_resource.mo
 share/locale/es/LC_MESSAGES/akonadi_etesync_resource.mo
 share/locale/es/LC_MESSAGES/akonadi_ews_resource.mo
 share/locale/es/LC_MESSAGES/akonadi_google_resource.mo
+share/locale/es/LC_MESSAGES/akonadi_graph_resource.mo
 share/locale/es/LC_MESSAGES/akonadi_ical_resource.mo
 share/locale/es/LC_MESSAGES/akonadi_icaldir_resource.mo
 share/locale/es/LC_MESSAGES/akonadi_imap_resource.mo
@@ -545,6 +556,7 @@ share/locale/fi/LC_MESSAGES/akonadi_davgroupware_resource.mo
 share/locale/fi/LC_MESSAGES/akonadi_etesync_resource.mo
 share/locale/fi/LC_MESSAGES/akonadi_ews_resource.mo
 share/locale/fi/LC_MESSAGES/akonadi_google_resource.mo
+share/locale/fi/LC_MESSAGES/akonadi_graph_resource.mo
 share/locale/fi/LC_MESSAGES/akonadi_ical_resource.mo
 share/locale/fi/LC_MESSAGES/akonadi_icaldir_resource.mo
 share/locale/fi/LC_MESSAGES/akonadi_imap_resource.mo
@@ -569,6 +581,7 @@ share/locale/fr/LC_MESSAGES/akonadi_davgroupware_resource.mo
 share/locale/fr/LC_MESSAGES/akonadi_etesync_resource.mo
 share/locale/fr/LC_MESSAGES/akonadi_ews_resource.mo
 share/locale/fr/LC_MESSAGES/akonadi_google_resource.mo
+share/locale/fr/LC_MESSAGES/akonadi_graph_resource.mo
 share/locale/fr/LC_MESSAGES/akonadi_ical_resource.mo
 share/locale/fr/LC_MESSAGES/akonadi_icaldir_resource.mo
 share/locale/fr/LC_MESSAGES/akonadi_imap_resource.mo
@@ -641,6 +654,7 @@ share/locale/he/LC_MESSAGES/akonadi_davgroupware_resource.mo
 share/locale/he/LC_MESSAGES/akonadi_etesync_resource.mo
 share/locale/he/LC_MESSAGES/akonadi_ews_resource.mo
 share/locale/he/LC_MESSAGES/akonadi_google_resource.mo
+share/locale/he/LC_MESSAGES/akonadi_graph_resource.mo
 share/locale/he/LC_MESSAGES/akonadi_ical_resource.mo
 share/locale/he/LC_MESSAGES/akonadi_icaldir_resource.mo
 share/locale/he/LC_MESSAGES/akonadi_imap_resource.mo
@@ -715,6 +729,7 @@ share/locale/ia/LC_MESSAGES/akonadi_davgroupware_resource.mo
 share/locale/ia/LC_MESSAGES/akonadi_etesync_resource.mo
 share/locale/ia/LC_MESSAGES/akonadi_ews_resource.mo
 share/locale/ia/LC_MESSAGES/akonadi_google_resource.mo
+share/locale/ia/LC_MESSAGES/akonadi_graph_resource.mo
 share/locale/ia/LC_MESSAGES/akonadi_ical_resource.mo
 share/locale/ia/LC_MESSAGES/akonadi_icaldir_resource.mo
 share/locale/ia/LC_MESSAGES/akonadi_imap_resource.mo
@@ -740,6 +755,7 @@ share/locale/it/LC_MESSAGES/akonadi_davgroupware_resource.mo
 share/locale/it/LC_MESSAGES/akonadi_etesync_resource.mo
 share/locale/it/LC_MESSAGES/akonadi_ews_resource.mo
 share/locale/it/LC_MESSAGES/akonadi_google_resource.mo
+share/locale/it/LC_MESSAGES/akonadi_graph_resource.mo
 share/locale/it/LC_MESSAGES/akonadi_ical_resource.mo
 share/locale/it/LC_MESSAGES/akonadi_icaldir_resource.mo
 share/locale/it/LC_MESSAGES/akonadi_imap_resource.mo
@@ -788,6 +804,7 @@ share/locale/ka/LC_MESSAGES/akonadi_davgroupware_resource.mo
 share/locale/ka/LC_MESSAGES/akonadi_etesync_resource.mo
 share/locale/ka/LC_MESSAGES/akonadi_ews_resource.mo
 share/locale/ka/LC_MESSAGES/akonadi_google_resource.mo
+share/locale/ka/LC_MESSAGES/akonadi_graph_resource.mo
 share/locale/ka/LC_MESSAGES/akonadi_ical_resource.mo
 share/locale/ka/LC_MESSAGES/akonadi_icaldir_resource.mo
 share/locale/ka/LC_MESSAGES/akonadi_imap_resource.mo
@@ -850,6 +867,7 @@ share/locale/ko/LC_MESSAGES/akonadi_davgroupware_resource.mo
 share/locale/ko/LC_MESSAGES/akonadi_etesync_resource.mo
 share/locale/ko/LC_MESSAGES/akonadi_ews_resource.mo
 share/locale/ko/LC_MESSAGES/akonadi_google_resource.mo
+share/locale/ko/LC_MESSAGES/akonadi_graph_resource.mo
 share/locale/ko/LC_MESSAGES/akonadi_ical_resource.mo
 share/locale/ko/LC_MESSAGES/akonadi_icaldir_resource.mo
 share/locale/ko/LC_MESSAGES/akonadi_imap_resource.mo
@@ -874,6 +892,7 @@ share/locale/lt/LC_MESSAGES/akonadi_davgroupware_resource.mo
 share/locale/lt/LC_MESSAGES/akonadi_etesync_resource.mo
 share/locale/lt/LC_MESSAGES/akonadi_ews_resource.mo
 share/locale/lt/LC_MESSAGES/akonadi_google_resource.mo
+share/locale/lt/LC_MESSAGES/akonadi_graph_resource.mo
 share/locale/lt/LC_MESSAGES/akonadi_ical_resource.mo
 share/locale/lt/LC_MESSAGES/akonadi_icaldir_resource.mo
 share/locale/lt/LC_MESSAGES/akonadi_imap_resource.mo
@@ -988,6 +1007,7 @@ share/locale/nl/LC_MESSAGES/akonadi_davgroupware_resource.mo
 share/locale/nl/LC_MESSAGES/akonadi_etesync_resource.mo
 share/locale/nl/LC_MESSAGES/akonadi_ews_resource.mo
 share/locale/nl/LC_MESSAGES/akonadi_google_resource.mo
+share/locale/nl/LC_MESSAGES/akonadi_graph_resource.mo
 share/locale/nl/LC_MESSAGES/akonadi_ical_resource.mo
 share/locale/nl/LC_MESSAGES/akonadi_icaldir_resource.mo
 share/locale/nl/LC_MESSAGES/akonadi_imap_resource.mo
@@ -1090,6 +1110,7 @@ share/locale/pt_BR/LC_MESSAGES/akonadi_davgroupware_resource.mo
 share/locale/pt_BR/LC_MESSAGES/akonadi_etesync_resource.mo
 share/locale/pt_BR/LC_MESSAGES/akonadi_ews_resource.mo
 share/locale/pt_BR/LC_MESSAGES/akonadi_google_resource.mo
+share/locale/pt_BR/LC_MESSAGES/akonadi_graph_resource.mo
 share/locale/pt_BR/LC_MESSAGES/akonadi_ical_resource.mo
 share/locale/pt_BR/LC_MESSAGES/akonadi_icaldir_resource.mo
 share/locale/pt_BR/LC_MESSAGES/akonadi_imap_resource.mo
@@ -1131,6 +1152,7 @@ share/locale/ru/LC_MESSAGES/akonadi_davgroupware_resource.mo
 share/locale/ru/LC_MESSAGES/akonadi_etesync_resource.mo
 share/locale/ru/LC_MESSAGES/akonadi_ews_resource.mo
 share/locale/ru/LC_MESSAGES/akonadi_google_resource.mo
+share/locale/ru/LC_MESSAGES/akonadi_graph_resource.mo
 share/locale/ru/LC_MESSAGES/akonadi_ical_resource.mo
 share/locale/ru/LC_MESSAGES/akonadi_icaldir_resource.mo
 share/locale/ru/LC_MESSAGES/akonadi_imap_resource.mo
@@ -1179,6 +1201,7 @@ share/locale/sk/LC_MESSAGES/akonadi_davgroupware_resource.mo
 share/locale/sk/LC_MESSAGES/akonadi_etesync_resource.mo
 share/locale/sk/LC_MESSAGES/akonadi_ews_resource.mo
 share/locale/sk/LC_MESSAGES/akonadi_google_resource.mo
+share/locale/sk/LC_MESSAGES/akonadi_graph_resource.mo
 share/locale/sk/LC_MESSAGES/akonadi_ical_resource.mo
 share/locale/sk/LC_MESSAGES/akonadi_icaldir_resource.mo
 share/locale/sk/LC_MESSAGES/akonadi_imap_resource.mo
@@ -1203,6 +1226,7 @@ share/locale/sl/LC_MESSAGES/akonadi_davgroupware_resource.mo
 share/locale/sl/LC_MESSAGES/akonadi_etesync_resource.mo
 share/locale/sl/LC_MESSAGES/akonadi_ews_resource.mo
 share/locale/sl/LC_MESSAGES/akonadi_google_resource.mo
+share/locale/sl/LC_MESSAGES/akonadi_graph_resource.mo
 share/locale/sl/LC_MESSAGES/akonadi_ical_resource.mo
 share/locale/sl/LC_MESSAGES/akonadi_icaldir_resource.mo
 share/locale/sl/LC_MESSAGES/akonadi_imap_resource.mo
@@ -1347,6 +1371,7 @@ share/locale/ta/LC_MESSAGES/akonadi_davgroupware_resource.mo
 share/locale/ta/LC_MESSAGES/akonadi_etesync_resource.mo
 share/locale/ta/LC_MESSAGES/akonadi_ews_resource.mo
 share/locale/ta/LC_MESSAGES/akonadi_google_resource.mo
+share/locale/ta/LC_MESSAGES/akonadi_graph_resource.mo
 share/locale/ta/LC_MESSAGES/akonadi_ical_resource.mo
 share/locale/ta/LC_MESSAGES/akonadi_icaldir_resource.mo
 share/locale/ta/LC_MESSAGES/akonadi_imap_resource.mo
@@ -1374,6 +1399,7 @@ share/locale/tr/LC_MESSAGES/akonadi_davgroupware_resource.mo
 share/locale/tr/LC_MESSAGES/akonadi_etesync_resource.mo
 share/locale/tr/LC_MESSAGES/akonadi_ews_resource.mo
 share/locale/tr/LC_MESSAGES/akonadi_google_resource.mo
+share/locale/tr/LC_MESSAGES/akonadi_graph_resource.mo
 share/locale/tr/LC_MESSAGES/akonadi_ical_resource.mo
 share/locale/tr/LC_MESSAGES/akonadi_icaldir_resource.mo
 share/locale/tr/LC_MESSAGES/akonadi_imap_resource.mo
@@ -1422,6 +1448,7 @@ share/locale/uk/LC_MESSAGES/akonadi_davgroupware_resource.mo
 share/locale/uk/LC_MESSAGES/akonadi_etesync_resource.mo
 share/locale/uk/LC_MESSAGES/akonadi_ews_resource.mo
 share/locale/uk/LC_MESSAGES/akonadi_google_resource.mo
+share/locale/uk/LC_MESSAGES/akonadi_graph_resource.mo
 share/locale/uk/LC_MESSAGES/akonadi_ical_resource.mo
 share/locale/uk/LC_MESSAGES/akonadi_icaldir_resource.mo
 share/locale/uk/LC_MESSAGES/akonadi_imap_resource.mo
@@ -1446,6 +1473,7 @@ share/locale/zh_CN/LC_MESSAGES/akonadi_davgroupware_resource.mo
 share/locale/zh_CN/LC_MESSAGES/akonadi_etesync_resource.mo
 share/locale/zh_CN/LC_MESSAGES/akonadi_ews_resource.mo
 share/locale/zh_CN/LC_MESSAGES/akonadi_google_resource.mo
+share/locale/zh_CN/LC_MESSAGES/akonadi_graph_resource.mo
 share/locale/zh_CN/LC_MESSAGES/akonadi_ical_resource.mo
 share/locale/zh_CN/LC_MESSAGES/akonadi_icaldir_resource.mo
 share/locale/zh_CN/LC_MESSAGES/akonadi_imap_resource.mo
@@ -1470,6 +1498,7 @@ share/locale/zh_TW/LC_MESSAGES/akonadi_davgroupware_resource.mo
 share/locale/zh_TW/LC_MESSAGES/akonadi_etesync_resource.mo
 share/locale/zh_TW/LC_MESSAGES/akonadi_ews_resource.mo
 share/locale/zh_TW/LC_MESSAGES/akonadi_google_resource.mo
+share/locale/zh_TW/LC_MESSAGES/akonadi_graph_resource.mo
 share/locale/zh_TW/LC_MESSAGES/akonadi_ical_resource.mo
 share/locale/zh_TW/LC_MESSAGES/akonadi_icaldir_resource.mo
 share/locale/zh_TW/LC_MESSAGES/akonadi_imap_resource.mo

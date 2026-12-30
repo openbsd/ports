@@ -5,6 +5,9 @@ lib/qt6/plugins/pim6/kcms/kontact/
 share/applications/org.kde.kontact.desktop
 share/config.kcfg/kontact.kcfg
 share/dbus-1/services/org.kde.kontact.service
+share/doc/HTML/ar/kontact/
+share/doc/HTML/ar/kontact/index.cache.bz2
+share/doc/HTML/ar/kontact/index.docbook
 share/doc/HTML/ca/kontact/
 share/doc/HTML/ca/kontact/index.cache.bz2
 share/doc/HTML/ca/kontact/index.docbook

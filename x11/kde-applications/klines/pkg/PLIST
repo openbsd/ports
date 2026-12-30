@@ -3,6 +3,9 @@
 share/applications/org.kde.klines.desktop
 share/config.kcfg/
 share/config.kcfg/klines.kcfg
+share/doc/HTML/ar/klines/
+share/doc/HTML/ar/klines/index.cache.bz2
+share/doc/HTML/ar/klines/index.docbook
 share/doc/HTML/ca/klines/
 share/doc/HTML/ca/klines/gamescreen.png
 share/doc/HTML/ca/klines/index.cache.bz2

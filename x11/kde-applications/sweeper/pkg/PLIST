@@ -2,6 +2,9 @@
 @bin bin/sweeper
 share/applications/org.kde.sweeper.desktop
 share/dbus-1/interfaces/org.kde.sweeper.xml
+share/doc/HTML/ar/sweeper/
+share/doc/HTML/ar/sweeper/index.cache.bz2
+share/doc/HTML/ar/sweeper/index.docbook
 share/doc/HTML/ca/sweeper/
 share/doc/HTML/ca/sweeper/index.cache.bz2
 share/doc/HTML/ca/sweeper/index.docbook

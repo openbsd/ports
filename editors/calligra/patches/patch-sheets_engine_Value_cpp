@@ -1,7 +1,7 @@
 Index: sheets/engine/Value.cpp
 --- sheets/engine/Value.cpp.orig
 +++ sheets/engine/Value.cpp
-@@ -267,14 +267,6 @@ Value::Value(bool b)
+@@ -270,14 +270,6 @@ Value::Value(bool b)
      d->format = fmt_Boolean;
  }
  

@@ -4,6 +4,9 @@
 share/applications/org.kde.kspaceduel.desktop
 share/config.kcfg/
 share/config.kcfg/kspaceduel.kcfg
+share/doc/HTML/ar/kspaceduel/
+share/doc/HTML/ar/kspaceduel/index.cache.bz2
+share/doc/HTML/ar/kspaceduel/index.docbook
 share/doc/HTML/ca/kspaceduel/
 share/doc/HTML/ca/kspaceduel/index.cache.bz2
 share/doc/HTML/ca/kspaceduel/index.docbook

@@ -4,6 +4,10 @@
 @bin bin/kalgebramobile
 share/applications/org.kde.kalgebra.desktop
 share/applications/org.kde.kalgebramobile.desktop
+share/doc/HTML/ar/kalgebra/
+share/doc/HTML/ar/kalgebra/commands.docbook
+share/doc/HTML/ar/kalgebra/index.cache.bz2
+share/doc/HTML/ar/kalgebra/index.docbook
 share/doc/HTML/ca/kalgebra/
 share/doc/HTML/ca/kalgebra/commands.docbook
 share/doc/HTML/ca/kalgebra/index.cache.bz2

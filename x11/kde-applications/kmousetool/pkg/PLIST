@@ -2,6 +2,9 @@
 @bin bin/kmousetool
 @man man/man1/kmousetool.1
 share/applications/org.kde.kmousetool.desktop
+share/doc/HTML/ar/kmousetool/
+share/doc/HTML/ar/kmousetool/index.cache.bz2
+share/doc/HTML/ar/kmousetool/index.docbook
 share/doc/HTML/ca/kmousetool/
 share/doc/HTML/ca/kmousetool/index.cache.bz2
 share/doc/HTML/ca/kmousetool/index.docbook

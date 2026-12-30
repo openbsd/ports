@@ -2,6 +2,11 @@
 @bin bin/step
 share/applications/org.kde.step.desktop
 share/config.kcfg/step.kcfg
+share/doc/HTML/ar/step/
+share/doc/HTML/ar/step/examples.docbook
+share/doc/HTML/ar/step/index.cache.bz2
+share/doc/HTML/ar/step/index.docbook
+share/doc/HTML/ar/step/tutorials.docbook
 share/doc/HTML/ca/step/
 share/doc/HTML/ca/step/examples.docbook
 share/doc/HTML/ca/step/index.cache.bz2

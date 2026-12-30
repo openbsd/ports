@@ -2,6 +2,7 @@
 @bin bin/dragon
 lib/qt6/qml/org/kde/dragon/
 lib/qt6/qml/org/kde/dragon/AboutPage.qml
+lib/qt6/qml/org/kde/dragon/AlbumArt.qml
 lib/qt6/qml/org/kde/dragon/ControlsBar.qml
 lib/qt6/qml/org/kde/dragon/IconToolButton.qml
 lib/qt6/qml/org/kde/dragon/Main.qml

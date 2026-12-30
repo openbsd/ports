@@ -534,14 +534,10 @@ lib/cmake/Okteta4Gui/Okteta4GuiTargets.cmake
 @lib lib/libOkteta4Gui.so.${LIBOkteta4Gui_VERSION}
 lib/pkgconfig/Okteta4Core.pc
 lib/pkgconfig/Okteta4Gui.pc
-lib/qt6/
-lib/qt6/plugins/
 @so lib/qt6/plugins/designer/okteta4widgets.so
 lib/qt6/plugins/kf6/parts/
 @so lib/qt6/plugins/kf6/parts/oktetapart.so
-share/applications/
 share/applications/org.kde.okteta.desktop
-share/config.kcfg/
 share/config.kcfg/structureviewpreferences.kcfg
 share/doc/HTML/ca/okteta/
 share/doc/HTML/ca/okteta/index.cache.bz2
@@ -620,8 +616,6 @@ share/locale/ca/LC_MESSAGES/liboktetagui.mo
 share/locale/ca/LC_MESSAGES/liboktetakasten.mo
 share/locale/ca/LC_MESSAGES/okteta.mo
 share/locale/ca/LC_MESSAGES/oktetapart.mo
-share/locale/ca@valencia/
-share/locale/ca@valencia/LC_MESSAGES/
 share/locale/ca@valencia/LC_MESSAGES/libkasten.mo
 share/locale/ca@valencia/LC_MESSAGES/liboktetacore.mo
 share/locale/ca@valencia/LC_MESSAGES/liboktetagui.mo
@@ -653,8 +647,6 @@ share/locale/el/LC_MESSAGES/liboktetagui.mo
 share/locale/el/LC_MESSAGES/liboktetakasten.mo
 share/locale/el/LC_MESSAGES/okteta.mo
 share/locale/el/LC_MESSAGES/oktetapart.mo
-share/locale/en_GB/
-share/locale/en_GB/LC_MESSAGES/
 share/locale/en_GB/LC_MESSAGES/libkasten.mo
 share/locale/en_GB/LC_MESSAGES/liboktetacore.mo
 share/locale/en_GB/LC_MESSAGES/liboktetagui.mo
@@ -738,8 +730,6 @@ share/locale/id/LC_MESSAGES/liboktetacore.mo
 share/locale/id/LC_MESSAGES/liboktetagui.mo
 share/locale/id/LC_MESSAGES/okteta.mo
 share/locale/id/LC_MESSAGES/oktetapart.mo
-share/locale/ie/
-share/locale/ie/LC_MESSAGES/
 share/locale/ie/LC_MESSAGES/liboktetacore.mo
 share/locale/ie/LC_MESSAGES/liboktetagui.mo
 share/locale/ie/LC_MESSAGES/okteta.mo
@@ -809,8 +799,6 @@ share/locale/nb/LC_MESSAGES/liboktetagui.mo
 share/locale/nb/LC_MESSAGES/liboktetakasten.mo
 share/locale/nb/LC_MESSAGES/okteta.mo
 share/locale/nb/LC_MESSAGES/oktetapart.mo
-share/locale/nds/
-share/locale/nds/LC_MESSAGES/
 share/locale/nds/LC_MESSAGES/libkasten.mo
 share/locale/nds/LC_MESSAGES/liboktetacore.mo
 share/locale/nds/LC_MESSAGES/liboktetagui.mo
@@ -948,8 +936,6 @@ share/locale/zh_TW/LC_MESSAGES/okteta.mo
 share/locale/zh_TW/LC_MESSAGES/oktetapart.mo
 share/metainfo/
 share/metainfo/org.kde.okteta.appdata.xml
-share/mime/
-share/mime/packages/
 share/mime/packages/okteta.xml
 share/okteta/
 share/okteta/structures/

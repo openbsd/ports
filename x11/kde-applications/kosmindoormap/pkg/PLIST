@@ -98,6 +98,7 @@ lib/qt6/qml/org/kde/kosmindoormap/AmenitySearchDialog.qml
 lib/qt6/qml/org/kde/kosmindoormap/FloorLevelSelector.qml
 lib/qt6/qml/org/kde/kosmindoormap/IndoorMap.qml
 lib/qt6/qml/org/kde/kosmindoormap/IndoorMapAttributionLabel.qml
+lib/qt6/qml/org/kde/kosmindoormap/IndoorMapInfoSheet.qml
 lib/qt6/qml/org/kde/kosmindoormap/IndoorMapScale.qml
 lib/qt6/qml/org/kde/kosmindoormap/IndoorMapView.qml
 lib/qt6/qml/org/kde/kosmindoormap/OSMElementInformationDialog.qml

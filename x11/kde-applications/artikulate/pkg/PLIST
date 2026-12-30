@@ -6,6 +6,9 @@
 share/applications/org.kde.artikulate.desktop
 share/config.kcfg/
 share/config.kcfg/artikulate.kcfg
+share/doc/HTML/ar/artikulate/
+share/doc/HTML/ar/artikulate/index.cache.bz2
+share/doc/HTML/ar/artikulate/index.docbook
 share/doc/HTML/ca/artikulate/
 share/doc/HTML/ca/artikulate/first-steps-1-create-profile.png
 share/doc/HTML/ca/artikulate/first-steps-3-download-course.png

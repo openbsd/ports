@@ -1,6 +1,11 @@
 @pkgpath x11/kde4/kbreakout
 @bin bin/kbreakout
 share/applications/org.kde.kbreakout.desktop
+share/config.kcfg/
+share/config.kcfg/kbreakout.kcfg
+share/doc/HTML/ar/kbreakout/
+share/doc/HTML/ar/kbreakout/index.cache.bz2
+share/doc/HTML/ar/kbreakout/index.docbook
 share/doc/HTML/ca/kbreakout/
 share/doc/HTML/ca/kbreakout/gameboard.png
 share/doc/HTML/ca/kbreakout/index.cache.bz2

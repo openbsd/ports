@@ -1,6 +1,9 @@
 @pkgpath x11/kde4/kblackbox
 @bin bin/kblackbox
 share/applications/org.kde.kblackbox.desktop
+share/doc/HTML/ar/kblackbox/
+share/doc/HTML/ar/kblackbox/index.cache.bz2
+share/doc/HTML/ar/kblackbox/index.docbook
 share/doc/HTML/ca/kblackbox/
 share/doc/HTML/ca/kblackbox/gameboard.png
 share/doc/HTML/ca/kblackbox/index.cache.bz2

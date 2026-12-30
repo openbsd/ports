@@ -3,6 +3,9 @@
 share/applications/org.kde.kblocks.desktop
 share/config.kcfg/
 share/config.kcfg/kblocks.kcfg
+share/doc/HTML/ar/kblocks/
+share/doc/HTML/ar/kblocks/index.cache.bz2
+share/doc/HTML/ar/kblocks/index.docbook
 share/doc/HTML/ca/kblocks/
 share/doc/HTML/ca/kblocks/gameboard.png
 share/doc/HTML/ca/kblocks/index.cache.bz2

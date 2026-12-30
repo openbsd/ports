@@ -3,6 +3,9 @@
 share/applications/org.kde.kapptemplate.desktop
 share/config.kcfg/
 share/config.kcfg/kapptemplate.kcfg
+share/doc/HTML/ar/kapptemplate/
+share/doc/HTML/ar/kapptemplate/index.cache.bz2
+share/doc/HTML/ar/kapptemplate/index.docbook
 share/doc/HTML/ca/kapptemplate/
 share/doc/HTML/ca/kapptemplate/index.cache.bz2
 share/doc/HTML/ca/kapptemplate/index.docbook

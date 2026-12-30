@@ -1,7 +1,31 @@
 @bin bin/kdebugsettings
 @lib lib/libkdebugsettings.so.${LIBkdebugsettings_VERSION}
 @lib lib/libkdebugsettingscore.so.${LIBkdebugsettingscore_VERSION}
+lib/qt6/plugins/plasma/
+lib/qt6/plugins/plasma/kcms/
+lib/qt6/plugins/plasma/kcms/systemsettings/
+@so lib/qt6/plugins/plasma/kcms/systemsettings/kcm_debugsettings.so
+share/applications/kcm_debugsettings.desktop
 share/applications/org.kde.kdebugsettings.desktop
+share/doc/HTML/ca/kdebugsettings/
+share/doc/HTML/ca/kdebugsettings/index.cache.bz2
+share/doc/HTML/ca/kdebugsettings/index.docbook
+share/doc/HTML/en/kdebugsettings/
+share/doc/HTML/en/kdebugsettings/index.cache.bz2
+share/doc/HTML/en/kdebugsettings/index.docbook
+share/doc/HTML/nl/kdebugsettings/
+share/doc/HTML/nl/kdebugsettings/index.cache.bz2
+share/doc/HTML/nl/kdebugsettings/index.docbook
+share/doc/HTML/ru/kdebugsettings/
+share/doc/HTML/ru/kdebugsettings/index.cache.bz2
+share/doc/HTML/ru/kdebugsettings/index.docbook
+share/doc/HTML/uk/kdebugsettings/
+share/doc/HTML/uk/kdebugsettings/index.cache.bz2
+share/doc/HTML/uk/kdebugsettings/index.docbook
+share/icons/hicolor/16x16/apps/kdebugsettings.png
+share/icons/hicolor/22x22/apps/kdebugsettings.png
+share/icons/hicolor/32x32/apps/kdebugsettings.png
+share/icons/hicolor/48x48/apps/kdebugsettings.png
 share/kdebugsettings/
 share/kdebugsettings/groups/
 share/kdebugsettings/groups/Full Debug Ruqola
@@ -56,3 +80,5 @@ share/metainfo/
 share/metainfo/org.kde.kdebugsettings.appdata.xml
 share/qlogging-categories6/kde.renamecategories
 share/qlogging-categories6/kdebugsettings.categories
+@tag update-desktop-database
+@tag gtk-update-icon-cache %D/share/icons/hicolor

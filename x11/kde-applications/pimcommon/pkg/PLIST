@@ -15,7 +15,6 @@ include/KPim6/PimCommon/PimCommon/CustomTreeView
 include/KPim6/PimCommon/PimCommon/GenericPlugin
 include/KPim6/PimCommon/PimCommon/GenericPluginManager
 include/KPim6/PimCommon/PimCommon/KActionMenuChangeCase
-include/KPim6/PimCommon/PimCommon/LineEditWithAutoCorrection
 include/KPim6/PimCommon/PimCommon/LineEditWithCompleterNg
 include/KPim6/PimCommon/PimCommon/NetworkManager
 include/KPim6/PimCommon/PimCommon/PimUtil
@@ -45,7 +44,6 @@ include/KPim6/PimCommon/pimcommon/genericplugin.h
 include/KPim6/PimCommon/pimcommon/genericpluginmanager.h
 include/KPim6/PimCommon/pimcommon/imapresourcesettings.h
 include/KPim6/PimCommon/pimcommon/kactionmenuchangecase.h
-include/KPim6/PimCommon/pimcommon/lineeditwithautocorrection.h
 include/KPim6/PimCommon/pimcommon/lineeditwithcompleterng.h
 include/KPim6/PimCommon/pimcommon/networkmanager.h
 include/KPim6/PimCommon/pimcommon/pimcommon_export.h
@@ -130,6 +128,7 @@ lib/cmake/KPim6PimCommonAkonadi/KPim6PimCommonAkonadiTargets.cmake
 @so lib/qt6/plugins/designer/pimcommon6widgets.so
 share/locale/ar/LC_MESSAGES/libpimcommon6.mo
 share/locale/ast/LC_MESSAGES/libpimcommon6.mo
+share/locale/bg/LC_MESSAGES/libpimcommon6.mo
 share/locale/bs/LC_MESSAGES/libpimcommon6.mo
 share/locale/ca/LC_MESSAGES/libpimcommon6.mo
 share/locale/ca@valencia/LC_MESSAGES/libpimcommon6.mo

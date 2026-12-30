@@ -23,13 +23,12 @@ WANTLIB += KF6GuiAddons KF6I18n KF6IconThemes KF6ItemViews KF6JobWidgets
 WANTLIB += KF6KCMUtils KF6KCMUtilsCore KF6KCMUtilsQuick KF6KIOCore
 WANTLIB += KF6KIOFileWidgets KF6KIOGui KF6KIOWidgets KF6Notifications
 WANTLIB += KF6NotifyConfig KF6Parts KF6Plotting KF6Service KF6Solid
-WANTLIB += KF6SonnetUi KF6StatusNotifierItem KF6Syndication KF6TextWidgets
-WANTLIB += KF6WidgetsAddons KF6WindowSystem KF6XmlGui KTorrent6
-WANTLIB += Qt6Core Qt6Core5Compat Qt6DBus Qt6Gui Qt6Multimedia
-WANTLIB += Qt6MultimediaWidgets Qt6Network Qt6OpenGL Qt6Positioning
-WANTLIB += Qt6PrintSupport Qt6Qml Qt6Quick Qt6WebChannel Qt6WebEngineCore
-WANTLIB += Qt6WebEngineWidgets Qt6Widgets Qt6Xml X11 c gcrypt
-WANTLIB += gmp m maxminddb tag
+WANTLIB += KF6StatusNotifierItem KF6Syndication KF6WidgetsAddons
+WANTLIB += KF6WindowSystem KF6XmlGui KTorrent6 Qt6Core Qt6Core5Compat
+WANTLIB += Qt6DBus Qt6Gui Qt6Multimedia Qt6MultimediaWidgets Qt6Network
+WANTLIB += Qt6OpenGL Qt6Positioning Qt6PrintSupport Qt6Qml Qt6Quick
+WANTLIB += Qt6WebChannel Qt6WebEngineCore Qt6WebEngineWidgets
+WANTLIB += Qt6Widgets Qt6Xml X11 c gcrypt gmp m maxminddb tag
 
 SITES =		${SITE_KDE:=stable/release-service/${MODKDE_GEAR_VERSION}/src/}
 EXTRACT_SUFX =	.tar.xz
@@ -67,13 +66,11 @@ LIB_DEPENDS =		audio/taglib \
 			devel/kf6/kplotting \
 			devel/kf6/kservice \
 			devel/kf6/kstatusnotifieritem \
-			devel/kf6/ktextwidgets \
 			devel/kf6/kguiaddons \
 			devel/kf6/kwidgetsaddons \
 			devel/kf6/kwindowsystem \
 			devel/kf6/kxmlgui \
 			devel/kf6/solid \
-			devel/kf6/sonnet \
 			devel/kf6/syndication \
 			net/libktorrent>=${MODKDE_GEAR_VERSION} \
 			net/libmaxminddb \

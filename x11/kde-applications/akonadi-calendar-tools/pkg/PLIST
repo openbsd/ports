@@ -2,6 +2,9 @@
 @bin bin/calendarjanitor
 @bin bin/konsolekalendar
 share/applications/konsolekalendar.desktop
+share/doc/HTML/ar/konsolekalendar/
+share/doc/HTML/ar/konsolekalendar/index.cache.bz2
+share/doc/HTML/ar/konsolekalendar/index.docbook
 share/doc/HTML/ca/konsolekalendar/
 share/doc/HTML/ca/konsolekalendar/index.cache.bz2
 share/doc/HTML/ca/konsolekalendar/index.docbook

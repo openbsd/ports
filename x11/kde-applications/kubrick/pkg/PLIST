@@ -1,6 +1,9 @@
 @pkgpath x11/kde4/kubrick
 @bin bin/kubrick
 share/applications/org.kde.kubrick.desktop
+share/doc/HTML/ar/kubrick/
+share/doc/HTML/ar/kubrick/index.cache.bz2
+share/doc/HTML/ar/kubrick/index.docbook
 share/doc/HTML/ca/kubrick/
 share/doc/HTML/ca/kubrick/index.cache.bz2
 share/doc/HTML/ca/kubrick/index.docbook

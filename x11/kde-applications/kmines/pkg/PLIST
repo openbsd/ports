@@ -2,6 +2,11 @@
 @pkgpath x11/kde4/kmines
 @bin bin/kmines
 share/applications/org.kde.kmines.desktop
+share/config.kcfg/
+share/config.kcfg/kmines.kcfg
+share/doc/HTML/ar/kmines/
+share/doc/HTML/ar/kmines/index.cache.bz2
+share/doc/HTML/ar/kmines/index.docbook
 share/doc/HTML/ca/kmines/
 share/doc/HTML/ca/kmines/gameboard.png
 share/doc/HTML/ca/kmines/index.cache.bz2

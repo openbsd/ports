@@ -1,7 +1,6 @@
 @bin bin/kalendarac
 include/KPim6/AkonadiCalendar/
 include/KPim6/AkonadiCalendar/Akonadi/
-include/KPim6/AkonadiCalendar/Akonadi/BlockAlarmsAttribute
 include/KPim6/AkonadiCalendar/Akonadi/CalFilterPartStatusProxyModel
 include/KPim6/AkonadiCalendar/Akonadi/CalFilterProxyModel
 include/KPim6/AkonadiCalendar/Akonadi/CalendarBase
@@ -25,7 +24,6 @@ include/KPim6/AkonadiCalendar/Akonadi/TodoPurger
 include/KPim6/AkonadiCalendar/akonadi/
 include/KPim6/AkonadiCalendar/akonadi-calendar_version.h
 include/KPim6/AkonadiCalendar/akonadi/akonadi-calendar_export.h
-include/KPim6/AkonadiCalendar/akonadi/blockalarmsattribute.h
 include/KPim6/AkonadiCalendar/akonadi/calendarbase.h
 include/KPim6/AkonadiCalendar/akonadi/calendarclipboard.h
 include/KPim6/AkonadiCalendar/akonadi/calendarsettings.h
@@ -49,10 +47,12 @@ include/KPim6/AkonadiCalendar/akonadi/todomodel.h
 include/KPim6/AkonadiCalendar/akonadi/todopurger.h
 include/KPim6/AkonadiCalendarCore/
 include/KPim6/AkonadiCalendarCore/Akonadi/
+include/KPim6/AkonadiCalendarCore/Akonadi/BlockAlarmsAttribute
 include/KPim6/AkonadiCalendarCore/Akonadi/FreeBusyProviderBase
 include/KPim6/AkonadiCalendarCore/akonadi/
 include/KPim6/AkonadiCalendarCore/akonadi-calendar-core_version.h
 include/KPim6/AkonadiCalendarCore/akonadi/akonadi-calendar-core_export.h
+include/KPim6/AkonadiCalendarCore/akonadi/blockalarmsattribute.h
 include/KPim6/AkonadiCalendarCore/akonadi/freebusyproviderbase.h
 lib/cmake/KPim6AkonadiCalendar/
 lib/cmake/KPim6AkonadiCalendar/KPim6AkonadiCalendarConfig.cmake

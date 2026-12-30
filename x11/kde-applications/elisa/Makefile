@@ -6,15 +6,16 @@ HOMEPAGE =	https://elisa.kde.org/
 
 SHARED_LIBS +=  elisaLib                  5.0 # 0.1
 
-WANTLIB += ${COMPILER_LIBCXX} GL KF6Bookmarks KF6Codecs KF6ColorScheme
-WANTLIB += KF6Completion KF6ConfigCore KF6ConfigGui KF6ConfigWidgets
-WANTLIB += KF6CoreAddons KF6Crash KF6DBusAddons KF6FileMetaData
-WANTLIB += KF6GuiAddons KF6I18n KF6IconThemes KF6ItemViews KF6JobWidgets
+WANTLIB += ${COMPILER_LIBCXX} DragonMediaBackend GL KF6Bookmarks
+WANTLIB += KF6Codecs KF6ColorScheme KF6Completion KF6ConfigCore
+WANTLIB += KF6ConfigGui KF6ConfigWidgets KF6CoreAddons KF6Crash
+WANTLIB += KF6DBusAddons KF6FileMetaData KF6GuiAddons KF6I18n
+WANTLIB += KF6I18nQml KF6IconThemes KF6ItemViews KF6JobWidgets
 WANTLIB += KF6KIOCore KF6KIOFileWidgets KF6KIOGui KF6KIOWidgets
-WANTLIB += KF6Service KF6Solid KF6WidgetsAddons KF6XmlGui Qt6Concurrent
-WANTLIB += Qt6Core Qt6DBus Qt6Gui Qt6Multimedia Qt6Network Qt6OpenGL
-WANTLIB += Qt6Qml Qt6Quick Qt6QuickControls2 Qt6Sql Qt6Widgets
-WANTLIB += Qt6Xml c m vlc
+WANTLIB += KF6Service KF6Solid KF6WidgetsAddons KF6XmlGui KirigamiApp
+WANTLIB += Qt6Concurrent Qt6Core Qt6DBus Qt6Gui Qt6Multimedia
+WANTLIB += Qt6Network Qt6OpenGL Qt6Qml Qt6Quick Qt6QuickControls2
+WANTLIB += Qt6Sql Qt6Widgets Qt6Xml c m
 
 MODKDE_DESKTOP_FILE = yes
 MODKDE_ICON_CACHE = yes
@@ -49,8 +50,9 @@ LIB_DEPENDS =	devel/kf6/kbookmarks \
 		devel/kf6/kwidgetsaddons \
 		devel/kf6/kxmlgui \
 		devel/kf6/solid \
+		multimedia/dragon-media-backend \
+		graphics/kirigami-addons \
 		x11/qt6/qtdeclarative \
 		x11/qt6/qtmultimedia \
-		x11/vlc
 
 .include <bsd.port.mk>

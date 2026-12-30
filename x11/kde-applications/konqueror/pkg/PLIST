@@ -62,7 +62,9 @@ lib/qt6/plugins/konqueror_kcms/
 @so lib/qt6/plugins/konqueror_kcms/kcm_bookmarks.so
 @so lib/qt6/plugins/konqueror_kcms/kcm_history.so
 @so lib/qt6/plugins/konqueror_kcms/kcm_konq.so
+@so lib/qt6/plugins/konqueror_kcms/kcm_konq_filetypes.so
 @so lib/qt6/plugins/konqueror_kcms/kcm_performance.so
+@so lib/qt6/plugins/konqueror_kcms/kcm_permissions.so
 @so lib/qt6/plugins/konqueror_kcms/kcm_speeddial.so
 @so lib/qt6/plugins/konqueror_kcms/khtml_appearance.so
 @so lib/qt6/plugins/konqueror_kcms/khtml_behavior.so
@@ -92,6 +94,8 @@ share/akregator/pics/
 share/akregator/pics/feed.png
 share/applications/bookmarks.desktop
 share/applications/kcm_bookmarks.desktop
+share/applications/kcm_konq_filetypes.desktop
+share/applications/kcm_permissions.desktop
 share/applications/kcm_speeddial.desktop
 share/applications/kfmclient.desktop
 share/applications/kfmclient_dir.desktop
@@ -99,11 +103,43 @@ share/applications/kfmclient_html.desktop
 share/applications/kfmclient_war.desktop
 share/applications/konqbrowser.desktop
 share/applications/org.kde.konqueror.desktop
+share/applications/permissions.desktop
 share/applications/speeddial.desktop
 share/config.kcfg/kcreatewebarchive.kcfg
 share/config.kcfg/konqueror.kcfg
 share/dbus-1/interfaces/org.kde.Konqueror.Main.xml
 share/dbus-1/interfaces/org.kde.Konqueror.MainWindow.xml
+share/doc/HTML/ar/kcontrol/
+share/doc/HTML/ar/kcontrol/bookmarks/
+share/doc/HTML/ar/kcontrol/bookmarks/index.cache.bz2
+share/doc/HTML/ar/kcontrol/bookmarks/index.docbook
+share/doc/HTML/ar/kcontrol/filemanager/
+share/doc/HTML/ar/kcontrol/filemanager/index.cache.bz2
+share/doc/HTML/ar/kcontrol/filemanager/index.docbook
+share/doc/HTML/ar/kcontrol/history/
+share/doc/HTML/ar/kcontrol/history/index.cache.bz2
+share/doc/HTML/ar/kcontrol/history/index.docbook
+share/doc/HTML/ar/kcontrol/kcmcss/
+share/doc/HTML/ar/kcontrol/kcmcss/index.cache.bz2
+share/doc/HTML/ar/kcontrol/kcmcss/index.docbook
+share/doc/HTML/ar/kcontrol/khtml-adblock/
+share/doc/HTML/ar/kcontrol/khtml-adblock/index.cache.bz2
+share/doc/HTML/ar/kcontrol/khtml-adblock/index.docbook
+share/doc/HTML/ar/kcontrol/khtml-behavior/
+share/doc/HTML/ar/kcontrol/khtml-behavior/index.cache.bz2
+share/doc/HTML/ar/kcontrol/khtml-behavior/index.docbook
+share/doc/HTML/ar/kcontrol/khtml-general/
+share/doc/HTML/ar/kcontrol/khtml-general/index.cache.bz2
+share/doc/HTML/ar/kcontrol/khtml-general/index.docbook
+share/doc/HTML/ar/kcontrol/khtml-java-js/
+share/doc/HTML/ar/kcontrol/khtml-java-js/index.cache.bz2
+share/doc/HTML/ar/kcontrol/khtml-java-js/index.docbook
+share/doc/HTML/ar/kcontrol/performance/
+share/doc/HTML/ar/kcontrol/performance/index.cache.bz2
+share/doc/HTML/ar/kcontrol/performance/index.docbook
+share/doc/HTML/ar/konqueror/
+share/doc/HTML/ar/konqueror/index.cache.bz2
+share/doc/HTML/ar/konqueror/index.docbook
 share/doc/HTML/ca/kcontrol/
 share/doc/HTML/ca/kcontrol/bookmarks/
 share/doc/HTML/ca/kcontrol/bookmarks/index.cache.bz2
@@ -968,6 +1004,7 @@ share/locale/ar/LC_MESSAGES/babelfish.mo
 share/locale/ar/LC_MESSAGES/dirfilterplugin.mo
 share/locale/ar/LC_MESSAGES/fsview.mo
 share/locale/ar/LC_MESSAGES/imgalleryplugin.mo
+share/locale/ar/LC_MESSAGES/kcm_konq_filetypes.mo
 share/locale/ar/LC_MESSAGES/kcmbookmarks.mo
 share/locale/ar/LC_MESSAGES/kcmkonq.mo
 share/locale/ar/LC_MESSAGES/kcmkonqhtml.mo
@@ -1042,6 +1079,7 @@ share/locale/bg/LC_MESSAGES/babelfish.mo
 share/locale/bg/LC_MESSAGES/dirfilterplugin.mo
 share/locale/bg/LC_MESSAGES/fsview.mo
 share/locale/bg/LC_MESSAGES/imgalleryplugin.mo
+share/locale/bg/LC_MESSAGES/kcm_konq_filetypes.mo
 share/locale/bg/LC_MESSAGES/kcmbookmarks.mo
 share/locale/bg/LC_MESSAGES/kcmkonq.mo
 share/locale/bg/LC_MESSAGES/kcmkonqhtml.mo
@@ -1123,6 +1161,7 @@ share/locale/ca/LC_MESSAGES/babelfish.mo
 share/locale/ca/LC_MESSAGES/dirfilterplugin.mo
 share/locale/ca/LC_MESSAGES/fsview.mo
 share/locale/ca/LC_MESSAGES/imgalleryplugin.mo
+share/locale/ca/LC_MESSAGES/kcm_konq_filetypes.mo
 share/locale/ca/LC_MESSAGES/kcmbookmarks.mo
 share/locale/ca/LC_MESSAGES/kcmkonq.mo
 share/locale/ca/LC_MESSAGES/kcmkonqhtml.mo
@@ -1148,6 +1187,7 @@ share/locale/ca@valencia/LC_MESSAGES/babelfish.mo
 share/locale/ca@valencia/LC_MESSAGES/dirfilterplugin.mo
 share/locale/ca@valencia/LC_MESSAGES/fsview.mo
 share/locale/ca@valencia/LC_MESSAGES/imgalleryplugin.mo
+share/locale/ca@valencia/LC_MESSAGES/kcm_konq_filetypes.mo
 share/locale/ca@valencia/LC_MESSAGES/kcmbookmarks.mo
 share/locale/ca@valencia/LC_MESSAGES/kcmkonq.mo
 share/locale/ca@valencia/LC_MESSAGES/kcmkonqhtml.mo
@@ -1245,6 +1285,7 @@ share/locale/de/LC_MESSAGES/babelfish.mo
 share/locale/de/LC_MESSAGES/dirfilterplugin.mo
 share/locale/de/LC_MESSAGES/fsview.mo
 share/locale/de/LC_MESSAGES/imgalleryplugin.mo
+share/locale/de/LC_MESSAGES/kcm_konq_filetypes.mo
 share/locale/de/LC_MESSAGES/kcmbookmarks.mo
 share/locale/de/LC_MESSAGES/kcmkonq.mo
 share/locale/de/LC_MESSAGES/kcmkonqhtml.mo
@@ -1336,6 +1377,7 @@ share/locale/es/LC_MESSAGES/babelfish.mo
 share/locale/es/LC_MESSAGES/dirfilterplugin.mo
 share/locale/es/LC_MESSAGES/fsview.mo
 share/locale/es/LC_MESSAGES/imgalleryplugin.mo
+share/locale/es/LC_MESSAGES/kcm_konq_filetypes.mo
 share/locale/es/LC_MESSAGES/kcmbookmarks.mo
 share/locale/es/LC_MESSAGES/kcmkonq.mo
 share/locale/es/LC_MESSAGES/kcmkonqhtml.mo
@@ -1453,6 +1495,7 @@ share/locale/fr/LC_MESSAGES/babelfish.mo
 share/locale/fr/LC_MESSAGES/dirfilterplugin.mo
 share/locale/fr/LC_MESSAGES/fsview.mo
 share/locale/fr/LC_MESSAGES/imgalleryplugin.mo
+share/locale/fr/LC_MESSAGES/kcm_konq_filetypes.mo
 share/locale/fr/LC_MESSAGES/kcmbookmarks.mo
 share/locale/fr/LC_MESSAGES/kcmkonq.mo
 share/locale/fr/LC_MESSAGES/kcmkonqhtml.mo
@@ -1556,6 +1599,7 @@ share/locale/he/LC_MESSAGES/babelfish.mo
 share/locale/he/LC_MESSAGES/dirfilterplugin.mo
 share/locale/he/LC_MESSAGES/fsview.mo
 share/locale/he/LC_MESSAGES/imgalleryplugin.mo
+share/locale/he/LC_MESSAGES/kcm_konq_filetypes.mo
 share/locale/he/LC_MESSAGES/kcmbookmarks.mo
 share/locale/he/LC_MESSAGES/kcmkonq.mo
 share/locale/he/LC_MESSAGES/kcmkonqhtml.mo
@@ -1742,6 +1786,7 @@ share/locale/it/LC_MESSAGES/babelfish.mo
 share/locale/it/LC_MESSAGES/dirfilterplugin.mo
 share/locale/it/LC_MESSAGES/fsview.mo
 share/locale/it/LC_MESSAGES/imgalleryplugin.mo
+share/locale/it/LC_MESSAGES/kcm_konq_filetypes.mo
 share/locale/it/LC_MESSAGES/kcmbookmarks.mo
 share/locale/it/LC_MESSAGES/kcmkonq.mo
 share/locale/it/LC_MESSAGES/kcmkonqhtml.mo
@@ -1789,6 +1834,7 @@ share/locale/ka/LC_MESSAGES/babelfish.mo
 share/locale/ka/LC_MESSAGES/dirfilterplugin.mo
 share/locale/ka/LC_MESSAGES/fsview.mo
 share/locale/ka/LC_MESSAGES/imgalleryplugin.mo
+share/locale/ka/LC_MESSAGES/kcm_konq_filetypes.mo
 share/locale/ka/LC_MESSAGES/kcmbookmarks.mo
 share/locale/ka/LC_MESSAGES/kcmkonq.mo
 share/locale/ka/LC_MESSAGES/kcmkonqhtml.mo
@@ -2142,6 +2188,7 @@ share/locale/nl/LC_MESSAGES/babelfish.mo
 share/locale/nl/LC_MESSAGES/dirfilterplugin.mo
 share/locale/nl/LC_MESSAGES/fsview.mo
 share/locale/nl/LC_MESSAGES/imgalleryplugin.mo
+share/locale/nl/LC_MESSAGES/kcm_konq_filetypes.mo
 share/locale/nl/LC_MESSAGES/kcmbookmarks.mo
 share/locale/nl/LC_MESSAGES/kcmkonq.mo
 share/locale/nl/LC_MESSAGES/kcmkonqhtml.mo
@@ -2285,6 +2332,7 @@ share/locale/pt_BR/LC_MESSAGES/babelfish.mo
 share/locale/pt_BR/LC_MESSAGES/dirfilterplugin.mo
 share/locale/pt_BR/LC_MESSAGES/fsview.mo
 share/locale/pt_BR/LC_MESSAGES/imgalleryplugin.mo
+share/locale/pt_BR/LC_MESSAGES/kcm_konq_filetypes.mo
 share/locale/pt_BR/LC_MESSAGES/kcmbookmarks.mo
 share/locale/pt_BR/LC_MESSAGES/kcmkonq.mo
 share/locale/pt_BR/LC_MESSAGES/kcmkonqhtml.mo
@@ -2331,6 +2379,7 @@ share/locale/ru/LC_MESSAGES/babelfish.mo
 share/locale/ru/LC_MESSAGES/dirfilterplugin.mo
 share/locale/ru/LC_MESSAGES/fsview.mo
 share/locale/ru/LC_MESSAGES/imgalleryplugin.mo
+share/locale/ru/LC_MESSAGES/kcm_konq_filetypes.mo
 share/locale/ru/LC_MESSAGES/kcmbookmarks.mo
 share/locale/ru/LC_MESSAGES/kcmkonq.mo
 share/locale/ru/LC_MESSAGES/kcmkonqhtml.mo
@@ -2409,6 +2458,7 @@ share/locale/sk/LC_MESSAGES/babelfish.mo
 share/locale/sk/LC_MESSAGES/dirfilterplugin.mo
 share/locale/sk/LC_MESSAGES/fsview.mo
 share/locale/sk/LC_MESSAGES/imgalleryplugin.mo
+share/locale/sk/LC_MESSAGES/kcm_konq_filetypes.mo
 share/locale/sk/LC_MESSAGES/kcmbookmarks.mo
 share/locale/sk/LC_MESSAGES/kcmkonq.mo
 share/locale/sk/LC_MESSAGES/kcmkonqhtml.mo
@@ -2434,6 +2484,7 @@ share/locale/sl/LC_MESSAGES/babelfish.mo
 share/locale/sl/LC_MESSAGES/dirfilterplugin.mo
 share/locale/sl/LC_MESSAGES/fsview.mo
 share/locale/sl/LC_MESSAGES/imgalleryplugin.mo
+share/locale/sl/LC_MESSAGES/kcm_konq_filetypes.mo
 share/locale/sl/LC_MESSAGES/kcmbookmarks.mo
 share/locale/sl/LC_MESSAGES/kcmkonq.mo
 share/locale/sl/LC_MESSAGES/kcmkonqhtml.mo
@@ -2477,6 +2528,7 @@ share/locale/sr/LC_MESSAGES/babelfish.mo
 share/locale/sr/LC_MESSAGES/dirfilterplugin.mo
 share/locale/sr/LC_MESSAGES/fsview.mo
 share/locale/sr/LC_MESSAGES/imgalleryplugin.mo
+share/locale/sr/LC_MESSAGES/kcm_konq_filetypes.mo
 share/locale/sr/LC_MESSAGES/kcmbookmarks.mo
 share/locale/sr/LC_MESSAGES/kcmkonq.mo
 share/locale/sr/LC_MESSAGES/kcmkonqhtml.mo
@@ -2486,11 +2538,15 @@ share/locale/sr/LC_MESSAGES/kgetplugin.mo
 share/locale/sr/LC_MESSAGES/khtmlsettingsplugin.mo
 share/locale/sr/LC_MESSAGES/khtmltts.mo
 share/locale/sr/LC_MESSAGES/kio6_bookmarks.mo
+share/locale/sr/LC_MESSAGES/konqsidebar.mo
 share/locale/sr/LC_MESSAGES/konqueror.mo
 share/locale/sr/LC_MESSAGES/kshellcmdplugin.mo
 share/locale/sr/LC_MESSAGES/libkonq.mo
 share/locale/sr/LC_MESSAGES/searchbarplugin.mo
+share/locale/sr/LC_MESSAGES/speeddial.mo
+share/locale/sr/LC_MESSAGES/temporarysavedir.mo
 share/locale/sr/LC_MESSAGES/uachangerplugin.mo
+share/locale/sr/LC_MESSAGES/webarchiver.mo
 share/locale/sr/LC_MESSAGES/webenginepart.mo
 share/locale/sr@ijekavian/LC_MESSAGES/akregator_konqplugin.mo
 share/locale/sr@ijekavian/LC_MESSAGES/autorefresh.mo
@@ -2498,6 +2554,7 @@ share/locale/sr@ijekavian/LC_MESSAGES/babelfish.mo
 share/locale/sr@ijekavian/LC_MESSAGES/dirfilterplugin.mo
 share/locale/sr@ijekavian/LC_MESSAGES/fsview.mo
 share/locale/sr@ijekavian/LC_MESSAGES/imgalleryplugin.mo
+share/locale/sr@ijekavian/LC_MESSAGES/kcm_konq_filetypes.mo
 share/locale/sr@ijekavian/LC_MESSAGES/kcmbookmarks.mo
 share/locale/sr@ijekavian/LC_MESSAGES/kcmkonq.mo
 share/locale/sr@ijekavian/LC_MESSAGES/kcmkonqhtml.mo
@@ -2507,11 +2564,15 @@ share/locale/sr@ijekavian/LC_MESSAGES/kgetplugin.mo
 share/locale/sr@ijekavian/LC_MESSAGES/khtmlsettingsplugin.mo
 share/locale/sr@ijekavian/LC_MESSAGES/khtmltts.mo
 share/locale/sr@ijekavian/LC_MESSAGES/kio6_bookmarks.mo
+share/locale/sr@ijekavian/LC_MESSAGES/konqsidebar.mo
 share/locale/sr@ijekavian/LC_MESSAGES/konqueror.mo
 share/locale/sr@ijekavian/LC_MESSAGES/kshellcmdplugin.mo
 share/locale/sr@ijekavian/LC_MESSAGES/libkonq.mo
 share/locale/sr@ijekavian/LC_MESSAGES/searchbarplugin.mo
+share/locale/sr@ijekavian/LC_MESSAGES/speeddial.mo
+share/locale/sr@ijekavian/LC_MESSAGES/temporarysavedir.mo
 share/locale/sr@ijekavian/LC_MESSAGES/uachangerplugin.mo
+share/locale/sr@ijekavian/LC_MESSAGES/webarchiver.mo
 share/locale/sr@ijekavian/LC_MESSAGES/webenginepart.mo
 share/locale/sr@ijekavianlatin/LC_MESSAGES/akregator_konqplugin.mo
 share/locale/sr@ijekavianlatin/LC_MESSAGES/autorefresh.mo
@@ -2519,6 +2580,7 @@ share/locale/sr@ijekavianlatin/LC_MESSAGES/babelfish.mo
 share/locale/sr@ijekavianlatin/LC_MESSAGES/dirfilterplugin.mo
 share/locale/sr@ijekavianlatin/LC_MESSAGES/fsview.mo
 share/locale/sr@ijekavianlatin/LC_MESSAGES/imgalleryplugin.mo
+share/locale/sr@ijekavianlatin/LC_MESSAGES/kcm_konq_filetypes.mo
 share/locale/sr@ijekavianlatin/LC_MESSAGES/kcmbookmarks.mo
 share/locale/sr@ijekavianlatin/LC_MESSAGES/kcmkonq.mo
 share/locale/sr@ijekavianlatin/LC_MESSAGES/kcmkonqhtml.mo
@@ -2528,11 +2590,15 @@ share/locale/sr@ijekavianlatin/LC_MESSAGES/kgetplugin.mo
 share/locale/sr@ijekavianlatin/LC_MESSAGES/khtmlsettingsplugin.mo
 share/locale/sr@ijekavianlatin/LC_MESSAGES/khtmltts.mo
 share/locale/sr@ijekavianlatin/LC_MESSAGES/kio6_bookmarks.mo
+share/locale/sr@ijekavianlatin/LC_MESSAGES/konqsidebar.mo
 share/locale/sr@ijekavianlatin/LC_MESSAGES/konqueror.mo
 share/locale/sr@ijekavianlatin/LC_MESSAGES/kshellcmdplugin.mo
 share/locale/sr@ijekavianlatin/LC_MESSAGES/libkonq.mo
 share/locale/sr@ijekavianlatin/LC_MESSAGES/searchbarplugin.mo
+share/locale/sr@ijekavianlatin/LC_MESSAGES/speeddial.mo
+share/locale/sr@ijekavianlatin/LC_MESSAGES/temporarysavedir.mo
 share/locale/sr@ijekavianlatin/LC_MESSAGES/uachangerplugin.mo
+share/locale/sr@ijekavianlatin/LC_MESSAGES/webarchiver.mo
 share/locale/sr@ijekavianlatin/LC_MESSAGES/webenginepart.mo
 share/locale/sr@latin/LC_MESSAGES/akregator_konqplugin.mo
 share/locale/sr@latin/LC_MESSAGES/autorefresh.mo
@@ -2540,6 +2606,7 @@ share/locale/sr@latin/LC_MESSAGES/babelfish.mo
 share/locale/sr@latin/LC_MESSAGES/dirfilterplugin.mo
 share/locale/sr@latin/LC_MESSAGES/fsview.mo
 share/locale/sr@latin/LC_MESSAGES/imgalleryplugin.mo
+share/locale/sr@latin/LC_MESSAGES/kcm_konq_filetypes.mo
 share/locale/sr@latin/LC_MESSAGES/kcmbookmarks.mo
 share/locale/sr@latin/LC_MESSAGES/kcmkonq.mo
 share/locale/sr@latin/LC_MESSAGES/kcmkonqhtml.mo
@@ -2549,11 +2616,15 @@ share/locale/sr@latin/LC_MESSAGES/kgetplugin.mo
 share/locale/sr@latin/LC_MESSAGES/khtmlsettingsplugin.mo
 share/locale/sr@latin/LC_MESSAGES/khtmltts.mo
 share/locale/sr@latin/LC_MESSAGES/kio6_bookmarks.mo
+share/locale/sr@latin/LC_MESSAGES/konqsidebar.mo
 share/locale/sr@latin/LC_MESSAGES/konqueror.mo
 share/locale/sr@latin/LC_MESSAGES/kshellcmdplugin.mo
 share/locale/sr@latin/LC_MESSAGES/libkonq.mo
 share/locale/sr@latin/LC_MESSAGES/searchbarplugin.mo
+share/locale/sr@latin/LC_MESSAGES/speeddial.mo
+share/locale/sr@latin/LC_MESSAGES/temporarysavedir.mo
 share/locale/sr@latin/LC_MESSAGES/uachangerplugin.mo
+share/locale/sr@latin/LC_MESSAGES/webarchiver.mo
 share/locale/sr@latin/LC_MESSAGES/webenginepart.mo
 share/locale/sv/LC_MESSAGES/akregator_konqplugin.mo
 share/locale/sv/LC_MESSAGES/autorefresh.mo
@@ -2707,6 +2778,7 @@ share/locale/uk/LC_MESSAGES/babelfish.mo
 share/locale/uk/LC_MESSAGES/dirfilterplugin.mo
 share/locale/uk/LC_MESSAGES/fsview.mo
 share/locale/uk/LC_MESSAGES/imgalleryplugin.mo
+share/locale/uk/LC_MESSAGES/kcm_konq_filetypes.mo
 share/locale/uk/LC_MESSAGES/kcmbookmarks.mo
 share/locale/uk/LC_MESSAGES/kcmkonq.mo
 share/locale/uk/LC_MESSAGES/kcmkonqhtml.mo
@@ -2819,6 +2891,7 @@ share/locale/zh_CN/LC_MESSAGES/babelfish.mo
 share/locale/zh_CN/LC_MESSAGES/dirfilterplugin.mo
 share/locale/zh_CN/LC_MESSAGES/fsview.mo
 share/locale/zh_CN/LC_MESSAGES/imgalleryplugin.mo
+share/locale/zh_CN/LC_MESSAGES/kcm_konq_filetypes.mo
 share/locale/zh_CN/LC_MESSAGES/kcmbookmarks.mo
 share/locale/zh_CN/LC_MESSAGES/kcmkonq.mo
 share/locale/zh_CN/LC_MESSAGES/kcmkonqhtml.mo

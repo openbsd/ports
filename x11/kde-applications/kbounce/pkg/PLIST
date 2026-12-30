@@ -1,6 +1,10 @@
 @pkgpath x11/kde4/kbounce
 @bin bin/kbounce
 share/applications/org.kde.kbounce.desktop
+share/config.kcfg/kbounce.kcfg
+share/doc/HTML/ar/kbounce/
+share/doc/HTML/ar/kbounce/index.cache.bz2
+share/doc/HTML/ar/kbounce/index.docbook
 share/doc/HTML/ca/kbounce/
 share/doc/HTML/ca/kbounce/index.cache.bz2
 share/doc/HTML/ca/kbounce/index.docbook

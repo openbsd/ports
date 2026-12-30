@@ -6,6 +6,9 @@ include/kompare/kompareinterface.h
 @so lib/qt6/plugins/kf6/parts/komparenavtreepart.so
 @so lib/qt6/plugins/kf6/parts/komparepart.so
 share/applications/org.kde.kompare.desktop
+share/doc/HTML/ar/kompare/
+share/doc/HTML/ar/kompare/index.cache.bz2
+share/doc/HTML/ar/kompare/index.docbook
 share/doc/HTML/ca/kompare/
 share/doc/HTML/ca/kompare/index.cache.bz2
 share/doc/HTML/ca/kompare/index.docbook

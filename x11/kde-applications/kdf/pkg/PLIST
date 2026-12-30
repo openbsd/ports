@@ -9,6 +9,13 @@ lib/qt6/plugins/plasma/kcms/systemsettings_qwidgets/
 share/applications/kcm_kdf.desktop
 share/applications/org.kde.kdf.desktop
 share/applications/org.kde.kwikdisk.desktop
+share/doc/HTML/ar/kcontrol/
+share/doc/HTML/ar/kcontrol/blockdevices/
+share/doc/HTML/ar/kcontrol/blockdevices/index.cache.bz2
+share/doc/HTML/ar/kcontrol/blockdevices/index.docbook
+share/doc/HTML/ar/kdf/
+share/doc/HTML/ar/kdf/index.cache.bz2
+share/doc/HTML/ar/kdf/index.docbook
 share/doc/HTML/ca/kcontrol/
 share/doc/HTML/ca/kcontrol/blockdevices/
 share/doc/HTML/ca/kcontrol/blockdevices/index.cache.bz2

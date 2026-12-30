@@ -4,6 +4,9 @@ share/applications/org.kde.juk.desktop
 share/dbus-1/interfaces/org.kde.juk.collection.xml
 share/dbus-1/interfaces/org.kde.juk.player.xml
 share/dbus-1/interfaces/org.kde.juk.search.xml
+share/doc/HTML/ar/juk/
+share/doc/HTML/ar/juk/index.cache.bz2
+share/doc/HTML/ar/juk/index.docbook
 share/doc/HTML/ca/juk/
 share/doc/HTML/ca/juk/history-playlist.png
 share/doc/HTML/ca/juk/index.cache.bz2

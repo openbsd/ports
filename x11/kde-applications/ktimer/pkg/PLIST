@@ -1,6 +1,9 @@
 @pkgpath x11/kde4/ktimer
 @bin bin/ktimer
 share/applications/org.kde.ktimer.desktop
+share/doc/HTML/ar/ktimer/
+share/doc/HTML/ar/ktimer/index.cache.bz2
+share/doc/HTML/ar/ktimer/index.docbook
 share/doc/HTML/ca/ktimer/
 share/doc/HTML/ca/ktimer/index.cache.bz2
 share/doc/HTML/ca/ktimer/index.docbook

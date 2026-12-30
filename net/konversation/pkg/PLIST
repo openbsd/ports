@@ -1,6 +1,9 @@
 @bin bin/konversation
 share/applications/org.kde.konversation.desktop
 share/dbus-1/services/org.kde.konversation.service
+share/doc/HTML/ar/konversation/
+share/doc/HTML/ar/konversation/index.cache.bz2
+share/doc/HTML/ar/konversation/index.docbook
 share/doc/HTML/ca/konversation/
 share/doc/HTML/ca/konversation/index.cache.bz2
 share/doc/HTML/ca/konversation/index.docbook

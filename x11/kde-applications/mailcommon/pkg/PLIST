@@ -52,6 +52,7 @@ include/KPim6/MailCommon/MailCommon/SnippetTreeView
 include/KPim6/MailCommon/MailCommon/SnippetWidget
 include/KPim6/MailCommon/MailCommon/SnippetsManager
 include/KPim6/MailCommon/MailCommon/SnippetsModel
+include/KPim6/MailCommon/MailCommon/SnoozeAttribute
 include/KPim6/MailCommon/MailCommon/Tag
 include/KPim6/MailCommon/MailCommon/TagWidget
 include/KPim6/MailCommon/mailcommon/
@@ -109,6 +110,7 @@ include/KPim6/MailCommon/mailcommon/snippetsmanager.h
 include/KPim6/MailCommon/mailcommon/snippetsmodel.h
 include/KPim6/MailCommon/mailcommon/snippettreeview.h
 include/KPim6/MailCommon/mailcommon/snippetwidget.h
+include/KPim6/MailCommon/mailcommon/snoozeattribute.h
 include/KPim6/MailCommon/mailcommon/tag.h
 include/KPim6/MailCommon/mailcommon/tagwidget.h
 include/KPim6/MailCommon/mailcommon_version.h
@@ -119,6 +121,11 @@ lib/cmake/KPim6MailCommon/KPim6MailCommonTargets${MODCMAKE_BUILD_SUFFIX}
 lib/cmake/KPim6MailCommon/KPim6MailCommonTargets.cmake
 @lib lib/libKPim6MailCommon.so.${LIBKPim6MailCommon_VERSION}
 @so lib/qt6/plugins/designer/mailcommon6widgets.so
+lib/qt6/qml/org/kde/mailcommon/
+lib/qt6/qml/org/kde/mailcommon/kde-qmlmodule.version
+@so lib/qt6/qml/org/kde/mailcommon/libmailcommon_quick_plugin.so
+lib/qt6/qml/org/kde/mailcommon/mailcommon_quick_plugin.qmltypes
+lib/qt6/qml/org/kde/mailcommon/qmldir
 share/locale/ar/LC_MESSAGES/libmailcommon6.mo
 share/locale/ast/LC_MESSAGES/libmailcommon6.mo
 share/locale/bg/LC_MESSAGES/libmailcommon6.mo

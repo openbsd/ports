@@ -1,5 +1,8 @@
 @bin bin/keepsecret
 share/applications/org.kde.keepsecret.desktop
+share/doc/HTML/en/keepsecret/
+share/doc/HTML/en/keepsecret/index.cache.bz2
+share/doc/HTML/en/keepsecret/index.docbook
 share/icons/hicolor/scalable/apps/org.kde.keepsecret.svg
 share/locale/ar/LC_MESSAGES/keepsecret.mo
 share/locale/ca/LC_MESSAGES/keepsecret.mo

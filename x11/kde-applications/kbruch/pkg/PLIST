@@ -4,6 +4,9 @@
 share/applications/org.kde.kbruch.desktop
 share/config.kcfg/
 share/config.kcfg/kbruch.kcfg
+share/doc/HTML/ar/kbruch/
+share/doc/HTML/ar/kbruch/index.cache.bz2
+share/doc/HTML/ar/kbruch/index.docbook
 share/doc/HTML/ca/kbruch/
 share/doc/HTML/ca/kbruch/index.cache.bz2
 share/doc/HTML/ca/kbruch/index.docbook

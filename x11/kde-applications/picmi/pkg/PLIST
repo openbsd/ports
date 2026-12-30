@@ -1,6 +1,9 @@
 @pkgpath x11/kde4/picmi
 @bin bin/picmi
 share/applications/org.kde.picmi.desktop
+share/doc/HTML/ar/picmi/
+share/doc/HTML/ar/picmi/index.cache.bz2
+share/doc/HTML/ar/picmi/index.docbook
 share/doc/HTML/ca/picmi/
 share/doc/HTML/ca/picmi/gameboard.png
 share/doc/HTML/ca/picmi/index.cache.bz2

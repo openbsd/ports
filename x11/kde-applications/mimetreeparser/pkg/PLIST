@@ -11,6 +11,7 @@ include/KPim6/MimeTreeParserCore/MimeTreeParserCore/ObjectTreeParser
 include/KPim6/MimeTreeParserCore/MimeTreeParserCore/PartMetaData
 include/KPim6/MimeTreeParserCore/MimeTreeParserCore/PartModel
 include/KPim6/MimeTreeParserCore/MimeTreeParserCore/UrlHandler
+include/KPim6/MimeTreeParserCore/mimetreeparser_core_version.h
 include/KPim6/MimeTreeParserCore/mimetreeparsercore/
 include/KPim6/MimeTreeParserCore/mimetreeparsercore/attachmentmodel.h
 include/KPim6/MimeTreeParserCore/mimetreeparsercore/cryptohelper.h
@@ -64,13 +65,14 @@ lib/qt6/qml/org/kde/pim/mimetreeparser/flight.svg
 lib/qt6/qml/org/kde/pim/mimetreeparser/foodestablishment.svg
 lib/qt6/qml/org/kde/pim/mimetreeparser/funicular.svg
 lib/qt6/qml/org/kde/pim/mimetreeparser/itinerary/
-lib/qt6/qml/org/kde/pim/mimetreeparser/itinerary/FlightReservationComponent.qml
+lib/qt6/qml/org/kde/pim/mimetreeparser/itinerary/EventReservationComponent.qml
 lib/qt6/qml/org/kde/pim/mimetreeparser/itinerary/FoodReservationComponent.qml
 lib/qt6/qml/org/kde/pim/mimetreeparser/itinerary/HotelReservationComponent.qml
 lib/qt6/qml/org/kde/pim/mimetreeparser/itinerary/ItineraryComponent.qml
 lib/qt6/qml/org/kde/pim/mimetreeparser/itinerary/ItineraryReservationComponent.qml
+lib/qt6/qml/org/kde/pim/mimetreeparser/itinerary/JourneyReservationComponent.qml
 lib/qt6/qml/org/kde/pim/mimetreeparser/itinerary/JourneySectionStopDelegateLineSegment.qml
-lib/qt6/qml/org/kde/pim/mimetreeparser/itinerary/TrainReservationComponent.qml
+lib/qt6/qml/org/kde/pim/mimetreeparser/itinerary/ReservationHeader.qml
 lib/qt6/qml/org/kde/pim/mimetreeparser/itinerary/TransportIcon.qml
 lib/qt6/qml/org/kde/pim/mimetreeparser/itinerary/TripMenu.qml
 lib/qt6/qml/org/kde/pim/mimetreeparser/kde-qmlmodule.version

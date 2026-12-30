@@ -2,6 +2,9 @@
 @bin bin/kmag
 @man man/man1/kmag.1
 share/applications/org.kde.kmag.desktop
+share/doc/HTML/ar/kmag/
+share/doc/HTML/ar/kmag/index.cache.bz2
+share/doc/HTML/ar/kmag/index.docbook
 share/doc/HTML/ca/kmag/
 share/doc/HTML/ca/kmag/index.cache.bz2
 share/doc/HTML/ca/kmag/index.docbook

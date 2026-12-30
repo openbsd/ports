@@ -1,6 +1,10 @@
 @pkgpath x11/kde4/kdiamond
 @bin bin/kdiamond
 share/applications/org.kde.kdiamond.desktop
+share/config.kcfg/kdiamond.kcfg
+share/doc/HTML/ar/kdiamond/
+share/doc/HTML/ar/kdiamond/index.cache.bz2
+share/doc/HTML/ar/kdiamond/index.docbook
 share/doc/HTML/ca/kdiamond/
 share/doc/HTML/ca/kdiamond/index.cache.bz2
 share/doc/HTML/ca/kdiamond/index.docbook
@@ -58,7 +62,6 @@ share/icons/hicolor/32x32/apps/kdiamond.png
 share/icons/hicolor/48x48/apps/kdiamond.png
 share/icons/hicolor/64x64/apps/kdiamond.png
 share/kdiamond/
-share/kdiamond/kdiamond.kcfg
 share/kdiamond/themes/
 share/kdiamond/themes/default.desktop
 share/kdiamond/themes/diamonds.desktop

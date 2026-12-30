@@ -1,6 +1,9 @@
 @pkgpath x11/kde4/kapman
 @bin bin/kapman
 share/applications/org.kde.kapman.desktop
+share/doc/HTML/ar/kapman/
+share/doc/HTML/ar/kapman/index.cache.bz2
+share/doc/HTML/ar/kapman/index.docbook
 share/doc/HTML/ca/kapman/
 share/doc/HTML/ca/kapman/config.png
 share/doc/HTML/ca/kapman/index.cache.bz2

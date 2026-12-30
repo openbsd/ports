@@ -15,6 +15,9 @@ share/bovo/themes/scribble/themerc
 share/bovo/themes/spacy/
 share/bovo/themes/spacy/theme.svgz
 share/bovo/themes/spacy/themerc
+share/doc/HTML/ar/bovo/
+share/doc/HTML/ar/bovo/index.cache.bz2
+share/doc/HTML/ar/bovo/index.docbook
 share/doc/HTML/ca/bovo/
 share/doc/HTML/ca/bovo/index.cache.bz2
 share/doc/HTML/ca/bovo/index.docbook

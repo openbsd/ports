@@ -13,9 +13,9 @@ WANTLIB += KF6I18n KF6IconThemes KF6JobWidgets KF6KIOCore KF6KIOGui
 WANTLIB += KF6KIOWidgets KF6Parts KF6Purpose KF6PurposeWidgets
 WANTLIB += KF6Service KF6SonnetUi KF6TextWidgets KF6ThreadWeaver
 WANTLIB += KF6Wallet KF6WidgetsAddons KF6WindowSystem KF6XmlGui
-WANTLIB += QMobipocket6 Qt6Core Qt6DBus Qt6Gui Qt6Multimedia Qt6Network
-WANTLIB += Qt6PrintSupport Qt6Qml Qt6Svg Qt6TextToSpeech Qt6Widgets
-WANTLIB += Qt6Xml X11 c djvulibre epub freetype m markdown phonon4qt6
+WANTLIB += QMobipocket6 Qt6Core Qt6DBus Qt6Gui Qt6Multimedia Qt6MultimediaWidgets
+WANTLIB += Qt6Network Qt6PrintSupport Qt6Qml Qt6Svg Qt6TextToSpeech
+WANTLIB += Qt6Widgets Qt6Xml X11 c djvulibre epub freetype m markdown
 WANTLIB += poppler poppler-qt6 spectre tiff xkbcommon z
 
 MODKDE_DESKTOP_FILE = yes
@@ -57,7 +57,6 @@ LIB_DEPENDS =	devel/kf6/karchive \
 		devel/kf6/threadweaver \
 		graphics/djvulibre \
 		graphics/tiff \
-		multimedia/phonon,qt6 \
 		print/libspectre \
 		print/poppler,-qt6 \
 		textproc/discount \

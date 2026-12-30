@@ -2,11 +2,10 @@ COMMENT =	certificate manager and a universal crypto GUI
 DISTNAME =	kleopatra-${VERSION}
 CATEGORIES =	security x11
 
-WANTLIB += ${COMPILER_LIBCXX} GL KF6Codecs KF6ColorScheme KF6Completion
-WANTLIB += KF6ConfigCore KF6ConfigGui KF6ConfigWidgets KF6CoreAddons
-WANTLIB += KF6Crash KF6GuiAddons KF6I18n KF6IconThemes KF6IconWidgets
-WANTLIB += KF6ItemModels KF6JobWidgets KF6KIOCore KF6KIOGui KF6KIOWidgets
-WANTLIB += KF6Mime KF6Notifications KF6Service KF6WidgetsAddons
+WANTLIB += ${COMPILER_LIBCXX} GL KF6Codecs KF6ColorScheme KF6ConfigCore
+WANTLIB += KF6ConfigGui KF6ConfigWidgets KF6CoreAddons KF6Crash
+WANTLIB += KF6GuiAddons KF6I18n KF6IconThemes KF6IconWidgets KF6ItemModels
+WANTLIB += KF6KIOCore KF6Mime KF6Notifications KF6WidgetsAddons
 WANTLIB += KF6WindowSystem KF6XmlGui KPim6AkonadiCore KPim6AkonadiMime
 WANTLIB += KPim6AkonadiPrivate KPim6IdentityManagementCore KPim6Libkleo
 WANTLIB += KPim6MailTransport KPim6MimeTreeParserWidgets Qt6Core
@@ -30,7 +29,6 @@ BUILD_DEPENDS =	devel/boost \
 
 LIB_DEPENDS =	devel/kf6/kcodecs \
 		devel/kf6/kcolorscheme \
-		devel/kf6/kcompletion \
 		devel/kf6/kconfig \
 		devel/kf6/kconfigwidgets \
 		devel/kf6/kcoreaddons \
@@ -39,10 +37,8 @@ LIB_DEPENDS =	devel/kf6/kcodecs \
 		devel/kf6/kiconthemes \
 		devel/kf6/kio \
 		devel/kf6/kitemmodels \
-		devel/kf6/kjobwidgets \
 		devel/kf6/knotifications \
 		devel/kf6/kmime \
-		devel/kf6/kservice \
 		devel/kf6/kwidgetsaddons \
 		devel/kf6/kwindowsystem \
 		devel/kf6/kxmlgui \

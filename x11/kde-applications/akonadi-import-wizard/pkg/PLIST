@@ -35,6 +35,9 @@ lib/qt6/plugins/pim6/importwizard/
 @so lib/qt6/plugins/pim6/importwizard/thunderbirdimporterplugin.so
 @so lib/qt6/plugins/pim6/importwizard/trojitaimporterplugin.so
 share/applications/org.kde.akonadiimportwizard.desktop
+share/doc/HTML/ar/importwizard/
+share/doc/HTML/ar/importwizard/index.cache.bz2
+share/doc/HTML/ar/importwizard/index.docbook
 share/doc/HTML/ca/importwizard/
 share/doc/HTML/ca/importwizard/index.cache.bz2
 share/doc/HTML/ca/importwizard/index.docbook

@@ -1,6 +1,11 @@
 @pkgpath x11/kde4/knavalbattle
 @bin bin/knavalbattle
 share/applications/org.kde.knavalbattle.desktop
+share/config.kcfg/
+share/config.kcfg/knavalbattle.kcfg
+share/doc/HTML/ar/knavalbattle/
+share/doc/HTML/ar/knavalbattle/index.cache.bz2
+share/doc/HTML/ar/knavalbattle/index.docbook
 share/doc/HTML/ca/knavalbattle/
 share/doc/HTML/ca/knavalbattle/gameboard.png
 share/doc/HTML/ca/knavalbattle/index.cache.bz2

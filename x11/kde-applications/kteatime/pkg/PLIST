@@ -1,6 +1,10 @@
 @pkgpath x11/kde4/kteatime
 @bin bin/kteatime
 share/applications/org.kde.kteatime.desktop
+share/config.kcfg/kteatimesettings.kcfg
+share/doc/HTML/ar/kteatime/
+share/doc/HTML/ar/kteatime/index.cache.bz2
+share/doc/HTML/ar/kteatime/index.docbook
 share/doc/HTML/ca/kteatime/
 share/doc/HTML/ca/kteatime/index.cache.bz2
 share/doc/HTML/ca/kteatime/index.docbook

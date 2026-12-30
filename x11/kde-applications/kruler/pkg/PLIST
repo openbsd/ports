@@ -1,6 +1,11 @@
 @pkgpath x11/kde4/kruler
 @bin bin/kruler
 share/applications/org.kde.kruler.desktop
+share/config.kcfg/
+share/config.kcfg/kruler.kcfg
+share/doc/HTML/ar/kruler/
+share/doc/HTML/ar/kruler/index.cache.bz2
+share/doc/HTML/ar/kruler/index.docbook
 share/doc/HTML/ca/kruler/
 share/doc/HTML/ca/kruler/index.cache.bz2
 share/doc/HTML/ca/kruler/index.docbook

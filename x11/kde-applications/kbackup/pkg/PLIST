@@ -1,6 +1,9 @@
 @bin bin/kbackup
 @man man/man1/kbackup.1
 share/applications/org.kde.kbackup.desktop
+share/doc/HTML/ar/kbackup/
+share/doc/HTML/ar/kbackup/index.cache.bz2
+share/doc/HTML/ar/kbackup/index.docbook
 share/doc/HTML/ca/kbackup/
 share/doc/HTML/ca/kbackup/index.cache.bz2
 share/doc/HTML/ca/kbackup/index.docbook
@@ -24,6 +27,7 @@ share/doc/HTML/nl/kbackup/index.docbook
 share/doc/HTML/pt_BR/kbackup/
 share/doc/HTML/pt_BR/kbackup/index.cache.bz2
 share/doc/HTML/pt_BR/kbackup/index.docbook
+share/doc/HTML/pt_BR/kbackup/mainwindow.png
 share/doc/HTML/ru/kbackup/
 share/doc/HTML/ru/kbackup/index.cache.bz2
 share/doc/HTML/ru/kbackup/index.docbook

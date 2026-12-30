@@ -2,8 +2,8 @@ COMMENT =	KDE terminal emulator
 DISTNAME =	konsole-${VERSION}
 CATEGORIES =	editors x11
 
-SHARED_LIBS +=  konsoleprivate            13.0 # 17.08
-SHARED_LIBS +=  konsoleapp                4.1  # 21
+SHARED_LIBS +=  konsoleprivate            14.0 # 17.08
+SHARED_LIBS +=  konsoleapp                5.0  # 21
 
 WANTLIB += ${COMPILER_LIBCXX} GL KF6Attica KF6Bookmarks KF6BookmarksWidgets
 WANTLIB += KF6ColorScheme KF6Completion KF6ConfigCore KF6ConfigGui

@@ -9,6 +9,9 @@ share/config.kcfg/kmixsettings.kcfg
 share/dbus-1/interfaces/org.kde.kmix.control.xml
 share/dbus-1/interfaces/org.kde.kmix.mixer.xml
 share/dbus-1/interfaces/org.kde.kmix.mixset.xml
+share/doc/HTML/ar/kmix/
+share/doc/HTML/ar/kmix/index.cache.bz2
+share/doc/HTML/ar/kmix/index.docbook
 share/doc/HTML/ca/kmix/
 share/doc/HTML/ca/kmix/index.cache.bz2
 share/doc/HTML/ca/kmix/index.docbook

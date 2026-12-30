@@ -16,9 +16,8 @@ WANTLIB += KF6ItemModels KF6JobWidgets KF6KCMUtils KF6KCMUtilsCore
 WANTLIB += KF6KCMUtilsQuick KF6KIOCore KF6KIOGui KF6KIOWidgets
 WANTLIB += KF6Mime KF6Notifications KF6NotifyConfig KF6Parts KF6Service
 WANTLIB += KF6SonnetUi KF6StatusNotifierItem KF6Syndication KF6SyntaxHighlighting
-WANTLIB += KF6TextAddonsWidgets KF6TextAutoCorrectionCore KF6TextAutoCorrectionWidgets
-WANTLIB += KF6TextCustomEditor KF6TextEditTextToSpeech KF6TextTemplate
-WANTLIB += KF6TextUtils KF6UserFeedbackCore KF6UserFeedbackWidgets
+WANTLIB += KF6TextAddonsWidgets KF6TextCustomEditor KF6TextEditTextToSpeech
+WANTLIB += KF6TextTemplate KF6TextUtils KF6UserFeedbackCore KF6UserFeedbackWidgets
 WANTLIB += KF6WidgetsAddons KF6XmlGui KPim6AkonadiCore KPim6AkonadiMime
 WANTLIB += KPim6AkonadiPrivate KPim6GrantleeTheme KPim6IdentityManagementCore
 WANTLIB += KPim6KontactInterface KPim6Libkdepim KPim6Libkleo KPim6MessageCore
@@ -28,6 +27,7 @@ WANTLIB += Qt6Core Qt6DBus Qt6Gui Qt6Multimedia Qt6Network Qt6OpenGL
 WANTLIB += Qt6Positioning Qt6PrintSupport Qt6Qml Qt6Quick Qt6TextToSpeech
 WANTLIB += Qt6WebChannel Qt6WebEngineCore Qt6WebEngineWidgets
 WANTLIB += Qt6Widgets Qt6Xml c gpg-error gpgme gpgmepp m qgpgmeqt6
+WANTLIB += qt6keychain
 
 
 MODKDE_TRANSLATIONS = yes
@@ -81,14 +81,15 @@ LIB_DEPENDS =	devel/kf6/kcmutils \
 		devel/kf6/syndication \
 		devel/kf6/syntax-highlighting \
 		security/qgpgme \
+		security/qtkeychain,qt6 \
 		textproc/ktextaddons \
-		x11/kde-applications/libkleo>=${VERSION} \
 		x11/kde-applications/akonadi-mime>=${VERSION} \
 		x11/kde-applications/akonadi>=${VERSION} \
 		x11/kde-applications/grantleetheme>=${VERSION} \
 		x11/kde-applications/kidentitymanagement \
 		x11/kde-applications/kontactinterface>=${VERSION} \
 		x11/kde-applications/libkdepim>=${VERSION} \
+		x11/kde-applications/libkleo>=${VERSION} \
 		x11/kde-applications/messagelib>=${VERSION} \
 		x11/kde-applications/pimcommon>=${VERSION} \
 		x11/kde-plasma/plasma-activities \

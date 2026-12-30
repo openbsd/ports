@@ -7,6 +7,10 @@ lib/qt6/plugins/plasma/kcms/systemsettings/
 share/applications/kcm_cron.desktop
 share/dbus-1/system-services/local.kcron.crontab.service
 share/dbus-1/system.d/local.kcron.crontab.conf
+share/doc/HTML/ar/kcontrol/
+share/doc/HTML/ar/kcontrol/kcron/
+share/doc/HTML/ar/kcontrol/kcron/index.cache.bz2
+share/doc/HTML/ar/kcontrol/kcron/index.docbook
 share/doc/HTML/ca/kcontrol/
 share/doc/HTML/ca/kcontrol/kcron/
 share/doc/HTML/ca/kcontrol/kcron/index.cache.bz2

@@ -10,7 +10,6 @@ WANTLIB += KF6Contacts KF6CoreAddons KF6GuiAddons KF6I18n KF6IconThemes
 WANTLIB += KF6IconWidgets KF6ItemModels KF6ItemViews KF6JobWidgets
 WANTLIB += KF6KIOCore KF6KIOGui KF6KIOWidgets KF6Mime KF6Service
 WANTLIB += KF6SonnetUi KF6SyntaxHighlighting KF6TextAddonsWidgets
-WANTLIB += KF6TextAutoCorrectionCore KF6TextAutoCorrectionWidgets
 WANTLIB += KF6TextCustomEditor KF6TextTemplate KF6WidgetsAddons
 WANTLIB += KF6XmlGui KPim6AkonadiContactCore KPim6AkonadiContactWidgets
 WANTLIB += KPim6AkonadiCore KPim6AkonadiMime KPim6AkonadiPrivate
@@ -21,8 +20,8 @@ WANTLIB += KPim6MessageCore KPim6MessageList KPim6MessageViewer
 WANTLIB += KPim6MimeTreeParser KPim6PimCommon KPim6PimCommonActivities
 WANTLIB += KPim6PimCommonAkonadi KPim6TemplateParser KPim6TextEdit
 WANTLIB += PlasmaActivities Qt6Core Qt6DBus Qt6Gui Qt6Multimedia
-WANTLIB += Qt6Network Qt6Widgets Qt6Xml gpg-error gpgme gpgmepp
-WANTLIB += m qgpgmeqt6
+WANTLIB += Qt6Network Qt6Qml Qt6Widgets Qt6Xml gpg-error gpgme
+WANTLIB += gpgmepp m qgpgmeqt6
 
 MODKDE_TRANSLATIONS = yes
 MODKF5_L10N_CONFLICT = yes
@@ -68,7 +67,8 @@ LIB_DEPENDS =	devel/kf6/karchive \
 		x11/kde-applications/mailimporter>=${VERSION} \
 		x11/kde-applications/messagelib>=${VERSION} \
 		x11/kde-applications/pimcommon>=${VERSION} \
-		x11/qt6/qtmultimedia
+		x11/qt6/qtmultimedia \
+		x11/qt6/qtdeclarative
 
 TEST_IS_INTERACTIVE =	X11
 

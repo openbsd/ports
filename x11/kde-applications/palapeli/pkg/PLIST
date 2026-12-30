@@ -27,6 +27,10 @@ lib/qt6/plugins/palapelislicers/
 @so lib/qt6/plugins/palapelislicers/palapeli_jigsawslicer.so
 @so lib/qt6/plugins/palapelislicers/palapeli_rectslicer.so
 share/applications/org.kde.palapeli.desktop
+share/config.kcfg/palapeli.kcfg
+share/doc/HTML/ar/palapeli/
+share/doc/HTML/ar/palapeli/index.cache.bz2
+share/doc/HTML/ar/palapeli/index.docbook
 share/doc/HTML/ca/palapeli/
 share/doc/HTML/ca/palapeli/index.cache.bz2
 share/doc/HTML/ca/palapeli/index.docbook

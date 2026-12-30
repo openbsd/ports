@@ -1,6 +1,10 @@
 @conflict kdegames-*
 @bin bin/ktuberling
 share/applications/org.kde.ktuberling.desktop
+share/doc/HTML/ar/ktuberling/
+share/doc/HTML/ar/ktuberling/index.cache.bz2
+share/doc/HTML/ar/ktuberling/index.docbook
+share/doc/HTML/ar/ktuberling/technical-reference.docbook
 share/doc/HTML/ca/ktuberling/
 share/doc/HTML/ca/ktuberling/index.cache.bz2
 share/doc/HTML/ca/ktuberling/index.docbook

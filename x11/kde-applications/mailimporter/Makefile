@@ -5,13 +5,13 @@ CATEGORIES =	devel
 SHARED_LIBS +=	KPim6MailImporter         1.0 # 0.0
 SHARED_LIBS +=	KPim6MailImporterAkonadi  0.1 # 0.0
 
-WANTLIB += ${COMPILER_LIBCXX} GL KF6Archive KF6ConfigCore KF6ConfigGui
-WANTLIB += KF6CoreAddons KF6I18n KF6ItemModels KF6KIOCore KF6Mime
-WANTLIB += KF6Service KF6SonnetUi KF6SyntaxHighlighting KF6TextAddonsWidgets
-WANTLIB += KF6TextAutoCorrectionCore KF6TextAutoCorrectionWidgets
-WANTLIB += KF6TextCustomEditor KF6WidgetsAddons KPim6AkonadiMime
-WANTLIB += KPim6AkonadiPrivate KPim6PimCommon Qt6Core Qt6DBus
-WANTLIB += Qt6Gui Qt6Network Qt6Widgets Qt6Xml m
+WANTLIB += ${COMPILER_LIBCXX} GL KF6Archive KF6ConfigCore KF6CoreAddons
+WANTLIB += KF6I18n KF6ItemModels KF6KIOCore KF6Mime KF6Service
+WANTLIB += KF6SonnetUi KF6SyntaxHighlighting KF6TextAddonsWidgets
+WANTLIB += KF6TextCustomEditor KF6WidgetsAddons KPim6AkonadiCore
+WANTLIB += KPim6AkonadiMime KPim6AkonadiPrivate KPim6PimCommon
+WANTLIB += Qt6Core Qt6DBus Qt6Gui Qt6Network Qt6Widgets Qt6Xml
+WANTLIB += m
 
 MODKDE_TRANSLATIONS = yes
 

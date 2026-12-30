@@ -6,6 +6,12 @@ share/applications/org.kde.ksirkskineditor.desktop
 share/config.kcfg/
 share/config.kcfg/ksirksettings.kcfg
 share/config.kcfg/ksirkskineditorsettings.kcfg
+share/doc/HTML/ar/ksirk/
+share/doc/HTML/ar/ksirk/index.cache.bz2
+share/doc/HTML/ar/ksirk/index.docbook
+share/doc/HTML/ar/ksirkskineditor/
+share/doc/HTML/ar/ksirkskineditor/index.cache.bz2
+share/doc/HTML/ar/ksirkskineditor/index.docbook
 share/doc/HTML/ca/ksirk/
 share/doc/HTML/ca/ksirk/index.cache.bz2
 share/doc/HTML/ca/ksirk/index.docbook

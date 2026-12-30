@@ -33,6 +33,9 @@ lib/qt6/plugins/kwave/
 @so lib/qt6/plugins/kwave/volume.so
 @so lib/qt6/plugins/kwave/zero.so
 share/applications/org.kde.kwave.desktop
+share/doc/HTML/ar/kwave/
+share/doc/HTML/ar/kwave/index.cache.bz2
+share/doc/HTML/ar/kwave/index.docbook
 share/doc/HTML/ca/kwave/
 share/doc/HTML/ca/kwave/index.cache.bz2
 share/doc/HTML/ca/kwave/index.docbook

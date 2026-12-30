@@ -7,6 +7,12 @@ share/applications/org.kde.contactprintthemeeditor.desktop
 share/applications/org.kde.contactthemeeditor.desktop
 share/applications/org.kde.headerthemeeditor.desktop
 share/config.kcfg/grantleethemeeditor.kcfg
+share/doc/HTML/ar/contactthemeeditor/
+share/doc/HTML/ar/contactthemeeditor/index.cache.bz2
+share/doc/HTML/ar/contactthemeeditor/index.docbook
+share/doc/HTML/ar/headerthemeeditor/
+share/doc/HTML/ar/headerthemeeditor/index.cache.bz2
+share/doc/HTML/ar/headerthemeeditor/index.docbook
 share/doc/HTML/ca/contactthemeeditor/
 share/doc/HTML/ca/contactthemeeditor/index.cache.bz2
 share/doc/HTML/ca/contactthemeeditor/index.docbook

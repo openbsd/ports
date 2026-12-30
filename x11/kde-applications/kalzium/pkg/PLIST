@@ -16,6 +16,9 @@ include/libkdeedu/spectrumparser.h
 share/applications/org.kde.kalzium.desktop
 share/applications/org.kde.kalzium_cml.desktop
 share/config.kcfg/kalzium.kcfg
+share/doc/HTML/ar/kalzium/
+share/doc/HTML/ar/kalzium/index.cache.bz2
+share/doc/HTML/ar/kalzium/index.docbook
 share/doc/HTML/ca/kalzium/
 share/doc/HTML/ca/kalzium/gradient.png
 share/doc/HTML/ca/kalzium/index.cache.bz2

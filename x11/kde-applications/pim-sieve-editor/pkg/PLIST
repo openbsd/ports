@@ -3,6 +3,9 @@
 @lib lib/libsieveeditor.so.${LIBsieveeditor_VERSION}
 share/applications/org.kde.sieveeditor.desktop
 share/config.kcfg/sieveeditorglobalconfig.kcfg
+share/doc/HTML/ar/sieveeditor/
+share/doc/HTML/ar/sieveeditor/index.cache.bz2
+share/doc/HTML/ar/sieveeditor/index.docbook
 share/doc/HTML/ca/sieveeditor/
 share/doc/HTML/ca/sieveeditor/first-start.png
 share/doc/HTML/ca/sieveeditor/index.cache.bz2

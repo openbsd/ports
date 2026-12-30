@@ -10,8 +10,9 @@ HOMEPAGE =	https://apps.kde.org/kdebugsettings/
 WANTLIB += ${COMPILER_LIBCXX} GL KF6ColorScheme KF6Completion
 WANTLIB += KF6ConfigCore KF6ConfigGui KF6ConfigWidgets KF6CoreAddons
 WANTLIB += KF6Crash KF6DBusAddons KF6GuiAddons KF6I18n KF6IconThemes
-WANTLIB += KF6WidgetsAddons KF6WindowSystem KF6XmlGui Qt6Core
-WANTLIB += Qt6DBus Qt6Gui Qt6Widgets Qt6Xml X11 c m
+WANTLIB += KF6KCMUtilsCore KF6KCMUtilsQuick KF6WidgetsAddons KF6WindowSystem
+WANTLIB += KF6XmlGui Qt6Core Qt6DBus Qt6Gui Qt6Network Qt6OpenGL
+WANTLIB += Qt6Qml Qt6Quick Qt6Widgets Qt6Xml X11 c m
 
 MODKDE_TRANSLATIONS = yes
 MODKDE_DESKTOP_FILE = yes
@@ -25,6 +26,8 @@ LIB_DEPENDS =	devel/kf6/kcolorscheme \
 		devel/kf6/kcrash \
 		devel/kf6/kdbusaddons \
 		devel/kf6/ki18n \
+		devel/kf6/kcmutils \
+		x11/qt6/qtdeclarative \
 		devel/kf6/kiconthemes \
 		devel/kf6/kwidgetsaddons \
 		devel/kf6/kwindowsystem \

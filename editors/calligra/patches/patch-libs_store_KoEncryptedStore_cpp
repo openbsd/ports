@@ -1,0 +1,12 @@
+Index: libs/store/KoEncryptedStore.cpp
+--- libs/store/KoEncryptedStore.cpp.orig
++++ libs/store/KoEncryptedStore.cpp
+@@ -166,7 +166,7 @@ QByteArray randomArray(int size)
+ {
+     QByteArray buf(size, ' ');
+     // RAND_priv_bytes(), not RAND_bytes(): this feeds key derivation (salts/IVs).
+-    if (RAND_priv_bytes((unsigned char *)(buf.data()), size) != 1) {
++    if (RAND_bytes((unsigned char *)(buf.data()), size) != 1) {
+         errorStore << "Failed to generate" << size << "cryptographically secure random bytes";
+         return {};
+     }

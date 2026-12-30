@@ -4,6 +4,9 @@
 @man man/man1/ktouch.1
 share/applications/org.kde.ktouch.desktop
 share/config.kcfg/ktouch.kcfg
+share/doc/HTML/ar/ktouch/
+share/doc/HTML/ar/ktouch/index.cache.bz2
+share/doc/HTML/ar/ktouch/index.docbook
 share/doc/HTML/ca/ktouch/
 share/doc/HTML/ca/ktouch/index.cache.bz2
 share/doc/HTML/ca/ktouch/index.docbook

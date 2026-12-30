@@ -1,6 +1,9 @@
 @pkgpath x11/kde4/kgoldrunner
 @bin bin/kgoldrunner
 share/applications/org.kde.kgoldrunner.desktop
+share/doc/HTML/ar/kgoldrunner/
+share/doc/HTML/ar/kgoldrunner/index.cache.bz2
+share/doc/HTML/ar/kgoldrunner/index.docbook
 share/doc/HTML/ca/kgoldrunner/
 share/doc/HTML/ca/kgoldrunner/index.cache.bz2
 share/doc/HTML/ca/kgoldrunner/index.docbook

@@ -279,6 +279,9 @@ share/applications/org.kde.marble.behaim.desktop
 share/applications/org.kde.marble.desktop
 share/applications/org.kde.marble.maps.desktop
 share/config.kcfg/marble.kcfg
+share/doc/HTML/ar/marble/
+share/doc/HTML/ar/marble/index.cache.bz2
+share/doc/HTML/ar/marble/index.docbook
 share/doc/HTML/ca/marble/
 share/doc/HTML/ca/marble/configure-cacheproxy.png
 share/doc/HTML/ca/marble/configure-dateandtime.png

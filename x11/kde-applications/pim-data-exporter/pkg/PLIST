@@ -3,6 +3,9 @@
 @lib lib/libpimdataexporterprivate.so.${LIBpimdataexporterprivate_VERSION}
 share/applications/org.kde.pimdataexporter.desktop
 share/config.kcfg/pimdataexporterglobalconfig.kcfg
+share/doc/HTML/ar/pimdataexporter/
+share/doc/HTML/ar/pimdataexporter/index.cache.bz2
+share/doc/HTML/ar/pimdataexporter/index.docbook
 share/doc/HTML/ca/pimdataexporter/
 share/doc/HTML/ca/pimdataexporter/index.cache.bz2
 share/doc/HTML/ca/pimdataexporter/index.docbook

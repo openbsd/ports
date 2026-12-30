@@ -8,8 +8,8 @@ WANTLIB += ${COMPILER_LIBCXX} GL KF6ColorScheme KF6ConfigCore
 WANTLIB += KF6ConfigGui KF6ConfigWidgets KF6CoreAddons KF6GuiAddons
 WANTLIB += KF6I18n KF6KCMUtils KF6KCMUtilsCore KF6KCMUtilsQuick
 WANTLIB += KF6KIOCore KF6WidgetsAddons KF6XmlGui Qt6Core Qt6DBus
-WANTLIB += Qt6Gui Qt6Network Qt6Qml Qt6Widgets Qt6Xml gphoto2
-WANTLIB += gphoto2_port m
+WANTLIB += Qt6Gui Qt6Network Qt6Widgets Qt6Xml gphoto2 gphoto2_port
+WANTLIB += m
 
 MODKDE_TRANSLATIONS = yes
 MODKDE_DESKTOP_FILE = yes
@@ -29,7 +29,6 @@ LIB_DEPENDS =	devel/kf6/kcmutils \
 		devel/kf6/kio \
 		devel/kf6/kwidgetsaddons \
 		devel/kf6/kxmlgui \
-		graphics/libgphoto2 \
-		x11/qt6/qtdeclarative
+		graphics/libgphoto2
 
 .include <bsd.port.mk>

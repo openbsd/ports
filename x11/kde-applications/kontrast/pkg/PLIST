@@ -1,5 +1,8 @@
 @bin bin/kontrast
 share/applications/org.kde.kontrast.desktop
+share/doc/HTML/ar/kontrast/
+share/doc/HTML/ar/kontrast/index.cache.bz2
+share/doc/HTML/ar/kontrast/index.docbook
 share/doc/HTML/ca/kontrast/
 share/doc/HTML/ca/kontrast/index.cache.bz2
 share/doc/HTML/ca/kontrast/index.docbook

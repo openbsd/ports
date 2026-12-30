@@ -11,6 +11,10 @@ lib/qt6/plugins/krfb/framebuffer/
 @so lib/qt6/plugins/krfb/framebuffer/xcb.so
 share/applications/org.kde.krfb.desktop
 share/applications/org.kde.krfb.virtualmonitor.desktop
+share/config.kcfg/krfb.kcfg
+share/doc/HTML/ar/krfb/
+share/doc/HTML/ar/krfb/index.cache.bz2
+share/doc/HTML/ar/krfb/index.docbook
 share/doc/HTML/ca/krfb/
 share/doc/HTML/ca/krfb/index.cache.bz2
 share/doc/HTML/ca/krfb/index.docbook

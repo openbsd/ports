@@ -66,6 +66,7 @@ lib/qt6/plugins/cantor_plugins/panels/
 @so lib/qt6/plugins/cantor_plugins/panels/cantor_documentationpanelplugin.so
 @so lib/qt6/plugins/cantor_plugins/panels/cantor_filebrowserpanelplugin.so
 @so lib/qt6/plugins/cantor_plugins/panels/cantor_helppanelplugin.so
+@so lib/qt6/plugins/cantor_plugins/panels/cantor_plotpanelplugin.so
 @so lib/qt6/plugins/cantor_plugins/panels/cantor_tocpanelplugin.so
 @so lib/qt6/plugins/cantor_plugins/panels/cantor_variablemanagerplugin.so
 @so lib/qt6/plugins/kf6/parts/cantorpart.so
@@ -96,6 +97,9 @@ share/config.kcfg/qalculatebackend.kcfg
 share/config.kcfg/rserver.kcfg
 share/config.kcfg/sagebackend.kcfg
 share/config.kcfg/scilabbackend.kcfg
+share/doc/HTML/ar/cantor/
+share/doc/HTML/ar/cantor/index.cache.bz2
+share/doc/HTML/ar/cantor/index.docbook
 share/doc/HTML/ca/cantor/
 share/doc/HTML/ca/cantor/create-dlg.png
 share/doc/HTML/ca/cantor/differentiate-dlg.png

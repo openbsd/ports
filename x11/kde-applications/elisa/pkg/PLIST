@@ -2,6 +2,7 @@
 lib/elisa/
 @lib lib/elisa/libelisaLib.so.${LIBelisaLib_VERSION}
 share/applications/org.kde.elisa.desktop
+share/config.kcfg/elisa_core.kcfg
 share/dbus-1/services/org.kde.elisa.service
 share/icons/hicolor/128x128/apps/elisa.png
 share/icons/hicolor/16x16/apps/elisa.png

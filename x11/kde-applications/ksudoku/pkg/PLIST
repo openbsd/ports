@@ -1,6 +1,9 @@
 @pkgpath x11/kde4/ksudoku
 @bin bin/ksudoku
 share/applications/org.kde.ksudoku.desktop
+share/doc/HTML/ar/ksudoku/
+share/doc/HTML/ar/ksudoku/index.cache.bz2
+share/doc/HTML/ar/ksudoku/index.docbook
 share/doc/HTML/ca/ksudoku/
 share/doc/HTML/ca/ksudoku/index.cache.bz2
 share/doc/HTML/ca/ksudoku/index.docbook
@@ -46,10 +49,6 @@ share/doc/HTML/sv/ksudoku/index.docbook
 share/doc/HTML/uk/ksudoku/
 share/doc/HTML/uk/ksudoku/index.cache.bz2
 share/doc/HTML/uk/ksudoku/index.docbook
-share/examples/ksudoku/
-share/examples/ksudoku/xdg/
-share/examples/ksudoku/xdg/ksudokurc
-@sample ${SYSCONFDIR}/xdg/ksudokurc
 share/icons/hicolor/128x128/apps/ksudoku.png
 share/icons/hicolor/16x16/apps/ksudoku.png
 share/icons/hicolor/32x32/apps/ksudoku.png

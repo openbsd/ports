@@ -21,6 +21,10 @@ lib/qt6/plugins/ktorrent_plugins/
 @so lib/qt6/plugins/ktorrent_plugins/UPnPPlugin.so
 @so lib/qt6/plugins/ktorrent_plugins/ZeroconfPlugin.so
 share/applications/org.kde.ktorrent.desktop
+share/config.kcfg/ktorrent.kcfg
+share/doc/HTML/ar/ktorrent/
+share/doc/HTML/ar/ktorrent/index.cache.bz2
+share/doc/HTML/ar/ktorrent/index.docbook
 share/doc/HTML/ca/ktorrent/
 share/doc/HTML/ca/ktorrent/index.cache.bz2
 share/doc/HTML/ca/ktorrent/index.docbook

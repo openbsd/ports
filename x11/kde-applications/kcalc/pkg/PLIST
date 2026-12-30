@@ -3,6 +3,10 @@
 share/applications/org.kde.kcalc.desktop
 share/config.kcfg/
 share/config.kcfg/kcalc.kcfg
+share/doc/HTML/ar/kcalc/
+share/doc/HTML/ar/kcalc/commands.docbook
+share/doc/HTML/ar/kcalc/index.cache.bz2
+share/doc/HTML/ar/kcalc/index.docbook
 share/doc/HTML/ca/kcalc/
 share/doc/HTML/ca/kcalc/commands.docbook
 share/doc/HTML/ca/kcalc/index.cache.bz2

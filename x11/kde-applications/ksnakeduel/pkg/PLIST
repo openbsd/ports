@@ -2,6 +2,9 @@
 share/applications/org.kde.ksnakeduel.desktop
 share/config.kcfg/
 share/config.kcfg/ksnakeduel.kcfg
+share/doc/HTML/ar/ksnakeduel/
+share/doc/HTML/ar/ksnakeduel/index.cache.bz2
+share/doc/HTML/ar/ksnakeduel/index.docbook
 share/doc/HTML/ca/ksnakeduel/
 share/doc/HTML/ca/ksnakeduel/index.cache.bz2
 share/doc/HTML/ca/ksnakeduel/index.docbook

@@ -10,6 +10,10 @@ lib/qt6/plugins/konsoleplugins/
 @so lib/qt6/plugins/konsoleplugins/konsole_quickcommandsplugin.so
 @so lib/qt6/plugins/konsoleplugins/konsole_sshmanagerplugin.so
 share/applications/org.kde.konsole.desktop
+share/config.kcfg/konsole.kcfg
+share/doc/HTML/ar/konsole/
+share/doc/HTML/ar/konsole/index.cache.bz2
+share/doc/HTML/ar/konsole/index.docbook
 share/doc/HTML/ca/konsole/
 share/doc/HTML/ca/konsole/draganddrop-contextmenu.png
 share/doc/HTML/ca/konsole/index.cache.bz2

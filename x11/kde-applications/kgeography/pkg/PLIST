@@ -3,6 +3,9 @@
 share/applications/org.kde.kgeography.desktop
 share/config.kcfg/
 share/config.kcfg/kgeography.kcfg
+share/doc/HTML/ar/kgeography/
+share/doc/HTML/ar/kgeography/index.cache.bz2
+share/doc/HTML/ar/kgeography/index.docbook
 share/doc/HTML/ca/kgeography/
 share/doc/HTML/ca/kgeography/index.cache.bz2
 share/doc/HTML/ca/kgeography/index.docbook
@@ -808,6 +811,7 @@ share/kgeography/flags/russia/oryol_oblast.png
 share/kgeography/flags/russia/penza_oblast.png
 share/kgeography/flags/russia/perm_krai.png
 share/kgeography/flags/russia/primorsky_krai.png
+share/kgeography/flags/russia/pskov_oblast.png
 share/kgeography/flags/russia/rostov_oblast.png
 share/kgeography/flags/russia/ryazan_oblast.png
 share/kgeography/flags/russia/saint_petersburg.png

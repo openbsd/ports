@@ -9,7 +9,6 @@ WANTLIB += KF6Completion KF6ConfigCore KF6ConfigGui KF6ConfigWidgets
 WANTLIB += KF6Contacts KF6CoreAddons KF6Crash KF6DBusAddons KF6GuiAddons
 WANTLIB += KF6I18n KF6ItemModels KF6ItemViews KF6KIOCore KF6Mime
 WANTLIB += KF6Service KF6SonnetUi KF6SyntaxHighlighting KF6TextAddonsWidgets
-WANTLIB += KF6TextAutoCorrectionCore KF6TextAutoCorrectionWidgets
 WANTLIB += KF6TextCustomEditor KF6TextTemplate KF6TextWidgets
 WANTLIB += KF6WidgetsAddons KF6XmlGui KPim6AkonadiCalendar KPim6AkonadiCalendarCore
 WANTLIB += KPim6AkonadiContactCore KPim6AkonadiContactWidgets

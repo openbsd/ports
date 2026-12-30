@@ -2,6 +2,9 @@
 @bin bin/kmouth
 @man man/man1/kmouth.1
 share/applications/org.kde.kmouth.desktop
+share/doc/HTML/ar/kmouth/
+share/doc/HTML/ar/kmouth/index.cache.bz2
+share/doc/HTML/ar/kmouth/index.docbook
 share/doc/HTML/ca/kmouth/
 share/doc/HTML/ca/kmouth/index.cache.bz2
 share/doc/HTML/ca/kmouth/index.docbook

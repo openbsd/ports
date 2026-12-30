@@ -1,6 +1,9 @@
 @pkgpath x11/kde4/ksystemlog
 @bin bin/ksystemlog
 share/applications/org.kde.ksystemlog.desktop
+share/doc/HTML/ar/ksystemlog/
+share/doc/HTML/ar/ksystemlog/index.cache.bz2
+share/doc/HTML/ar/ksystemlog/index.docbook
 share/doc/HTML/ca/ksystemlog/
 share/doc/HTML/ca/ksystemlog/index.cache.bz2
 share/doc/HTML/ca/ksystemlog/index.docbook

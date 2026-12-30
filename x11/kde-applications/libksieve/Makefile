@@ -12,7 +12,6 @@ WANTLIB += KF6Completion KF6ConfigCore KF6ConfigGui KF6CoreAddons
 WANTLIB += KF6I18n KF6IconThemes KF6IconWidgets KF6JobWidgets
 WANTLIB += KF6KIOCore KF6KIOGui KF6KIOWidgets KF6Mime KF6NewStuffCore
 WANTLIB += KF6Service KF6SonnetUi KF6SyntaxHighlighting KF6TextAddonsWidgets
-WANTLIB += KF6TextAutoCorrectionCore KF6TextAutoCorrectionWidgets
 WANTLIB += KF6TextAutoGenerateText KF6TextAutoGenerateTextMcpProtocolCore
 WANTLIB += KF6TextCustomEditor KF6TextEditTextToSpeech KF6TextUtils
 WANTLIB += KF6WidgetsAddons KPim6IdentityManagementCore KPim6Libkdepim

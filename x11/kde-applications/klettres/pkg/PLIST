@@ -3,6 +3,9 @@
 share/applications/org.kde.klettres.desktop
 share/config.kcfg/
 share/config.kcfg/klettres.kcfg
+share/doc/HTML/ar/klettres/
+share/doc/HTML/ar/klettres/index.cache.bz2
+share/doc/HTML/ar/klettres/index.docbook
 share/doc/HTML/ca/klettres/
 share/doc/HTML/ca/klettres/index.cache.bz2
 share/doc/HTML/ca/klettres/index.docbook

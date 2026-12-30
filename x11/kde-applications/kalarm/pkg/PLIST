@@ -14,6 +14,9 @@ share/config.kcfg/kalarmconfig.kcfg
 share/dbus-1/interfaces/org.kde.kalarm.kalarm.xml
 share/dbus-1/system-services/org.kde.kalarm.rtcwake.service
 share/dbus-1/system.d/org.kde.kalarm.rtcwake.conf
+share/doc/HTML/ar/kalarm/
+share/doc/HTML/ar/kalarm/index.cache.bz2
+share/doc/HTML/ar/kalarm/index.docbook
 share/doc/HTML/ca/kalarm/
 share/doc/HTML/ca/kalarm/alarmmessage.png
 share/doc/HTML/ca/kalarm/editwindow-simple.png

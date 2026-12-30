@@ -3,6 +3,9 @@
 share/applications/org.kde.granatier.desktop
 share/config.kcfg/
 share/config.kcfg/granatier.kcfg
+share/doc/HTML/ar/granatier/
+share/doc/HTML/ar/granatier/index.cache.bz2
+share/doc/HTML/ar/granatier/index.docbook
 share/doc/HTML/ca/granatier/
 share/doc/HTML/ca/granatier/config_arena.png
 share/doc/HTML/ca/granatier/config_arena_random_mode.png

@@ -4,6 +4,9 @@
 share/applications/org.kde.kgpg.desktop
 share/config.kcfg/kgpg.kcfg
 share/dbus-1/interfaces/org.kde.kgpg.Key.xml
+share/doc/HTML/ar/kgpg/
+share/doc/HTML/ar/kgpg/index.cache.bz2
+share/doc/HTML/ar/kgpg/index.docbook
 share/doc/HTML/ca/kgpg/
 share/doc/HTML/ca/kgpg/index.cache.bz2
 share/doc/HTML/ca/kgpg/index.docbook
@@ -115,8 +118,7 @@ share/doc/HTML/uk/kgpg/select-secret-key.png
 share/examples/kgpg/
 share/examples/kgpg/xdg/
 share/examples/kgpg/xdg/autostart/
-share/examples/kgpg/xdg/autostart/org.kde.kgpg.desktop
-@sample ${SYSCONFDIR}/xdg/autostart/org.kde.kgpg.desktop
+share/examples/kgpg/xdg/autostart/kgpg.autostart.desktop
 share/icons/hicolor/128x128/apps/kgpg.png
 share/icons/hicolor/16x16/actions/document-export-key.png
 share/icons/hicolor/16x16/actions/document-import-key.png

@@ -226,7 +226,6 @@
      SUBDIR += grantleetheme
      SUBDIR += incidenceeditor
      SUBDIR += kaccounts-providers
-     SUBDIR += kcalutils
      SUBDIR += kdeedu-data
      SUBDIR += kidentitymanagement
      SUBDIR += kimap

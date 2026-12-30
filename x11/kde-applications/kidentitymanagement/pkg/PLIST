@@ -64,6 +64,7 @@ lib/qt6/qml/org/kde/kidentitymanagement/BasicIdentityEditorCard.qml
 lib/qt6/qml/org/kde/kidentitymanagement/CryptographyEditorCard.qml
 lib/qt6/qml/org/kde/kidentitymanagement/IdentityConfigurationForm.qml
 lib/qt6/qml/org/kde/kidentitymanagement/IdentityEditorPage.qml
+lib/qt6/qml/org/kde/kidentitymanagement/SignatureEditorCard.qml
 lib/qt6/qml/org/kde/kidentitymanagement/kde-qmlmodule.version
 lib/qt6/qml/org/kde/kidentitymanagement/kidentitymanagement_quick_plugin.qmltypes
 @so lib/qt6/qml/org/kde/kidentitymanagement/libkidentitymanagement_quick_plugin.so
@@ -73,6 +74,7 @@ share/locale/ar/LC_MESSAGES/libkpimidentities6.mo
 share/locale/ast/LC_MESSAGES/libkpimidentities6.mo
 share/locale/az/LC_MESSAGES/libkpimidentities6.mo
 share/locale/be/LC_MESSAGES/libkpimidentities6.mo
+share/locale/bg/LC_MESSAGES/libkpimidentities6.mo
 share/locale/bs/LC_MESSAGES/libkpimidentities6.mo
 share/locale/ca/LC_MESSAGES/libkpimidentities6.mo
 share/locale/ca@valencia/LC_MESSAGES/libkpimidentities6.mo

@@ -43,6 +43,10 @@ share/applications/kaddressbook-importer.desktop
 share/applications/kaddressbook-view.desktop
 share/applications/org.kde.kaddressbook.desktop
 share/config.kcfg/kaddressbook.kcfg
+share/doc/HTML/ar/kaddressbook/
+share/doc/HTML/ar/kaddressbook/docbook-reference.docbook
+share/doc/HTML/ar/kaddressbook/index.cache.bz2
+share/doc/HTML/ar/kaddressbook/index.docbook
 share/doc/HTML/ca/kaddressbook/
 share/doc/HTML/ca/kaddressbook/docbook-reference.docbook
 share/doc/HTML/ca/kaddressbook/index.cache.bz2

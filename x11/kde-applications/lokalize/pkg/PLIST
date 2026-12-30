@@ -2,6 +2,9 @@
 @bin bin/lokalize
 share/applications/org.kde.lokalize.desktop
 share/config.kcfg/lokalize.kcfg
+share/doc/HTML/ar/lokalize/
+share/doc/HTML/ar/lokalize/index.cache.bz2
+share/doc/HTML/ar/lokalize/index.docbook
 share/doc/HTML/ca/lokalize/
 share/doc/HTML/ca/lokalize/index.cache.bz2
 share/doc/HTML/ca/lokalize/index.docbook

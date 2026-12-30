@@ -3,6 +3,9 @@
 share/applications/org.kde.killbots.desktop
 share/config.kcfg/
 share/config.kcfg/killbots.kcfg
+share/doc/HTML/ar/killbots/
+share/doc/HTML/ar/killbots/index.cache.bz2
+share/doc/HTML/ar/killbots/index.docbook
 share/doc/HTML/ca/killbots/
 share/doc/HTML/ca/killbots/index.cache.bz2
 share/doc/HTML/ca/killbots/index.docbook

@@ -16,6 +16,9 @@ lib/qt6/plugins/rocs/editorplugins/
 @so lib/qt6/plugins/rocs/editorplugins/transformedgesplugin.so
 share/applications/org.kde.rocs.desktop
 share/config.kcfg/rocs.kcfg
+share/doc/HTML/ar/rocs/
+share/doc/HTML/ar/rocs/index.cache.bz2
+share/doc/HTML/ar/rocs/index.docbook
 share/doc/HTML/ca/rocs/
 share/doc/HTML/ca/rocs/index.cache.bz2
 share/doc/HTML/ca/rocs/index.docbook

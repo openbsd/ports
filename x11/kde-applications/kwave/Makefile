@@ -16,8 +16,8 @@ WANTLIB += KF6GuiAddons KF6I18n KF6IconThemes KF6ItemViews KF6JobWidgets
 WANTLIB += KF6KIOCore KF6KIOFileWidgets KF6KIOGui KF6KIOWidgets
 WANTLIB += KF6Service KF6Solid KF6SonnetUi KF6TextWidgets KF6WidgetsAddons
 WANTLIB += KF6XmlGui Qt6Concurrent Qt6Core Qt6DBus Qt6Gui Qt6Multimedia
-WANTLIB += Qt6Network Qt6Widgets Qt6Xml audiofile c fftw3 id3
-WANTLIB += m mad ogg opus pulse samplerate vorbis vorbisenc z
+WANTLIB += Qt6Network Qt6Widgets Qt6Xml audiofile c fftw3 m mad
+WANTLIB += ogg opus pulse samplerate tag vorbis vorbisenc z
 
 MODKDE_DESKTOP_FILE = yes
 MODKDE_ICON_CACHE = yes
@@ -25,11 +25,11 @@ MODKDE_TRANSLATIONS = yes
 MODKDE_DOCS = yes
 
 LIB_DEPENDS =	audio/flac \
-		audio/id3lib \
 		audio/libmad \
 		audio/libogg \
 		audio/libsamplerate \
 		audio/libvorbis \
+		audio/taglib \
 		audio/opus \
 		audio/pulseaudio \
 		devel/kf6/karchive \

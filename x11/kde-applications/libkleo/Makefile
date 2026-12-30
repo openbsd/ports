@@ -4,10 +4,10 @@ CATEGORIES =	security devel
 
 SHARED_LIBS +=	KPim6Libkleo              4.0 # 0.0
 
-WANTLIB += ${COMPILER_LIBCXX} GL KF6Codecs KF6ColorScheme KF6Completion
-WANTLIB += KF6ConfigCore KF6ConfigGui KF6CoreAddons KF6I18n KF6ItemModels
-WANTLIB += KF6WidgetsAddons Qt6Core Qt6Gui Qt6Widgets gpg-error
-WANTLIB += gpgme gpgmepp m qgpgmeqt6
+WANTLIB += ${COMPILER_LIBCXX} GL KF6Codecs KF6ColorScheme KF6ConfigCore
+WANTLIB += KF6ConfigGui KF6CoreAddons KF6I18n KF6ItemModels KF6WidgetsAddons
+WANTLIB += Qt6Core Qt6Gui Qt6Widgets gpg-error gpgme gpgmepp m
+WANTLIB += qgpgmeqt6
 
 MODKDE_TRANSLATIONS = yes
 MODKF5_I18N_CONFLICT = yes
@@ -18,13 +18,12 @@ BUILD_DEPENDS =	devel/boost \
 
 LIB_DEPENDS =	devel/kf6/kcodecs \
 		devel/kf6/kcolorscheme \
-		devel/kf6/kcompletion \
 		devel/kf6/kconfig \
 		devel/kf6/kcoreaddons \
 		devel/kf6/ki18n \
 		devel/kf6/kitemmodels \
 		devel/kf6/kwidgetsaddons \
 		security/qgpgme \
-		security/libgpg-error \
+		security/libgpg-error
 
 .include <bsd.port.mk>

@@ -412,7 +412,7 @@ share/icons/hicolor/256x256/apps/akonadi.png
 share/icons/hicolor/32x32/apps/akonadi.png
 share/icons/hicolor/48x48/apps/akonadi.png
 share/icons/hicolor/64x64/apps/akonadi.png
-share/icons/hicolor/scalable/apps/akonadi.svgz
+share/icons/hicolor/scalable/apps/akonadi.svg
 share/kdevappwizard/
 share/kdevappwizard/templates/
 share/kdevappwizard/templates/akonadiresource.tar.bz2

@@ -2,6 +2,9 @@
 @bin bin/kolourpaint
 @lib lib/libkolourpaint_lgpl.so.${LIBkolourpaint_lgpl_VERSION}
 share/applications/org.kde.kolourpaint.desktop
+share/doc/HTML/ar/kolourpaint/
+share/doc/HTML/ar/kolourpaint/index.cache.bz2
+share/doc/HTML/ar/kolourpaint/index.docbook
 share/doc/HTML/ca/kolourpaint/
 share/doc/HTML/ca/kolourpaint/KolourPaint.png
 share/doc/HTML/ca/kolourpaint/image_balance.png

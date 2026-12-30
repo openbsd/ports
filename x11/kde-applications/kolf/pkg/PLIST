@@ -1,6 +1,9 @@
 @pkgpath x11/kde4/kolf
 @bin bin/kolf
 share/applications/org.kde.kolf.desktop
+share/doc/HTML/ar/kolf/
+share/doc/HTML/ar/kolf/index.cache.bz2
+share/doc/HTML/ar/kolf/index.docbook
 share/doc/HTML/ca/kolf/
 share/doc/HTML/ca/kolf/index.cache.bz2
 share/doc/HTML/ca/kolf/index.docbook

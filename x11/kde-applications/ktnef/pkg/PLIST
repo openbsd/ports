@@ -1,3 +1,4 @@
+include/KPim6/
 include/KPim6/KTNEF/
 include/KPim6/KTNEF/KTNEF/
 include/KPim6/KTNEF/KTNEF/Formatter
@@ -7,7 +8,6 @@ include/KPim6/KTNEF/KTNEF/KTNEFMessage
 include/KPim6/KTNEF/KTNEF/KTNEFParser
 include/KPim6/KTNEF/KTNEF/KTNEFProperty
 include/KPim6/KTNEF/KTNEF/KTNEFPropertySet
-include/KPim6/KTNEF/KTNEF/KTNEFWriter
 include/KPim6/KTNEF/ktnef/
 include/KPim6/KTNEF/ktnef/formatter.h
 include/KPim6/KTNEF/ktnef/ktnef_export.h
@@ -17,7 +17,6 @@ include/KPim6/KTNEF/ktnef/ktnefmessage.h
 include/KPim6/KTNEF/ktnef/ktnefparser.h
 include/KPim6/KTNEF/ktnef/ktnefproperty.h
 include/KPim6/KTNEF/ktnef/ktnefpropertyset.h
-include/KPim6/KTNEF/ktnef/ktnefwriter.h
 include/KPim6/KTNEF/ktnef_version.h
 lib/cmake/KPim6Tnef/
 lib/cmake/KPim6Tnef/KPim6TnefConfig.cmake

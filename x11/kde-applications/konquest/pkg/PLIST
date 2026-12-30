@@ -1,6 +1,9 @@
 @pkgpath x11/kde4/konquest
 @bin bin/konquest
 share/applications/org.kde.konquest.desktop
+share/doc/HTML/ar/konquest/
+share/doc/HTML/ar/konquest/index.cache.bz2
+share/doc/HTML/ar/konquest/index.docbook
 share/doc/HTML/ca/konquest/
 share/doc/HTML/ca/konquest/index.cache.bz2
 share/doc/HTML/ca/konquest/index.docbook

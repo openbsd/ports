@@ -4,6 +4,9 @@
 share/applications/org.kde.kfourinline.desktop
 share/config.kcfg/
 share/config.kcfg/kwin4.kcfg
+share/doc/HTML/ar/kfourinline/
+share/doc/HTML/ar/kfourinline/index.cache.bz2
+share/doc/HTML/ar/kfourinline/index.docbook
 share/doc/HTML/ca/kfourinline/
 share/doc/HTML/ca/kfourinline/gameboard.png
 share/doc/HTML/ca/kfourinline/index.cache.bz2

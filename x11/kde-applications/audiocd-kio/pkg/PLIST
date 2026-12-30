@@ -16,6 +16,14 @@ share/applications/kcm_audiocd.desktop
 share/config.kcfg/audiocd_flac_encoder.kcfg
 share/config.kcfg/audiocd_lame_encoder.kcfg
 share/config.kcfg/audiocd_opus_encoder.kcfg
+share/doc/HTML/ar/kcontrol/
+share/doc/HTML/ar/kcontrol/kcmaudiocd/
+share/doc/HTML/ar/kcontrol/kcmaudiocd/index.cache.bz2
+share/doc/HTML/ar/kcontrol/kcmaudiocd/index.docbook
+share/doc/HTML/ar/kioworker6/
+share/doc/HTML/ar/kioworker6/audiocd/
+share/doc/HTML/ar/kioworker6/audiocd/index.cache.bz2
+share/doc/HTML/ar/kioworker6/audiocd/index.docbook
 share/doc/HTML/ca/kcontrol/
 share/doc/HTML/ca/kcontrol/kcmaudiocd/
 share/doc/HTML/ca/kcontrol/kcmaudiocd/index.cache.bz2

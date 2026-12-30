@@ -5,7 +5,11 @@
 @lib lib/libakregatorinterfaces.so.${LIBakregatorinterfaces_VERSION}
 @lib lib/libakregatorprivate.so.${LIBakregatorprivate_VERSION}
 @so lib/qt6/plugins/akregatorpart.so
+lib/qt6/plugins/pim6/akregator/
+lib/qt6/plugins/pim6/akregator/accountplugins/
+@so lib/qt6/plugins/pim6/akregator/accountplugins/akregator_miniflux_plugin.so
 lib/qt6/plugins/pim6/kcms/akregator/
+@so lib/qt6/plugins/pim6/kcms/akregator/akregator_config_accounts.so
 @so lib/qt6/plugins/pim6/kcms/akregator/akregator_config_advanced.so
 @so lib/qt6/plugins/pim6/kcms/akregator/akregator_config_appearance.so
 @so lib/qt6/plugins/pim6/kcms/akregator/akregator_config_archive.so
@@ -19,6 +23,9 @@ lib/qt6/plugins/pim6/kontact/
 share/applications/org.kde.akregator.desktop
 share/config.kcfg/akregator.kcfg
 share/dbus-1/interfaces/org.kde.akregator.part.xml
+share/doc/HTML/ar/akregator/
+share/doc/HTML/ar/akregator/index.cache.bz2
+share/doc/HTML/ar/akregator/index.docbook
 share/doc/HTML/ca/akregator/
 share/doc/HTML/ca/akregator/add-feed.png
 share/doc/HTML/ca/akregator/add-feed2.png
@@ -83,8 +90,23 @@ share/doc/HTML/pt_BR/akregator/
 share/doc/HTML/pt_BR/akregator/index.cache.bz2
 share/doc/HTML/pt_BR/akregator/index.docbook
 share/doc/HTML/ru/akregator/
+share/doc/HTML/ru/akregator/add-feed.png
+share/doc/HTML/ru/akregator/add-feed2.png
+share/doc/HTML/ru/akregator/add-folder.png
+share/doc/HTML/ru/akregator/add-folder2.png
+share/doc/HTML/ru/akregator/advanced-tab.png
+share/doc/HTML/ru/akregator/appearance-tab.png
+share/doc/HTML/ru/akregator/archive-tab.png
+share/doc/HTML/ru/akregator/browser-tab.png
+share/doc/HTML/ru/akregator/general-tab.png
 share/doc/HTML/ru/akregator/index.cache.bz2
 share/doc/HTML/ru/akregator/index.docbook
+share/doc/HTML/ru/akregator/interceptor-tab.png
+share/doc/HTML/ru/akregator/konq.png
+share/doc/HTML/ru/akregator/main-window.png
+share/doc/HTML/ru/akregator/main-window2.png
+share/doc/HTML/ru/akregator/main-window4.png
+share/doc/HTML/ru/akregator/quick-filter.png
 share/doc/HTML/sl/akregator/
 share/doc/HTML/sl/akregator/index.cache.bz2
 share/doc/HTML/sl/akregator/index.docbook

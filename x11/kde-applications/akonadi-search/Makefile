@@ -12,9 +12,9 @@ WANTLIB += KF6Completion KF6ConfigCore KF6ConfigGui KF6ConfigWidgets
 WANTLIB += KF6Contacts KF6CoreAddons KF6I18n KF6ItemModels KF6KCMUtils
 WANTLIB += KF6KCMUtilsCore KF6KCMUtilsQuick KF6Mime KF6Runner
 WANTLIB += KF6SyntaxHighlighting KF6TextUtils KF6WidgetsAddons
-WANTLIB += KPim6AkonadiMime KPim6AkonadiPrivate Qt6Core Qt6DBus
-WANTLIB += Qt6Gui Qt6Network Qt6Qml Qt6Widgets c++ execinfo m
-WANTLIB += util xapian
+WANTLIB += KPim6AkonadiAgentBase KPim6AkonadiCore KPim6AkonadiMime
+WANTLIB += KPim6AkonadiPrivate Qt6Core Qt6DBus Qt6Gui Qt6Widgets
+WANTLIB += c++ execinfo m util xapian
 
 MODKDE_TRANSLATIONS = yes
 
@@ -37,7 +37,6 @@ LIB_DEPENDS =	databases/xapian-core \
 		devel/kf6/krunner \
 		devel/kf6/kwidgetsaddons \
 		textproc/ktextaddons \
-		x11/qt6/qtdeclarative \
 		x11/kde-applications/akonadi>=${VERSION} \
 		x11/kde-applications/akonadi-mime>=${VERSION}
 
@@ -56,7 +55,7 @@ BUILD_DEPENDS +=	devel/corrosion
 CONFIGURE_ENV +=	CARGO_HOME=${WRKDIR}/cargo-home
 MAKE_ENV +=		CARGO_HOME=${WRKDIR}/cargo-home
 
-CXXBRIDGE_V =		1.0.192
+CXXBRIDGE_V =		1.0.205
 CXXBRIDGE_LOCKFILE =	cxxbridge-cargo.lock
 
 pre-configure:

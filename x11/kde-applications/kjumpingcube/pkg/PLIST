@@ -2,6 +2,9 @@
 @bin bin/kjumpingcube
 share/applications/org.kde.kjumpingcube.desktop
 share/config.kcfg/kjumpingcube.kcfg
+share/doc/HTML/ar/kjumpingcube/
+share/doc/HTML/ar/kjumpingcube/index.cache.bz2
+share/doc/HTML/ar/kjumpingcube/index.docbook
 share/doc/HTML/ca/kjumpingcube/
 share/doc/HTML/ca/kjumpingcube/index.cache.bz2
 share/doc/HTML/ca/kjumpingcube/index.docbook

@@ -2,6 +2,9 @@
 @bin bin/kigo
 share/applications/org.kde.kigo.desktop
 share/config.kcfg/kigo.kcfg
+share/doc/HTML/ar/kigo/
+share/doc/HTML/ar/kigo/index.cache.bz2
+share/doc/HTML/ar/kigo/index.docbook
 share/doc/HTML/ca/kigo/
 share/doc/HTML/ca/kigo/index.cache.bz2
 share/doc/HTML/ca/kigo/index.docbook

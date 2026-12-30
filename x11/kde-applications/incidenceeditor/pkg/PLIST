@@ -5,7 +5,7 @@ include/KPim6/IncidenceEditor/IncidenceEditor/GroupwareUiDelegate
 include/KPim6/IncidenceEditor/IncidenceEditor/IncidenceDefaults
 include/KPim6/IncidenceEditor/IncidenceEditor/IncidenceDialog
 include/KPim6/IncidenceEditor/IncidenceEditor/IncidenceDialogFactory
-include/KPim6/IncidenceEditor/IncidenceEditor/IncidenceEditor-Ng
+include/KPim6/IncidenceEditor/IncidenceEditor/IncidenceEditor
 include/KPim6/IncidenceEditor/IncidenceEditor/IncidenceEditorSettings
 include/KPim6/IncidenceEditor/IncidenceEditor/IndividualMailComponentFactory
 include/KPim6/IncidenceEditor/incidenceeditor/
@@ -15,7 +15,7 @@ include/KPim6/IncidenceEditor/incidenceeditor/groupwareuidelegate.h
 include/KPim6/IncidenceEditor/incidenceeditor/incidencedefaults.h
 include/KPim6/IncidenceEditor/incidenceeditor/incidencedialog.h
 include/KPim6/IncidenceEditor/incidenceeditor/incidencedialogfactory.h
-include/KPim6/IncidenceEditor/incidenceeditor/incidenceeditor-ng.h
+include/KPim6/IncidenceEditor/incidenceeditor/incidenceeditor.h
 include/KPim6/IncidenceEditor/incidenceeditor/incidenceeditor_export.h
 include/KPim6/IncidenceEditor/incidenceeditor/incidenceeditorsettings.h
 include/KPim6/IncidenceEditor/incidenceeditor/individualmailcomponentfactory.h

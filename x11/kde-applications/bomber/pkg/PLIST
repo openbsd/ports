@@ -14,6 +14,9 @@ share/bomber/themes/kbomber.svgz
 share/bomber/themes/lava-Island.png
 share/config.kcfg/
 share/config.kcfg/bomber.kcfg
+share/doc/HTML/ar/bomber/
+share/doc/HTML/ar/bomber/index.cache.bz2
+share/doc/HTML/ar/bomber/index.docbook
 share/doc/HTML/ca/bomber/
 share/doc/HTML/ca/bomber/index.cache.bz2
 share/doc/HTML/ca/bomber/index.docbook

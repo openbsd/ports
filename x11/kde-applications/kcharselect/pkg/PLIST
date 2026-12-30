@@ -1,6 +1,9 @@
 @pkgpath x11/kde4/kcharselect
 @bin bin/kcharselect
 share/applications/org.kde.kcharselect.desktop
+share/doc/HTML/ar/kcharselect/
+share/doc/HTML/ar/kcharselect/index.cache.bz2
+share/doc/HTML/ar/kcharselect/index.docbook
 share/doc/HTML/ca/kcharselect/
 share/doc/HTML/ca/kcharselect/index.cache.bz2
 share/doc/HTML/ca/kcharselect/index.docbook

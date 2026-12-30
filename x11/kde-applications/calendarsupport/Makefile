@@ -9,14 +9,14 @@ MODKF5_L10N_CONFLICT = yes
 
 WANTLIB += ${COMPILER_LIBCXX} GL KF6CalendarCore KF6Codecs KF6ColorScheme
 WANTLIB += KF6Completion KF6ConfigCore KF6ConfigGui KF6ConfigWidgets
-WANTLIB += KF6CoreAddons KF6GuiAddons KF6Holidays KF6I18n KF6ItemModels
-WANTLIB += KF6JobWidgets KF6KIOCore KF6KIOGui KF6KIOWidgets KF6Mime
-WANTLIB += KF6Service KF6SonnetUi KF6SyntaxHighlighting KF6TextCustomEditor
-WANTLIB += KF6WidgetsAddons KPim6AkonadiCalendar KPim6AkonadiCalendarCore
-WANTLIB += KPim6AkonadiCore KPim6AkonadiPrivate KPim6AkonadiWidgets
-WANTLIB += KPim6CalendarUtils KPim6IdentityManagementCore Qt6Core
-WANTLIB += Qt6DBus Qt6Gui Qt6Network Qt6PrintSupport Qt6Widgets
-WANTLIB += m
+WANTLIB += KF6CoreAddons KF6GuiAddons KF6Holidays KF6I18n KF6IconThemes
+WANTLIB += KF6ItemModels KF6JobWidgets KF6KIOCore KF6KIOGui KF6KIOWidgets
+WANTLIB += KF6Mime KF6Service KF6SonnetUi KF6SyntaxHighlighting
+WANTLIB += KF6TextCustomEditor KF6TextTemplate KF6WidgetsAddons
+WANTLIB += KPim6AkonadiCalendar KPim6AkonadiCalendarCore KPim6AkonadiCore
+WANTLIB += KPim6AkonadiPrivate KPim6AkonadiWidgets KPim6GrantleeTheme
+WANTLIB += KPim6IdentityManagementCore Qt6Core Qt6DBus Qt6Gui
+WANTLIB += Qt6Network Qt6PrintSupport Qt6Widgets m
 
 BUILD_DEPENDS =	devel/boost
 
@@ -41,9 +41,11 @@ LIB_DEPENDS =	devel/kf6/kcalendarcore \
 		devel/kf6/sonnet \
 		devel/kf6/syntax-highlighting \
 		textproc/ktextaddons \
+		devel/kf6/kiconthemes \
+		devel/kf6/ktexttemplate \
+		x11/kde-applications/grantleetheme>=${VERSION} \
 		x11/kde-applications/akonadi-calendar>=${VERSION} \
 		x11/kde-applications/akonadi>=${VERSION} \
-		x11/kde-applications/kcalutils>=${VERSION} \
 		x11/kde-applications/kidentitymanagement>=${VERSION}
 
 TEST_IS_INTERACTIVE =	X11

@@ -4,6 +4,7 @@
 @bin bin/akonadi_mailfilter_agent
 @bin bin/akonadi_mailmerge_agent
 @bin bin/akonadi_sendlater_agent
+@bin bin/akonadi_snooze_agent
 @bin bin/akonadi_unifiedmailbox_agent
 @bin bin/kmail
 @bin bin/kmail-refresh-settings
@@ -14,7 +15,9 @@
 @so lib/qt6/plugins/pim6/akonadi/config/archivemailagentconfig.so
 @so lib/qt6/plugins/pim6/akonadi/config/followupreminderagentconfig.so
 @so lib/qt6/plugins/pim6/akonadi/config/sendlateragentconfig.so
+@so lib/qt6/plugins/pim6/akonadi/config/snoozeagentconfig.so
 lib/qt6/plugins/pim6/kcms/kmail/
+@so lib/qt6/plugins/pim6/kcms/kmail/kcm_kmail_accessibility.so
 @so lib/qt6/plugins/pim6/kcms/kmail/kcm_kmail_accounts.so
 @so lib/qt6/plugins/pim6/kcms/kmail/kcm_kmail_appearance.so
 @so lib/qt6/plugins/pim6/kcms/kmail/kcm_kmail_composer.so
@@ -32,16 +35,45 @@ share/akonadi/agents/followupreminder.desktop
 share/akonadi/agents/mailfilteragent.desktop
 share/akonadi/agents/mailmergeagent.desktop
 share/akonadi/agents/sendlateragent.desktop
+share/akonadi/agents/snoozeagent.desktop
 share/akonadi/agents/unifiedmailboxagent.desktop
 share/applications/kmail_view.desktop
 share/applications/org.kde.kmail-refresh-settings.desktop
 share/applications/org.kde.kmail2.desktop
 share/applications/org.kde.ktnef.desktop
+share/config.kcfg/akonadi_unifiedmailbox.kcfg
 share/config.kcfg/archivemailagentsettings.kcfg
+share/config.kcfg/followupreminderagentsettings.kcfg
 share/config.kcfg/kmail.kcfg
+share/config.kcfg/mailmergeagentsettings.kcfg
+share/config.kcfg/sendlateragentsettings.kcfg
+share/config.kcfg/snoozeagentsettings.kcfg
 share/dbus-1/interfaces/org.kde.kmail.kmail.xml
 share/dbus-1/interfaces/org.kde.kmail.kmailpart.xml
 share/dbus-1/services/org.kde.kmail.service
+share/doc/HTML/ar/akonadi_archivemail_agent/
+share/doc/HTML/ar/akonadi_archivemail_agent/index.cache.bz2
+share/doc/HTML/ar/akonadi_archivemail_agent/index.docbook
+share/doc/HTML/ar/akonadi_followupreminder_agent/
+share/doc/HTML/ar/akonadi_followupreminder_agent/index.cache.bz2
+share/doc/HTML/ar/akonadi_followupreminder_agent/index.docbook
+share/doc/HTML/ar/akonadi_sendlater_agent/
+share/doc/HTML/ar/akonadi_sendlater_agent/index.cache.bz2
+share/doc/HTML/ar/akonadi_sendlater_agent/index.docbook
+share/doc/HTML/ar/kmail2/
+share/doc/HTML/ar/kmail2/configure.docbook
+share/doc/HTML/ar/kmail2/credits-and-licenses.docbook
+share/doc/HTML/ar/kmail2/faq.docbook
+share/doc/HTML/ar/kmail2/getting-started.docbook
+share/doc/HTML/ar/kmail2/index.cache.bz2
+share/doc/HTML/ar/kmail2/index.docbook
+share/doc/HTML/ar/kmail2/intro.docbook
+share/doc/HTML/ar/kmail2/menus.docbook
+share/doc/HTML/ar/kmail2/troubleshooting.docbook
+share/doc/HTML/ar/kmail2/using-kmail.docbook
+share/doc/HTML/ar/ktnef/
+share/doc/HTML/ar/ktnef/index.cache.bz2
+share/doc/HTML/ar/ktnef/index.docbook
 share/doc/HTML/ca/akonadi_archivemail_agent/
 share/doc/HTML/ca/akonadi_archivemail_agent/add-archive-mail.png
 share/doc/HTML/ca/akonadi_archivemail_agent/configure-archive-mail-agent.png
@@ -515,6 +547,7 @@ share/knotifications6/akonadi_followupreminder_agent.notifyrc
 share/knotifications6/akonadi_mailfilter_agent.notifyrc
 share/knotifications6/akonadi_mailmerge_agent.notifyrc
 share/knotifications6/akonadi_sendlater_agent.notifyrc
+share/knotifications6/akonadi_snooze_agent.notifyrc
 share/knotifications6/kmail2.notifyrc
 share/knotifications6/kontact.notifyrc
 share/locale/af/LC_MESSAGES/kmail.mo
@@ -523,6 +556,7 @@ share/locale/ar/LC_MESSAGES/akonadi_followupreminder_agent.mo
 share/locale/ar/LC_MESSAGES/akonadi_mailfilter_agent.mo
 share/locale/ar/LC_MESSAGES/akonadi_mailmerge_agent.mo
 share/locale/ar/LC_MESSAGES/akonadi_sendlater_agent.mo
+share/locale/ar/LC_MESSAGES/akonadi_snooze_agent.mo
 share/locale/ar/LC_MESSAGES/akonadi_unifiedmailbox_agent.mo
 share/locale/ar/LC_MESSAGES/kmail-refresh-settings.mo
 share/locale/ar/LC_MESSAGES/kmail.mo
@@ -559,6 +593,7 @@ share/locale/bg/LC_MESSAGES/akonadi_followupreminder_agent.mo
 share/locale/bg/LC_MESSAGES/akonadi_mailfilter_agent.mo
 share/locale/bg/LC_MESSAGES/akonadi_mailmerge_agent.mo
 share/locale/bg/LC_MESSAGES/akonadi_sendlater_agent.mo
+share/locale/bg/LC_MESSAGES/akonadi_snooze_agent.mo
 share/locale/bg/LC_MESSAGES/akonadi_unifiedmailbox_agent.mo
 share/locale/bg/LC_MESSAGES/kmail-refresh-settings.mo
 share/locale/bg/LC_MESSAGES/kmail.mo
@@ -576,6 +611,7 @@ share/locale/ca/LC_MESSAGES/akonadi_followupreminder_agent.mo
 share/locale/ca/LC_MESSAGES/akonadi_mailfilter_agent.mo
 share/locale/ca/LC_MESSAGES/akonadi_mailmerge_agent.mo
 share/locale/ca/LC_MESSAGES/akonadi_sendlater_agent.mo
+share/locale/ca/LC_MESSAGES/akonadi_snooze_agent.mo
 share/locale/ca/LC_MESSAGES/akonadi_unifiedmailbox_agent.mo
 share/locale/ca/LC_MESSAGES/kmail-refresh-settings.mo
 share/locale/ca/LC_MESSAGES/kmail.mo
@@ -585,6 +621,7 @@ share/locale/ca@valencia/LC_MESSAGES/akonadi_followupreminder_agent.mo
 share/locale/ca@valencia/LC_MESSAGES/akonadi_mailfilter_agent.mo
 share/locale/ca@valencia/LC_MESSAGES/akonadi_mailmerge_agent.mo
 share/locale/ca@valencia/LC_MESSAGES/akonadi_sendlater_agent.mo
+share/locale/ca@valencia/LC_MESSAGES/akonadi_snooze_agent.mo
 share/locale/ca@valencia/LC_MESSAGES/akonadi_unifiedmailbox_agent.mo
 share/locale/ca@valencia/LC_MESSAGES/kmail-refresh-settings.mo
 share/locale/ca@valencia/LC_MESSAGES/kmail.mo
@@ -612,6 +649,7 @@ share/locale/de/LC_MESSAGES/akonadi_followupreminder_agent.mo
 share/locale/de/LC_MESSAGES/akonadi_mailfilter_agent.mo
 share/locale/de/LC_MESSAGES/akonadi_mailmerge_agent.mo
 share/locale/de/LC_MESSAGES/akonadi_sendlater_agent.mo
+share/locale/de/LC_MESSAGES/akonadi_snooze_agent.mo
 share/locale/de/LC_MESSAGES/akonadi_unifiedmailbox_agent.mo
 share/locale/de/LC_MESSAGES/kmail-refresh-settings.mo
 share/locale/de/LC_MESSAGES/kmail.mo
@@ -647,6 +685,7 @@ share/locale/es/LC_MESSAGES/akonadi_followupreminder_agent.mo
 share/locale/es/LC_MESSAGES/akonadi_mailfilter_agent.mo
 share/locale/es/LC_MESSAGES/akonadi_mailmerge_agent.mo
 share/locale/es/LC_MESSAGES/akonadi_sendlater_agent.mo
+share/locale/es/LC_MESSAGES/akonadi_snooze_agent.mo
 share/locale/es/LC_MESSAGES/akonadi_unifiedmailbox_agent.mo
 share/locale/es/LC_MESSAGES/kmail-refresh-settings.mo
 share/locale/es/LC_MESSAGES/kmail.mo
@@ -683,6 +722,7 @@ share/locale/fr/LC_MESSAGES/akonadi_followupreminder_agent.mo
 share/locale/fr/LC_MESSAGES/akonadi_mailfilter_agent.mo
 share/locale/fr/LC_MESSAGES/akonadi_mailmerge_agent.mo
 share/locale/fr/LC_MESSAGES/akonadi_sendlater_agent.mo
+share/locale/fr/LC_MESSAGES/akonadi_snooze_agent.mo
 share/locale/fr/LC_MESSAGES/akonadi_unifiedmailbox_agent.mo
 share/locale/fr/LC_MESSAGES/kmail-refresh-settings.mo
 share/locale/fr/LC_MESSAGES/kmail.mo
@@ -711,6 +751,7 @@ share/locale/he/LC_MESSAGES/akonadi_followupreminder_agent.mo
 share/locale/he/LC_MESSAGES/akonadi_mailfilter_agent.mo
 share/locale/he/LC_MESSAGES/akonadi_mailmerge_agent.mo
 share/locale/he/LC_MESSAGES/akonadi_sendlater_agent.mo
+share/locale/he/LC_MESSAGES/akonadi_snooze_agent.mo
 share/locale/he/LC_MESSAGES/akonadi_unifiedmailbox_agent.mo
 share/locale/he/LC_MESSAGES/kmail-refresh-settings.mo
 share/locale/he/LC_MESSAGES/kmail.mo
@@ -757,6 +798,7 @@ share/locale/it/LC_MESSAGES/akonadi_followupreminder_agent.mo
 share/locale/it/LC_MESSAGES/akonadi_mailfilter_agent.mo
 share/locale/it/LC_MESSAGES/akonadi_mailmerge_agent.mo
 share/locale/it/LC_MESSAGES/akonadi_sendlater_agent.mo
+share/locale/it/LC_MESSAGES/akonadi_snooze_agent.mo
 share/locale/it/LC_MESSAGES/akonadi_unifiedmailbox_agent.mo
 share/locale/it/LC_MESSAGES/kmail-refresh-settings.mo
 share/locale/it/LC_MESSAGES/kmail.mo
@@ -775,6 +817,7 @@ share/locale/ka/LC_MESSAGES/akonadi_followupreminder_agent.mo
 share/locale/ka/LC_MESSAGES/akonadi_mailfilter_agent.mo
 share/locale/ka/LC_MESSAGES/akonadi_mailmerge_agent.mo
 share/locale/ka/LC_MESSAGES/akonadi_sendlater_agent.mo
+share/locale/ka/LC_MESSAGES/akonadi_snooze_agent.mo
 share/locale/ka/LC_MESSAGES/akonadi_unifiedmailbox_agent.mo
 share/locale/ka/LC_MESSAGES/kmail-refresh-settings.mo
 share/locale/ka/LC_MESSAGES/kmail.mo
@@ -792,6 +835,7 @@ share/locale/ko/LC_MESSAGES/akonadi_followupreminder_agent.mo
 share/locale/ko/LC_MESSAGES/akonadi_mailfilter_agent.mo
 share/locale/ko/LC_MESSAGES/akonadi_mailmerge_agent.mo
 share/locale/ko/LC_MESSAGES/akonadi_sendlater_agent.mo
+share/locale/ko/LC_MESSAGES/akonadi_snooze_agent.mo
 share/locale/ko/LC_MESSAGES/akonadi_unifiedmailbox_agent.mo
 share/locale/ko/LC_MESSAGES/kmail-refresh-settings.mo
 share/locale/ko/LC_MESSAGES/kmail.mo
@@ -838,6 +882,7 @@ share/locale/nl/LC_MESSAGES/akonadi_followupreminder_agent.mo
 share/locale/nl/LC_MESSAGES/akonadi_mailfilter_agent.mo
 share/locale/nl/LC_MESSAGES/akonadi_mailmerge_agent.mo
 share/locale/nl/LC_MESSAGES/akonadi_sendlater_agent.mo
+share/locale/nl/LC_MESSAGES/akonadi_snooze_agent.mo
 share/locale/nl/LC_MESSAGES/akonadi_unifiedmailbox_agent.mo
 share/locale/nl/LC_MESSAGES/kmail-refresh-settings.mo
 share/locale/nl/LC_MESSAGES/kmail.mo
@@ -868,6 +913,7 @@ share/locale/pt_BR/LC_MESSAGES/akonadi_followupreminder_agent.mo
 share/locale/pt_BR/LC_MESSAGES/akonadi_mailfilter_agent.mo
 share/locale/pt_BR/LC_MESSAGES/akonadi_mailmerge_agent.mo
 share/locale/pt_BR/LC_MESSAGES/akonadi_sendlater_agent.mo
+share/locale/pt_BR/LC_MESSAGES/akonadi_snooze_agent.mo
 share/locale/pt_BR/LC_MESSAGES/akonadi_unifiedmailbox_agent.mo
 share/locale/pt_BR/LC_MESSAGES/kmail-refresh-settings.mo
 share/locale/pt_BR/LC_MESSAGES/kmail.mo
@@ -882,6 +928,7 @@ share/locale/ru/LC_MESSAGES/akonadi_followupreminder_agent.mo
 share/locale/ru/LC_MESSAGES/akonadi_mailfilter_agent.mo
 share/locale/ru/LC_MESSAGES/akonadi_mailmerge_agent.mo
 share/locale/ru/LC_MESSAGES/akonadi_sendlater_agent.mo
+share/locale/ru/LC_MESSAGES/akonadi_snooze_agent.mo
 share/locale/ru/LC_MESSAGES/akonadi_unifiedmailbox_agent.mo
 share/locale/ru/LC_MESSAGES/kmail-refresh-settings.mo
 share/locale/ru/LC_MESSAGES/kmail.mo
@@ -903,6 +950,7 @@ share/locale/sk/LC_MESSAGES/akonadi_followupreminder_agent.mo
 share/locale/sk/LC_MESSAGES/akonadi_mailfilter_agent.mo
 share/locale/sk/LC_MESSAGES/akonadi_mailmerge_agent.mo
 share/locale/sk/LC_MESSAGES/akonadi_sendlater_agent.mo
+share/locale/sk/LC_MESSAGES/akonadi_snooze_agent.mo
 share/locale/sk/LC_MESSAGES/akonadi_unifiedmailbox_agent.mo
 share/locale/sk/LC_MESSAGES/kmail-refresh-settings.mo
 share/locale/sk/LC_MESSAGES/kmail.mo
@@ -912,6 +960,7 @@ share/locale/sl/LC_MESSAGES/akonadi_followupreminder_agent.mo
 share/locale/sl/LC_MESSAGES/akonadi_mailfilter_agent.mo
 share/locale/sl/LC_MESSAGES/akonadi_mailmerge_agent.mo
 share/locale/sl/LC_MESSAGES/akonadi_sendlater_agent.mo
+share/locale/sl/LC_MESSAGES/akonadi_snooze_agent.mo
 share/locale/sl/LC_MESSAGES/akonadi_unifiedmailbox_agent.mo
 share/locale/sl/LC_MESSAGES/kmail-refresh-settings.mo
 share/locale/sl/LC_MESSAGES/kmail.mo
@@ -961,6 +1010,7 @@ share/locale/tr/LC_MESSAGES/akonadi_followupreminder_agent.mo
 share/locale/tr/LC_MESSAGES/akonadi_mailfilter_agent.mo
 share/locale/tr/LC_MESSAGES/akonadi_mailmerge_agent.mo
 share/locale/tr/LC_MESSAGES/akonadi_sendlater_agent.mo
+share/locale/tr/LC_MESSAGES/akonadi_snooze_agent.mo
 share/locale/tr/LC_MESSAGES/akonadi_unifiedmailbox_agent.mo
 share/locale/tr/LC_MESSAGES/kmail-refresh-settings.mo
 share/locale/tr/LC_MESSAGES/kmail.mo
@@ -979,6 +1029,7 @@ share/locale/uk/LC_MESSAGES/akonadi_followupreminder_agent.mo
 share/locale/uk/LC_MESSAGES/akonadi_mailfilter_agent.mo
 share/locale/uk/LC_MESSAGES/akonadi_mailmerge_agent.mo
 share/locale/uk/LC_MESSAGES/akonadi_sendlater_agent.mo
+share/locale/uk/LC_MESSAGES/akonadi_snooze_agent.mo
 share/locale/uk/LC_MESSAGES/akonadi_unifiedmailbox_agent.mo
 share/locale/uk/LC_MESSAGES/kmail-refresh-settings.mo
 share/locale/uk/LC_MESSAGES/kmail.mo
@@ -992,6 +1043,7 @@ share/locale/zh_CN/LC_MESSAGES/akonadi_followupreminder_agent.mo
 share/locale/zh_CN/LC_MESSAGES/akonadi_mailfilter_agent.mo
 share/locale/zh_CN/LC_MESSAGES/akonadi_mailmerge_agent.mo
 share/locale/zh_CN/LC_MESSAGES/akonadi_sendlater_agent.mo
+share/locale/zh_CN/LC_MESSAGES/akonadi_snooze_agent.mo
 share/locale/zh_CN/LC_MESSAGES/akonadi_unifiedmailbox_agent.mo
 share/locale/zh_CN/LC_MESSAGES/kmail-refresh-settings.mo
 share/locale/zh_CN/LC_MESSAGES/kmail.mo

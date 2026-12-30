@@ -9,6 +9,9 @@ share/blinken/images/
 share/blinken/images/blinken.svg
 share/config.kcfg/
 share/config.kcfg/blinken.kcfg
+share/doc/HTML/ar/blinken/
+share/doc/HTML/ar/blinken/index.cache.bz2
+share/doc/HTML/ar/blinken/index.docbook
 share/doc/HTML/ca/blinken/
 share/doc/HTML/ca/blinken/blinken1.png
 share/doc/HTML/ca/blinken/blinken2.png

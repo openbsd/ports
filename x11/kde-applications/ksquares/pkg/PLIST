@@ -3,6 +3,9 @@
 share/applications/org.kde.ksquares.desktop
 share/config.kcfg/
 share/config.kcfg/ksquares.kcfg
+share/doc/HTML/ar/ksquares/
+share/doc/HTML/ar/ksquares/index.cache.bz2
+share/doc/HTML/ar/ksquares/index.docbook
 share/doc/HTML/ca/ksquares/
 share/doc/HTML/ca/ksquares/configure-display.png
 share/doc/HTML/ca/ksquares/gameboard.png

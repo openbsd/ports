@@ -5,6 +5,9 @@ man/sr@latin/
 man/sr@latin/man1/
 @man man/sr@latin/man1/kfind.1
 share/applications/org.kde.kfind.desktop
+share/doc/HTML/ar/kfind/
+share/doc/HTML/ar/kfind/index.cache.bz2
+share/doc/HTML/ar/kfind/index.docbook
 share/doc/HTML/ca/kfind/
 share/doc/HTML/ca/kfind/index.cache.bz2
 share/doc/HTML/ca/kfind/index.docbook

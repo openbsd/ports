@@ -33,6 +33,9 @@ RUN_DEPENDS =	devel/kf6/ktextwidgets \
 		x11/dbus,-suid
 
 LIB_DEPENDS =	devel/gettext \
+		devel/gettext,-runtime \
+		devel/glib2 \
+		devel/glib2,bootstrap \
 		devel/kf6/kconfig \
 		devel/kf6/kcoreaddons \
 		devel/kf6/kcrash \

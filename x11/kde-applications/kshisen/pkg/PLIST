@@ -4,6 +4,9 @@
 share/applications/org.kde.kshisen.desktop
 share/config.kcfg/
 share/config.kcfg/kshisen.kcfg
+share/doc/HTML/ar/kshisen/
+share/doc/HTML/ar/kshisen/index.cache.bz2
+share/doc/HTML/ar/kshisen/index.docbook
 share/doc/HTML/ca/kshisen/
 share/doc/HTML/ca/kshisen/gameboard.png
 share/doc/HTML/ca/kshisen/index.cache.bz2

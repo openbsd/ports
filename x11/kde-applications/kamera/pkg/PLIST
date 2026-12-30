@@ -4,6 +4,10 @@ lib/qt6/plugins/plasma/kcms/
 lib/qt6/plugins/plasma/kcms/systemsettings_qwidgets/
 @so lib/qt6/plugins/plasma/kcms/systemsettings_qwidgets/kcm_kamera.so
 share/applications/kcm_kamera.desktop
+share/doc/HTML/ar/kcontrol/
+share/doc/HTML/ar/kcontrol/kamera/
+share/doc/HTML/ar/kcontrol/kamera/index.cache.bz2
+share/doc/HTML/ar/kcontrol/kamera/index.docbook
 share/doc/HTML/ca/kcontrol/
 share/doc/HTML/ca/kcontrol/kamera/
 share/doc/HTML/ca/kcontrol/kamera/index.cache.bz2

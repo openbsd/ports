@@ -11,15 +11,14 @@ WANTLIB += KF6CoreAddons KF6Crash KF6GuiAddons KF6I18n KF6IconThemes
 WANTLIB += KF6ItemModels KF6JobWidgets KF6KCMUtils KF6KCMUtilsCore
 WANTLIB += KF6KCMUtilsQuick KF6KIOCore KF6KIOGui KF6KIOWidgets
 WANTLIB += KF6Mime KF6Parts KF6Service KF6SonnetUi KF6SyntaxHighlighting
-WANTLIB += KF6TextAddonsWidgets KF6TextAutoCorrectionCore KF6TextAutoCorrectionWidgets
-WANTLIB += KF6TextCustomEditor KF6TextTemplate KF6UserFeedbackCore
-WANTLIB += KF6UserFeedbackWidgets KF6WidgetsAddons KF6XmlGui KPim6AkonadiContactCore
-WANTLIB += KPim6AkonadiContactWidgets KPim6AkonadiCore KPim6AkonadiPrivate
-WANTLIB += KPim6AkonadiSearchDebug KPim6AkonadiWidgets KPim6GrantleeTheme
-WANTLIB += KPim6IMAP KPim6KontactInterface KPim6LdapCore KPim6LdapWidgets
-WANTLIB += KPim6Libkdepim KPim6PimCommon KPim6PimCommonActivities
-WANTLIB += KPim6PimCommonAkonadi PlasmaActivities Qt6Core Qt6DBus
-WANTLIB += Qt6Gui Qt6Network Qt6PrintSupport Qt6Qml Qt6Widgets
+WANTLIB += KF6TextAddonsWidgets KF6TextCustomEditor KF6TextTemplate
+WANTLIB += KF6UserFeedbackCore KF6UserFeedbackWidgets KF6WidgetsAddons
+WANTLIB += KF6XmlGui KPim6AkonadiContactCore KPim6AkonadiContactWidgets
+WANTLIB += KPim6AkonadiCore KPim6AkonadiPrivate KPim6AkonadiSearchDebug
+WANTLIB += KPim6AkonadiWidgets KPim6GrantleeTheme KPim6IMAP KPim6KontactInterface
+WANTLIB += KPim6LdapCore KPim6LdapWidgets KPim6Libkdepim KPim6PimCommon
+WANTLIB += KPim6PimCommonActivities KPim6PimCommonAkonadi PlasmaActivities
+WANTLIB += Qt6Core Qt6DBus Qt6Gui Qt6Network Qt6PrintSupport Qt6Widgets
 WANTLIB += Qt6Xml c m
 
 MODKDE_DESKTOP_FILE = yes
@@ -67,8 +66,7 @@ LIB_DEPENDS =	devel/kf6/kcmutils \
 		x11/kde-applications/kontactinterface>=${VERSION} \
 		x11/kde-applications/libkdepim>=${VERSION} \
 		x11/kde-applications/pimcommon>=${VERSION} \
-		x11/kde-plasma/plasma-activities \
-		x11/qt6/qtdeclarative
+		x11/kde-plasma/plasma-activities
 
 TEST_IS_INTERACTIVE =	X11
 

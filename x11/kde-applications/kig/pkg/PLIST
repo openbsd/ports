@@ -4,6 +4,9 @@ bin/pykig.py
 @so lib/qt6/plugins/kf6/parts/kigpart.so
 @man man/man1/kig.1
 share/applications/org.kde.kig.desktop
+share/doc/HTML/ar/kig/
+share/doc/HTML/ar/kig/index.cache.bz2
+share/doc/HTML/ar/kig/index.docbook
 share/doc/HTML/ca/kig/
 share/doc/HTML/ca/kig/index.cache.bz2
 share/doc/HTML/ca/kig/index.docbook

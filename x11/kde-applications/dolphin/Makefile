@@ -19,8 +19,8 @@ WANTLIB += KF6NewStuffWidgets KF6Notifications KF6Parts KF6Service
 WANTLIB += KF6Solid KF6SonnetUi KF6TextWidgets KF6UserFeedbackCore
 WANTLIB += KF6UserFeedbackWidgets KF6WidgetsAddons KF6WindowSystem
 WANTLIB += KF6XmlGui Qt6Concurrent Qt6Core Qt6DBus Qt6Gui Qt6Multimedia
-WANTLIB += Qt6MultimediaWidgets Qt6Network Qt6Qml Qt6Widgets Qt6Xml
-WANTLIB += X11 c m xkbcommon
+WANTLIB += Qt6MultimediaWidgets Qt6Network Qt6Widgets Qt6Xml X11
+WANTLIB += c m xkbcommon
 
 MODKDE_DESKTOP_FILE = yes
 MODKDE_ICON_CACHE = yes
@@ -69,7 +69,6 @@ LIB_DEPENDS =	devel/kf6/attica \
 		devel/kf6/solid \
 		devel/kf6/sonnet \
 		x11/kde-applications/baloo-widgets>=${VERSION} \
-		x11/qt6/qtdeclarative \
 		x11/qt6/qtmultimedia \
 		x11/xkbcommon
 

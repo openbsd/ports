@@ -2,6 +2,9 @@
 @pkgpath x11/kde4/lskat
 @bin bin/lskat
 share/applications/org.kde.lskat.desktop
+share/doc/HTML/ar/lskat/
+share/doc/HTML/ar/lskat/index.cache.bz2
+share/doc/HTML/ar/lskat/index.docbook
 share/doc/HTML/ca/lskat/
 share/doc/HTML/ca/lskat/index.cache.bz2
 share/doc/HTML/ca/lskat/index.docbook

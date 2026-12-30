@@ -1,6 +1,9 @@
 @pkgpath x11/kde4/kollision
 @bin bin/kollision
 share/applications/org.kde.kollision.desktop
+share/doc/HTML/ar/kollision/
+share/doc/HTML/ar/kollision/index.cache.bz2
+share/doc/HTML/ar/kollision/index.docbook
 share/doc/HTML/ca/kollision/
 share/doc/HTML/ca/kollision/gameboard.png
 share/doc/HTML/ca/kollision/index.cache.bz2

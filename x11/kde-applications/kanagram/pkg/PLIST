@@ -2,6 +2,9 @@
 @bin bin/kanagram
 share/applications/org.kde.kanagram.desktop
 share/config.kcfg/kanagram.kcfg
+share/doc/HTML/ar/kanagram/
+share/doc/HTML/ar/kanagram/index.cache.bz2
+share/doc/HTML/ar/kanagram/index.docbook
 share/doc/HTML/ca/kanagram/
 share/doc/HTML/ca/kanagram/general-settings.png
 share/doc/HTML/ca/kanagram/helpstates.png
@@ -142,11 +145,8 @@ share/kanagram/ui/images/chalkboard.png
 share/kanagram/ui/images/header.png
 share/kanagram/ui/main.qml
 share/kanagram/ui/sounds/
-share/kanagram/ui/sounds/chalk.ogg
 share/kanagram/ui/sounds/chalk.wav
-share/kanagram/ui/sounds/right.ogg
 share/kanagram/ui/sounds/right.wav
-share/kanagram/ui/sounds/wrong.ogg
 share/kanagram/ui/sounds/wrong.wav
 share/knsrcfiles/
 share/knsrcfiles/kanagram.knsrc

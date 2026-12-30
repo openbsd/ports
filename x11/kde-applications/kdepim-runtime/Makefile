@@ -20,7 +20,6 @@ WANTLIB += KF6JobWidgets KF6KCMUtils KF6KCMUtilsCore KF6KCMUtilsQuick
 WANTLIB += KF6KIOCore KF6KIOFileWidgets KF6KIOGui KF6KIOWidgets
 WANTLIB += KF6Mime KF6Notifications KF6NotifyConfig KF6Service
 WANTLIB += KF6Solid KF6SonnetUi KF6SyntaxHighlighting KF6TextAddonsWidgets
-WANTLIB += KF6TextAutoCorrectionCore KF6TextAutoCorrectionWidgets
 WANTLIB += KF6TextCustomEditor KF6TextTemplate KF6WidgetsAddons
 WANTLIB += KF6WindowSystem KF6XmlGui KPim6AkonadiAgentBase KPim6AkonadiAgentWidgetBase
 WANTLIB += KPim6AkonadiCalendar KPim6AkonadiCalendarCore KPim6AkonadiContactCore

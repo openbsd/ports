@@ -1,6 +1,9 @@
 @pkgpath x11/kde4/katomic
 @bin bin/katomic
 share/applications/org.kde.katomic.desktop
+share/doc/HTML/ar/katomic/
+share/doc/HTML/ar/katomic/index.cache.bz2
+share/doc/HTML/ar/katomic/index.docbook
 share/doc/HTML/ca/katomic/
 share/doc/HTML/ca/katomic/index.cache.bz2
 share/doc/HTML/ca/katomic/index.docbook

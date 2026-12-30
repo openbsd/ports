@@ -3,6 +3,9 @@
 @man man/man6/khangman.6
 share/applications/org.kde.khangman.desktop
 share/config.kcfg/khangman.kcfg
+share/doc/HTML/ar/khangman/
+share/doc/HTML/ar/khangman/index.cache.bz2
+share/doc/HTML/ar/khangman/index.docbook
 share/doc/HTML/ca/khangman/
 share/doc/HTML/ca/khangman/index.cache.bz2
 share/doc/HTML/ca/khangman/index.docbook
@@ -130,6 +133,7 @@ share/khangman/el.txt
 share/khangman/eo.txt
 share/khangman/es.txt
 share/khangman/et.txt
+share/khangman/eu.txt
 share/khangman/fi.txt
 share/khangman/fonts/
 share/khangman/fonts/Domestic_Manners.ttf

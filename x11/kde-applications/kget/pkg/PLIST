@@ -23,6 +23,9 @@ share/config.kcfg/kget_mirrorsearchfactory.kcfg
 share/config.kcfg/kget_mmsfactory.kcfg
 share/config.kcfg/kget_multisegkiofactory.kcfg
 share/dbus-1/services/org.kde.kget.service
+share/doc/HTML/ar/kget/
+share/doc/HTML/ar/kget/index.cache.bz2
+share/doc/HTML/ar/kget/index.docbook
 share/doc/HTML/ca/kget/
 share/doc/HTML/ca/kget/index.cache.bz2
 share/doc/HTML/ca/kget/index.docbook

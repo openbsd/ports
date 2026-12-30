@@ -1,6 +1,9 @@
 @pkgpath x11/kde4/knetwalk
 @bin bin/knetwalk
 share/applications/org.kde.knetwalk.desktop
+share/doc/HTML/ar/knetwalk/
+share/doc/HTML/ar/knetwalk/index.cache.bz2
+share/doc/HTML/ar/knetwalk/index.docbook
 share/doc/HTML/ca/knetwalk/
 share/doc/HTML/ca/knetwalk/index.cache.bz2
 share/doc/HTML/ca/knetwalk/index.docbook

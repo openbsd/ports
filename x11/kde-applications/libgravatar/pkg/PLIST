@@ -4,6 +4,7 @@ include/KPim6/Gravatar/Gravatar/
 include/KPim6/Gravatar/Gravatar/GravatarCache
 include/KPim6/Gravatar/Gravatar/GravatarConfigureSettingsDialog
 include/KPim6/Gravatar/Gravatar/GravatarConfigureSettingsWidget
+include/KPim6/Gravatar/Gravatar/GravatarDownloadPixmapDialog
 include/KPim6/Gravatar/Gravatar/GravatarDownloadPixmapWidget
 include/KPim6/Gravatar/Gravatar/GravatarResolvUrlJob
 include/KPim6/Gravatar/gravatar/
@@ -11,6 +12,7 @@ include/KPim6/Gravatar/gravatar/gravatar_export.h
 include/KPim6/Gravatar/gravatar/gravatarcache.h
 include/KPim6/Gravatar/gravatar/gravatarconfiguresettingsdialog.h
 include/KPim6/Gravatar/gravatar/gravatarconfiguresettingswidget.h
+include/KPim6/Gravatar/gravatar/gravatardownloadpixmapdialog.h
 include/KPim6/Gravatar/gravatar/gravatardownloadpixmapwidget.h
 include/KPim6/Gravatar/gravatar/gravatarresolvurljob.h
 include/KPim6/Gravatar/gravatar/gravatarsettings.h
@@ -51,6 +53,7 @@ share/locale/ka/LC_MESSAGES/libgravatar6.mo
 share/locale/ko/LC_MESSAGES/libgravatar6.mo
 share/locale/lt/LC_MESSAGES/libgravatar6.mo
 share/locale/lv/LC_MESSAGES/libgravatar6.mo
+share/locale/nb/LC_MESSAGES/libgravatar6.mo
 share/locale/nl/LC_MESSAGES/libgravatar6.mo
 share/locale/nn/LC_MESSAGES/libgravatar6.mo
 share/locale/pl/LC_MESSAGES/libgravatar6.mo

@@ -4,6 +4,12 @@
 share/applications/kleopatra_import.desktop
 share/applications/org.kde.kleopatra.desktop
 share/applications/org.kde.kwatchgnupg.desktop
+share/doc/HTML/ar/kleopatra/
+share/doc/HTML/ar/kleopatra/index.cache.bz2
+share/doc/HTML/ar/kleopatra/index.docbook
+share/doc/HTML/ar/kwatchgnupg/
+share/doc/HTML/ar/kwatchgnupg/index.cache.bz2
+share/doc/HTML/ar/kwatchgnupg/index.docbook
 share/doc/HTML/ca/kleopatra/
 share/doc/HTML/ca/kleopatra/index.cache.bz2
 share/doc/HTML/ca/kleopatra/index.docbook

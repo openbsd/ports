@@ -12,11 +12,10 @@ WANTLIB += KF6Crash KF6DBusAddons KF6GuiAddons KF6I18n KF6I18nLocaleData
 WANTLIB += KF6IconThemes KF6IconWidgets KF6ItemViews KF6JobWidgets
 WANTLIB += KF6KCMUtils KF6KCMUtilsCore KF6KCMUtilsQuick KF6KIOCore
 WANTLIB += KF6KIOGui KF6KIOWidgets KF6Notifications KF6NotifyConfig
-WANTLIB += KF6Service KF6Solid KF6StatusNotifierItem KF6Wallet
-WANTLIB += KF6WidgetsAddons KF6WindowSystem KF6XmlGui KTorrent6
-WANTLIB += Qt6Core Qt6DBus Qt6Gui Qt6Network Qt6Qml Qt6Sql Qt6Widgets
-WANTLIB += Qt6Xml X11 c gcrypt gmp gpg-error gpgme gpgmepp m mms
-WANTLIB += qgpgmeqt6
+WANTLIB += KF6Service KF6StatusNotifierItem KF6Wallet KF6WidgetsAddons
+WANTLIB += KF6WindowSystem KF6XmlGui KTorrent6 Qt6Core Qt6DBus
+WANTLIB += Qt6Gui Qt6Network Qt6Sql Qt6Widgets Qt6Xml X11 c gcrypt
+WANTLIB += gmp gpg-error gpgme gpgmepp m mms qgpgmeqt6
 
 MODKDE_ICON_CACHE = yes
 MODKDE_TRANSLATIONS = yes
@@ -59,13 +58,10 @@ LIB_DEPENDS =	devel/gmp \
 		devel/kf6/kwidgetsaddons \
 		devel/kf6/kwindowsystem \
 		devel/kf6/kxmlgui \
-		devel/kf6/solid \
 		multimedia/libmms \
 		net/libktorrent \
 		security/qgpgme \
-		security/libgcrypt \
-		x11/qt6/qtdeclarative
-
+		security/libgcrypt
 
 CONFIGURE_ARGS +=	-DCMAKE_DISABLE_FIND_PACKAGE_LibKWorkspace=ON
 
