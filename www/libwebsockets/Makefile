@@ -2,9 +2,11 @@ COMMENT =		lightweight C library for fast bi-directional websockets
 
 GH_ACCOUNT =		warmcat
 GH_PROJECT =		libwebsockets
-GH_TAGNAME =		v5.1.0
+#GH_TAGNAME =		v5.1.0
+GH_COMMIT =		7e1dcf78280e6996836012c3c086e71ae8c0c944
+DISTNAME =		libwebsockets-5.1.0pl20261229
 
-SHARED_LIBS =		websockets 11.0
+SHARED_LIBS =		websockets 11.1
 
 CATEGORIES =		www
 
