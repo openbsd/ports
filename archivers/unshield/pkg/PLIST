@@ -1,5 +1,6 @@
 @bin bin/unshield
 include/libunshield.h
+include/libunshield_export.h
 lib/cmake/
 lib/cmake/unshield/
 lib/cmake/unshield/unshieldConfig${MODCMAKE_BUILD_SUFFIX}

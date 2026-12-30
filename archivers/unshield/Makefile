@@ -2,11 +2,11 @@ COMMENT=	extract files from InstallShield CAB archives
 
 GH_ACCOUNT=	twogood
 GH_PROJECT=	unshield
-GH_TAGNAME=	1.6.2
+GH_TAGNAME=	1.7.0
 
 CATEGORIES=	archivers
 
-SHARED_LIBS+=	unshield	3.0
+SHARED_LIBS+=	unshield	4.0
 
 MAINTAINER=	Jonathan Gray <jsg@openbsd.org>
 
