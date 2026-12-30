@@ -1,13 +1,9 @@
 COMMENT =		statically typed language for Erlang VM and JavaScript
 
-# aws-lc-sys has constants in .text
-# https://github.com/awslabs/s2n-bignum/pull/242
-USE_NOEXECONLY =	Yes
-
 # ring-v0.17 does not support this arch
 NOT_FOR_ARCHS =		sparc64
 
-V =			1.19.2
+V =			1.20.0
 DIST_TUPLE =		github gleam-lang gleam v${V} .
 
 HOMEPAGE =		https://gleam.run
@@ -25,6 +21,8 @@ COMPILER =		base-clang ports-gcc
 WANTLIB += 		${MODCARGO_WANTLIB} m
 
 CONFIGURE_STYLE =	cargo
+
+RUN_DEPENDS =		devel/rebar3,erlang${MODERL_VERSION}
 
 TEST_DEPENDS =		devel/git
 

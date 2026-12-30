@@ -1,7 +1,7 @@
 Index: compiler-cli/src/beam_compiler.rs
 --- compiler-cli/src/beam_compiler.rs.orig
 +++ compiler-cli/src/beam_compiler.rs
-@@ -60,7 +60,7 @@ impl BeamCompilerInstance {
+@@ -52,7 +52,7 @@ impl BeamCompilerInstance {
  
          writeln!(self.stdin.as_ref().expect("stdin present"), "{args}.").map_err(|error| {
              Error::ShellCommand {
@@ -10,7 +10,7 @@ Index: compiler-cli/src/beam_compiler.rs
                  reason: ShellCommandFailureReason::IoError(error.kind()),
              }
          })?;
-@@ -73,7 +73,7 @@ impl BeamCompilerInstance {
+@@ -65,7 +65,7 @@ impl BeamCompilerInstance {
                  }
                  "gleam-compile-result-error" => {
                      return Err(Error::ShellCommand {
@@ -19,7 +19,7 @@ Index: compiler-cli/src/beam_compiler.rs
                          reason: ShellCommandFailureReason::Unknown,
                      });
                  }
-@@ -88,7 +88,7 @@ impl BeamCompilerInstance {
+@@ -80,7 +80,7 @@ impl BeamCompilerInstance {
  
          // if we get here, stdout got closed before we got an "ok" or "err".
          Err(Error::ShellCommand {
@@ -28,15 +28,16 @@ Index: compiler-cli/src/beam_compiler.rs
              reason: ShellCommandFailureReason::Unknown,
          })
      }
-@@ -106,18 +106,18 @@ impl BeamCompilerInstance {
+@@ -98,7 +98,7 @@ impl BeamCompilerInstance {
  
          tracing::trace!(escript_path=?escript_path, "spawn_beam_compiler");
  
 -        let mut process = std::process::Command::new("escript")
 +        let mut process = std::process::Command::new("escript${MODERL_VERSION}")
              .arg(escript_path)
-             .stdin(std::process::Stdio::piped())
-             .stdout(std::process::Stdio::piped())
+             .env_remove("ERL_AFLAGS")
+             .env_remove("ERL_FLAGS")
+@@ -108,11 +108,11 @@ impl BeamCompilerInstance {
              .spawn()
              .map_err(|error| match error.kind() {
                  io::ErrorKind::NotFound => Error::ShellProgramNotFound {
