@@ -5,6 +5,7 @@ V =			v2.3.0
 DISTNAME =		SFCGAL-${V}
 PKGNAME =		${DISTNAME:L:S/v//}
 SHARED_LIBS +=	SFCGAL	1.0 # 0.0
+REVISION =		0
 
 CATEGORIES =		geo math
 

@@ -1,0 +1,20 @@
+Fix build with boost 1.93
+https://gitlab.com/sfcgal/SFCGAL/-/merge_requests/859
+
+Index: src/algorithm/surfaceSimplification.cpp
+--- src/algorithm/surfaceSimplification.cpp.orig
++++ src/algorithm/surfaceSimplification.cpp
+@@ -3,6 +3,13 @@
+ 
+ #include "SFCGAL/algorithm/surfaceSimplification.h"
+ 
++#include "SFCGAL/version.h"
++
++// This include is missing in CGAL < 6.2.2 with Boost 1.93
++#if SFCGAL_CGAL_VERSION_NUM < SFCGAL_CGAL_MAKE_VERSION(6, 2, 2)
++  #include <boost/scoped_ptr.hpp>
++#endif
++
+ #include "SFCGAL/GeometryCollection.h"
+ #include "SFCGAL/Kernel.h"
+ #include "SFCGAL/MultiSolid.h"
