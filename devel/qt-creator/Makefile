@@ -3,7 +3,7 @@ DPB_PROPERTIES =	parallel
 
 COMMENT =		cross-platform IDE for use with Qt
 
-V =			21.0.0
+V =			21.0.1
 DISTNAME =		qt-creator-opensource-src-${V}
 PKGNAME =		qt-creator-${V}
 
@@ -15,7 +15,7 @@ SHARED_LIBS +=  LanguageUtils             4.0 # 0.0
 SHARED_LIBS +=  QmlDebug                  8.4 # 0.0
 SHARED_LIBS +=  QmlEditorWidgets          4.0 # 0.0
 SHARED_LIBS +=  QmlJS                     19.0 # 0.0
-SHARED_LIBS +=  Utils                     22.0 # 0.0
+SHARED_LIBS +=  Utils                     22.2 # 0.0
 SHARED_LIBS +=  Sqlite                    15.0 # 1.0
 SHARED_LIBS +=  Modeling                  11.0 # 1.0
 SHARED_LIBS +=  Tracing                   5.0 # 4.7
@@ -126,6 +126,8 @@ SHARED_LIBS +=	CMakeLang                 0.0 # 0.0
 SHARED_LIBS +=	CommonTraceFormat         0.0 # 0.0
 SHARED_LIBS +=	Parsing                   0.0 # 0.0
 SHARED_LIBS +=	RstLang                   0.0 # 0.0
+Warning: LIBAggregation_VERSION unused ? (check SHARED_LIBS)
+Warning: LIBTracing_VERSION unused ? (check SHARED_LIBS)
 Warning: LIBAggregation_VERSION unused ? (check SHARED_LIBS)
 Warning: LIBTracing_VERSION unused ? (check SHARED_LIBS)
 .include <bsd.port.mk>

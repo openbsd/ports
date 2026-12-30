@@ -162,7 +162,7 @@ libexec/qtcreator/
 @bin libexec/qtcreator/buildoutputparser
 @bin libexec/qtcreator/cpaster
 @bin libexec/qtcreator/dlwrapper
-@bin libexec/qtcreator/qmlpuppet-21.0.0
+@bin libexec/qtcreator/qmlpuppet-21.0.1
 @bin libexec/qtcreator/qtc-askpass
 @bin libexec/qtcreator/qtcreator_process_stub
 @bin libexec/qtcreator/qtpromaker
@@ -238,6 +238,7 @@ share/qtcreator/changelog/changes-20.0.0.md
 share/qtcreator/changelog/changes-20.0.1.md
 share/qtcreator/changelog/changes-20.0.2.md
 share/qtcreator/changelog/changes-21.0.0.md
+share/qtcreator/changelog/changes-21.0.1.md
 share/qtcreator/changelog/changes-3.0.0
 share/qtcreator/changelog/changes-3.0.1
 share/qtcreator/changelog/changes-3.1.0
@@ -391,6 +392,7 @@ share/qtcreator/debugger/gdbbridge.py
 share/qtcreator/debugger/gdbtracepoint.py
 share/qtcreator/debugger/libcpp_stdtypes.py
 share/qtcreator/debugger/lldbbridge.py
+share/qtcreator/debugger/loadorder_cdbbridge.txt
 share/qtcreator/debugger/loadorder_gdbbridge.txt
 share/qtcreator/debugger/loadorder_lldbbridge.txt
 share/qtcreator/debugger/misctypes.py
