@@ -1,6 +1,6 @@
 COMMENT =	Python library for OAuth
 
-MODPY_DISTV =	3.3.1
+MODPY_DISTV =	4.0.1
 
 GH_ACCOUNT =	idan
 GH_PROJECT =	oauthlib
