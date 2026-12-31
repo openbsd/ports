@@ -6,7 +6,7 @@ V =		2.98.0
 DISTNAME =	git-${V}
 CATEGORIES =	devel
 
-REVISION =	0
+REVISION =	1
 
 HOMEPAGE =	https://git-scm.com/
 
@@ -134,5 +134,7 @@ post-install:
 	${MODTCL_WISH_ADJ} ${PREFIX}/libexec/git/git-gui--askpass
 	rm ${PREFIX}/bin/git-receive-pack	# handled by gitwrapper
 	rm ${PREFIX}/bin/git-upload-pack	# handled by gitwrapper
+	ln -s /usr/bin/gitwrapper ${PREFIX}/bin/git-upload-pack
+	ln -s /usr/bin/gitwrapper ${PREFIX}/bin/git-receive-pack
 
 .include <bsd.port.mk>

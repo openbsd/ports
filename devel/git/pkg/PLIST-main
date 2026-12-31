@@ -5,8 +5,10 @@
 @rcscript ${RCDIR}/gitdaemon
 @bin bin/git
 bin/git-cvsserver
+bin/git-receive-pack
 @shell bin/git-shell
 @bin bin/git-upload-archive
+bin/git-upload-pack
 @bin bin/scalar
 @static-lib lib/libgit.a
 ${P5SITE}/Git/
