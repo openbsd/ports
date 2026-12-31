@@ -1,0 +1,45 @@
+${P5SITE}/ExtUtils/
+${P5SITE}/ExtUtils/Builder/
+${P5SITE}/ExtUtils/Builder/ArgumentCollector.pm
+${P5SITE}/ExtUtils/Builder/AutoDetect/
+${P5SITE}/ExtUtils/Builder/AutoDetect/C.pm
+${P5SITE}/ExtUtils/Builder/Binary.pm
+${P5SITE}/ExtUtils/Builder/BuildTools/
+${P5SITE}/ExtUtils/Builder/BuildTools/Base.pm
+${P5SITE}/ExtUtils/Builder/BuildTools/FromPerl.pm
+${P5SITE}/ExtUtils/Builder/Compiler/
+${P5SITE}/ExtUtils/Builder/Compiler.pm
+${P5SITE}/ExtUtils/Builder/Compiler/MSVC.pm
+${P5SITE}/ExtUtils/Builder/Compiler/Unixy.pm
+${P5SITE}/ExtUtils/Builder/Compiler/VMS.pm
+${P5SITE}/ExtUtils/Builder/Conf.pm
+${P5SITE}/ExtUtils/Builder/Linker/
+${P5SITE}/ExtUtils/Builder/Linker.pm
+${P5SITE}/ExtUtils/Builder/Linker/Ar.pm
+${P5SITE}/ExtUtils/Builder/Linker/COFF.pm
+${P5SITE}/ExtUtils/Builder/Linker/ELF/
+${P5SITE}/ExtUtils/Builder/Linker/ELF/Any.pm
+${P5SITE}/ExtUtils/Builder/Linker/ELF/GCC.pm
+${P5SITE}/ExtUtils/Builder/Linker/Mach/
+${P5SITE}/ExtUtils/Builder/Linker/Mach/GCC.pm
+${P5SITE}/ExtUtils/Builder/Linker/PE/
+${P5SITE}/ExtUtils/Builder/Linker/PE/GCC.pm
+${P5SITE}/ExtUtils/Builder/Linker/PE/MSVC.pm
+${P5SITE}/ExtUtils/Builder/Linker/Unixy.pm
+${P5SITE}/ExtUtils/Builder/Linker/XCOFF.pm
+${P5SITE}/ExtUtils/Builder/ParseXS.pm
+${P5SITE}/ExtUtils/Builder/Profile/
+${P5SITE}/ExtUtils/Builder/Profile/Perl.pm
+@man man/man3p/ExtUtils::Builder::ArgumentCollector.3p
+@man man/man3p/ExtUtils::Builder::AutoDetect::C.3p
+@man man/man3p/ExtUtils::Builder::Binary.3p
+@man man/man3p/ExtUtils::Builder::BuildTools::Base.3p
+@man man/man3p/ExtUtils::Builder::BuildTools::FromPerl.3p
+@man man/man3p/ExtUtils::Builder::Compiler.3p
+@man man/man3p/ExtUtils::Builder::Compiler::MSVC.3p
+@man man/man3p/ExtUtils::Builder::Compiler::Unixy.3p
+@man man/man3p/ExtUtils::Builder::Compiler::VMS.3p
+@man man/man3p/ExtUtils::Builder::Conf.3p
+@man man/man3p/ExtUtils::Builder::Linker.3p
+@man man/man3p/ExtUtils::Builder::ParseXS.3p
+@man man/man3p/ExtUtils::Builder::Profile::Perl.3p
