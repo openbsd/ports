@@ -2,7 +2,7 @@ QT5NAME =		QtBase
 
 KDE_COMMIT =		c68297f66533200c9ff626b056d096c78b4b94db
 KDE_VERSION =		0
-REVISION-main =		0
+REVISION-main =		1
 
 COMMENT-main =		C++ general-purpose toolkit
 COMMENT-global =	global Qt5 documentation internals
