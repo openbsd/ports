@@ -1,6 +1,6 @@
 COMMENT=	handle .env files
 
-MODPY_DISTV=	1.2.4
+MODPY_DISTV=	1.2.5
 DISTNAME=	python_dotenv-${MODPY_DISTV}
 PKGNAME=	py-dotenv-${MODPY_DISTV}
 
