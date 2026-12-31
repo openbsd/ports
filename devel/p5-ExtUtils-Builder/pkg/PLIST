@@ -1,0 +1,42 @@
+${P5SITE}/ExtUtils/
+${P5SITE}/ExtUtils/Builder/
+${P5SITE}/ExtUtils/Builder.pm
+${P5SITE}/ExtUtils/Builder/Action/
+${P5SITE}/ExtUtils/Builder/Action.pm
+${P5SITE}/ExtUtils/Builder/Action/Code.pm
+${P5SITE}/ExtUtils/Builder/Action/Command.pm
+${P5SITE}/ExtUtils/Builder/Action/Composite.pm
+${P5SITE}/ExtUtils/Builder/Action/Function.pm
+${P5SITE}/ExtUtils/Builder/Action/Perl.pm
+${P5SITE}/ExtUtils/Builder/Action/Primitive.pm
+${P5SITE}/ExtUtils/Builder/CPAN/
+${P5SITE}/ExtUtils/Builder/CPAN/Tool.pm
+${P5SITE}/ExtUtils/Builder/FileSet/
+${P5SITE}/ExtUtils/Builder/FileSet.pm
+${P5SITE}/ExtUtils/Builder/FileSet/Filter.pm
+${P5SITE}/ExtUtils/Builder/FileSet/Free.pm
+${P5SITE}/ExtUtils/Builder/FileSet/Subst.pm
+${P5SITE}/ExtUtils/Builder/MakeMaker.pm
+${P5SITE}/ExtUtils/Builder/Node.pm
+${P5SITE}/ExtUtils/Builder/Plan.pm
+${P5SITE}/ExtUtils/Builder/Planner/
+${P5SITE}/ExtUtils/Builder/Planner.pm
+${P5SITE}/ExtUtils/Builder/Planner/Extension.pm
+${P5SITE}/ExtUtils/Builder/Serializer.pm
+${P5SITE}/ExtUtils/Builder/Util.pm
+@man man/man3p/ExtUtils::Builder.3p
+@man man/man3p/ExtUtils::Builder::Action.3p
+@man man/man3p/ExtUtils::Builder::Action::Code.3p
+@man man/man3p/ExtUtils::Builder::Action::Command.3p
+@man man/man3p/ExtUtils::Builder::Action::Composite.3p
+@man man/man3p/ExtUtils::Builder::Action::Function.3p
+@man man/man3p/ExtUtils::Builder::Action::Perl.3p
+@man man/man3p/ExtUtils::Builder::Action::Primitive.3p
+@man man/man3p/ExtUtils::Builder::CPAN::Tool.3p
+@man man/man3p/ExtUtils::Builder::MakeMaker.3p
+@man man/man3p/ExtUtils::Builder::Node.3p
+@man man/man3p/ExtUtils::Builder::Plan.3p
+@man man/man3p/ExtUtils::Builder::Planner.3p
+@man man/man3p/ExtUtils::Builder::Planner::Extension.3p
+@man man/man3p/ExtUtils::Builder::Serializer.3p
+@man man/man3p/ExtUtils::Builder::Util.3p
