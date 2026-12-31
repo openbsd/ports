@@ -1,6 +1,6 @@
 COMMENT=	Python module providing a password hashing framework
 
-MODPY_DISTV=	1.9.6
+MODPY_DISTV=	1.10.0
 DISTNAME=	passlib-${MODPY_DISTV}
 PKGNAME=	py-passlib-${MODPY_DISTV:S/.post/pl/}
 
