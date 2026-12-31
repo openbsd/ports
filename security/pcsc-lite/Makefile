@@ -1,6 +1,6 @@
 COMMENT=	resource manager for PC/SC
 
-V=		2.5.2
+V=		2.5.5
 DISTNAME=	pcsc-lite-${V}
 CATEGORIES=	security
 
