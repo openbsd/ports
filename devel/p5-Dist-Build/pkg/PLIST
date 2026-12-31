@@ -1,0 +1,25 @@
+${P5SITE}/Dist/
+${P5SITE}/Dist/Build/
+${P5SITE}/Dist/Build.pm
+${P5SITE}/Dist/Build/Core.pm
+${P5SITE}/Dist/Build/Serializer.pm
+${P5SITE}/Dist/Build/ShareDir.pm
+${P5SITE}/Dist/Build/Util.pm
+${P5SITE}/Dist/Build/XS/
+${P5SITE}/Dist/Build/XS.pm
+${P5SITE}/Dist/Build/XS/Alien.pm
+${P5SITE}/Dist/Build/XS/Conf.pm
+${P5SITE}/Dist/Build/XS/Export.pm
+${P5SITE}/Dist/Build/XS/Import.pm
+${P5SITE}/Dist/Build/XS/WriteConstants.pm
+@man man/man3p/Dist::Build.3p
+@man man/man3p/Dist::Build::Core.3p
+@man man/man3p/Dist::Build::Serializer.3p
+@man man/man3p/Dist::Build::ShareDir.3p
+@man man/man3p/Dist::Build::Util.3p
+@man man/man3p/Dist::Build::XS.3p
+@man man/man3p/Dist::Build::XS::Alien.3p
+@man man/man3p/Dist::Build::XS::Conf.3p
+@man man/man3p/Dist::Build::XS::Export.3p
+@man man/man3p/Dist::Build::XS::Import.3p
+@man man/man3p/Dist::Build::XS::WriteConstants.3p
