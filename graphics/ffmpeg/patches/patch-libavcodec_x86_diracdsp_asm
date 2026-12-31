@@ -1,0 +1,23 @@
+x86: add Indirect Branch Tracking (IBT) support
+
+Index: libavcodec/x86/diracdsp.asm
+--- libavcodec/x86/diracdsp.asm.orig
++++ libavcodec/x86/diracdsp.asm
+@@ -47,7 +47,7 @@ SECTION .text
+ 
+ INIT_XMM sse2
+ ; ff_dirac_hpel_filter_v_sse2(uint8_t *dst, const uint8_t *src, ptrdiff_t stride, int width);
+-cglobal dirac_hpel_filter_v, 4,6,7, dst, src, stride, width, src0, stridex3
++cglobal_noendbr dirac_hpel_filter_v, 4,6,7, dst, src, stride, width, src0, stridex3
+     mov     src0q, srcq
+     lea     stridex3q, [3*strideq]
+     sub     src0q, stridex3q
+@@ -91,7 +91,7 @@ cglobal dirac_hpel_filter_v, 4,6,7, dst, src, stride, 
+     RET
+ 
+ ; ff_dirac_hpel_filter_h_sse2(uint8_t *dst, const uint8_t *src, int width);
+-cglobal dirac_hpel_filter_h, 3,3,7, dst, src, width
++cglobal_noendbr dirac_hpel_filter_h, 3,3,7, dst, src, width
+     dec     widthd
+     pxor    m6, m6
+     and     widthd, ~(mmsize-1)

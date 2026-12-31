@@ -1,0 +1,14 @@
+x86: add Indirect Branch Tracking (IBT) support
+
+Index: libavfilter/x86/scene_sad.asm
+--- libavfilter/x86/scene_sad.asm.orig
++++ libavfilter/x86/scene_sad.asm
+@@ -32,7 +32,7 @@ SECTION .text
+ 
+ 
+ %macro SAD_INIT 1 ; depth
+-cglobal scene_sad%1, 6, 7, 3, src1, stride1, src2, stride2, width, end, x
++cglobal_noendbr scene_sad%1, 6, 7, 3, src1, stride1, src2, stride2, width, end, x
+     add     src1q, widthq
+     add     src2q, widthq
+     neg    widthq

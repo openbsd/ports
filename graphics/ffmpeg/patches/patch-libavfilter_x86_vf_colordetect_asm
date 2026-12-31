@@ -1,0 +1,26 @@
+x86: add Indirect Branch Tracking (IBT) support
+
+Index: libavfilter/x86/vf_colordetect.asm
+--- libavfilter/x86/vf_colordetect.asm.orig
++++ libavfilter/x86/vf_colordetect.asm
+@@ -25,7 +25,7 @@
+ SECTION .text
+ 
+ %macro detect_range_fn 1 ; suffix
+-cglobal detect_range%1, 4, 7, 5, data, stride, width, height, mpeg_min, mpeg_max, x
++cglobal_noendbr detect_range%1, 4, 7, 5, data, stride, width, height, mpeg_min, mpeg_max, x
+ %if UNIX64 && notcpuflag(avx512)
+     movd xm0, mpeg_mind
+     movd xm1, mpeg_maxd
+@@ -73,9 +73,9 @@ cglobal detect_range%1, 4, 7, 5, data, stride, width, 
+ 
+ %macro detect_alpha_fn 3 ; suffix, hsuffix, mode
+ %if ARCH_X86_64
+-cglobal detect_alpha%1_%3, 6, 8, 7, color, color_stride, alpha, alpha_stride, width, height, ret, x
++cglobal_noendbr detect_alpha%1_%3, 6, 8, 7, color, color_stride, alpha, alpha_stride, width, height, ret, x
+ %else
+-cglobal detect_alpha%1_%3, 1, 6, 7, color, ret, alpha, x, width, height
++cglobal_noendbr detect_alpha%1_%3, 1, 6, 7, color, ret, alpha, x, width, height
+ %define color_strideq r1m
+ %define alpha_strideq r3m
+     mov alphad,  r2m

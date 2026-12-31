@@ -1,0 +1,45 @@
+x86: add Indirect Branch Tracking (IBT) support
+
+Index: tests/checkasm/ext/src/x86/x86inc.asm
+--- tests/checkasm/ext/src/x86/x86inc.asm.orig
++++ tests/checkasm/ext/src/x86/x86inc.asm
+@@ -97,6 +97,13 @@
+     %define FORCE_VEX_ENCODING 0
+ %endif
+ 
++; Marks a valid target of an indirect call or jump for Indirect Branch Tracking.
++%if ARCH_X86_64
++    %define ENDBR endbr64
++%else
++    %define ENDBR
++%endif
++
+ %macro SECTION_RODATA 0-1 16
+     %ifidn __OUTPUT_FORMAT__,win32
+         SECTION .rdata align=%1
+@@ -861,6 +868,7 @@ BRANCH_INSTR jz, je, jnz, jne, jl, jle, jnl, jnle, jg,
+     %endif
+     align function_align
+     %2:
++    ENDBR
+     RESET_MM_PERMUTATION        ; needed for x86-64, also makes disassembly somewhat nicer
+     %xdefine rstk rsp           ; copy of the original stack pointer, used when greater alignment than the known stack alignment is required
+     %assign stack_offset 0      ; stack pointer offset relative to the return address
+@@ -882,6 +890,7 @@ BRANCH_INSTR jz, je, jnz, jne, jl, jle, jnl, jnle, jg,
+         global current_function %+ %1
+     %endif
+     %1:
++    ENDBR
+ %endmacro
+ 
+ %macro cextern 1
+@@ -926,7 +935,8 @@ BRANCH_INSTR jz, je, jnz, jne, jl, jle, jnl, jnle, jg,
+                 db "GNU",0     ; n_name
+                 dd 0xc0000002  ; pr_type = GNU_PROPERTY_X86_FEATURE_1_AND
+                 dd 0x00000004  ; pr_datasz
+-                dd 0x00000002  ; pr_data = GNU_PROPERTY_X86_FEATURE_1_SHSTK
++                dd 0x00000003  ; pr_data = GNU_PROPERTY_X86_FEATURE_1_IBT |
++                               ;           GNU_PROPERTY_X86_FEATURE_1_SHSTK
+                 dd 0x00000000  ; pr_padding
+             %endif
+         %endif

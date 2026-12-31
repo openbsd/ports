@@ -1,0 +1,44 @@
+x86: add Indirect Branch Tracking (IBT) support
+
+Index: libavcodec/x86/mlpdsp_init.c
+--- libavcodec/x86/mlpdsp_init.c.orig
++++ libavcodec/x86/mlpdsp_init.c
+@@ -76,6 +76,7 @@ static const void * const iirtable[5] = { &ff_mlp_iiro
+ 
+ #define MLPMUL(label, offset, offs, offc)   \
+     LABEL_MANGLE(label)":             \n\t" \
++    ENDBR                                   \
+     "movslq "offset"+"offs"(%0), %%rax\n\t" \
+     "movslq "offset"+"offc"(%1), %%rdx\n\t" \
+     "imul                 %%rdx, %%rax\n\t" \
+@@ -83,6 +84,7 @@ static const void * const iirtable[5] = { &ff_mlp_iiro
+ 
+ #define FIRMULREG(label, offset, firc)\
+     LABEL_MANGLE(label)":       \n\t" \
++    ENDBR                             \
+     "movslq "#offset"(%0), %%rax\n\t" \
+     "imul        %"#firc", %%rax\n\t" \
+     "add            %%rax, %%rsi\n\t"
+@@ -101,6 +103,7 @@ static const void * const iirtable[5] = { &ff_mlp_iiro
+ 
+ #define MLPMUL(label, offset, offs, offc)  \
+     LABEL_MANGLE(label)":            \n\t" \
++    ENDBR                                  \
+     "mov   "offset"+"offs"(%0), %%eax\n\t" \
+     "imull "offset"+"offc"(%1)       \n\t" \
+     "add                %%eax , %%esi\n\t" \
+@@ -155,12 +158,14 @@ static void mlp_filter_channel_x86(int32_t *state, con
+         FIRMUL   (ff_mlp_firorder_2, 0x04   )
+         FIRMULREG(ff_mlp_firorder_1, 0x00, 8)
+         LABEL_MANGLE(ff_mlp_firorder_0)":\n\t"
++        ENDBR
+         "jmp  *%6                     \n\t"
+         IIRMUL   (ff_mlp_iirorder_4, 0x0c   )
+         IIRMUL   (ff_mlp_iirorder_3, 0x08   )
+         IIRMUL   (ff_mlp_iirorder_2, 0x04   )
+         IIRMUL   (ff_mlp_iirorder_1, 0x00   )
+         LABEL_MANGLE(ff_mlp_iirorder_0)":\n\t"
++        ENDBR
+         SHIFT_ACCUM
+         "mov  "RESULT"  ,"ACCUM"      \n\t"
+         "add  (%2)      ,"RESULT"     \n\t"

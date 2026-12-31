@@ -1,0 +1,14 @@
+x86: add Indirect Branch Tracking (IBT) support
+
+Index: libswscale/x86/yuv2yuvX.asm
+--- libswscale/x86/yuv2yuvX.asm.orig
++++ libswscale/x86/yuv2yuvX.asm
+@@ -34,7 +34,7 @@ SECTION .text
+ ;-----------------------------------------------------------------------------
+ 
+ %macro YUV2YUVX_FUNC 0
+-cglobal yuv2yuvX, 7, 7, 6+2*cpuflag(sse3), filter, filterSize, src, dest, dstW, dither, offset
++cglobal_noendbr yuv2yuvX, 7, 7, 6+2*cpuflag(sse3), filter, filterSize, src, dest, dstW, dither, offset
+ %if notcpuflag(sse3)
+ %define movr movq
+ %define unroll 1

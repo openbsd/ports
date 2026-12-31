@@ -1,0 +1,28 @@
+x86: add Indirect Branch Tracking (IBT) support
+
+Index: libavcodec/x86/hevc/mc.asm
+--- libavcodec/x86/hevc/mc.asm.orig
++++ libavcodec/x86/hevc/mc.asm
+@@ -1025,11 +1025,11 @@ cglobal hevc_put_bi_qpel_hv%1_%2, 8, 10, 16, dst, dsts
+ 
+ %macro WEIGHTING_FUNCS 2
+ %if WIN64 || ARCH_X86_32
+-cglobal hevc_put_uni_w%1_%2, 4, 5, 7, dst, dststride, src, height, denom, wx, ox
++cglobal_noendbr hevc_put_uni_w%1_%2, 4, 5, 7, dst, dststride, src, height, denom, wx, ox
+     mov             r4d, denomm
+ %define SHIFT  r4d
+ %else
+-cglobal hevc_put_uni_w%1_%2, 6, 6, 7, dst, dststride, src, height, denom, wx, ox
++cglobal_noendbr hevc_put_uni_w%1_%2, 6, 6, 7, dst, dststride, src, height, denom, wx, ox
+ %define SHIFT  denomd
+ %endif
+     lea           SHIFT, [SHIFT+14-%2]          ; shift = 14 - bitd + denom
+@@ -1090,7 +1090,7 @@ cglobal hevc_put_uni_w%1_%2, 6, 6, 7, dst, dststride, 
+     jnz               .loop                      ; height loop
+     RET
+ 
+-cglobal hevc_put_bi_w%1_%2, 4, 6, 6, dst, dststride, src, src2, height, denom, wx0, wx1, ox
++cglobal_noendbr hevc_put_bi_w%1_%2, 4, 6, 6, dst, dststride, src, src2, height, denom, wx0, wx1, ox
+     movifnidn        r5d, denomm
+     movd              m3, wx0m         ; WX0
+     lea              r5d, [r5d+14-%2]  ; shift = 14 - bitd + denom

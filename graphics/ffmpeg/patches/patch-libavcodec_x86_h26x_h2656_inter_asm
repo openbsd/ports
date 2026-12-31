@@ -1,0 +1,138 @@
+x86: add Indirect Branch Tracking (IBT) support
+
+Index: libavcodec/x86/h26x/h2656_inter.asm
+--- libavcodec/x86/h26x/h2656_inter.asm.orig
++++ libavcodec/x86/h26x/h2656_inter.asm
+@@ -39,6 +39,15 @@ max_pixels_12:          times 16 dw ((1 << 12)-1)
+ cextern pb_0
+ 
+ SECTION .text
++
++; the 6 and 12 pixel wide uni functions are only called directly
++%macro cglobal_uni 2-3+ ; width, name, args
++%if %1 == 6 || %1 == 12
++    cglobal_noendbr %2, %3
++%else
++    cglobal %2, %3
++%endif
++%endmacro
+ %macro SIMPLE_LOAD 4    ;width, bitd, tab, r1
+ %if %1 == 2 || (%2 == 8 && %1 <= 4)
+     movd              %4, [%3]                                               ; load data from source
+@@ -565,7 +574,7 @@ SECTION .text
+ %endmacro
+ 
+ %macro MC_PIXELS 3
+-cglobal %1_put_pixels%2_%3, 5, 5, 3, dst, dststride, src, srcstride, height
++cglobal_noendbr %1_put_pixels%2_%3, 5, 5, 3, dst, dststride, src, srcstride, height
+     pxor              m2, m2
+ .loop:
+     SIMPLE_LOAD       %2, %3, srcq, m0
+@@ -576,7 +585,7 @@ cglobal %1_put_pixels%2_%3, 5, 5, 3, dst, dststride, s
+ %endmacro
+ 
+ %macro MC_UNI_PIXELS 3
+-cglobal %1_put_uni_pixels%2_%3, 5, 5, 2, dst, dststride, src, srcstride, height
++cglobal_uni %2, %1_put_uni_pixels%2_%3, 5, 5, 2, dst, dststride, src, srcstride, height
+ .loop:
+     SIMPLE_LOAD       %2, %3, srcq, m0
+     PEL_%3STORE%2   dstq, m0, m1
+@@ -598,7 +607,7 @@ cglobal %1_put_uni_pixels%2_%3, 5, 5, 2, dst, dststrid
+ ; void %1_put_4tap_hX(int16_t *dst, ptrdiff_t dststride,
+ ;      const uint8_t *_src, ptrdiff_t _srcstride, int height, int8_t *hf, int8_t *vf, int width);
+ ; ******************************
+-cglobal %1_put_4tap_h%2_%3, 6, 6, XMM_REGS, dst, dststride, src, srcstride, height, hf
++cglobal_noendbr %1_put_4tap_h%2_%3, 6, 6, XMM_REGS, dst, dststride, src, srcstride, height, hf
+ %assign %%stride ((%3 + 7)/8)
+     MC_4TAP_FILTER       %3, hf, m4, m5
+ .loop:
+@@ -612,7 +621,7 @@ cglobal %1_put_4tap_h%2_%3, 6, 6, XMM_REGS, dst, dstst
+ ; void %1_put_uni_4tap_hX(uint8_t *dst, ptrdiff_t dststride,
+ ;      const uint8_t *_src, ptrdiff_t _srcstride, int height, int8_t *hf, int8_t *vf, int width);
+ ; ******************************
+-cglobal %1_put_uni_4tap_h%2_%3, 6, 7, XMM_REGS, dst, dststride, src, srcstride, height, hf
++cglobal_uni %2, %1_put_uni_4tap_h%2_%3, 6, 7, XMM_REGS, dst, dststride, src, srcstride, height, hf
+ %assign %%stride ((%3 + 7)/8)
+     movdqa            m6, [scale_%3]
+     MC_4TAP_FILTER    %3, hf, m4, m5
+@@ -631,7 +640,7 @@ cglobal %1_put_uni_4tap_h%2_%3, 6, 7, XMM_REGS, dst, d
+ ; void %1_put_4tap_v(int16_t *dst, ptrdiff_t dststride,
+ ;      const uint8_t *_src, ptrdiff_t _srcstride, int height, int8_t *hf, int8_t *vf, int width)
+ ; ******************************
+-cglobal %1_put_4tap_v%2_%3, 7, 7, XMM_REGS, dst, dststride, src, srcstride, height, r3src, vf
++cglobal_noendbr %1_put_4tap_v%2_%3, 7, 7, XMM_REGS, dst, dststride, src, srcstride, height, r3src, vf
+     sub             srcq, srcstrideq
+     MC_4TAP_FILTER    %3, vf, m4, m5
+     lea           r3srcq, [srcstrideq*3]
+@@ -646,7 +655,7 @@ cglobal %1_put_4tap_v%2_%3, 7, 7, XMM_REGS, dst, dstst
+ ; void %1_put_uni_4tap_vX(uint8_t *dst, ptrdiff_t dststride,
+ ;      const uint8_t *_src, ptrdiff_t _srcstride, int height, int8_t *hf, int8_t *vf, int width);
+ ; ******************************
+-cglobal %1_put_uni_4tap_v%2_%3, 7, 7, XMM_REGS, dst, dststride, src, srcstride, height, r3src, vf
++cglobal_uni %2, %1_put_uni_4tap_v%2_%3, 7, 7, XMM_REGS, dst, dststride, src, srcstride, height, r3src, vf
+     movdqa            m6, [scale_%3]
+     sub             srcq, srcstrideq
+     MC_4TAP_FILTER       %3, vf, m4, m5
+@@ -668,7 +677,7 @@ cglobal %1_put_uni_4tap_v%2_%3, 7, 7, XMM_REGS, dst, d
+ ; void put_4tap_hv(int16_t *dst, ptrdiff_t dststride,
+ ;      const uint8_t *_src, ptrdiff_t _srcstride, int height, int8_t *hf, int8_t *vf, int width)
+ ; ******************************
+-cglobal %1_put_4tap_hv%2_%3, 7, 8, 16 , dst, dststride, src, srcstride, height, hf, vf, r3src
++cglobal_noendbr %1_put_4tap_hv%2_%3, 7, 8, 16 , dst, dststride, src, srcstride, height, hf, vf, r3src
+ %assign %%stride ((%3 + 7)/8)
+     sub                 srcq, srcstrideq
+     MC_4TAP_HV_FILTER    %3
+@@ -734,7 +743,7 @@ cglobal %1_put_4tap_hv%2_%3, 7, 8, 16 , dst, dststride
+     LOOP_END         dst, src, srcstride
+     RET
+ 
+-cglobal %1_put_uni_4tap_hv%2_%3, 7, 8, 16 , dst, dststride, src, srcstride, height, hf, vf, r3src
++cglobal_uni %2, %1_put_uni_4tap_hv%2_%3, 7, 8, 16 , dst, dststride, src, srcstride, height, hf, vf, r3src
+ %assign %%stride ((%3 + 7)/8)
+     sub                srcq, srcstrideq
+     MC_4TAP_HV_FILTER    %3
+@@ -805,7 +814,7 @@ cglobal %1_put_uni_4tap_hv%2_%3, 7, 8, 16 , dst, dstst
+ ; ******************************
+ 
+ %macro PUT_8TAP 3
+-cglobal %1_put_8tap_h%2_%3, 6, 6, 16, dst, dststride, src, srcstride, height, hf
++cglobal_noendbr %1_put_8tap_h%2_%3, 6, 6, 16, dst, dststride, src, srcstride, height, hf
+     MC_8TAP_FILTER          %3, hf
+ .loop:
+     MC_8TAP_H_LOAD          %3, srcq, %2, 10
+@@ -821,7 +830,7 @@ cglobal %1_put_8tap_h%2_%3, 6, 6, 16, dst, dststride, 
+ ; void put_uni_8tap_hX_X_X(int16_t *dst, ptrdiff_t dststride, const uint8_t *_src, ptrdiff_t srcstride,
+ ;                       int height, const int8_t *hf, const int8_t *vf, int width)
+ ; ******************************
+-cglobal %1_put_uni_8tap_h%2_%3, 6, 7, 16 , dst, dststride, src, srcstride, height, hf
++cglobal_uni %2, %1_put_uni_8tap_h%2_%3, 6, 7, 16 , dst, dststride, src, srcstride, height, hf
+     mova                 m9, [scale_%3]
+     MC_8TAP_FILTER       %3, hf
+ .loop:
+@@ -843,7 +852,7 @@ cglobal %1_put_uni_8tap_h%2_%3, 6, 7, 16 , dst, dststr
+ ; void put_8tap_vX_X_X(int16_t *dst, ptrdiff_t dststride, const uint8_t *_src, ptrdiff_t srcstride,
+ ;                      int height, const int8_t *hf, const int8_t *vf, int width)
+ ; ******************************
+-cglobal %1_put_8tap_v%2_%3, 7, 8, 16, dst, dststride, src, srcstride, height, r3src, vf
++cglobal_noendbr %1_put_8tap_v%2_%3, 7, 8, 16, dst, dststride, src, srcstride, height, r3src, vf
+     MC_8TAP_FILTER        %3, vf
+     lea               r3srcq, [srcstrideq*3]
+ .loop:
+@@ -860,7 +869,7 @@ cglobal %1_put_8tap_v%2_%3, 7, 8, 16, dst, dststride, 
+ ; void put_uni_8tap_vX_X_X(int16_t *dst, ptrdiff_t dststride, const uint8_t *_src, ptrdiff_t srcstride,
+ ;                       int height, const int8_t *hf, const int8_t *vf, int width)
+ ; ******************************
+-cglobal %1_put_uni_8tap_v%2_%3, 7, 9, 16, dst, dststride, src, srcstride, height, r3src, vf
++cglobal_uni %2, %1_put_uni_8tap_v%2_%3, 7, 9, 16, dst, dststride, src, srcstride, height, r3src, vf
+     MC_8TAP_FILTER    %3, vf
+     movdqa            m9, [scale_%3]
+     lea           r3srcq, [srcstrideq*3]
+@@ -886,7 +895,7 @@ cglobal %1_put_uni_8tap_v%2_%3, 7, 9, 16, dst, dststri
+ ;                     int height, const int8_t *hf, const int8_t *vf, int width)
+ ; ******************************
+ %macro PUT_8TAP_HV 3
+-cglobal %1_put_8tap_hv%2_%3, 7, 8, 16, 0 - mmsize*8, dst, dststride, src, srcstride, height, hf, vf, r3src
++cglobal_noendbr %1_put_8tap_hv%2_%3, 7, 8, 16, 0 - mmsize*8, dst, dststride, src, srcstride, height, hf, vf, r3src
+     MC_8TAP_FILTER           %3, hf, 0
+     lea                     hfq, [rsp]
+     MC_8TAP_FILTER           14, vf, 4*mmsize

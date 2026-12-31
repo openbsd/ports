@@ -1,0 +1,14 @@
+x86: add Indirect Branch Tracking (IBT) support
+
+Index: libavfilter/x86/vf_eq.asm
+--- libavfilter/x86/vf_eq.asm.orig
++++ libavfilter/x86/vf_eq.asm
+@@ -25,7 +25,7 @@
+ SECTION .text
+ 
+ INIT_XMM sse2
+-cglobal process_one_line, 5, 7, 5, src, dst, contrast, brightness, w
++cglobal_noendbr process_one_line, 5, 7, 5, src, dst, contrast, brightness, w
+     movd m3, contrastd
+     movd m4, brightnessd
+     movsx r5d, contrastw

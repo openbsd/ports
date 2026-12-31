@@ -1,0 +1,71 @@
+x86: add Indirect Branch Tracking (IBT) support
+
+Index: libswresample/x86/audio_convert.asm
+--- libswresample/x86/audio_convert.asm.orig
++++ libswresample/x86/audio_convert.asm
+@@ -29,10 +29,19 @@ word_unpack_shuf : db  0, 1, 4, 5, 8, 9,12,13, 2, 3, 6
+ 
+ SECTION .text
+ 
++; the unaligned functions are only jumped into from the aligned ones
++%macro cglobal_au 2-3+ ; a/u, name, args
++%ifidn %1, a
++    cglobal %2, %3
++%else
++    cglobal_noendbr %2, %3
++%endif
++%endmacro
+ 
++
+ ;to, from, a/u, log2_outsize, log_intsize, const
+ %macro PACK_2CH 5-7
+-cglobal pack_2ch_%2_to_%1_%3, 3, 4, 6, dst, src, len, src2
++cglobal_au %3, pack_2ch_%2_to_%1_%3, 3, 4, 6, dst, src, len, src2
+     mov src2q   , [srcq+gprsize]
+     mov srcq    , [srcq]
+     mov dstq    , [dstq]
+@@ -89,7 +98,7 @@ pack_2ch_%2_to_%1_u_int %+ SUFFIX:
+ %endmacro
+ 
+ %macro UNPACK_2CH 5-7
+-cglobal unpack_2ch_%2_to_%1_%3, 3, 4, 7, dst, src, len, dst2
++cglobal_au %3, unpack_2ch_%2_to_%1_%3, 3, 4, 7, dst, src, len, dst2
+     mov dst2q   , [dstq+gprsize]
+     mov srcq    , [srcq]
+     mov dstq    , [dstq]
+@@ -161,7 +170,7 @@ unpack_2ch_%2_to_%1_u_int %+ SUFFIX:
+ %endmacro
+ 
+ %macro CONV 5-7
+-cglobal %2_to_%1_%3, 3, 3, 6, dst, src, len
++cglobal_au %3, %2_to_%1_%3, 3, 3, 6, dst, src, len
+     mov srcq    , [srcq]
+     mov dstq    , [dstq]
+ %ifidn %3, a
+@@ -198,7 +207,7 @@ cglobal %2_to_%1_%3, 3, 3, 6, dst, src, len
+ %endmacro
+ 
+ %macro PACK_6CH 8
+-cglobal pack_6ch_%2_to_%1_%3, 2, 8, %6, dst, src, src1, src2, src3, src4, src5, len
++cglobal_au %3, pack_6ch_%2_to_%1_%3, 2, 8, %6, dst, src, src1, src2, src3, src4, src5, len
+ %if ARCH_X86_64
+     mov     lend, r2d
+ %else
+@@ -283,7 +292,7 @@ pack_6ch_%2_to_%1_u_int %+ SUFFIX:
+ %endmacro
+ 
+ %macro UNPACK_6CH 8
+-cglobal unpack_6ch_%2_to_%1_%3, 2, 8, %6, dst, src, dst1, dst2, dst3, dst4, dst5, len
++cglobal_au %3, unpack_6ch_%2_to_%1_%3, 2, 8, %6, dst, src, dst1, dst2, dst3, dst4, dst5, len
+ %if ARCH_X86_64
+     mov     lend, r2d
+ %else
+@@ -358,7 +367,7 @@ unpack_6ch_%2_to_%1_u_int %+ SUFFIX:
+ %define PACK_8CH_GPRS (10 * ARCH_X86_64) + ((6 + HAVE_ALIGNED_STACK) * ARCH_X86_32)
+ 
+ %macro PACK_8CH 8
+-cglobal pack_8ch_%2_to_%1_%3, 2, PACK_8CH_GPRS, %6, ARCH_X86_32*48, dst, src, len, src1, src2, src3, src4, src5, src6, src7
++cglobal_au %3, pack_8ch_%2_to_%1_%3, 2, PACK_8CH_GPRS, %6, ARCH_X86_32*48, dst, src, len, src1, src2, src3, src4, src5, src6, src7
+     mov     dstq, [dstq]
+ %if ARCH_X86_32
+     DEFINE_ARGS dst, src, src2, src3, src4, src5, src6

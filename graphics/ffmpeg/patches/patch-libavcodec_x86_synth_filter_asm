@@ -1,0 +1,14 @@
+x86: add Indirect Branch Tracking (IBT) support
+
+Index: libavcodec/x86/synth_filter.asm
+--- libavcodec/x86/synth_filter.asm.orig
++++ libavcodec/x86/synth_filter.asm
+@@ -111,7 +111,7 @@ SECTION .text
+ ;                                  const float window[512], float out[32],
+ ;                                  intptr_t offset, float scale)
+ %macro SYNTH_FILTER 0
+-cglobal synth_filter_inner, 0, 6 + 4 * ARCH_X86_64, 7 + 6 * ARCH_X86_64, \
++cglobal_noendbr synth_filter_inner, 0, 6 + 4 * ARCH_X86_64, 7 + 6 * ARCH_X86_64, \
+                               synth_buf, synth_buf2, window, out, off, scale
+ %define scale m0
+ %if ARCH_X86_32 || WIN64

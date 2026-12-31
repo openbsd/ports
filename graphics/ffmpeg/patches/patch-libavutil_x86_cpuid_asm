@@ -1,0 +1,23 @@
+x86: add Indirect Branch Tracking (IBT) support
+
+Index: libavutil/x86/cpuid.asm
+--- libavutil/x86/cpuid.asm.orig
++++ libavutil/x86/cpuid.asm
+@@ -28,7 +28,7 @@ SECTION .text
+ ;-----------------------------------------------------------------------------
+ ; void ff_cpu_cpuid(int index, int *eax, int *ebx, int *ecx, int *edx)
+ ;-----------------------------------------------------------------------------
+-cglobal cpu_cpuid, 5,7
++cglobal_noendbr cpu_cpuid, 5,7
+     push rbx
+     push  r4
+     push  r3
+@@ -51,7 +51,7 @@ cglobal cpu_cpuid, 5,7
+ ;-----------------------------------------------------------------------------
+ ; void ff_cpu_xgetbv(int op, int *eax, int *edx)
+ ;-----------------------------------------------------------------------------
+-cglobal cpu_xgetbv, 3,7
++cglobal_noendbr cpu_xgetbv, 3,7
+     push  r2
+     push  r1
+     mov  ecx, r0d

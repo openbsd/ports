@@ -1,0 +1,19 @@
+x86: add Indirect Branch Tracking (IBT) support
+
+Index: libavfilter/x86/vf_threshold.asm
+--- libavfilter/x86/vf_threshold.asm.orig
++++ libavfilter/x86/vf_threshold.asm
+@@ -27,11 +27,11 @@ SECTION .text
+ ;%1 depth (8 or 16) ; %2 b or w
+ %macro THRESHOLD 2
+ %if ARCH_X86_64
+-cglobal threshold%1, 10, 13, 5, in, threshold, min, max, out, ilinesize, tlinesize, flinesize, slinesize, olinesize, w, h, x
++cglobal_noendbr threshold%1, 10, 13, 5, in, threshold, min, max, out, ilinesize, tlinesize, flinesize, slinesize, olinesize, w, h, x
+     mov             wd, dword wm
+     mov             hd, dword hm
+ %else
+-cglobal threshold%1, 5, 7, 5, in, threshold, min, max, out, w, x
++cglobal_noendbr threshold%1, 5, 7, 5, in, threshold, min, max, out, w, x
+     mov             wd, r10m
+ %define     ilinesizeq  r5mp
+ %define     tlinesizeq  r6mp

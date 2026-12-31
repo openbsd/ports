@@ -1,0 +1,23 @@
+x86: add Indirect Branch Tracking (IBT) support
+
+Index: libavfilter/x86/vf_gradfun.asm
+--- libavfilter/x86/vf_gradfun.asm.orig
++++ libavfilter/x86/vf_gradfun.asm
+@@ -28,7 +28,7 @@ pw_ff: times 8 dw 0xFF
+ SECTION .text
+ 
+ INIT_XMM ssse3
+-cglobal gradfun_filter_line, 6, 6, 8
++cglobal_noendbr gradfun_filter_line, 6, 6, 8
+     movd       m5, r4d
+     pxor       m7, m7
+     pshuflw    m5, m5, 0
+@@ -59,7 +59,7 @@ cglobal gradfun_filter_line, 6, 6, 8
+     RET
+ 
+ %macro BLUR_LINE 1
+-cglobal gradfun_blur_line_%1, 6, 6, 8
++cglobal_noendbr gradfun_blur_line_%1, 6, 6, 8
+     mova        m7, [pw_ff]
+ .loop:
+     %1          m0, [r4+r0]

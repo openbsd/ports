@@ -1,0 +1,41 @@
+x86: add Indirect Branch Tracking (IBT) support
+
+Index: libavcodec/x86/rv40dsp.asm
+--- libavcodec/x86/rv40dsp.asm.orig
++++ libavcodec/x86/rv40dsp.asm
+@@ -103,7 +103,7 @@ SECTION .text
+ %endmacro
+ 
+ %macro FILTER_V 1
+-cglobal %1_rv40_qpel_v, 6,6+npicregs,12, dst, dststride, src, srcstride, height, my, picreg
++cglobal_noendbr %1_rv40_qpel_v, 6,6+npicregs,12, dst, dststride, src, srcstride, height, my, picreg
+ %if PIC
+     lea  picregq, [sixtap_filter_v_m]
+ %endif
+@@ -174,7 +174,7 @@ cglobal %1_rv40_qpel_v, 6,6+npicregs,12, dst, dststrid
+ %endmacro
+ 
+ %macro FILTER_H  1
+-cglobal %1_rv40_qpel_h, 6, 6+npicregs, 12, dst, dststride, src, srcstride, height, mx, picreg
++cglobal_noendbr %1_rv40_qpel_h, 6, 6+npicregs, 12, dst, dststride, src, srcstride, height, mx, picreg
+ %if PIC
+     lea  picregq, [sixtap_filter_v_m]
+ %endif
+@@ -237,7 +237,7 @@ FILTER_V  put
+ FILTER_V  avg
+ 
+ %macro FILTER_SSSE3 1
+-cglobal %1_rv40_qpel_v, 6,6+npicregs,8, dst, dststride, src, srcstride, height, my, picreg
++cglobal_noendbr %1_rv40_qpel_v, 6,6+npicregs,8, dst, dststride, src, srcstride, height, my, picreg
+ %if PIC
+     lea  picregq, [sixtap_filter_hb_m]
+ %endif
+@@ -282,7 +282,7 @@ cglobal %1_rv40_qpel_v, 6,6+npicregs,8, dst, dststride
+     jg       .nextrow
+     RET
+ 
+-cglobal %1_rv40_qpel_h, 6,6+npicregs,8, dst, dststride, src, srcstride, height, mx, picreg
++cglobal_noendbr %1_rv40_qpel_h, 6,6+npicregs,8, dst, dststride, src, srcstride, height, mx, picreg
+ %if PIC
+     lea  picregq, [sixtap_filter_hb_m]
+ %endif

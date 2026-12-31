@@ -1,0 +1,56 @@
+x86: add Indirect Branch Tracking (IBT) support
+
+Index: libavcodec/x86/qpeldsp.asm
+--- libavcodec/x86/qpeldsp.asm.orig
++++ libavcodec/x86/qpeldsp.asm
+@@ -52,7 +52,7 @@ SECTION .text
+ %macro PUT_NO_RND_PIXELS_L2 1
+ ; void ff_put_no_rnd_pixels8x8_l2(uint8_t *dst, const uint8_t *src1, const uint8_t *src2,
+ ;                                 ptrdiff_t dstStride, ptrdiff_t src1Stride)
+-cglobal put_no_rnd_pixels%1x%1_l2, 5,6,5
++cglobal_noendbr put_no_rnd_pixels%1x%1_l2, 5,6,5
+     pcmpeqb      m4, m4
+     mov         r5d, %1
+ .loop:
+@@ -120,9 +120,9 @@ PUT_NO_RND_PIXELS_L2 16
+ 
+ %macro MPEG4_QPEL16_H_LOWPASS 1-2 ""
+ %ifidn %2, l2
+-cglobal mpeg4_%1_qpel16_h_lowpass_l2, 6, 6, 8+UNIX64, dst, src, dstride, srcstride, h, offset
++cglobal_noendbr mpeg4_%1_qpel16_h_lowpass_l2, 6, 6, 8+UNIX64, dst, src, dstride, srcstride, h, offset
+ %else
+-cglobal mpeg4_%1_qpel16_h_lowpass, 5, 5, 8, dst, src, dstride, srcstride, h
++cglobal_noendbr mpeg4_%1_qpel16_h_lowpass, 5, 5, 8, dst, src, dstride, srcstride, h
+ %endif
+     mova         m7, [coeff16_0]
+ %define PW_FF m1
+@@ -193,9 +193,9 @@ MPEG4_QPEL16_H_LOWPASS put_no_rnd, l2
+ 
+ %macro MPEG4_QPEL8_H_LOWPASS 1-2 ""
+ %ifidn %2, l2
+-cglobal mpeg4_%1_qpel8_h_lowpass_l2, 6, 6, 8+2*ARCH_X86_64+UNIX64, dst, src, dstride, srcstride, h, offset
++cglobal_noendbr mpeg4_%1_qpel8_h_lowpass_l2, 6, 6, 8+2*ARCH_X86_64+UNIX64, dst, src, dstride, srcstride, h, offset
+ %else
+-cglobal mpeg4_%1_qpel8_h_lowpass, 5, 5, 8+2*ARCH_X86_64, dst, src, dstride, srcstride, h
++cglobal_noendbr mpeg4_%1_qpel8_h_lowpass, 5, 5, 8+2*ARCH_X86_64, dst, src, dstride, srcstride, h
+ %endif
+     mova         m4, [PW_ROUND]
+     mova         m5, [coeff8_0]
+@@ -291,7 +291,7 @@ MPEG4_QPEL8_H_LOWPASS put_no_rnd, l2
+ %endmacro
+ 
+ %macro MPEG4_QPEL16_V_LOWPASS 1
+-cglobal mpeg4_%1_qpel16_v_lowpass, 4, 6, 7, 544
++cglobal_noendbr mpeg4_%1_qpel16_v_lowpass, 4, 6, 7, 544
+     mov         r4d, 17
+     mov          r5, rsp
+     pxor         m4, m4
+@@ -359,7 +359,7 @@ cglobal mpeg4_%1_qpel16_v_lowpass, 4, 6, 7, 544
+ %endmacro
+ 
+ %macro MPEG4_QPEL8_V_LOWPASS 1
+-cglobal mpeg4_%1_qpel8_v_lowpass, 4, 6, 7, 144
++cglobal_noendbr mpeg4_%1_qpel8_v_lowpass, 4, 6, 7, 144
+     mov         r4d, 9
+     mov          r5, rsp
+     pxor         m2, m2

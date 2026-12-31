@@ -1,0 +1,23 @@
+x86: add Indirect Branch Tracking (IBT) support
+
+Index: libavfilter/x86/vf_idetdsp.asm
+--- libavfilter/x86/vf_idetdsp.asm.orig
++++ libavfilter/x86/vf_idetdsp.asm
+@@ -40,7 +40,7 @@ SECTION .text
+ %endmacro
+ 
+ %macro IDET_FILTER_LINE_16BIT 0
+-cglobal idet_filter_line_16bit, 4, 5, 8, a, b, c, width, index
++cglobal_noendbr idet_filter_line_16bit, 4, 5, 8, a, b, c, width, index
+     xor       indexq, indexq
+ %define m_zero m1
+ %define m_sum  m0
+@@ -88,7 +88,7 @@ IDET_FILTER_LINE_16BIT
+ ; SSE2 8-bit implementation that does 16-bytes at a time:
+ 
+ %macro IDET_FILTER_LINE 0
+-cglobal idet_filter_line, 4, 6, 7, a, b, c, width, index, total
++cglobal_noendbr idet_filter_line, 4, 6, 7, a, b, c, width, index, total
+     xor       indexq, indexq
+     pxor      m0, m0
+     pxor      m1, m1

@@ -1,0 +1,32 @@
+x86: add Indirect Branch Tracking (IBT) support
+
+Index: libavcodec/x86/cavs_qpel.asm
+--- libavcodec/x86/cavs_qpel.asm.orig
++++ libavcodec/x86/cavs_qpel.asm
+@@ -52,7 +52,7 @@ cglobal %1_cavs_qpel8_mc20, 3,4,6
+     jmp         %1_cavs_qpel8_h_after_prologue
+ 
+ ; ff_put_cavs_qpel8_h(uint8_t *dst, const uint8_t *src, ptrdiff_t stride, int h)
+-cglobal %1_cavs_qpel8_h, 4,4,6
++cglobal_noendbr %1_cavs_qpel8_h, 4,4,6
+ %1_cavs_qpel8_h_after_prologue:
+     mova         m3, [pw_4]
+     mova         m4, [pw_5]
+@@ -109,7 +109,7 @@ cglobal %1_cavs_qpel8_mc02, 3,4,8
+     jmp         %1_cavs_qpel8_v2_after_prologue
+ 
+ ; ff_put_cavs_qpel8_v2(uint8_t *dst, const uint8_t *src, ptrdiff_t stride, int h)
+-cglobal %1_cavs_qpel8_v2, 4,4,8
++cglobal_noendbr %1_cavs_qpel8_v2, 4,4,8
+ %1_cavs_qpel8_v2_after_prologue:
+     movh         m1, [r1]
+     sub          r1, r2
+@@ -171,7 +171,7 @@ cglobal %1_cavs_qpel8_mc03, 3,4,8+4*ARCH_X86_64
+     jmp         %1_cavs_qpel8_v3_after_prologue
+ 
+ ; ff_put_cavs_qpel8_v3(uint8_t *dst, const uint8_t *src, ptrdiff_t stride, int h)
+-cglobal %1_cavs_qpel8_v3, 4,4,8+4*ARCH_X86_64
++cglobal_noendbr %1_cavs_qpel8_v3, 4,4,8+4*ARCH_X86_64
+ %1_cavs_qpel8_v3_after_prologue:
+     movh         m1, [r1]
+     movh         m2, [r1+r2]

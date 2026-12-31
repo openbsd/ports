@@ -1,0 +1,89 @@
+x86: add Indirect Branch Tracking (IBT) support
+
+Index: libavcodec/x86/vp9mc_16bpp.asm
+--- libavcodec/x86/vp9mc_16bpp.asm.orig
++++ libavcodec/x86/vp9mc_16bpp.asm
+@@ -31,7 +31,7 @@ cextern pw_4095
+ SECTION .text
+ 
+ %macro filter_h4_fn 1-2 12
+-cglobal vp9_%1_8tap_1d_h_4_10, 6, 6, %2, dst, dstride, src, sstride, h, filtery
++cglobal_noendbr vp9_%1_8tap_1d_h_4_10, 6, 6, %2, dst, dstride, src, sstride, h, filtery
+     mova        m5, [pw_1023]
+ .body:
+ %if notcpuflag(sse4) && ARCH_X86_64
+@@ -102,7 +102,7 @@ cglobal vp9_%1_8tap_1d_h_4_10, 6, 6, %2, dst, dstride,
+     jg .loop
+     RET
+ 
+-cglobal vp9_%1_8tap_1d_h_4_12, 6, 6, %2, dst, dstride, src, sstride, h, filtery
++cglobal_noendbr vp9_%1_8tap_1d_h_4_12, 6, 6, %2, dst, dstride, src, sstride, h, filtery
+     mova        m5, [pw_4095]
+     jmp mangle(private_prefix %+ _ %+ vp9_%1_8tap_1d_h_4_10 %+ SUFFIX).body
+ %endmacro
+@@ -113,7 +113,7 @@ filter_h4_fn avg
+ 
+ %macro filter_h_fn 1-2 12
+ %assign %%px mmsize/2
+-cglobal vp9_%1_8tap_1d_h_ %+ %%px %+ _10, 6, 6, %2, dst, dstride, src, sstride, h, filtery
++cglobal_noendbr vp9_%1_8tap_1d_h_ %+ %%px %+ _10, 6, 6, %2, dst, dstride, src, sstride, h, filtery
+     mova        m5, [pw_1023]
+ .body:
+ %if notcpuflag(sse4) && ARCH_X86_64
+@@ -192,7 +192,7 @@ cglobal vp9_%1_8tap_1d_h_ %+ %%px %+ _10, 6, 6, %2, ds
+     jg .loop
+     RET
+ 
+-cglobal vp9_%1_8tap_1d_h_ %+ %%px %+ _12, 6, 6, %2, dst, dstride, src, sstride, h, filtery
++cglobal_noendbr vp9_%1_8tap_1d_h_ %+ %%px %+ _12, 6, 6, %2, dst, dstride, src, sstride, h, filtery
+     mova        m5, [pw_4095]
+     jmp mangle(private_prefix %+ _ %+ vp9_%1_8tap_1d_h_ %+ %%px %+ _10 %+ SUFFIX).body
+ %endmacro
+@@ -208,9 +208,9 @@ filter_h_fn avg
+ 
+ %macro filter_v4_fn 1-2 12
+ %if ARCH_X86_64
+-cglobal vp9_%1_8tap_1d_v_4_10, 6, 8, %2, dst, dstride, src, sstride, h, filtery, src4, sstride3
++cglobal_noendbr vp9_%1_8tap_1d_v_4_10, 6, 8, %2, dst, dstride, src, sstride, h, filtery, src4, sstride3
+ %else
+-cglobal vp9_%1_8tap_1d_v_4_10, 4, 7, %2, dst, dstride, src, sstride, filtery, src4, sstride3
++cglobal_noendbr vp9_%1_8tap_1d_v_4_10, 4, 7, %2, dst, dstride, src, sstride, filtery, src4, sstride3
+     mov   filteryq, r5mp
+ %define hd r4mp
+ %endif
+@@ -292,9 +292,9 @@ cglobal vp9_%1_8tap_1d_v_4_10, 4, 7, %2, dst, dstride,
+     RET
+ 
+ %if ARCH_X86_64
+-cglobal vp9_%1_8tap_1d_v_4_12, 6, 8, %2, dst, dstride, src, sstride, h, filtery, src4, sstride3
++cglobal_noendbr vp9_%1_8tap_1d_v_4_12, 6, 8, %2, dst, dstride, src, sstride, h, filtery, src4, sstride3
+ %else
+-cglobal vp9_%1_8tap_1d_v_4_12, 4, 7, %2, dst, dstride, src, sstride, filtery, src4, sstride3
++cglobal_noendbr vp9_%1_8tap_1d_v_4_12, 4, 7, %2, dst, dstride, src, sstride, filtery, src4, sstride3
+     mov   filteryq, r5mp
+ %endif
+     mova        m5, [pw_4095]
+@@ -308,9 +308,9 @@ filter_v4_fn avg
+ %macro filter_v_fn 1-2 13
+ %assign %%px mmsize/2
+ %if ARCH_X86_64
+-cglobal vp9_%1_8tap_1d_v_ %+ %%px %+ _10, 6, 8, %2, dst, dstride, src, sstride, h, filtery, src4, sstride3
++cglobal_noendbr vp9_%1_8tap_1d_v_ %+ %%px %+ _10, 6, 8, %2, dst, dstride, src, sstride, h, filtery, src4, sstride3
+ %else
+-cglobal vp9_%1_8tap_1d_v_ %+ %%px %+ _10, 4, 7, %2, dst, dstride, src, sstride, filtery, src4, sstride3
++cglobal_noendbr vp9_%1_8tap_1d_v_ %+ %%px %+ _10, 4, 7, %2, dst, dstride, src, sstride, filtery, src4, sstride3
+     mov   filteryq, r5mp
+ %define hd r4mp
+ %endif
+@@ -411,9 +411,9 @@ cglobal vp9_%1_8tap_1d_v_ %+ %%px %+ _10, 4, 7, %2, ds
+     RET
+ 
+ %if ARCH_X86_64
+-cglobal vp9_%1_8tap_1d_v_ %+ %%px %+ _12, 6, 8, %2, dst, dstride, src, sstride, h, filtery, src4, sstride3
++cglobal_noendbr vp9_%1_8tap_1d_v_ %+ %%px %+ _12, 6, 8, %2, dst, dstride, src, sstride, h, filtery, src4, sstride3
+ %else
+-cglobal vp9_%1_8tap_1d_v_ %+ %%px %+ _12, 4, 7, %2, dst, dstride, src, sstride, filtery, src4, sstride3
++cglobal_noendbr vp9_%1_8tap_1d_v_ %+ %%px %+ _12, 4, 7, %2, dst, dstride, src, sstride, filtery, src4, sstride3
+     mov   filteryq, r5mp
+ %endif
+     mova        m5, [pw_4095]

@@ -1,0 +1,14 @@
+x86: add Indirect Branch Tracking (IBT) support
+
+Index: libswscale/x86/yuv_2_rgb.asm
+--- libswscale/x86/yuv_2_rgb.asm.orig
++++ libswscale/x86/yuv_2_rgb.asm
+@@ -106,7 +106,7 @@ SECTION .text
+ %define vr_coff  m15
+ %endif ; ARCH_X86_32/64
+ 
+-cglobal %1_420_%2%3, GPR_num, GPR_num, reg_num, parameters
++cglobal_noendbr %1_420_%2%3, GPR_num, GPR_num, reg_num, parameters
+ 
+ %if ARCH_X86_64
+     movsxd indexq, indexd

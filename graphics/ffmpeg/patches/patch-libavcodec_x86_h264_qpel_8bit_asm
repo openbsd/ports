@@ -1,0 +1,190 @@
+x86: add Indirect Branch Tracking (IBT) support
+
+Index: libavcodec/x86/h264_qpel_8bit.asm
+--- libavcodec/x86/h264_qpel_8bit.asm.orig
++++ libavcodec/x86/h264_qpel_8bit.asm
+@@ -73,7 +73,7 @@ cglobal avg_pixels4, 3,4
+ ;                                     ptrdiff_t stride)
+ %macro PIXELS4_L2 1
+ %define OP op_%1h
+-cglobal %1_pixels4x4_l2, 4,4
++cglobal_noendbr %1_pixels4x4_l2, 4,4
+     mova         m0, [r1]
+     mova         m1, [r1+r3]
+     lea          r1, [r1+2*r3]
+@@ -96,7 +96,7 @@ PIXELS4_L2 put
+ PIXELS4_L2 avg
+ 
+ %macro QPEL4_H_LOWPASS_OP 1
+-cglobal %1_h264_qpel4_h_lowpass, 4,5 ; dst, src, dstStride, srcStride
++cglobal_noendbr %1_h264_qpel4_h_lowpass, 4,5 ; dst, src, dstStride, srcStride
+     pxor          m7, m7
+     mova          m4, [pw_5]
+     mova          m5, [pw_16]
+@@ -137,7 +137,7 @@ QPEL4_H_LOWPASS_OP put
+ QPEL4_H_LOWPASS_OP avg
+ 
+ %macro QPEL8_H_LOWPASS_OP_XMM 1
+-cglobal %1_h264_qpel8_h_lowpass, 4,5,8 ; dst, src, dstStride, srcStride
++cglobal_noendbr %1_h264_qpel8_h_lowpass, 4,5,8 ; dst, src, dstStride, srcStride
+     mov          r4d, 8
+     pxor          m7, m7
+     mova          m6, [pw_5]
+@@ -179,7 +179,7 @@ QPEL8_H_LOWPASS_OP_XMM avg
+ 
+ 
+ %macro QPEL4_H_LOWPASS_L2_OP 1
+-cglobal %1_h264_qpel4_h_lowpass_l2, 5,6 ; dst, src, src2, dstStride, srcStride
++cglobal_noendbr %1_h264_qpel4_h_lowpass_l2, 5,6 ; dst, src, src2, dstStride, srcStride
+     pxor          m7, m7
+     mova          m4, [pw_5]
+     mova          m5, [pw_16]
+@@ -224,7 +224,7 @@ QPEL4_H_LOWPASS_L2_OP avg
+ 
+ 
+ %macro QPEL8_H_LOWPASS_L2_OP 1
+-cglobal %1_h264_qpel8_h_lowpass_l2, 5,6,6 ; dst, src, src2, dstStride, srcStride
++cglobal_noendbr %1_h264_qpel8_h_lowpass_l2, 5,6,6 ; dst, src, src2, dstStride, srcStride
+     mova          m3, [pw_16]
+     mov          r5d, 8
+     pxor          m5, m5
+@@ -270,11 +270,11 @@ QPEL8_H_LOWPASS_L2_OP avg
+ 
+ %macro QPEL16_H_LOWPASS_L2 1
+ %if ARCH_X86_64
+-cglobal %1_h264_qpel16_h_lowpass_l2, 5,6,9 ; dst, src, src2, dstStride, srcStride
++cglobal_noendbr %1_h264_qpel16_h_lowpass_l2, 5,6,9 ; dst, src, src2, dstStride, srcStride
+     mova          m8, [pw_16]
+ %define PW_16 m8
+ %else
+-cglobal %1_h264_qpel16_h_lowpass_l2, 5,6,8 ; dst, src, src2, dstStride, srcStride
++cglobal_noendbr %1_h264_qpel16_h_lowpass_l2, 5,6,8 ; dst, src, src2, dstStride, srcStride
+ %define PW_16 [pw_16]
+ %endif
+     mov          r5d, 16
+@@ -341,7 +341,7 @@ QPEL16_H_LOWPASS_L2 avg
+ 
+ 
+ %macro QPEL8_H_LOWPASS_L2_OP_XMM 1
+-cglobal %1_h264_qpel8_h_lowpass_l2, 5,6,8 ; dst, src, src2, dstStride, src2Stride
++cglobal_noendbr %1_h264_qpel8_h_lowpass_l2, 5,6,8 ; dst, src, src2, dstStride, src2Stride
+     mov          r5d, 8
+     pxor          m7, m7
+     mova          m6, [pw_5]
+@@ -414,7 +414,7 @@ QPEL8_H_LOWPASS_L2_OP_XMM avg
+ %endmacro
+ 
+ %macro QPEL4_V_LOWPASS_OP 1
+-cglobal %1_h264_qpel4_v_lowpass, 4,4 ; dst, src, dstStride, srcStride
++cglobal_noendbr %1_h264_qpel4_v_lowpass, 4,4 ; dst, src, dstStride, srcStride
+     sub           r1, r3
+     sub           r1, r3
+     pxor          m7, m7
+@@ -445,7 +445,7 @@ QPEL4_V_LOWPASS_OP avg
+ 
+ 
+ %macro QPEL8OR16_V_LOWPASS_OP 1
+-cglobal %1_h264_qpel8or16_v_lowpass, 5,5,8 ; dst, src, dstStride, srcStride, h
++cglobal_noendbr %1_h264_qpel8or16_v_lowpass, 5,5,8 ; dst, src, dstStride, srcStride, h
+     sub           r1, r3
+     sub           r1, r3
+     pxor          m7, m7
+@@ -515,7 +515,7 @@ QPEL8OR16_V_LOWPASS_OP avg
+ %endmacro
+ 
+ INIT_MMX mmxext
+-cglobal put_h264_qpel4_hv_lowpass_v, 3,5 ; src, tmp, srcStride
++cglobal_noendbr put_h264_qpel4_hv_lowpass_v, 3,5 ; src, tmp, srcStride
+     mov          r4d, 3
+     mov           r3, r0
+     pxor          m7, m7
+@@ -545,7 +545,7 @@ cglobal put_h264_qpel4_hv_lowpass_v, 3,5 ; src, tmp, s
+     RET
+ 
+ %macro QPEL4_HV1_LOWPASS_OP 1
+-cglobal %1_h264_qpel4_hv_lowpass_h, 3,4 ; tmp, dst, dstStride
++cglobal_noendbr %1_h264_qpel4_hv_lowpass_h, 3,4 ; tmp, dst, dstStride
+     mov          r3d, 4
+ .loop:
+     mova          m0, [r0]
+@@ -575,7 +575,7 @@ QPEL4_HV1_LOWPASS_OP put
+ QPEL4_HV1_LOWPASS_OP avg
+ 
+ INIT_XMM sse2
+-cglobal put_h264_qpel8or16_hv1_lowpass_op, 4,4,8 ; src, tmp, srcStride, size
++cglobal_noendbr put_h264_qpel8or16_hv1_lowpass_op, 4,4,8 ; src, tmp, srcStride, size
+     pxor          m7, m7
+     movh          m0, [r0]
+     movh          m1, [r0+r2]
+@@ -631,7 +631,7 @@ cglobal put_h264_qpel8or16_hv1_lowpass_op, 4,4,8 ; src
+ %endmacro
+ 
+ %macro QPEL8AND16_HV2_LOWPASS_OP 1
+-cglobal %1_h264_qpel8_hv2_lowpass, 3,4,6 ; dst, tmp, dstStride
++cglobal_noendbr %1_h264_qpel8_hv2_lowpass, 3,4,6 ; dst, tmp, dstStride
+     mov          r3d, 8
+ .loop:
+     HV2_LOWPASS   m0, 0
+@@ -643,7 +643,7 @@ cglobal %1_h264_qpel8_hv2_lowpass, 3,4,6 ; dst, tmp, d
+     jne        .loop
+     RET
+ 
+-cglobal %1_h264_qpel16_hv2_lowpass, 3,4,6 ; dst, tmp, dstStride
++cglobal_noendbr %1_h264_qpel16_hv2_lowpass, 3,4,6 ; dst, tmp, dstStride
+     mov          r3d, 16
+ .loop:
+     HV2_LOWPASS   m0, 0
+@@ -662,7 +662,7 @@ QPEL8AND16_HV2_LOWPASS_OP put
+ QPEL8AND16_HV2_LOWPASS_OP avg
+ 
+ %macro QPEL8OR16_HV2_LOWPASS_OP_XMM 1
+-cglobal %1_h264_qpel8_hv2_lowpass, 3,4,6 ; dst, tmp, dstStride
++cglobal_noendbr %1_h264_qpel8_hv2_lowpass, 3,4,6 ; dst, tmp, dstStride
+     mov          r3d, 8
+ .loop:
+     mova          m1, [r1+16]
+@@ -694,7 +694,7 @@ cglobal %1_h264_qpel8_hv2_lowpass, 3,4,6 ; dst, tmp, d
+     jne        .loop
+     RET
+ 
+-cglobal %1_h264_qpel16_hv2_lowpass, 3,4,8 ; dst, tmp, dstStride
++cglobal_noendbr %1_h264_qpel16_hv2_lowpass, 3,4,8 ; dst, tmp, dstStride
+     mov          r3d, 16
+ .loop:
+     mova          m4, [r1+32]
+@@ -753,7 +753,7 @@ QPEL8OR16_HV2_LOWPASS_OP_XMM avg
+ 
+ 
+ %macro PIXELS4_L2_SHIFT5 1
+-cglobal %1_pixels4_l2_shift5,4,4 ; dst, src16, src8, dstStride
++cglobal_noendbr %1_pixels4_l2_shift5,4,4 ; dst, src16, src8, dstStride
+     mova          m0, [r1]
+     mova          m1, [r1+24]
+     psraw         m0, 5
+@@ -783,7 +783,7 @@ PIXELS4_L2_SHIFT5 put
+ PIXELS4_L2_SHIFT5 avg
+ 
+ %macro PIXELS8_L2_SHIFT5 1
+-cglobal %1_pixels8_l2_shift5, 5, 5, 3 ; dst, src16, src8, dstStride
++cglobal_noendbr %1_pixels8_l2_shift5, 5, 5, 3 ; dst, src16, src8, dstStride
+     mov          r4d, 8
+ .loop:
+     movu          m0, [r1]
+@@ -804,7 +804,7 @@ cglobal %1_pixels8_l2_shift5, 5, 5, 3 ; dst, src16, sr
+ %endmacro
+ 
+ %macro PIXELS16_L2_SHIFT5 2
+-cglobal %1_pixels%2_l2_shift5, 5, 5, 4 ; dst, src16, src8, dstStride
++cglobal_noendbr %1_pixels%2_l2_shift5, 5, 5, 4 ; dst, src16, src8, dstStride
+     mov          r4d, %2
+ .loop:
+     movu          m0, [r1]
+@@ -838,7 +838,7 @@ PIXELS16_L2_SHIFT5 avg, 16
+ 
+ %if ARCH_X86_64
+ %macro QPEL16_H_LOWPASS_L2_OP 1
+-cglobal %1_h264_qpel16_h_lowpass_l2, 5, 6, 16 ; dst, src, src2, dstStride, src2Stride
++cglobal_noendbr %1_h264_qpel16_h_lowpass_l2, 5, 6, 16 ; dst, src, src2, dstStride, src2Stride
+     mov          r5d, 16
+     pxor         m15, m15
+     mova         m14, [pw_5]

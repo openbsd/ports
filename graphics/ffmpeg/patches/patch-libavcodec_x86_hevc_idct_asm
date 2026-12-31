@@ -1,0 +1,32 @@
+x86: add Indirect Branch Tracking (IBT) support
+
+Index: libavcodec/x86/hevc/idct.asm
+--- libavcodec/x86/hevc/idct.asm.orig
++++ libavcodec/x86/hevc/idct.asm
+@@ -557,7 +557,7 @@ cglobal hevc_transform_4x4_luma_%1, 1, 1, 6, coeffs
+ %endmacro
+ 
+ %macro TRANSPOSE_8x8 0
+-cglobal hevc_idct_transpose_8x8, 0, 0, 0
++cglobal_noendbr hevc_idct_transpose_8x8, 0, 0, 0
+     ; M1 M2 ^T = M1^t M3^t
+     ; M3 M4      M2^t M4^t
+ 
+@@ -659,7 +659,7 @@ cglobal hevc_idct_8x8_%1, 1, 1, 8, coeffs
+ %endmacro
+ 
+ %macro TRANSPOSE_16x16 0
+-cglobal hevc_idct_transpose_16x16, 0, 0, 0
++cglobal_noendbr hevc_idct_transpose_16x16, 0, 0, 0
+ ; M1  M2  M3  M4 ^T      m1 m5 m9  m13   M_i^T = m_i
+ ; M5  M6  M7  M8    -->  m2 m6 m10 m14
+ ; M9  M10 M11 M12        m3 m7 m11 m15
+@@ -784,7 +784,7 @@ cglobal hevc_idct_16x16_%1, 1, 2, 16, coeffs
+ %endmacro
+ 
+ %macro TRANSPOSE_32x32 0
+-cglobal hevc_idct_transpose_32x32, 0, 0, 0
++cglobal_noendbr hevc_idct_transpose_32x32, 0, 0, 0
+     ; M0  M1 ... M7
+     ; M8         M15
+     ;
