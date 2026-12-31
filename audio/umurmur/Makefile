@@ -2,7 +2,7 @@ COMMENT =		minimalistic Mumble server
 
 GH_ACCOUNT =		umurmur
 GH_PROJECT =		umurmur
-GH_TAGNAME =		v0.5.1
+GH_TAGNAME =		v0.6.0
 
 CATEGORIES =		audio
 
@@ -14,12 +14,12 @@ MAINTAINER =		Andrew Kloet <andrew@kloet.net>
 PERMIT_PACKAGE =	Yes
 
 # uses pledge() and unveil()
-WANTLIB =		c config crypto protobuf-c>=1.0 ssl
+WANTLIB =		c config crypto protobuf-c ssl
 
 MODULES =		devel/cmake
 
 LIB_DEPENDS =		devel/libconfig \
-			devel/protobuf-c>=1.0.1
+			devel/protobuf-c
 
 SEPARATE_BUILD =	Yes
 
