@@ -1,6 +1,6 @@
 COMMENT=		read and post Usenet articles
 
-DIST_TUPLE=		gnome GNOME pan v0.164 .
+DIST_TUPLE=		gnome GNOME pan v0.165 .
 
 CATEGORIES=		news x11
 
