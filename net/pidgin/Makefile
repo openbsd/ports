@@ -5,6 +5,7 @@ COMMENT-bonjour= Bonjour protocol support for libpurple
 
 VERSION=	2.14.14
 REVISION=	1
+REVISION-libpurple= 2
 DISTNAME=	pidgin-${VERSION}
 PKGNAME-main=	pidgin-${VERSION}
 PKGNAME-finch=	finch-${VERSION}
