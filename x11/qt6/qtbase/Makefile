@@ -13,7 +13,7 @@ PKGNAME-global =	qt6-global-${VERSION}
 PKGNAME-psql =		qt6-postgresql-${VERSION}
 PKGNAME-gtk =		qt6-gtk-${VERSION}
 
-REVISION-main =		0
+REVISION-main =		1
 REVISION-mysql =	0
 
 PKG_ARCH-global =	*

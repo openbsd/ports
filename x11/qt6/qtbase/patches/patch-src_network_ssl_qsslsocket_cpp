@@ -1,0 +1,17 @@
+Fix fault in the certificate check of QSslSocket
+Index: src/network/ssl/qsslsocket.cpp
+--- src/network/ssl/qsslsocket.cpp.orig
++++ src/network/ssl/qsslsocket.cpp
+@@ -3034,6 +3034,12 @@ bool QSslSocketPrivate::isMatchingHostname(const QSslC
+     }
+ 
+     const QString lowerPeerName = QString::fromLatin1(QUrl::toAce(peerName));
++    // toAce() returns an empty string for anything that is not a valid host
++    // name, for example an IPv6 address. It would also do so for a common name
++    // like "Some Company", and the two empty strings would match.
++    if (lowerPeerName.isEmpty())
++        return false;
++
+     const QStringList commonNames = cert.subjectInfo(QSslCertificate::CommonName);
+ 
+     for (const QString &commonName : commonNames) {
