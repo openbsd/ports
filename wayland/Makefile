@@ -16,6 +16,7 @@
      SUBDIR += havoc
      SUBDIR += kanshi
      SUBDIR += labwc
+     SUBDIR += labwc-themes
      SUBDIR += labwc-menu-generator
      SUBDIR += libei
      SUBDIR += libevdev-openbsd
