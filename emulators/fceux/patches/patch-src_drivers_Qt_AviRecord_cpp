@@ -1,9 +1,29 @@
-ffmpeg-9.0
+- ffmpeg 9.0
+- x265 4.4
 
 Index: src/drivers/Qt/AviRecord.cpp
 --- src/drivers/Qt/AviRecord.cpp.orig
 +++ src/drivers/Qt/AviRecord.cpp
-@@ -1094,7 +1094,9 @@ static AVFrame *alloc_picture(enum AVPixelFormat pix_f
+@@ -50,7 +50,18 @@
+ #include "x264.h"
+ #endif
+ #ifdef _USE_X265
++/* x265.h reuses the PIC_STRUCT_* enumerator names of x264.h. */
++#define PIC_STRUCT_AUTO	X265_PIC_STRUCT_AUTO
++#define PIC_STRUCT_TOP_BOTTOM	X265_PIC_STRUCT_TOP_BOTTOM
++#define PIC_STRUCT_BOTTOM_TOP	X265_PIC_STRUCT_BOTTOM_TOP
++#define PIC_STRUCT_TOP_BOTTOM_TOP	X265_PIC_STRUCT_TOP_BOTTOM_TOP
++#define PIC_STRUCT_BOTTOM_TOP_BOTTOM	X265_PIC_STRUCT_BOTTOM_TOP_BOTTOM
+ #include "x265.h"
++#undef PIC_STRUCT_AUTO
++#undef PIC_STRUCT_TOP_BOTTOM
++#undef PIC_STRUCT_BOTTOM_TOP
++#undef PIC_STRUCT_TOP_BOTTOM_TOP
++#undef PIC_STRUCT_BOTTOM_TOP_BOTTOM
+ #endif
+ #ifdef _USE_LIBAV
+ #ifdef __cplusplus
+@@ -1094,7 +1105,9 @@ static AVFrame *alloc_picture(enum AVPixelFormat pix_f
  
  static int initVideoStream( const char *codec_name, OutputStream *ost )
  {
@@ -13,7 +33,7 @@ Index: src/drivers/Qt/AviRecord.cpp
  	const AVCodec *codec;
  	AVCodecContext *c;
  	double fps;
-@@ -1132,6 +1134,13 @@ static int initVideoStream( const char *codec_name, Ou
+@@ -1132,6 +1145,13 @@ static int initVideoStream( const char *codec_name, Ou
  		fprintf( avLogFp, "Error: Could not alloc an video encoding context\n");
  		return -1;
  	}
@@ -27,7 +47,7 @@ Index: src/drivers/Qt/AviRecord.cpp
  	/* Put sample parameters. */
  	c->bit_rate = 400000;
  	c->gop_size = 12; /* emit one intra frame every twelve frames at most */
-@@ -1173,19 +1182,19 @@ static int initVideoStream( const char *codec_name, Ou
+@@ -1173,19 +1193,19 @@ static int initVideoStream( const char *codec_name, Ou
  	//printf("compression_level:%i\n", c->compression_level);
  	//printf("TAG:0x%08X\n", c->codec_tag);
  
@@ -52,7 +72,7 @@ Index: src/drivers/Qt/AviRecord.cpp
  			{
  				printf("CODEC Supports PIX_FMT:%i\n", c->pix_fmt );
  				formatOk = 1;
-@@ -1196,7 +1205,7 @@ static int initVideoStream( const char *codec_name, Ou
+@@ -1196,7 +1216,7 @@ static int initVideoStream( const char *codec_name, Ou
  		{
  			printf("CODEC Does Not Support PIX_FMT:%i\n", c->pix_fmt);
  
@@ -61,7 +81,7 @@ Index: src/drivers/Qt/AviRecord.cpp
  
  			printf("Changing to:%i\n", c->pix_fmt);
  		}
-@@ -1323,8 +1332,9 @@ static AVFrame *alloc_audio_frame(const AVCodecContext
+@@ -1323,8 +1343,9 @@ static AVFrame *alloc_audio_frame(const AVCodecContext
  #if LIBAVUTIL_VERSION_INT >= AV_VERSION_INT(57, 28, 100)
  static int select_audio_channel_layout(const OutputStream *ost, const AVCodec *codec, AVChannelLayout *dst)
  {
@@ -72,7 +92,7 @@ Index: src/drivers/Qt/AviRecord.cpp
  	#if __cplusplus >= 202002L
  	const AVChannelLayout defaultLayout = AV_CHANNEL_LAYOUT_MONO;
  	#else
-@@ -1332,31 +1342,37 @@ static int select_audio_channel_layout(const OutputStr
+@@ -1332,31 +1353,37 @@ static int select_audio_channel_layout(const OutputStr
  	av_channel_layout_from_mask( &defaultLayout, AV_CH_LAYOUT_MONO );
  	#endif
  
@@ -118,7 +138,7 @@ Index: src/drivers/Qt/AviRecord.cpp
  	}
  	return av_channel_layout_copy(dst, best_ch_layout);
  }
-@@ -1364,7 +1380,9 @@ static int select_audio_channel_layout(const OutputStr
+@@ -1364,7 +1391,9 @@ static int select_audio_channel_layout(const OutputStr
  
  static int initAudioStream( const char *codec_name, OutputStream *ost )
  {
@@ -129,7 +149,7 @@ Index: src/drivers/Qt/AviRecord.cpp
  	const AVCodec *codec;
  	AVCodecContext *c;
  
-@@ -1394,6 +1412,20 @@ static int initAudioStream( const char *codec_name, Ou
+@@ -1394,6 +1423,20 @@ static int initAudioStream( const char *codec_name, Ou
  		fprintf( avLogFp, "Could not alloc an audio encoding context\n");
  		return -1;
  	}
@@ -150,7 +170,7 @@ Index: src/drivers/Qt/AviRecord.cpp
  	loadCodecConfig( 1, codec_name, c );
  
  	ost->enc = c;
-@@ -1405,12 +1437,12 @@ static int initAudioStream( const char *codec_name, Ou
+@@ -1405,12 +1448,12 @@ static int initAudioStream( const char *codec_name, Ou
  	{
  		c->sample_fmt  = (AVSampleFormat)ost->sampleFormat;
  
@@ -166,7 +186,7 @@ Index: src/drivers/Qt/AviRecord.cpp
  				{
  					formatOk = true; break;
  				}
-@@ -1418,13 +1450,13 @@ static int initAudioStream( const char *codec_name, Ou
+@@ -1418,13 +1461,13 @@ static int initAudioStream( const char *codec_name, Ou
  			}
  			if ( !formatOk )
  			{
@@ -182,7 +202,7 @@ Index: src/drivers/Qt/AviRecord.cpp
  	}
  
  	// Sample Rate Selection
-@@ -1432,12 +1464,12 @@ static int initAudioStream( const char *codec_name, Ou
+@@ -1432,12 +1475,12 @@ static int initAudioStream( const char *codec_name, Ou
  	{
  		c->sample_rate = ost->sampleRate;
  
@@ -198,7 +218,7 @@ Index: src/drivers/Qt/AviRecord.cpp
  				{
  					formatOk = true; break;
  				}
-@@ -1445,13 +1477,13 @@ static int initAudioStream( const char *codec_name, Ou
+@@ -1445,13 +1488,13 @@ static int initAudioStream( const char *codec_name, Ou
  			}
  			if ( !formatOk )
  			{
@@ -214,7 +234,7 @@ Index: src/drivers/Qt/AviRecord.cpp
  	}
  
  	// Channel Layout Selection
-@@ -2970,8 +3002,10 @@ void LibavOptionsPage::periodicUpdate(void)
+@@ -2970,8 +3013,10 @@ void LibavOptionsPage::periodicUpdate(void)
  //-----------------------------------------------------
  void LibavOptionsPage::initPixelFormatSelect(const char *codec_name)
  {
@@ -225,7 +245,7 @@ Index: src/drivers/Qt/AviRecord.cpp
  	bool formatOk = false;
  
  	c = avcodec_find_encoder_by_name( codec_name );
-@@ -2983,21 +3017,27 @@ void LibavOptionsPage::initPixelFormatSelect(const cha
+@@ -2983,21 +3028,27 @@ void LibavOptionsPage::initPixelFormatSelect(const cha
  	{
  		return;
  	}
@@ -258,7 +278,7 @@ Index: src/drivers/Qt/AviRecord.cpp
  				{
  					videoPixfmt->setCurrentIndex( videoPixfmt->count() - 1 );
  					formatOk = true;
-@@ -3073,8 +3113,9 @@ void LibavOptionsPage::initPixelFormatSelect(const cha
+@@ -3073,8 +3124,9 @@ void LibavOptionsPage::initPixelFormatSelect(const cha
  //-----------------------------------------------------
  void LibavOptionsPage::initSampleFormatSelect( const char *codec_name )
  {
@@ -269,7 +289,7 @@ Index: src/drivers/Qt/AviRecord.cpp
  	bool formatOk = false;
  
  	c = avcodec_find_encoder_by_name( codec_name );
-@@ -3086,20 +3127,26 @@ void LibavOptionsPage::initSampleFormatSelect( const c
+@@ -3086,20 +3138,26 @@ void LibavOptionsPage::initSampleFormatSelect( const c
  	{
  		return;
  	}
@@ -301,7 +321,7 @@ Index: src/drivers/Qt/AviRecord.cpp
  				{
  					audioSamplefmt->setCurrentIndex( audioSamplefmt->count() - 1 );
  					formatOk = true;
-@@ -3116,8 +3163,9 @@ void LibavOptionsPage::initSampleFormatSelect( const c
+@@ -3116,8 +3174,9 @@ void LibavOptionsPage::initSampleFormatSelect( const c
  //-----------------------------------------------------
  void LibavOptionsPage::initSampleRateSelect( const char *codec_name )
  {
@@ -312,7 +332,7 @@ Index: src/drivers/Qt/AviRecord.cpp
  	bool formatOk = false;
  
  	c = avcodec_find_encoder_by_name( codec_name );
-@@ -3129,18 +3177,24 @@ void LibavOptionsPage::initSampleRateSelect( const cha
+@@ -3129,18 +3188,24 @@ void LibavOptionsPage::initSampleRateSelect( const cha
  	{
  		return;
  	}
@@ -342,7 +362,7 @@ Index: src/drivers/Qt/AviRecord.cpp
  			{
  				audioSampleRate->setCurrentIndex( audioSampleRate->count() - 1 );
  				formatOk = true;
-@@ -3156,7 +3210,10 @@ void LibavOptionsPage::initSampleRateSelect( const cha
+@@ -3156,7 +3221,10 @@ void LibavOptionsPage::initSampleRateSelect( const cha
  //-----------------------------------------------------
  void LibavOptionsPage::initChannelLayoutSelect( const char *codec_name )
  {
@@ -354,7 +374,7 @@ Index: src/drivers/Qt/AviRecord.cpp
  	const AVCodec *c;
  	bool formatOk = false;
  
-@@ -3191,10 +3248,16 @@ void LibavOptionsPage::initChannelLayoutSelect( const 
+@@ -3191,10 +3259,16 @@ void LibavOptionsPage::initChannelLayoutSelect( const 
  
  	}
  	#else
@@ -373,7 +393,7 @@ Index: src/drivers/Qt/AviRecord.cpp
  		char layoutDesc[256];
  
  		av_channel_layout_describe(p, layoutDesc, sizeof(layoutDesc));
-@@ -3206,7 +3269,6 @@ void LibavOptionsPage::initChannelLayoutSelect( const 
+@@ -3206,7 +3280,6 @@ void LibavOptionsPage::initChannelLayoutSelect( const 
  			audioChanLayout->setCurrentIndex( audioChanLayout->count() - 1 );
  			formatOk = true;
  		}

@@ -7,7 +7,7 @@ HOMEPAGE =		https://fceux.com/web/home.html
 GH_ACCOUNT =	TASEmulators
 GH_PROJECT =	fceux
 GH_TAGNAME =	v2.6.6
-REVISION =	1
+REVISION =	2
 
 # GPLv2+
 PERMIT_PACKAGE =	Yes
@@ -24,7 +24,8 @@ LIB_DEPENDS =		archivers/libarchive \
 			archivers/minizip \
 			devel/sdl2 \
 			graphics/ffmpeg \
-			multimedia/x264
+			multimedia/x264 \
+			multimedia/x265>=4.4
 
 MODULES =		devel/cmake \
 			lang/lua \
