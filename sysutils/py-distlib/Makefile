@@ -1,6 +1,6 @@
 COMMENT=	distribution utilities
 
-MODPY_DISTV=	0.4.3
+MODPY_DISTV=	0.4.5
 DISTNAME=	distlib-${MODPY_DISTV}
 PKGNAME=	py-${DISTNAME}
 
