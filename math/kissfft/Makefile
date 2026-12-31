@@ -17,6 +17,9 @@ COMPILER =		base-clang ports-gcc
 
 MODULES =		devel/cmake
 
+# needed for tests/
+BUILD_DEPENDS +=	math/fftw3
+
 LIB_DEPENDS =		graphics/png
 
 CONFIGURE_ARGS +=	-DBUILD_SHARED_LIBS=ON \
