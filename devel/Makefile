@@ -764,6 +764,7 @@
      SUBDIR += p5-Devel-ptkdb
      SUBDIR += p5-Dir-Self
      SUBDIR += p5-Directory-Scratch
+     SUBDIR += p5-Dist-Build
      SUBDIR += p5-Dist-CheckConflicts
      SUBDIR += p5-EV
      SUBDIR += p5-Env-PS1
@@ -778,6 +779,8 @@
      SUBDIR += p5-Exporter-Lite
      SUBDIR += p5-Exporter-Tidy
      SUBDIR += p5-Exporter-Tiny
+     SUBDIR += p5-ExtUtils-Builder
+     SUBDIR += p5-ExtUtils-Builder-Compiler
      SUBDIR += p5-ExtUtils-CChecker
      SUBDIR += p5-ExtUtils-Config
      SUBDIR += p5-ExtUtils-CppGuess
