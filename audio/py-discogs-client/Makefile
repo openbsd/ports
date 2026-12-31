@@ -1,6 +1,6 @@
 COMMENT =	Python interface to Discogs website
 
-MODPY_DISTV =	2.8
+MODPY_DISTV =	2.11
 DISTNAME =	python3_discogs_client-${MODPY_DISTV}
 PKGNAME =	py-discogs-client-${MODPY_DISTV}
 CATEGORIES =	audio
