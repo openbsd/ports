@@ -4,6 +4,8 @@ V =		7.42.0
 DISTNAME =	mlt-${V}
 PKGNAME-main =	mlt7-${V}
 PKGNAME-gpl2 =	mlt7-gpl2-${V}
+REVISION-gpl2 =	0
+REVISION-main =	0
 
 CATEGORIES =	multimedia devel
 
@@ -29,8 +31,8 @@ WANTLIB-main += intl m movit pango-1.0 pangoft2-1.0 sox_ng swresample
 WANTLIB-main += swscale vorbis vorbisfile xml2 rnnoise
 
 WANTLIB-gpl2 += ${COMPILER_LIBCXX} GL Qt6Core Qt6Gui Qt6Svg Qt6SvgWidgets
-WANTLIB-gpl2 += Qt6Widgets Qt6Xml exif fftw3 m mlt++-7 mlt-7 pulse
-WANTLIB-gpl2 += pulse-simple samplerate vidstab
+WANTLIB-gpl2 += Qt6Widgets Qt6Xml exif fftw3 m mlt++-7 mlt-7 placebo
+WANTLIB-gpl2 += pulse pulse-simple samplerate vidstab
 
 MULTI_PACKAGES =	-main -gpl2
 
@@ -60,6 +62,7 @@ LIB_DEPENDS-gpl2 =	${BUILD_PKGPATH},-main \
 			audio/libsamplerate \
 			audio/pulseaudio \
 			graphics/libexif \
+			graphics/libplacebo \
 			math/fftw3 \
 			multimedia/libvidstab \
 			x11/qt6/qtsvg
