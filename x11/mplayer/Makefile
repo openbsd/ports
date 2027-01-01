@@ -2,13 +2,11 @@ COMMENT=	movie player supporting many formats
 
 V=		20251123
 FFMPEG_V=	9.1
-REVISION=	8
+REVISION=	9
 DISTNAME=	mplayer-${V}
 CATEGORIES=	x11 multimedia
 SITES=		https://comstyle.com/source/
 EXTRACT_SUFX=	.tar.xz
-
-USE_NOBTCFI=	Yes
 
 HOMEPAGE=	https://www.mplayerhq.hu/
 
@@ -36,7 +34,7 @@ LIB_DEPENDS=	archivers/bzip2 \
 		devel/fribidi \
 		devel/sdl \
 		devel/libdvdread \
-		graphics/ffmpeg>=${FFMPEG_V} \
+		graphics/ffmpeg>=${FFMPEG_V}p0v1 \
 		graphics/giflib \
 		graphics/jpeg \
 		graphics/libmng \
@@ -45,7 +43,7 @@ LIB_DEPENDS=	archivers/bzip2 \
 		multimedia/libbluray \
 		multimedia/libdv \
 		multimedia/libdvdnav \
-		multimedia/x264
+		multimedia/x264>=20250909p0
 
 BUILD_DEPENDS=	audio/ladspa \
 		audio/rtunes \

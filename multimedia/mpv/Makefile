@@ -1,11 +1,9 @@
 COMMENT =		movie player based on MPlayer/mplayer2
 
-USE_NOBTCFI =		Yes
-
 GH_ACCOUNT =		mpv-player
 GH_PROJECT =		mpv
 GH_TAGNAME =		v0.41.0
-REVISION =		2
+REVISION =		3
 
 SHARED_LIBS +=		mpv		2.1
 
@@ -39,7 +37,7 @@ LIB_DEPENDS =		archivers/libarchive \
 			audio/libcdio \
 			audio/libcdio-paranoia \
 			converters/libiconv \
-			graphics/ffmpeg \
+			graphics/ffmpeg>=9.1p0v1 \
 			graphics/jpeg \
 			graphics/lcms2 \
 			graphics/libplacebo \

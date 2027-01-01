@@ -5,12 +5,10 @@ V=		3.0.24
 DISTNAME=	vlc-${V}
 PKGNAME-main=	${DISTNAME}
 PKGNAME-jack=	vlc-jack-${V}
-REVISION=	2
+REVISION=	3
 CATEGORIES=	x11
 SITES=		https://download.videolan.org/pub/videolan/vlc/${V}/
 EXTRACT_SUFX=	.tar.xz
-
-USE_NOBTCFI=	Yes
 
 SHARED_LIBS=	vlc		4.0 \
 		vlc_xcb_events	0.0 \
@@ -125,7 +123,7 @@ LIB_DEPENDS-main= ${MODQT6_LIB_DEPENDS} \
 		devel/protobuf \
 		devel/sdl \
 		devel/sdl-image \
-		graphics/ffmpeg \
+		graphics/ffmpeg>=9.1p0v1 \
 		graphics/libdvbpsi \
 		graphics/png \
 		multimedia/libass \
@@ -133,8 +131,8 @@ LIB_DEPENDS-main= ${MODQT6_LIB_DEPENDS} \
 		multimedia/libdvdnav \
 		multimedia/libmatroska \
 		multimedia/libv4l \
-		multimedia/x264 \
-		multimedia/x265 \
+		multimedia/x264>=20250909p0 \
+		multimedia/x265>=4.4 \
 		net/avahi,-libs \
 		net/libupnp \
 		security/gnutls \

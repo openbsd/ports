@@ -4,10 +4,7 @@ DISTNAME =		retroarch-sourceonly-$V
 PKGNAME =		retroarch-$V
 
 V =			1.21.0
-REVISION =		1
-
-# crashes when recording videos due to ffmpeg
-USE_NOBTCFI-amd64 =	Yes
+REVISION =		2
 
 SITES =			https://github.com/libretro/RetroArch/releases/download/v$V/
 
@@ -33,7 +30,7 @@ RUN_DEPENDS =		devel/desktop-file-utils
 BUILD_DEPENDS =		graphics/vulkan-tools
 LIB_DEPENDS =		audio/openal \
 			devel/sdl2 \
-			graphics/ffmpeg \
+			graphics/ffmpeg>=9.1p0v1 \
 			multimedia/pipewire/pipewire,-libs \
 			security/mbedtls \
 			x11/xkbcommon

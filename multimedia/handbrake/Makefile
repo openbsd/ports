@@ -1,10 +1,7 @@
 COMMENT =	open source video transcoder
 
-# IBT issues in svt-av1
-USE_NOBTCFI-amd64 = Yes
-
 V =		1.10.2
-REVISION =	4
+REVISION =	5
 DISTNAME =	HandBrake-${V}-source
 PKGNAME =	handbrake-${V}
 EXTRACT_SUFX =	.tar.bz2
@@ -39,15 +36,15 @@ LIB_DEPENDS =	audio/libogg \
 		converters/libiconv \
 		devel/jansson \
 		devel/libdvdread \
-		graphics/ffmpeg \
+		graphics/ffmpeg>=9.1p0v1 \
 		graphics/jpeg \
 		multimedia/libass \
 		multimedia/libbluray \
 		multimedia/libdvdnav \
 		multimedia/libtheora \
-		multimedia/svt-av1>=3.1.2 \
-		multimedia/x264 \
-		multimedia/x265 \
+		multimedia/svt-av1>=4.3.1 \
+		multimedia/x264>=20250909p0 \
+		multimedia/x265>=4.4 \
 		textproc/libxml \
 		x11/gtk+4
 
