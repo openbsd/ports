@@ -2,12 +2,12 @@ COMMENT =		LLM inference system
 
 GH_ACCOUNT =		ggml-org
 GH_PROJECT =		llama.cpp
-GH_TAGNAME =		v1.2.0
-BUILD_NUMBER =		13368
+GH_TAGNAME =		v1.3.0
+BUILD_NUMBER =		13865
 
-SHARED_LIBS +=		llama 21.0
-SHARED_LIBS +=		llama-common 22.0
-SHARED_LIBS +=		mtmd 16.0
+SHARED_LIBS +=		llama 22.0
+SHARED_LIBS +=		llama-common 23.0
+SHARED_LIBS +=		mtmd 17.0
 
 CATEGORIES =		misc
 
