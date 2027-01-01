@@ -2,7 +2,7 @@ COMMENT=	movie player supporting many formats
 
 V=		20251123
 FFMPEG_V=	9.1
-REVISION=	9
+REVISION=	10
 DISTNAME=	mplayer-${V}
 CATEGORIES=	x11 multimedia
 SITES=		https://comstyle.com/source/

@@ -20,30 +20,31 @@ Index: libmpcodecs/ve_lavc.c
 -            pic->top_field_first= 1;
 +        if((mpi->fields & MP_IMGFIELD_ORDERED) && (mpi->fields & MP_IMGFIELD_INTERLACED)) {
 +			if (!!(mpi->fields & MP_IMGFIELD_TOP_FIRST))
-+				pic->flags |= MP_IMGFIELD_TOP_FIRST;
++				pic->flags |= AV_FRAME_FLAG_TOP_FIELD_FIRST;
 +			else
-+				pic->flags &= ~MP_IMGFIELD_TOP_FIRST;
++				pic->flags &= ~AV_FRAME_FLAG_TOP_FIELD_FIRST;
 +        } else {
-+			pic->flags |= MP_IMGFIELD_TOP_FIRST;
++			pic->flags |= AV_FRAME_FLAG_TOP_FIELD_FIRST;
 +		}
  
 -        if(lavc_param_top!=-1)
 -            pic->top_field_first= lavc_param_top;
 +        if(lavc_param_top!=-1) {
 +			if (lavc_param_top)
-+				pic->flags |= MP_IMGFIELD_TOP_FIRST;
++				pic->flags |= AV_FRAME_FLAG_TOP_FIELD_FIRST;
 +			else
-+				pic->flags &= ~MP_IMGFIELD_TOP_FIRST;
++				pic->flags &= ~AV_FRAME_FLAG_TOP_FIELD_FIRST;
 +		}
      }
  
      return encode_frame(vf, pic, pts) >= 0;
-@@ -853,7 +861,7 @@ static void uninit(struct vf_instance *vf){
-     av_freep(&lavc_venc_context->inter_matrix);
+@@ -851,9 +859,6 @@ static void uninit(struct vf_instance *vf){
  
-     if (lavc_venc_context->codec)
+     av_freep(&lavc_venc_context->intra_matrix);
+     av_freep(&lavc_venc_context->inter_matrix);
+-
+-    if (lavc_venc_context->codec)
 -        avcodec_close(lavc_venc_context);
-+        avcodec_free_context(&lavc_venc_context);
  
      if(stats_file) fclose(stats_file);
  
