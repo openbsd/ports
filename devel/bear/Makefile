@@ -1,6 +1,6 @@
 COMMENT =	clang database generator
 
-V =		4.2.2
+V =		4.3.1
 DIST_TUPLE +=	github rizsotto Bear ${V} .
 DISTNAME =	bear-${V}
 
