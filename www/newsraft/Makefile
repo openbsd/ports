@@ -1,6 +1,6 @@
 COMMENT=	lightweight feed reader for text terminals
 
-DISTNAME=	newsraft-0.38
+DISTNAME=	newsraft-0.39
 WRKDIST=	${WRKDIR}/newsraft
 
 CATEGORIES=	www
