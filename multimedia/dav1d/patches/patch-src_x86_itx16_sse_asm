@@ -495,7 +495,7 @@ Index: src/x86/itx16_sse.asm
  %if ARCH_X86_64
      mova                 m8, [o(pw_2048)]
      pxor                 m9, m9
-@@ -6777,6 +6839,7 @@ cglobal inv_txfm_add_dct_dct_16x64_16bpc, 4, 7, 16, \
+@@ -6779,6 +6841,7 @@ cglobal inv_txfm_add_dct_dct_16x64_16bpc, 4, 7, 16, \
      RET
  
  .pass2:
@@ -503,7 +503,7 @@ Index: src/x86/itx16_sse.asm
  %if ARCH_X86_32
      lea                  r5, [o(itx8_start)]
  %endif
-@@ -7227,6 +7290,7 @@ cglobal inv_txfm_add_dct_dct_64x16_16bpc, 4, 7, 16, 0-
+@@ -7229,6 +7292,7 @@ cglobal inv_txfm_add_dct_dct_64x16_16bpc, 4, 7, 16, 0-
      RET
  
  .pass2:

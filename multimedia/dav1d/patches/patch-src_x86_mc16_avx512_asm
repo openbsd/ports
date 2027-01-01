@@ -210,10 +210,10 @@ Index: src/x86/mc16_avx512.asm
      RET
  .hv_w4:
 +    _CET_ENDBR
-     pmullw             xmm0, xm4, [srcq+ssq*0-8]
-     pmullw             xmm1, xm5, [srcq+ssq*0-6]
-     paddw              xmm0, xm6
-@@ -750,6 +777,7 @@ cglobal put_bilin_16bpc, 4, 8, 13, dst, ds, src, ss, w
+     movddup            xmm0, [srcq+ssq*0+0]
+     movddup            xmm1, [srcq+ssq*0+2]
+     pmullw             xmm0, xm4
+@@ -752,6 +779,7 @@ cglobal put_bilin_16bpc, 4, 8, 13, dst, ds, src, ss, w
      jg .hv_w4_loop
      RET
  .hv_w8:
@@ -221,7 +221,7 @@ Index: src/x86/mc16_avx512.asm
      pmullw             xmm0, xm4, [srcq+ssq*0+0]
      pmullw             xmm1, xm5, [srcq+ssq*0+2]
      paddw              xmm0, xm6
-@@ -781,6 +809,7 @@ cglobal put_bilin_16bpc, 4, 8, 13, dst, ds, src, ss, w
+@@ -783,6 +811,7 @@ cglobal put_bilin_16bpc, 4, 8, 13, dst, ds, src, ss, w
      jg .hv_w8_loop
      RET
  .hv_w16:
@@ -229,7 +229,7 @@ Index: src/x86/mc16_avx512.asm
      pmullw              ym0, ym4, [srcq+ssq*0+0]
      pmullw              ym1, ym5, [srcq+ssq*0+2]
      paddw               ym0, ym6
-@@ -814,6 +843,7 @@ cglobal put_bilin_16bpc, 4, 8, 13, dst, ds, src, ss, w
+@@ -816,6 +845,7 @@ cglobal put_bilin_16bpc, 4, 8, 13, dst, ds, src, ss, w
  .hv_w32:
  .hv_w64:
  .hv_w128:
@@ -237,7 +237,7 @@ Index: src/x86/mc16_avx512.asm
      movifnidn            wd, wm
      lea                 r6d, [hq+wq*8-256]
      mov                  r4, srcq
-@@ -871,6 +901,7 @@ cglobal prep_bilin_16bpc, 3, 7, 16, tmp, src, stride, 
+@@ -873,6 +903,7 @@ cglobal prep_bilin_16bpc, 3, 7, 16, tmp, src, stride, 
      test               mxyd, mxyd
      jnz .v
  .prep:
@@ -245,7 +245,7 @@ Index: src/x86/mc16_avx512.asm
      movzx                wd, word [r6+wq*2+table_offset(prep,)]
      mov                 r5d, r7m ; bitdepth_max
      vpbroadcastd         m5, [r6-prep_avx512icl+pw_8192]
-@@ -880,6 +911,7 @@ cglobal prep_bilin_16bpc, 3, 7, 16, tmp, src, stride, 
+@@ -882,6 +913,7 @@ cglobal prep_bilin_16bpc, 3, 7, 16, tmp, src, stride, 
      lea            stride3q, [strideq*3]
      jmp                  wq
  .prep_w4:
@@ -253,7 +253,7 @@ Index: src/x86/mc16_avx512.asm
      mov                 r3d, 0x0c
      kmovb                k1, r3d
  .prep_w4_loop:
-@@ -896,6 +928,7 @@ cglobal prep_bilin_16bpc, 3, 7, 16, tmp, src, stride, 
+@@ -898,6 +930,7 @@ cglobal prep_bilin_16bpc, 3, 7, 16, tmp, src, stride, 
      jg .prep_w4_loop
      RET
  .prep_w8:
@@ -261,7 +261,7 @@ Index: src/x86/mc16_avx512.asm
      movu                xm0, [srcq+strideq*0]
      vinserti32x4        ym0, [srcq+strideq*1], 1
      vinserti32x4         m0, [srcq+strideq*2], 2
-@@ -909,6 +942,7 @@ cglobal prep_bilin_16bpc, 3, 7, 16, tmp, src, stride, 
+@@ -911,6 +944,7 @@ cglobal prep_bilin_16bpc, 3, 7, 16, tmp, src, stride, 
      jg .prep_w8
      RET
  .prep_w16:
@@ -269,7 +269,7 @@ Index: src/x86/mc16_avx512.asm
      movu                ym0, [srcq+strideq*0]
      vinserti32x8         m0, [srcq+strideq*1], 1
      movu                ym1, [srcq+strideq*2]
-@@ -925,6 +959,7 @@ cglobal prep_bilin_16bpc, 3, 7, 16, tmp, src, stride, 
+@@ -927,6 +961,7 @@ cglobal prep_bilin_16bpc, 3, 7, 16, tmp, src, stride, 
      jg .prep_w16
      RET
  .prep_w32:
@@ -277,7 +277,7 @@ Index: src/x86/mc16_avx512.asm
      pmullw               m0, m4, [srcq+strideq*0]
      pmullw               m1, m4, [srcq+strideq*1]
      pmullw               m2, m4, [srcq+strideq*2]
-@@ -940,6 +975,7 @@ cglobal prep_bilin_16bpc, 3, 7, 16, tmp, src, stride, 
+@@ -942,6 +977,7 @@ cglobal prep_bilin_16bpc, 3, 7, 16, tmp, src, stride, 
      jg .prep_w32
      RET
  .prep_w64:
@@ -285,7 +285,7 @@ Index: src/x86/mc16_avx512.asm
      pmullw               m0, m4, [srcq+strideq*0+64*0]
      pmullw               m1, m4, [srcq+strideq*0+64*1]
      pmullw               m2, m4, [srcq+strideq*1+64*0]
-@@ -955,6 +991,7 @@ cglobal prep_bilin_16bpc, 3, 7, 16, tmp, src, stride, 
+@@ -957,6 +993,7 @@ cglobal prep_bilin_16bpc, 3, 7, 16, tmp, src, stride, 
      jg .prep_w64
      RET
  .prep_w128:
@@ -293,7 +293,7 @@ Index: src/x86/mc16_avx512.asm
      pmullw               m0, m4, [srcq+64*0]
      pmullw               m1, m4, [srcq+64*1]
      pmullw               m2, m4, [srcq+64*2]
-@@ -970,6 +1007,7 @@ cglobal prep_bilin_16bpc, 3, 7, 16, tmp, src, stride, 
+@@ -972,6 +1009,7 @@ cglobal prep_bilin_16bpc, 3, 7, 16, tmp, src, stride, 
      jg .prep_w128
      RET
  .h:
@@ -301,7 +301,7 @@ Index: src/x86/mc16_avx512.asm
      vpbroadcastw         m5, mxyd
      mov                mxyd, r6m ; my
      vpbroadcastd         m4, [pw_16]
-@@ -987,6 +1025,7 @@ cglobal prep_bilin_16bpc, 3, 7, 16, tmp, src, stride, 
+@@ -989,6 +1027,7 @@ cglobal prep_bilin_16bpc, 3, 7, 16, tmp, src, stride, 
      lea            stride3q, [strideq*3]
      jmp                  wq
  .h_w4:
@@ -309,7 +309,7 @@ Index: src/x86/mc16_avx512.asm
      movu                xm1, [srcq+strideq*0]
      vinserti32x4        ym1, [srcq+strideq*2], 1
      movu                xm2, [srcq+strideq*1]
-@@ -1007,6 +1046,7 @@ cglobal prep_bilin_16bpc, 3, 7, 16, tmp, src, stride, 
+@@ -1009,6 +1048,7 @@ cglobal prep_bilin_16bpc, 3, 7, 16, tmp, src, stride, 
      jg .h_w4
      RET
  .h_w8:
@@ -317,7 +317,7 @@ Index: src/x86/mc16_avx512.asm
      movu                xm0, [srcq+strideq*0+0]
      movu                xm1, [srcq+strideq*0+2]
      vinserti32x4        ym0, [srcq+strideq*1+0], 1
-@@ -1027,6 +1067,7 @@ cglobal prep_bilin_16bpc, 3, 7, 16, tmp, src, stride, 
+@@ -1029,6 +1069,7 @@ cglobal prep_bilin_16bpc, 3, 7, 16, tmp, src, stride, 
      jg .h_w8
      RET
  .h_w16:
@@ -325,7 +325,7 @@ Index: src/x86/mc16_avx512.asm
      movu                ym0, [srcq+strideq*0+0]
      vinserti32x8         m0, [srcq+strideq*1+0], 1
      movu                ym1, [srcq+strideq*0+2]
-@@ -1043,6 +1084,7 @@ cglobal prep_bilin_16bpc, 3, 7, 16, tmp, src, stride, 
+@@ -1045,6 +1086,7 @@ cglobal prep_bilin_16bpc, 3, 7, 16, tmp, src, stride, 
      jg .h_w16
      RET
  .h_w32:
@@ -333,7 +333,7 @@ Index: src/x86/mc16_avx512.asm
      pmullw               m0, m4, [srcq+strideq*0+0]
      pmullw               m2, m5, [srcq+strideq*0+2]
      pmullw               m1, m4, [srcq+strideq*1+0]
-@@ -1061,6 +1103,7 @@ cglobal prep_bilin_16bpc, 3, 7, 16, tmp, src, stride, 
+@@ -1063,6 +1105,7 @@ cglobal prep_bilin_16bpc, 3, 7, 16, tmp, src, stride, 
      jg .h_w32
      RET
  .h_w64:
@@ -341,7 +341,7 @@ Index: src/x86/mc16_avx512.asm
      pmullw               m0, m4, [srcq+ 0]
      pmullw               m2, m5, [srcq+ 2]
      pmullw               m1, m4, [srcq+64]
-@@ -1079,6 +1122,7 @@ cglobal prep_bilin_16bpc, 3, 7, 16, tmp, src, stride, 
+@@ -1081,6 +1124,7 @@ cglobal prep_bilin_16bpc, 3, 7, 16, tmp, src, stride, 
      jg .h_w64
      RET
  .h_w128:
@@ -349,7 +349,7 @@ Index: src/x86/mc16_avx512.asm
      pmullw               m0, m4, [srcq+  0]
      pmullw               m7, m5, [srcq+  2]
      pmullw               m1, m4, [srcq+ 64]
-@@ -1103,6 +1147,7 @@ cglobal prep_bilin_16bpc, 3, 7, 16, tmp, src, stride, 
+@@ -1105,6 +1149,7 @@ cglobal prep_bilin_16bpc, 3, 7, 16, tmp, src, stride, 
      jg .h_w128
      RET
  .v:
@@ -357,7 +357,7 @@ Index: src/x86/mc16_avx512.asm
      movzx                wd, word [r6+wq*2+table_offset(prep, _bilin_v)]
      vpbroadcastw         m9, mxyd
      vpbroadcastd         m8, [pw_16]
-@@ -1117,6 +1162,7 @@ cglobal prep_bilin_16bpc, 3, 7, 16, tmp, src, stride, 
+@@ -1119,6 +1164,7 @@ cglobal prep_bilin_16bpc, 3, 7, 16, tmp, src, stride, 
  .v_12bpc:
      jmp                  wq
  .v_w4:
@@ -365,7 +365,7 @@ Index: src/x86/mc16_avx512.asm
      movq               xmm0, [srcq+strideq*0]
  .v_w4_loop:
      vpbroadcastq       xmm2, [srcq+strideq*1]
-@@ -1140,6 +1186,7 @@ cglobal prep_bilin_16bpc, 3, 7, 16, tmp, src, stride, 
+@@ -1142,6 +1188,7 @@ cglobal prep_bilin_16bpc, 3, 7, 16, tmp, src, stride, 
      vzeroupper
      RET
  .v_w8:
@@ -373,7 +373,7 @@ Index: src/x86/mc16_avx512.asm
      movu                xm0, [srcq+strideq*0]
  .v_w8_loop:
      vinserti32x4        ym1, ym0, [srcq+strideq*1], 1
-@@ -1159,6 +1206,7 @@ cglobal prep_bilin_16bpc, 3, 7, 16, tmp, src, stride, 
+@@ -1161,6 +1208,7 @@ cglobal prep_bilin_16bpc, 3, 7, 16, tmp, src, stride, 
      jg .v_w8_loop
      RET
  .v_w16:
@@ -381,7 +381,7 @@ Index: src/x86/mc16_avx512.asm
      movu                ym0, [srcq+strideq*0]
  .v_w16_loop:
      vinserti32x8         m1, m0, [srcq+strideq*1], 1 ; 0 1
-@@ -1185,6 +1233,7 @@ cglobal prep_bilin_16bpc, 3, 7, 16, tmp, src, stride, 
+@@ -1187,6 +1235,7 @@ cglobal prep_bilin_16bpc, 3, 7, 16, tmp, src, stride, 
      jg .v_w16_loop
      RET
  .v_w32:
@@ -389,7 +389,7 @@ Index: src/x86/mc16_avx512.asm
      movu                 m0, [srcq+strideq*0]
  .v_w32_loop:
      movu                 m3, [srcq+strideq*1]
-@@ -1207,6 +1256,7 @@ cglobal prep_bilin_16bpc, 3, 7, 16, tmp, src, stride, 
+@@ -1209,6 +1258,7 @@ cglobal prep_bilin_16bpc, 3, 7, 16, tmp, src, stride, 
      jg .v_w32_loop
      RET
  .v_w64:
@@ -397,7 +397,7 @@ Index: src/x86/mc16_avx512.asm
      movu                 m0, [srcq+64*0]
      movu                 m1, [srcq+64*1]
  .v_w64_loop:
-@@ -1230,6 +1280,7 @@ cglobal prep_bilin_16bpc, 3, 7, 16, tmp, src, stride, 
+@@ -1232,6 +1282,7 @@ cglobal prep_bilin_16bpc, 3, 7, 16, tmp, src, stride, 
      jg .v_w64_loop
      RET
  .v_w128:
@@ -405,7 +405,7 @@ Index: src/x86/mc16_avx512.asm
      movu                 m0, [srcq+64*0]
      movu                 m1, [srcq+64*1]
      movu                 m2, [srcq+64*2]
-@@ -1263,6 +1314,7 @@ cglobal prep_bilin_16bpc, 3, 7, 16, tmp, src, stride, 
+@@ -1265,6 +1316,7 @@ cglobal prep_bilin_16bpc, 3, 7, 16, tmp, src, stride, 
      jg .v_w128_loop
      RET
  .hv:
@@ -413,7 +413,7 @@ Index: src/x86/mc16_avx512.asm
      movzx                wd, word [r6+wq*2+table_offset(prep, _bilin_hv)]
      shl                mxyd, 11
      vpbroadcastw         m7, mxyd
-@@ -1270,6 +1322,7 @@ cglobal prep_bilin_16bpc, 3, 7, 16, tmp, src, stride, 
+@@ -1272,6 +1324,7 @@ cglobal prep_bilin_16bpc, 3, 7, 16, tmp, src, stride, 
      lea            stride3q, [strideq*3]
      jmp                  wq
  .hv_w4:
@@ -421,7 +421,7 @@ Index: src/x86/mc16_avx512.asm
      movq               xmm0, [srcq+strideq*0+0]
      movq               xmm1, [srcq+strideq*0+2]
      pmullw             xmm0, xm4
-@@ -1304,6 +1357,7 @@ cglobal prep_bilin_16bpc, 3, 7, 16, tmp, src, stride, 
+@@ -1306,6 +1359,7 @@ cglobal prep_bilin_16bpc, 3, 7, 16, tmp, src, stride, 
      jg .hv_w4_loop
      RET
  .hv_w8:
@@ -429,7 +429,7 @@ Index: src/x86/mc16_avx512.asm
      pmullw              xm0, xm4, [srcq+strideq*0+0]
      pmullw              xm1, xm5, [srcq+strideq*0+2]
      psubw               xm0, xm6
-@@ -1336,6 +1390,7 @@ cglobal prep_bilin_16bpc, 3, 7, 16, tmp, src, stride, 
+@@ -1338,6 +1392,7 @@ cglobal prep_bilin_16bpc, 3, 7, 16, tmp, src, stride, 
      jg .hv_w8_loop
      RET
  .hv_w16:
@@ -437,7 +437,7 @@ Index: src/x86/mc16_avx512.asm
      pmullw              ym0, ym4, [srcq+strideq*0+0]
      pmullw              ym1, ym5, [srcq+strideq*0+2]
      psubw               ym0, ym6
-@@ -1364,6 +1419,7 @@ cglobal prep_bilin_16bpc, 3, 7, 16, tmp, src, stride, 
+@@ -1366,6 +1421,7 @@ cglobal prep_bilin_16bpc, 3, 7, 16, tmp, src, stride, 
      jg .hv_w16_loop
      RET
  .hv_w32:
@@ -445,7 +445,7 @@ Index: src/x86/mc16_avx512.asm
      pmullw               m0, m4, [srcq+strideq*0+0]
      pmullw               m1, m5, [srcq+strideq*0+2]
      psubw                m0, m6
-@@ -1394,6 +1450,7 @@ cglobal prep_bilin_16bpc, 3, 7, 16, tmp, src, stride, 
+@@ -1396,6 +1452,7 @@ cglobal prep_bilin_16bpc, 3, 7, 16, tmp, src, stride, 
      jg .hv_w32_loop
      RET
  .hv_w64:
@@ -453,7 +453,7 @@ Index: src/x86/mc16_avx512.asm
      pmullw               m0, m4, [srcq+ 0]
      pmullw               m2, m5, [srcq+ 2]
      pmullw               m1, m4, [srcq+64]
-@@ -1431,6 +1488,7 @@ cglobal prep_bilin_16bpc, 3, 7, 16, tmp, src, stride, 
+@@ -1433,6 +1490,7 @@ cglobal prep_bilin_16bpc, 3, 7, 16, tmp, src, stride, 
      jg .hv_w64_loop
      RET
  .hv_w128:
@@ -461,7 +461,7 @@ Index: src/x86/mc16_avx512.asm
      pmullw               m0, m4, [srcq+  0]
      pmullw               m8, m5, [srcq+  2]
      pmullw               m1, m4, [srcq+ 64]
-@@ -1529,6 +1587,7 @@ cglobal put_6tap_16bpc, 4, 9, 0, dst, ds, src, ss, w, 
+@@ -1531,6 +1589,7 @@ cglobal put_6tap_16bpc, 4, 9, 0, dst, ds, src, ss, w, 
      test                myd, 0xf00
      jnz .v
  .put:
@@ -469,7 +469,7 @@ Index: src/x86/mc16_avx512.asm
      tzcnt                wd, wd
      movzx                wd, word [r8+wq*2+table_offset(put,)]
      add                  wq, r8
-@@ -1537,6 +1596,7 @@ cglobal put_6tap_16bpc, 4, 9, 0, dst, ds, src, ss, w, 
+@@ -1539,6 +1598,7 @@ cglobal put_6tap_16bpc, 4, 9, 0, dst, ds, src, ss, w, 
  %endif
      jmp                  wq
  .h_w8:
@@ -477,7 +477,7 @@ Index: src/x86/mc16_avx512.asm
      mova                 m4, [spel_h_shufA]
      movu                 m5, [spel_h_shufB]
      movu                 m6, [spel_h_shufC]
-@@ -1562,6 +1622,7 @@ cglobal put_6tap_16bpc, 4, 9, 0, dst, ds, src, ss, w, 
+@@ -1564,6 +1624,7 @@ cglobal put_6tap_16bpc, 4, 9, 0, dst, ds, src, ss, w, 
      jg .h_w8_loop
      RET
  .h:
@@ -485,7 +485,7 @@ Index: src/x86/mc16_avx512.asm
      vpbroadcastw        m15, r8m
      test                myd, 0xf00
      jnz .hv
-@@ -1612,6 +1673,7 @@ cglobal put_6tap_16bpc, 4, 9, 0, dst, ds, src, ss, w, 
+@@ -1614,6 +1675,7 @@ cglobal put_6tap_16bpc, 4, 9, 0, dst, ds, src, ss, w, 
      jg .h_w16_loop
      RET
  .h_w32:
@@ -493,7 +493,7 @@ Index: src/x86/mc16_avx512.asm
      lea                srcq, [srcq+wq*2]
      lea                dstq, [dstq+wq*2]
      neg                  wq
-@@ -1646,6 +1708,7 @@ cglobal put_6tap_16bpc, 4, 9, 0, dst, ds, src, ss, w, 
+@@ -1648,6 +1710,7 @@ cglobal put_6tap_16bpc, 4, 9, 0, dst, ds, src, ss, w, 
      jg .h_w32_loop0
      RET
  .v:
@@ -501,7 +501,7 @@ Index: src/x86/mc16_avx512.asm
      movzx               mxd, myb
      shr                 myd, 16
      cmp                  hd, 6
-@@ -1664,6 +1727,7 @@ cglobal put_6tap_16bpc, 4, 9, 0, dst, ds, src, ss, w, 
+@@ -1666,6 +1729,7 @@ cglobal put_6tap_16bpc, 4, 9, 0, dst, ds, src, ss, w, 
      vpbroadcastd        m14, [rsp+stack_offset+16]
      jmp                  r7
  .v_w2:
@@ -509,7 +509,7 @@ Index: src/x86/mc16_avx512.asm
      movd               xmm2, [srcq+r6 *2]
      pinsrd             xmm2, [srcq+r6 *1], 1
      pinsrd             xmm2, [srcq+ssq*0], 2
-@@ -1695,6 +1759,7 @@ cglobal put_6tap_16bpc, 4, 9, 0, dst, ds, src, ss, w, 
+@@ -1697,6 +1761,7 @@ cglobal put_6tap_16bpc, 4, 9, 0, dst, ds, src, ss, w, 
      jg .v_w2_loop
      RET
  .v_w4:
@@ -517,7 +517,7 @@ Index: src/x86/mc16_avx512.asm
      movq               xmm1, [srcq+r6 *2]
      vpbroadcastq       ymm3, [srcq+r6 *1]
      vpbroadcastq       ymm2, [srcq+ssq*0]
-@@ -1731,6 +1796,7 @@ cglobal put_6tap_16bpc, 4, 9, 0, dst, ds, src, ss, w, 
+@@ -1733,6 +1798,7 @@ cglobal put_6tap_16bpc, 4, 9, 0, dst, ds, src, ss, w, 
      vzeroupper
      RET
  .v_w8:
@@ -525,7 +525,7 @@ Index: src/x86/mc16_avx512.asm
      vbroadcasti32x4      m0, [srcq+ssq*0]
      vinserti32x4         m1, m0, [srcq+r6 *2], 0
      vinserti32x4         m1, [srcq+r6 *1], 1 ; 0 1 2
-@@ -1762,6 +1828,7 @@ cglobal put_6tap_16bpc, 4, 9, 0, dst, ds, src, ss, w, 
+@@ -1764,6 +1830,7 @@ cglobal put_6tap_16bpc, 4, 9, 0, dst, ds, src, ss, w, 
      jg .v_w8_loop
      RET
  .v_w16:
@@ -533,7 +533,7 @@ Index: src/x86/mc16_avx512.asm
      vbroadcasti32x8      m0, [srcq+r6 *1]
      vinserti32x8         m1, m0, [srcq+ssq*0], 1
      vinserti32x8         m0, [srcq+r6*2], 0
-@@ -1802,8 +1869,11 @@ cglobal put_6tap_16bpc, 4, 9, 0, dst, ds, src, ss, w, 
+@@ -1804,8 +1871,11 @@ cglobal put_6tap_16bpc, 4, 9, 0, dst, ds, src, ss, w, 
      jg .v_w16_loop
      RET
  .v_w32:
@@ -545,7 +545,7 @@ Index: src/x86/mc16_avx512.asm
      lea                  wd, [hq+wq*8-256]
  .v_w32_loop0:
      movu                m16, [srcq+r6 *2]
-@@ -1867,6 +1937,7 @@ cglobal put_6tap_16bpc, 4, 9, 0, dst, ds, src, ss, w, 
+@@ -1869,6 +1939,7 @@ cglobal put_6tap_16bpc, 4, 9, 0, dst, ds, src, ss, w, 
      vzeroupper
      RET
  .hv:
@@ -553,7 +553,7 @@ Index: src/x86/mc16_avx512.asm
      cmp                  wd, 4
      jg .hv_w8
      movzx               mxd, mxb
-@@ -1942,6 +2013,7 @@ cglobal put_6tap_16bpc, 4, 9, 0, dst, ds, src, ss, w, 
+@@ -1944,6 +2015,7 @@ cglobal put_6tap_16bpc, 4, 9, 0, dst, ds, src, ss, w, 
      jg .hv_w2_loop
      RET
  .hv_w4:
@@ -561,7 +561,7 @@ Index: src/x86/mc16_avx512.asm
      vbroadcasti32x4      m7, [spel_h_shufB]
      mova                ym0, [spel_shuf4a]
      pshufb               m1, m4, m6
-@@ -1983,6 +2055,7 @@ cglobal put_6tap_16bpc, 4, 9, 0, dst, ds, src, ss, w, 
+@@ -1985,6 +2057,7 @@ cglobal put_6tap_16bpc, 4, 9, 0, dst, ds, src, ss, w, 
      jg .hv_w4_loop
      RET
  .hv_w8:
@@ -569,7 +569,7 @@ Index: src/x86/mc16_avx512.asm
      shr                 mxd, 16
      pmovsxbw           xmm0, [base+subpel_filters+1+mxq*8]
      movzx               mxd, myb
-@@ -2074,6 +2147,7 @@ cglobal put_6tap_16bpc, 4, 9, 0, dst, ds, src, ss, w, 
+@@ -2076,6 +2149,7 @@ cglobal put_6tap_16bpc, 4, 9, 0, dst, ds, src, ss, w, 
      vzeroupper
      RET
  .hv_w16:
@@ -577,7 +577,7 @@ Index: src/x86/mc16_avx512.asm
      vbroadcasti32x4     m20, [spel_h_shufA]
      vbroadcasti32x4     m21, [spel_h_shufB]
      jg .hv_w32
-@@ -2172,6 +2246,7 @@ cglobal put_6tap_16bpc, 4, 9, 0, dst, ds, src, ss, w, 
+@@ -2174,6 +2248,7 @@ cglobal put_6tap_16bpc, 4, 9, 0, dst, ds, src, ss, w, 
      vzeroupper
      RET
  .hv_w32:
@@ -585,7 +585,7 @@ Index: src/x86/mc16_avx512.asm
      WIN64_SPILL_XMM      28
      mova                m27, [spel_shuf32]
      lea                  wd, [hq+wq*8-256]
-@@ -2351,6 +2426,7 @@ cglobal put_8tap_16bpc, 4, 9, 0, dst, ds, src, ss, w, 
+@@ -2353,6 +2428,7 @@ cglobal put_8tap_16bpc, 4, 9, 0, dst, ds, src, ss, w, 
      test                myd, 0xf00
      jz mangle(private_prefix %+ _put_6tap_16bpc_avx512icl).put
  .v:
@@ -593,7 +593,7 @@ Index: src/x86/mc16_avx512.asm
      movzx               mxd, myb
      shr                 myd, 16
      cmp                  hd, 6
-@@ -2370,6 +2446,7 @@ cglobal put_8tap_16bpc, 4, 9, 0, dst, ds, src, ss, w, 
+@@ -2372,6 +2448,7 @@ cglobal put_8tap_16bpc, 4, 9, 0, dst, ds, src, ss, w, 
      vpbroadcastd        m15, [rsp+stack_offset+20]
      jmp                  r7
  .v_w2:
@@ -601,7 +601,7 @@ Index: src/x86/mc16_avx512.asm
      movd               xmm2, [srcq+ssq*0]
      pinsrd             xmm2, [srcq+ssq*1], 1
      pinsrd             xmm2, [srcq+ssq*2], 2
-@@ -2409,6 +2486,7 @@ cglobal put_8tap_16bpc, 4, 9, 0, dst, ds, src, ss, w, 
+@@ -2411,6 +2488,7 @@ cglobal put_8tap_16bpc, 4, 9, 0, dst, ds, src, ss, w, 
      jg .v_w2_loop
      RET
  .v_w4:
@@ -609,7 +609,7 @@ Index: src/x86/mc16_avx512.asm
      movq               xmm1, [srcq+ssq*0]
      vpbroadcastq       ymm0, [srcq+ssq*1]
      vpbroadcastq       ymm2, [srcq+ssq*2]
-@@ -2453,6 +2531,7 @@ cglobal put_8tap_16bpc, 4, 9, 0, dst, ds, src, ss, w, 
+@@ -2455,6 +2533,7 @@ cglobal put_8tap_16bpc, 4, 9, 0, dst, ds, src, ss, w, 
      vzeroupper
      RET
  .v_w8:
@@ -617,7 +617,7 @@ Index: src/x86/mc16_avx512.asm
      vbroadcasti32x4      m2, [srcq+ssq*2]
      vinserti32x4         m1, m2, [srcq+ssq*0], 0
      vinserti32x4         m1, [srcq+ssq*1], 1 ; 0 1 2
-@@ -2491,6 +2570,7 @@ cglobal put_8tap_16bpc, 4, 9, 0, dst, ds, src, ss, w, 
+@@ -2493,6 +2572,7 @@ cglobal put_8tap_16bpc, 4, 9, 0, dst, ds, src, ss, w, 
      jg .v_w8_loop
      RET
  .v_w16:
@@ -625,7 +625,7 @@ Index: src/x86/mc16_avx512.asm
      vbroadcasti32x8      m0, [srcq+ssq*1]
      vinserti32x8         m1, m0, [srcq+ssq*2], 1
      vinserti32x8         m0, [srcq+ssq*0], 0
-@@ -2542,6 +2622,7 @@ cglobal put_8tap_16bpc, 4, 9, 0, dst, ds, src, ss, w, 
+@@ -2544,6 +2624,7 @@ cglobal put_8tap_16bpc, 4, 9, 0, dst, ds, src, ss, w, 
  .v_w32:
  .v_w64:
  .v_w128:
@@ -633,7 +633,7 @@ Index: src/x86/mc16_avx512.asm
      WIN64_SPILL_XMM      23
      lea                  wd, [hq+wq*8-256]
  .v_w32_loop0:
-@@ -2620,6 +2701,7 @@ cglobal put_8tap_16bpc, 4, 9, 0, dst, ds, src, ss, w, 
+@@ -2622,6 +2703,7 @@ cglobal put_8tap_16bpc, 4, 9, 0, dst, ds, src, ss, w, 
      jg .v_w32_loop0
      RET
  .h_w2:
@@ -641,7 +641,7 @@ Index: src/x86/mc16_avx512.asm
      RESET_STACK_STATE
      mova                ym2, [spel_h_shuf2a]
      sub                srcq, 2
-@@ -2644,6 +2726,7 @@ cglobal put_8tap_16bpc, 4, 9, 0, dst, ds, src, ss, w, 
+@@ -2646,6 +2728,7 @@ cglobal put_8tap_16bpc, 4, 9, 0, dst, ds, src, ss, w, 
      jg .h_w2_loop
      RET
  .h_w4:
@@ -649,7 +649,7 @@ Index: src/x86/mc16_avx512.asm
      movzx               mxd, mxb
      pmovsxbw           xmm0, [base+subpel_filters+mxq*8]
      jl .h_w2
-@@ -2673,6 +2756,7 @@ cglobal put_8tap_16bpc, 4, 9, 0, dst, ds, src, ss, w, 
+@@ -2675,6 +2758,7 @@ cglobal put_8tap_16bpc, 4, 9, 0, dst, ds, src, ss, w, 
      jg .h_w4_loop
      RET
  .h_w8:
@@ -657,7 +657,7 @@ Index: src/x86/mc16_avx512.asm
      mova                 m4, [spel_h_shufA]
      movu                 m5, [spel_h_shufB]
      movu                 m6, [spel_h_shufC]
-@@ -2701,6 +2785,7 @@ cglobal put_8tap_16bpc, 4, 9, 0, dst, ds, src, ss, w, 
+@@ -2703,6 +2787,7 @@ cglobal put_8tap_16bpc, 4, 9, 0, dst, ds, src, ss, w, 
      jg .h_w8_loop
      RET
  .h:
@@ -665,7 +665,7 @@ Index: src/x86/mc16_avx512.asm
      vpbroadcastw        m15, r8m
      test                myd, 0xf00
      jnz .hv
-@@ -2756,6 +2841,7 @@ cglobal put_8tap_16bpc, 4, 9, 0, dst, ds, src, ss, w, 
+@@ -2758,6 +2843,7 @@ cglobal put_8tap_16bpc, 4, 9, 0, dst, ds, src, ss, w, 
      jg .h_w16_loop
      RET
  .h_w32:
@@ -673,7 +673,7 @@ Index: src/x86/mc16_avx512.asm
      lea                srcq, [srcq+wq*2]
      lea                dstq, [dstq+wq*2]
      neg                  wq
-@@ -2794,6 +2880,7 @@ cglobal put_8tap_16bpc, 4, 9, 0, dst, ds, src, ss, w, 
+@@ -2796,6 +2882,7 @@ cglobal put_8tap_16bpc, 4, 9, 0, dst, ds, src, ss, w, 
      jg .h_w32_loop0
      RET
  .hv:
@@ -681,7 +681,7 @@ Index: src/x86/mc16_avx512.asm
      cmp                  wd, 4
      jg .hv_w8
      movzx               mxd, mxb
-@@ -2875,6 +2962,7 @@ cglobal put_8tap_16bpc, 4, 9, 0, dst, ds, src, ss, w, 
+@@ -2877,6 +2964,7 @@ cglobal put_8tap_16bpc, 4, 9, 0, dst, ds, src, ss, w, 
      jg .hv_w2_loop
      RET
  .hv_w4:
@@ -689,7 +689,7 @@ Index: src/x86/mc16_avx512.asm
      vbroadcasti32x4     m19, [spel_h_shufA]
      vbroadcasti32x4     m20, [spel_h_shufB]
      mova                ym6, [spel_shuf4a]
-@@ -2921,6 +3009,7 @@ cglobal put_8tap_16bpc, 4, 9, 0, dst, ds, src, ss, w, 
+@@ -2923,6 +3011,7 @@ cglobal put_8tap_16bpc, 4, 9, 0, dst, ds, src, ss, w, 
      vzeroupper
      RET
  .hv_w8:
@@ -697,7 +697,7 @@ Index: src/x86/mc16_avx512.asm
      shr                 mxd, 16
      pmovsxbw           xmm0, [base+subpel_filters+mxq*8]
      movzx               mxd, myb
-@@ -3039,6 +3128,7 @@ cglobal put_8tap_16bpc, 4, 9, 0, dst, ds, src, ss, w, 
+@@ -3041,6 +3130,7 @@ cglobal put_8tap_16bpc, 4, 9, 0, dst, ds, src, ss, w, 
      vzeroupper
      RET
  .hv_w16:
@@ -705,7 +705,7 @@ Index: src/x86/mc16_avx512.asm
      WIN64_SPILL_XMM 26
      vbroadcasti32x4     m20, [spel_h_shufA]
      vbroadcasti32x4     m21, [spel_h_shufB]
-@@ -3213,6 +3303,7 @@ cglobal prep_6tap_16bpc, 3, 8, 0, tmp, src, ss, w, h, 
+@@ -3215,6 +3305,7 @@ cglobal prep_6tap_16bpc, 3, 8, 0, tmp, src, ss, w, h, 
      test                myd, 0xf00
      jnz .v
  .prep:
@@ -713,7 +713,7 @@ Index: src/x86/mc16_avx512.asm
      tzcnt                wd, wd
      mov                 r5d, r7m ; bitdepth_max
      vpbroadcastd         m5, [pw_8192]
-@@ -3226,6 +3317,7 @@ cglobal prep_6tap_16bpc, 3, 8, 0, tmp, src, ss, w, h, 
+@@ -3228,6 +3319,7 @@ cglobal prep_6tap_16bpc, 3, 8, 0, tmp, src, ss, w, h, 
  %endif
      jmp                  wq
  .h_w8:
@@ -721,7 +721,7 @@ Index: src/x86/mc16_avx512.asm
      mova                 m6, [spel_h_shufA]
      movu                 m7, [spel_h_shufC]
      mova                 m8, [prep_endB]
-@@ -3256,6 +3348,7 @@ cglobal prep_6tap_16bpc, 3, 8, 0, tmp, src, ss, w, h, 
+@@ -3258,6 +3350,7 @@ cglobal prep_6tap_16bpc, 3, 8, 0, tmp, src, ss, w, h, 
      jg .h_w8_loop
      RET
  .h:
@@ -729,7 +729,7 @@ Index: src/x86/mc16_avx512.asm
      vpbroadcastd        m10, [prep_8tap_rnd]
      test                myd, 0xf00
      jnz .hv
-@@ -3304,6 +3397,7 @@ cglobal prep_6tap_16bpc, 3, 8, 0, tmp, src, ss, w, h, 
+@@ -3306,6 +3399,7 @@ cglobal prep_6tap_16bpc, 3, 8, 0, tmp, src, ss, w, h, 
      jg .h_w16_loop
      RET
  .h_w32:
@@ -737,7 +737,7 @@ Index: src/x86/mc16_avx512.asm
      lea                srcq, [srcq+wq*2]
      neg                  wq
  .h_w32_loop0:
-@@ -3334,6 +3428,7 @@ cglobal prep_6tap_16bpc, 3, 8, 0, tmp, src, ss, w, h, 
+@@ -3336,6 +3430,7 @@ cglobal prep_6tap_16bpc, 3, 8, 0, tmp, src, ss, w, h, 
      jg .h_w32_loop0
      RET
  .v:
@@ -745,7 +745,7 @@ Index: src/x86/mc16_avx512.asm
      movzx               mxd, myb
      shr                 myd, 16
      cmp                  hd, 4
-@@ -3354,6 +3449,7 @@ cglobal prep_6tap_16bpc, 3, 8, 0, tmp, src, ss, w, h, 
+@@ -3356,6 +3451,7 @@ cglobal prep_6tap_16bpc, 3, 8, 0, tmp, src, ss, w, h, 
      vpbroadcastd        m14, [tmpq+ 8]
      jmp                  r7
  .v_w4:
@@ -753,7 +753,7 @@ Index: src/x86/mc16_avx512.asm
      mov                 r3d, 0x330c
      movq                xm1, [srcq+r6 *2]
      kmovw                k1, r3d
-@@ -3386,6 +3482,7 @@ cglobal prep_6tap_16bpc, 3, 8, 0, tmp, src, ss, w, h, 
+@@ -3388,6 +3484,7 @@ cglobal prep_6tap_16bpc, 3, 8, 0, tmp, src, ss, w, h, 
      jg .v_w4_loop
      RET
  .v_w8:
@@ -761,7 +761,7 @@ Index: src/x86/mc16_avx512.asm
      vbroadcasti32x4     ym1, [srcq+r6 *1]
      mov                 r3d, 0x33
      vbroadcasti32x4      m2, [srcq+ssq*0]
-@@ -3421,6 +3518,7 @@ cglobal prep_6tap_16bpc, 3, 8, 0, tmp, src, ss, w, h, 
+@@ -3423,6 +3520,7 @@ cglobal prep_6tap_16bpc, 3, 8, 0, tmp, src, ss, w, h, 
      jg .v_w8_loop
      RET
  .v_w16:
@@ -769,7 +769,7 @@ Index: src/x86/mc16_avx512.asm
      vbroadcasti32x8      m0, [srcq+r6 *1]
      vinserti32x8         m1, m0, [srcq+ssq*0], 1 ; 1 2
      vinserti32x8         m0, [srcq+r6 *2], 0     ; 0 1
-@@ -3458,6 +3556,7 @@ cglobal prep_6tap_16bpc, 3, 8, 0, tmp, src, ss, w, h, 
+@@ -3460,6 +3558,7 @@ cglobal prep_6tap_16bpc, 3, 8, 0, tmp, src, ss, w, h, 
  .v_w32:
  .v_w64:
  .v_w128:
@@ -777,7 +777,7 @@ Index: src/x86/mc16_avx512.asm
  %if WIN64
      push                 r8
  %endif
-@@ -3525,6 +3624,7 @@ cglobal prep_6tap_16bpc, 3, 8, 0, tmp, src, ss, w, h, 
+@@ -3527,6 +3626,7 @@ cglobal prep_6tap_16bpc, 3, 8, 0, tmp, src, ss, w, h, 
      vzeroupper
      RET
  .hv_w4:
@@ -785,7 +785,7 @@ Index: src/x86/mc16_avx512.asm
      movzx               mxd, mxb
      pmovsxbw           xmm0, [base+subpel_filters+mxq*8]
      movzx               mxd, myb
-@@ -3594,6 +3694,7 @@ cglobal prep_6tap_16bpc, 3, 8, 0, tmp, src, ss, w, h, 
+@@ -3596,6 +3696,7 @@ cglobal prep_6tap_16bpc, 3, 8, 0, tmp, src, ss, w, h, 
      jg .hv_w4_loop
      RET
  .hv_w8:
@@ -793,7 +793,7 @@ Index: src/x86/mc16_avx512.asm
      mova                 m8, [spel_h_shufA]
      movu               ym18, [srcq+r6 *2]
      vinserti32x8        m18, [srcq+r6 *1], 1 ; 0 1
-@@ -3666,6 +3767,7 @@ cglobal prep_6tap_16bpc, 3, 8, 0, tmp, src, ss, w, h, 
+@@ -3668,6 +3769,7 @@ cglobal prep_6tap_16bpc, 3, 8, 0, tmp, src, ss, w, h, 
      vzeroupper
      RET
  .hv:
@@ -801,7 +801,7 @@ Index: src/x86/mc16_avx512.asm
      vpbroadcastd        m11, [pd_128]
      cmp                  wd, 4
      je .hv_w4
-@@ -3788,6 +3890,7 @@ cglobal prep_6tap_16bpc, 3, 8, 0, tmp, src, ss, w, h, 
+@@ -3790,6 +3892,7 @@ cglobal prep_6tap_16bpc, 3, 8, 0, tmp, src, ss, w, h, 
      vzeroupper
      RET
  .hv_w32:
@@ -809,7 +809,7 @@ Index: src/x86/mc16_avx512.asm
      WIN64_SPILL_XMM      29
  %if WIN64
      push                 r8
-@@ -3976,6 +4079,7 @@ cglobal prep_8tap_16bpc, 3, 8, 0, tmp, src, stride, w,
+@@ -3978,6 +4081,7 @@ cglobal prep_8tap_16bpc, 3, 8, 0, tmp, src, stride, w,
      test                myd, 0xf00
      jz mangle(private_prefix %+ _prep_6tap_16bpc_avx512icl).prep
  .v:
@@ -817,7 +817,7 @@ Index: src/x86/mc16_avx512.asm
      movzx               mxd, myb
      shr                 myd, 16
      cmp                  hd, 4
-@@ -3997,6 +4101,7 @@ cglobal prep_8tap_16bpc, 3, 8, 0, tmp, src, stride, w,
+@@ -3999,6 +4103,7 @@ cglobal prep_8tap_16bpc, 3, 8, 0, tmp, src, stride, w,
      vpbroadcastd        m15, [tmpq+12]
      jmp                  r7
  .v_w4:
@@ -825,7 +825,7 @@ Index: src/x86/mc16_avx512.asm
      mov                 r3d, 0x330c
      movq                xm1, [srcq+strideq*0]
      kmovw                k1, r3d
-@@ -4035,6 +4140,7 @@ cglobal prep_8tap_16bpc, 3, 8, 0, tmp, src, stride, w,
+@@ -4037,6 +4142,7 @@ cglobal prep_8tap_16bpc, 3, 8, 0, tmp, src, stride, w,
      jg .v_w4_loop
      RET
  .v_w8:
@@ -833,7 +833,7 @@ Index: src/x86/mc16_avx512.asm
      movu                xm0, [srcq+strideq*0]
      mov                 r3d, 0x33
      vbroadcasti32x4     ym1, [srcq+strideq*1]
-@@ -4078,6 +4184,7 @@ cglobal prep_8tap_16bpc, 3, 8, 0, tmp, src, stride, w,
+@@ -4080,6 +4186,7 @@ cglobal prep_8tap_16bpc, 3, 8, 0, tmp, src, stride, w,
      jg .v_w8_loop
      RET
  .v_w16:
@@ -841,7 +841,7 @@ Index: src/x86/mc16_avx512.asm
      vbroadcasti32x8      m0, [srcq+strideq*1]
      vinserti32x8         m1, m0, [srcq+strideq*2], 1
      vinserti32x8         m0, [srcq+strideq*0], 0
-@@ -4124,6 +4231,7 @@ cglobal prep_8tap_16bpc, 3, 8, 0, tmp, src, stride, w,
+@@ -4126,6 +4233,7 @@ cglobal prep_8tap_16bpc, 3, 8, 0, tmp, src, stride, w,
  .v_w32:
  .v_w64:
  .v_w128:
@@ -849,7 +849,7 @@ Index: src/x86/mc16_avx512.asm
      WIN64_PUSH_XMM       23
  %if WIN64
      push                 r8
-@@ -4206,6 +4314,7 @@ cglobal prep_8tap_16bpc, 3, 8, 0, tmp, src, stride, w,
+@@ -4208,6 +4316,7 @@ cglobal prep_8tap_16bpc, 3, 8, 0, tmp, src, stride, w,
  %endif
      RET
  .h_w4:
@@ -857,7 +857,7 @@ Index: src/x86/mc16_avx512.asm
      RESET_STACK_STATE
      movzx               mxd, mxb
      sub                srcq, 2
-@@ -4237,6 +4346,7 @@ cglobal prep_8tap_16bpc, 3, 8, 0, tmp, src, stride, w,
+@@ -4239,6 +4348,7 @@ cglobal prep_8tap_16bpc, 3, 8, 0, tmp, src, stride, w,
      jg .h_w4_loop
      RET
  .h_w8:
@@ -865,7 +865,7 @@ Index: src/x86/mc16_avx512.asm
      mova                 m6, [spel_h_shufA]
      movu                 m7, [spel_h_shufB]
      movu                 m8, [spel_h_shufC]
-@@ -4273,6 +4383,7 @@ cglobal prep_8tap_16bpc, 3, 8, 0, tmp, src, stride, w,
+@@ -4275,6 +4385,7 @@ cglobal prep_8tap_16bpc, 3, 8, 0, tmp, src, stride, w,
      jg .h_w8_loop
      RET
  .h:
@@ -873,7 +873,7 @@ Index: src/x86/mc16_avx512.asm
      vpbroadcastd        m10, [prep_8tap_rnd]
      test                myd, 0xf00
      jnz .hv
-@@ -4326,6 +4437,7 @@ cglobal prep_8tap_16bpc, 3, 8, 0, tmp, src, stride, w,
+@@ -4328,6 +4439,7 @@ cglobal prep_8tap_16bpc, 3, 8, 0, tmp, src, stride, w,
      jg .h_w16_loop
      RET
  .h_w32:
@@ -881,7 +881,7 @@ Index: src/x86/mc16_avx512.asm
      lea                srcq, [srcq+wq*2]
      neg                  wq
  .h_w32_loop0:
-@@ -4360,6 +4472,7 @@ cglobal prep_8tap_16bpc, 3, 8, 0, tmp, src, stride, w,
+@@ -4362,6 +4474,7 @@ cglobal prep_8tap_16bpc, 3, 8, 0, tmp, src, stride, w,
      jg .h_w32_loop0
      RET
  .hv:
@@ -889,7 +889,7 @@ Index: src/x86/mc16_avx512.asm
      vpbroadcastd        m11, [pd_128]
      cmp                  wd, 4
      jg .hv_w8
-@@ -4441,6 +4554,7 @@ cglobal prep_8tap_16bpc, 3, 8, 0, tmp, src, stride, w,
+@@ -4443,6 +4556,7 @@ cglobal prep_8tap_16bpc, 3, 8, 0, tmp, src, stride, w,
      vzeroupper
      RET
  .hv_w8:
@@ -897,7 +897,7 @@ Index: src/x86/mc16_avx512.asm
      shr                 mxd, 16
      pmovsxbw           xmm0, [base+subpel_filters+mxq*8]
      movzx               mxd, myb
-@@ -4551,6 +4665,7 @@ cglobal prep_8tap_16bpc, 3, 8, 0, tmp, src, stride, w,
+@@ -4553,6 +4667,7 @@ cglobal prep_8tap_16bpc, 3, 8, 0, tmp, src, stride, w,
      jg .hv_w8_loop
      RET
  .hv_w16:
@@ -905,7 +905,7 @@ Index: src/x86/mc16_avx512.asm
      WIN64_SPILL_XMM      27
  %if WIN64
      push                 r8
-@@ -4840,6 +4955,7 @@ cglobal warp_affine_8x8_16bpc, 4, 7, 22, dst, ds, src,
+@@ -4842,6 +4957,7 @@ cglobal warp_affine_8x8_16bpc, 4, 7, 22, dst, ds, src,
      ret
  ALIGN function_align
  .h:
@@ -913,7 +913,7 @@ Index: src/x86/mc16_avx512.asm
      movu               ym16, [srcq+ssq*1]
      psrad               ym6, ym18, 10
      lea                srcq, [srcq+ssq*2]
-@@ -4874,6 +4990,7 @@ ALIGN function_align
+@@ -4876,6 +4992,7 @@ ALIGN function_align
      lea            stride3q, [strideq*3]
      jmp                  wq
  .w4:
@@ -921,7 +921,7 @@ Index: src/x86/mc16_avx512.asm
      movq   [dstq          ], xm0
      movhps [dstq+strideq*1], xm0
      vextracti32x4       xm2, ym0, 1
-@@ -4908,6 +5025,7 @@ ALIGN function_align
+@@ -4910,6 +5027,7 @@ ALIGN function_align
      call .main
      lea                dstq, [dstq+strideq*4]
  .w8:
@@ -929,7 +929,7 @@ Index: src/x86/mc16_avx512.asm
      mova          [dstq+strideq*0], xm0
      vextracti32x4 [dstq+strideq*1], ym0, 1
      vextracti32x4 [dstq+strideq*2], m0, 2
-@@ -4926,6 +5044,7 @@ ALIGN function_align
+@@ -4928,6 +5046,7 @@ ALIGN function_align
      call .main
      lea                dstq, [dstq+strideq*4]
  .w16:
@@ -937,7 +937,7 @@ Index: src/x86/mc16_avx512.asm
      mova          [dstq+strideq*0], ym0
      vextracti32x8 [dstq+strideq*1], m0, 1
      mova          [dstq+strideq*2], ym1
-@@ -4937,6 +5056,7 @@ ALIGN function_align
+@@ -4939,6 +5058,7 @@ ALIGN function_align
      call .main
      lea                dstq, [dstq+strideq*2]
  .w32:
@@ -945,7 +945,7 @@ Index: src/x86/mc16_avx512.asm
      mova   [dstq+strideq*0], m0
      mova   [dstq+strideq*1], m1
      sub                  hd, 2
-@@ -4946,6 +5066,7 @@ ALIGN function_align
+@@ -4948,6 +5068,7 @@ ALIGN function_align
      call .main
      add                dstq, strideq
  .w64:
@@ -953,7 +953,7 @@ Index: src/x86/mc16_avx512.asm
      mova        [dstq+64*0], m0
      mova        [dstq+64*1], m1
      dec                  hd
-@@ -4955,6 +5076,7 @@ ALIGN function_align
+@@ -4957,6 +5078,7 @@ ALIGN function_align
      call .main
      add                dstq, strideq
  .w128:
@@ -961,7 +961,7 @@ Index: src/x86/mc16_avx512.asm
      mova        [dstq+64*0], m0
      mova        [dstq+64*1], m1
      call .main
-@@ -5114,6 +5236,7 @@ cglobal w_mask_420_16bpc, 4, 8, 16, dst, stride, tmp1,
+@@ -5116,6 +5238,7 @@ cglobal w_mask_420_16bpc, 4, 8, 16, dst, stride, tmp1,
      lea            stride3q, [strideq*3]
      jmp                  wq
  .w4:
@@ -969,7 +969,7 @@ Index: src/x86/mc16_avx512.asm
      mova                 m4, [w_mask_shuf4]
      vpermt2b             m2, m4, m3
      mova                 m3, m14
-@@ -5151,6 +5274,7 @@ cglobal w_mask_420_16bpc, 4, 8, 16, dst, stride, tmp1,
+@@ -5153,6 +5276,7 @@ cglobal w_mask_420_16bpc, 4, 8, 16, dst, stride, tmp1,
  .w4_end:
      RET
  .w8:
@@ -977,7 +977,7 @@ Index: src/x86/mc16_avx512.asm
      mova                 m8, [w_mask_shuf8]
      vpbroadcastd         m9, [pb_64]
      jmp .w8_start
-@@ -5179,6 +5303,7 @@ cglobal w_mask_420_16bpc, 4, 8, 16, dst, stride, tmp1,
+@@ -5181,6 +5305,7 @@ cglobal w_mask_420_16bpc, 4, 8, 16, dst, stride, tmp1,
  .w8_end:
      RET
  .w16:
@@ -985,7 +985,7 @@ Index: src/x86/mc16_avx512.asm
      mova                 m8, [w_mask_shuf16]
      vpbroadcastd         m9, [pb_64]
      jmp .w16_start
-@@ -5204,6 +5329,7 @@ cglobal w_mask_420_16bpc, 4, 8, 16, dst, stride, tmp1,
+@@ -5206,6 +5331,7 @@ cglobal w_mask_420_16bpc, 4, 8, 16, dst, stride, tmp1,
      lea                dstq, [dstq+strideq*4]
      add               maskq, 32
  .w32:
@@ -993,7 +993,7 @@ Index: src/x86/mc16_avx512.asm
      paddw                m2, m3
      mova                 m8, m14
      vpdpwssd             m8, m11, m2
-@@ -5225,6 +5351,7 @@ cglobal w_mask_420_16bpc, 4, 8, 16, dst, stride, tmp1,
+@@ -5227,6 +5353,7 @@ cglobal w_mask_420_16bpc, 4, 8, 16, dst, stride, tmp1,
      lea                dstq, [dstq+strideq*2]
      add               maskq, 32
  .w64:
@@ -1001,7 +1001,7 @@ Index: src/x86/mc16_avx512.asm
      mova                 m8, m2
      mova                 m9, m3
      mova [dstq+strideq*0+64*0], m0
-@@ -5248,6 +5375,7 @@ cglobal w_mask_420_16bpc, 4, 8, 16, dst, stride, tmp1,
+@@ -5250,6 +5377,7 @@ cglobal w_mask_420_16bpc, 4, 8, 16, dst, stride, tmp1,
      lea                dstq, [dstq+strideq*2]
      add               maskq, 64
  .w128:
@@ -1009,7 +1009,7 @@ Index: src/x86/mc16_avx512.asm
      mova               m16, m2
      mova                m8, m3
      mova [dstq+strideq*0+64*0], m0
-@@ -5349,6 +5477,7 @@ cglobal w_mask_422_16bpc, 4, 8, 15, dst, stride, tmp1,
+@@ -5351,6 +5479,7 @@ cglobal w_mask_422_16bpc, 4, 8, 15, dst, stride, tmp1,
      lea            stride3q, [strideq*3]
      jmp                  wq
  .w4:
@@ -1017,7 +1017,7 @@ Index: src/x86/mc16_avx512.asm
      movq   [dstq+strideq*0], xm0
      movhps [dstq+strideq*1], xm0
      vextracti32x4       xm2, ym0, 1
-@@ -5383,6 +5512,7 @@ cglobal w_mask_422_16bpc, 4, 8, 15, dst, stride, tmp1,
+@@ -5385,6 +5514,7 @@ cglobal w_mask_422_16bpc, 4, 8, 15, dst, stride, tmp1,
      call .main
      lea                dstq, [dstq+strideq*4]
  .w8:
@@ -1025,7 +1025,7 @@ Index: src/x86/mc16_avx512.asm
      mova          [dstq+strideq*0], xm0
      vextracti32x4 [dstq+strideq*1], ym0, 1
      vextracti32x4 [dstq+strideq*2], m0, 2
-@@ -5401,6 +5531,7 @@ cglobal w_mask_422_16bpc, 4, 8, 15, dst, stride, tmp1,
+@@ -5403,6 +5533,7 @@ cglobal w_mask_422_16bpc, 4, 8, 15, dst, stride, tmp1,
      call .main
      lea                dstq, [dstq+strideq*4]
  .w16:
@@ -1033,7 +1033,7 @@ Index: src/x86/mc16_avx512.asm
      mova          [dstq+strideq*0], ym0
      vextracti32x8 [dstq+strideq*1], m0, 1
      mova          [dstq+strideq*2], ym1
-@@ -5412,6 +5543,7 @@ cglobal w_mask_422_16bpc, 4, 8, 15, dst, stride, tmp1,
+@@ -5414,6 +5545,7 @@ cglobal w_mask_422_16bpc, 4, 8, 15, dst, stride, tmp1,
      call .main
      lea                dstq, [dstq+strideq*2]
  .w32:
@@ -1041,7 +1041,7 @@ Index: src/x86/mc16_avx512.asm
      mova   [dstq+strideq*0], m0
      mova   [dstq+strideq*1], m1
      sub                  hd, 2
-@@ -5421,6 +5553,7 @@ cglobal w_mask_422_16bpc, 4, 8, 15, dst, stride, tmp1,
+@@ -5423,6 +5555,7 @@ cglobal w_mask_422_16bpc, 4, 8, 15, dst, stride, tmp1,
      call .main
      add                dstq, strideq
  .w64:
@@ -1049,7 +1049,7 @@ Index: src/x86/mc16_avx512.asm
      mova        [dstq+64*0], m0
      mova        [dstq+64*1], m1
      dec                  hd
-@@ -5430,6 +5563,7 @@ cglobal w_mask_422_16bpc, 4, 8, 15, dst, stride, tmp1,
+@@ -5432,6 +5565,7 @@ cglobal w_mask_422_16bpc, 4, 8, 15, dst, stride, tmp1,
      call .main
      add                dstq, strideq
  .w128:
@@ -1057,7 +1057,7 @@ Index: src/x86/mc16_avx512.asm
      mova        [dstq+64*0], m0
      mova        [dstq+64*1], m1
      call .main
-@@ -5508,6 +5642,7 @@ cglobal w_mask_444_16bpc, 4, 8, 13, dst, stride, tmp1,
+@@ -5510,6 +5644,7 @@ cglobal w_mask_444_16bpc, 4, 8, 13, dst, stride, tmp1,
      lea            stride3q, [strideq*3]
      jmp                  wq
  .w4:
@@ -1065,7 +1065,7 @@ Index: src/x86/mc16_avx512.asm
      movq   [dstq+strideq*0], xm0
      movhps [dstq+strideq*1], xm0
      vextracti32x4       xm2, ym0, 1
-@@ -5542,6 +5677,7 @@ cglobal w_mask_444_16bpc, 4, 8, 13, dst, stride, tmp1,
+@@ -5544,6 +5679,7 @@ cglobal w_mask_444_16bpc, 4, 8, 13, dst, stride, tmp1,
      call .main
      lea                dstq, [dstq+strideq*4]
  .w8:
@@ -1073,7 +1073,7 @@ Index: src/x86/mc16_avx512.asm
      mova          [dstq+strideq*0], xm0
      vextracti32x4 [dstq+strideq*1], ym0, 1
      vextracti32x4 [dstq+strideq*2], m0, 2
-@@ -5560,6 +5696,7 @@ cglobal w_mask_444_16bpc, 4, 8, 13, dst, stride, tmp1,
+@@ -5562,6 +5698,7 @@ cglobal w_mask_444_16bpc, 4, 8, 13, dst, stride, tmp1,
      call .main
      lea                dstq, [dstq+strideq*4]
  .w16:
@@ -1081,7 +1081,7 @@ Index: src/x86/mc16_avx512.asm
      mova          [dstq+strideq*0], ym0
      vextracti32x8 [dstq+strideq*1], m0, 1
      mova          [dstq+strideq*2], ym1
-@@ -5571,6 +5708,7 @@ cglobal w_mask_444_16bpc, 4, 8, 13, dst, stride, tmp1,
+@@ -5573,6 +5710,7 @@ cglobal w_mask_444_16bpc, 4, 8, 13, dst, stride, tmp1,
      call .main
      lea                dstq, [dstq+strideq*2]
  .w32:
@@ -1089,7 +1089,7 @@ Index: src/x86/mc16_avx512.asm
      mova   [dstq+strideq*0], m0
      mova   [dstq+strideq*1], m1
      sub                  hd, 2
-@@ -5580,6 +5718,7 @@ cglobal w_mask_444_16bpc, 4, 8, 13, dst, stride, tmp1,
+@@ -5582,6 +5720,7 @@ cglobal w_mask_444_16bpc, 4, 8, 13, dst, stride, tmp1,
      call .main
      add                dstq, strideq
  .w64:
@@ -1097,7 +1097,7 @@ Index: src/x86/mc16_avx512.asm
      mova        [dstq+64*0], m0
      mova        [dstq+64*1], m1
      dec                  hd
-@@ -5589,6 +5728,7 @@ cglobal w_mask_444_16bpc, 4, 8, 13, dst, stride, tmp1,
+@@ -5591,6 +5730,7 @@ cglobal w_mask_444_16bpc, 4, 8, 13, dst, stride, tmp1,
      call .main
      add                dstq, strideq
  .w128:
@@ -1105,7 +1105,7 @@ Index: src/x86/mc16_avx512.asm
      mova        [dstq+64*0], m0
      mova        [dstq+64*1], m1
      call .main
-@@ -5656,6 +5796,7 @@ cglobal blend_16bpc, 3, 7, 7, dst, ds, tmp, w, h, mask
+@@ -5658,6 +5798,7 @@ cglobal blend_16bpc, 3, 7, 7, dst, ds, tmp, w, h, mask
      lea                  r6, [dsq*3]
      jmp                  wq
  .w4:
@@ -1113,7 +1113,7 @@ Index: src/x86/mc16_avx512.asm
      pmovzxbw           ym19, [maskq]
      movq               xm16, [dstq+dsq*0]
      movhps             xm16, [dstq+dsq*1]
-@@ -5680,6 +5821,7 @@ cglobal blend_16bpc, 3, 7, 7, dst, ds, tmp, w, h, mask
+@@ -5682,6 +5823,7 @@ cglobal blend_16bpc, 3, 7, 7, dst, ds, tmp, w, h, mask
      vzeroupper
      RET
  .w8:
@@ -1121,7 +1121,7 @@ Index: src/x86/mc16_avx512.asm
      pmovzxbw             m2, [maskq]
      mova                xm0, [dstq+dsq*0]
      vinserti32x4        ym0, [dstq+dsq*1], 1
-@@ -5700,6 +5842,7 @@ cglobal blend_16bpc, 3, 7, 7, dst, ds, tmp, w, h, mask
+@@ -5702,6 +5844,7 @@ cglobal blend_16bpc, 3, 7, 7, dst, ds, tmp, w, h, mask
      jg .w8
      RET
  .w16:
@@ -1129,7 +1129,7 @@ Index: src/x86/mc16_avx512.asm
      pmovzxbw             m4, [maskq+32*0]
      pmovzxbw             m5, [maskq+32*1]
      mova                ym0, [dstq+dsq*0]
-@@ -5725,6 +5868,7 @@ cglobal blend_16bpc, 3, 7, 7, dst, ds, tmp, w, h, mask
+@@ -5727,6 +5870,7 @@ cglobal blend_16bpc, 3, 7, 7, dst, ds, tmp, w, h, mask
      jg .w16
      RET
  .w32:
@@ -1137,7 +1137,7 @@ Index: src/x86/mc16_avx512.asm
      pmovzxbw             m4, [maskq+32*0]
      pmovzxbw             m5, [maskq+32*1]
      mova                 m0, [dstq+dsq*0]
-@@ -5754,6 +5898,7 @@ cglobal blend_v_16bpc, 3, 6, 5, dst, ds, tmp, w, h
+@@ -5756,6 +5900,7 @@ cglobal blend_v_16bpc, 3, 6, 5, dst, ds, tmp, w, h
      add                  wq, r5
      jmp                  wq
  .w2:
@@ -1145,7 +1145,7 @@ Index: src/x86/mc16_avx512.asm
      vpbroadcastd       xmm2, [obmc_masks_avx2+2*2]
  .w2_loop:
      movd               xmm0, [dstq+dsq*0]
-@@ -5770,6 +5915,7 @@ cglobal blend_v_16bpc, 3, 6, 5, dst, ds, tmp, w, h
+@@ -5772,6 +5917,7 @@ cglobal blend_v_16bpc, 3, 6, 5, dst, ds, tmp, w, h
      jg .w2_loop
      RET
  .w4:
@@ -1153,7 +1153,7 @@ Index: src/x86/mc16_avx512.asm
      vpbroadcastq       xmm2, [obmc_masks_avx2+4*2]
  .w4_loop:
      movq               xmm0, [dstq+dsq*0]
-@@ -5785,6 +5931,7 @@ cglobal blend_v_16bpc, 3, 6, 5, dst, ds, tmp, w, h
+@@ -5787,6 +5933,7 @@ cglobal blend_v_16bpc, 3, 6, 5, dst, ds, tmp, w, h
      jg .w4_loop
      RET
  .w8:
@@ -1161,7 +1161,7 @@ Index: src/x86/mc16_avx512.asm
      vbroadcasti32x4     ym2, [obmc_masks_avx2+8*2]
  .w8_loop:
      mova                xm0, [dstq+dsq*0]
-@@ -5800,6 +5947,7 @@ cglobal blend_v_16bpc, 3, 6, 5, dst, ds, tmp, w, h
+@@ -5802,6 +5949,7 @@ cglobal blend_v_16bpc, 3, 6, 5, dst, ds, tmp, w, h
      jg .w8_loop
      RET
  .w16:
@@ -1169,7 +1169,7 @@ Index: src/x86/mc16_avx512.asm
      vbroadcasti32x8      m2, [obmc_masks_avx2+16*2]
  .w16_loop:
      mova                ym0, [dstq+dsq*0]
-@@ -5815,6 +5963,7 @@ cglobal blend_v_16bpc, 3, 6, 5, dst, ds, tmp, w, h
+@@ -5817,6 +5965,7 @@ cglobal blend_v_16bpc, 3, 6, 5, dst, ds, tmp, w, h
      jg .w16_loop
      RET
  .w32:
@@ -1177,7 +1177,7 @@ Index: src/x86/mc16_avx512.asm
      mova                 m4, [obmc_masks_avx2+32*2]
  .w32_loop:
      mova                 m0,     [dstq+dsq*0]
-@@ -5847,6 +5996,7 @@ cglobal blend_h_16bpc, 3, 7, 9, dst, ds, tmp, w, h, ma
+@@ -5849,6 +5998,7 @@ cglobal blend_h_16bpc, 3, 7, 9, dst, ds, tmp, w, h, ma
      neg                  hq
      jmp                  wq
  .w2:
@@ -1185,7 +1185,7 @@ Index: src/x86/mc16_avx512.asm
      movd               xmm0, [dstq+dsq*0]
      pinsrd             xmm0, [dstq+dsq*1], 1
      movd               xmm2, [maskq+hq*2]
-@@ -5863,6 +6013,7 @@ cglobal blend_h_16bpc, 3, 7, 9, dst, ds, tmp, w, h, ma
+@@ -5865,6 +6015,7 @@ cglobal blend_h_16bpc, 3, 7, 9, dst, ds, tmp, w, h, ma
      jl .w2
      RET
  .w4:
@@ -1193,7 +1193,7 @@ Index: src/x86/mc16_avx512.asm
      mova               xmm3, [blend_shuf]
  .w4_loop:
      movq               xmm0, [dstq+dsq*0]
-@@ -5880,6 +6031,7 @@ cglobal blend_h_16bpc, 3, 7, 9, dst, ds, tmp, w, h, ma
+@@ -5882,6 +6033,7 @@ cglobal blend_h_16bpc, 3, 7, 9, dst, ds, tmp, w, h, ma
      jl .w4_loop
      RET
  .w8:
@@ -1201,7 +1201,7 @@ Index: src/x86/mc16_avx512.asm
      vbroadcasti32x4     ym3, [blend_shuf]
      shufpd              ym3, ym3, 0x0c
  .w8_loop:
-@@ -5898,6 +6050,7 @@ cglobal blend_h_16bpc, 3, 7, 9, dst, ds, tmp, w, h, ma
+@@ -5900,6 +6052,7 @@ cglobal blend_h_16bpc, 3, 7, 9, dst, ds, tmp, w, h, ma
      jl .w8_loop
      RET
  .w16:
@@ -1209,7 +1209,7 @@ Index: src/x86/mc16_avx512.asm
      vbroadcasti32x4      m3, [blend_shuf]
      shufpd               m3, m3, 0xf0
  .w16_loop:
-@@ -5916,6 +6069,7 @@ cglobal blend_h_16bpc, 3, 7, 9, dst, ds, tmp, w, h, ma
+@@ -5918,6 +6071,7 @@ cglobal blend_h_16bpc, 3, 7, 9, dst, ds, tmp, w, h, ma
      jl .w16_loop
      RET
  .w32:
@@ -1217,7 +1217,7 @@ Index: src/x86/mc16_avx512.asm
      vpbroadcastw         m4, [maskq+hq*2]
      vpbroadcastw         m5, [maskq+hq*2+2]
      mova                 m0,     [dstq+dsq*0]
-@@ -5934,6 +6088,7 @@ cglobal blend_h_16bpc, 3, 7, 9, dst, ds, tmp, w, h, ma
+@@ -5936,6 +6090,7 @@ cglobal blend_h_16bpc, 3, 7, 9, dst, ds, tmp, w, h, ma
      jl .w32
      RET
  .w64:
@@ -1225,7 +1225,7 @@ Index: src/x86/mc16_avx512.asm
      vpbroadcastw         m4, [maskq+hq*2]
      mova                 m0,     [dstq+64*0]
      psubw                m2, m0, [tmpq+64*0]
-@@ -5951,6 +6106,7 @@ cglobal blend_h_16bpc, 3, 7, 9, dst, ds, tmp, w, h, ma
+@@ -5953,6 +6108,7 @@ cglobal blend_h_16bpc, 3, 7, 9, dst, ds, tmp, w, h, ma
      jl .w64
      RET
  .w128:

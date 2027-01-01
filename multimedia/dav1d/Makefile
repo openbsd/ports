@@ -4,11 +4,16 @@ COMMENT=	small and fast AV1 decoder
 #  /!\ DO NOT UPDATE WITHOUT RUNNING TESTS ON ARM64 (XONLY) and AMD64 (IBT) /!\ #
 #################################################################################
 
-VER=		1.5.5
+VER=		1.6.0
 DISTNAME=	dav1d-${VER}
 CATEGORIES=	multimedia
 SITES=		https://downloads.videolan.org/pub/videolan/dav1d/${VER}/
 EXTRACT_SUFX=	.tar.xz
+
+# subprojects/checkasm.wrap
+CHECKASM_VER=	1.2.0
+DISTFILES.ca=	checkasm-v${CHECKASM_VER}.tar.gz
+SITES.ca=	https://code.videolan.org/videolan/checkasm/-/archive/v${CHECKASM_VER}/
 
 SHARED_LIBS=	dav1d	3.0
 
@@ -31,7 +36,10 @@ COMPILER_LANGS=	c
 BUILD_DEPENDS+=	devel/nasm
 .endif
 
-CONFIGURE_ARGS+=-Ddefault_library=both \
+CONFIGURE_ARGS+=-Dcheckasm:default_library=static \
+		-Dcheckasm:docs=disabled \
+		-Dcheckasm:tests=disabled \
+		-Ddefault_library=both \
 		-Dxxhash_muxer=disabled
 
 .if ${MACHINE_ARCH} == "arm"
@@ -43,6 +51,9 @@ CFLAGS+=	-O1
 TESTDATA=	dav1d-test-data-${VER}
 SUPDISTFILES.td= ${TESTDATA}.tar.gz
 SITES.td=	https://code.videolan.org/videolan/dav1d-test-data/-/archive/${VER}/
+
+post-extract:
+	mv ${WRKDIR}/checkasm-v${CHECKASM_VER} ${WRKSRC}/subprojects/checkasm
 
 pre-test:
 	@if ! [ -e ${FULLDISTDIR}/${TESTDATA}.tar.gz ]; then \
