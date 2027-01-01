@@ -6,11 +6,11 @@ COMMENT =		diffusion model inference system
 
 GH_ACCOUNT =		leejet
 GH_PROJECT =		stable-diffusion.cpp
-GH_TAGNAME =		master-1247-bb5af6a
+GH_TAGNAME =		master-1352-400a530
 PKGNAME =		stable-diffusion.cpp-0.0.${GH_TAGNAME:S/master-//:C/-.+//g}
 EPOCH =			0
 
-VERSION.ggml =		5db9ef67837ac4595b7d1470ef8070bf6c69b0f3
+VERSION.ggml =		1b15aef807daf06dd5b1818970f53a1f1855fc73
 DISTFILES.ggml =	${VERSION.ggml}.tar.gz
 SITES.ggml =		https://github.com/leejet/ggml/archive/
 
@@ -49,11 +49,12 @@ CXXFLAGS +=		-I${LOCALBASE}/include
 LIB_DEPENDS =		graphics/libwebp
 
 .if ${FLAVOR:Mvulkan}
-CONFIGURE_ARGS +=	-DSD_VULKAN=on
-BUILD_DEPENDS +=	graphics/shaderc \
-			graphics/spirv-headers
-LIB_DEPENDS +=		graphics/vulkan-loader
-WANTLIB +=		vulkan
+CONFIGURE_ARGS +=	-DSD_VULKAN=on \
+			-DGGML_VULKAN_SHADERC_SYSTEM=on
+BUILD_DEPENDS +=	graphics/spirv-headers
+LIB_DEPENDS +=		graphics/shaderc \
+			graphics/vulkan-loader
+WANTLIB +=		vulkan shaderc_shared
 .endif
 
 DOCDIR =		${PREFIX}/share/doc/stable-diffusion.cpp

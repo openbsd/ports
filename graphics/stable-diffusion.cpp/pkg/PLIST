@@ -33,6 +33,8 @@ share/doc/stable-diffusion.cpp/dgl-templates/chroma/
 share/doc/stable-diffusion.cpp/dgl-templates/chroma/chroma-unlocked-v40-txt2img.dgl
 share/doc/stable-diffusion.cpp/dgl-templates/chroma_radiance/
 share/doc/stable-diffusion.cpp/dgl-templates/chroma_radiance/chroma1-radiance-v0-4-txt2img.dgl
+share/doc/stable-diffusion.cpp/dgl-templates/comfy_tatami/
+share/doc/stable-diffusion.cpp/dgl-templates/comfy_tatami/comfy-tatami-pbr-maps.dgl
 share/doc/stable-diffusion.cpp/dgl-templates/distilled_sd/
 share/doc/stable-diffusion.cpp/dgl-templates/distilled_sd/sdxs-512-dreamshaper-txt2img.dgl
 share/doc/stable-diffusion.cpp/dgl-templates/distilled_sd/ssd1b-txt2img.dgl
@@ -78,9 +80,12 @@ share/doc/stable-diffusion.cpp/dgl-templates/ip_adapter/ip-adapter-sdxl.dgl
 share/doc/stable-diffusion.cpp/dgl-templates/iris/
 share/doc/stable-diffusion.cpp/dgl-templates/iris/iris-3b-txt2img.dgl
 share/doc/stable-diffusion.cpp/dgl-templates/kandinsky_imagesr/
+share/doc/stable-diffusion.cpp/dgl-templates/kandinsky_imagesr/flash-upscale.dgl
 share/doc/stable-diffusion.cpp/dgl-templates/kandinsky_imagesr/upscale.dgl
 share/doc/stable-diffusion.cpp/dgl-templates/krea2/
 share/doc/stable-diffusion.cpp/dgl-templates/krea2/krea2-raw-txt2img.dgl
+share/doc/stable-diffusion.cpp/dgl-templates/krea2/krea2-turbo-identity-edit.dgl
+share/doc/stable-diffusion.cpp/dgl-templates/krea2/krea2-turbo-style-reference.dgl
 share/doc/stable-diffusion.cpp/dgl-templates/krea2/krea2-turbo-txt2img.dgl
 share/doc/stable-diffusion.cpp/dgl-templates/lcm/
 share/doc/stable-diffusion.cpp/dgl-templates/lcm/lcm-lora-sd1-5.dgl
@@ -95,13 +100,10 @@ share/doc/stable-diffusion.cpp/dgl-templates/llada_image/llada-image-turbo-txt2i
 share/doc/stable-diffusion.cpp/dgl-templates/longcat_image/
 share/doc/stable-diffusion.cpp/dgl-templates/longcat_image/longcat-image-txt2img.dgl
 share/doc/stable-diffusion.cpp/dgl-templates/ltx2/
-share/doc/stable-diffusion.cpp/dgl-templates/ltx2/ltx-2-3-dev-first-last-frame.dgl
-share/doc/stable-diffusion.cpp/dgl-templates/ltx2/ltx-2-3-dev-img2video.dgl
-share/doc/stable-diffusion.cpp/dgl-templates/ltx2/ltx-2-3-dev-txt2video.dgl
-share/doc/stable-diffusion.cpp/dgl-templates/ltx2/ltx-2-3-spatial-upscale.dgl
-share/doc/stable-diffusion.cpp/dgl-templates/ltx2/ltx-2-5-dev-img2video.dgl
-share/doc/stable-diffusion.cpp/dgl-templates/ltx2/ltx-2-5-dev-txt2video.dgl
-share/doc/stable-diffusion.cpp/dgl-templates/ltx2/ltx-2-5-spatial-upscale.dgl
+share/doc/stable-diffusion.cpp/dgl-templates/ltx2/ltx-2-3-dev-1-stage.dgl
+share/doc/stable-diffusion.cpp/dgl-templates/ltx2/ltx-2-3-distilled-2-stage.dgl
+share/doc/stable-diffusion.cpp/dgl-templates/ltx2/ltx-2-5-dev-1-stage.dgl
+share/doc/stable-diffusion.cpp/dgl-templates/ltx2/ltx-2-5-distilled-2-stage.dgl
 share/doc/stable-diffusion.cpp/dgl-templates/mage_flow/
 share/doc/stable-diffusion.cpp/dgl-templates/mage_flow/mage-flow-edit.dgl
 share/doc/stable-diffusion.cpp/dgl-templates/mage_flow/mage-flow-turbo-txt2img.dgl
@@ -116,6 +118,8 @@ share/doc/stable-diffusion.cpp/dgl-templates/minimax_h3/minimax-h3-reference-gui
 share/doc/stable-diffusion.cpp/dgl-templates/minimax_h3/minimax-h3-reference-to-av.dgl
 share/doc/stable-diffusion.cpp/dgl-templates/minimax_h3/minimax-h3-text-to-av.dgl
 share/doc/stable-diffusion.cpp/dgl-templates/minimax_h3/pi-h3-text-to-av.dgl
+share/doc/stable-diffusion.cpp/dgl-templates/minimax_h3/pika-h3-flex-fl2va.dgl
+share/doc/stable-diffusion.cpp/dgl-templates/minimax_h3/pika-h3-flex-ref2va.dgl
 share/doc/stable-diffusion.cpp/dgl-templates/minimax_h3_image/
 share/doc/stable-diffusion.cpp/dgl-templates/minimax_h3_image/minimax-h3-image-edit.dgl
 share/doc/stable-diffusion.cpp/dgl-templates/minimax_h3_image/minimax-h3-image-txt2img.dgl
@@ -230,6 +234,7 @@ share/doc/stable-diffusion.cpp/models/animatediff.md
 share/doc/stable-diffusion.cpp/models/boogu_image.md
 share/doc/stable-diffusion.cpp/models/chroma.md
 share/doc/stable-diffusion.cpp/models/chroma_radiance.md
+share/doc/stable-diffusion.cpp/models/comfy_tatami.md
 share/doc/stable-diffusion.cpp/models/distilled_sd.md
 share/doc/stable-diffusion.cpp/models/ernie_image.md
 share/doc/stable-diffusion.cpp/models/esrgan.md

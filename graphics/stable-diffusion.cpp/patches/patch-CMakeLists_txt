@@ -1,7 +1,7 @@
 Index: CMakeLists.txt
 --- CMakeLists.txt.orig
 +++ CMakeLists.txt
-@@ -303,7 +303,7 @@ if(CMAKE_GENERATOR MATCHES "^Ninja")
+@@ -334,7 +334,7 @@ if(CMAKE_GENERATOR MATCHES "^Ninja")
      set_source_files_properties("${SD_VOCAB_SOURCE}" PROPERTIES SKIP_PRECOMPILE_HEADERS ON)
  endif()
  
