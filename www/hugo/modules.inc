@@ -155,8 +155,9 @@ MODGO_MODULES =	\
 	github.com/!x!s!a!m/otelsql								 v0.40.0 \
 	github.com/agnivade/levenshtein								 v1.2.1 \
 	github.com/alecthomas/assert/v2								 v2.11.0 \
-	github.com/alecthomas/chroma/v2								 v2.27.0 \
-	github.com/alecthomas/repr								 v0.5.2 \
+	github.com/alecthomas/chroma/v2								 v2.5.0 \
+	github.com/alecthomas/chroma/v3								 v3.1.1 \
+	github.com/alecthomas/repr								 v0.5.4 \
 	github.com/andybalholm/brotli								 v1.2.6 \
 	github.com/andybalholm/cascadia								 v1.3.4 \
 	github.com/aws/aws-sdk-go								 v1.55.8 \
@@ -196,21 +197,22 @@ MODGO_MODULES =	\
 	github.com/aymerick/douceur								 v0.2.0 \
 	github.com/bep/clocks									 v0.5.0 \
 	github.com/bep/debounce									 v1.2.0 \
-	github.com/bep/gitmap									 v1.9.0 \
+	github.com/bep/gitmap									 v1.9.1 \
 	github.com/bep/goat									 v0.5.0 \
-	github.com/bep/godartsass/v2								 v2.5.0 \
+	github.com/bep/godartsass/v2								 v2.6.0 \
 	github.com/bep/golocales								 v0.4.0 \
 	github.com/bep/goportabletext								 v0.2.0 \
 	github.com/bep/helpers									 v0.12.0 \
 	github.com/bep/imagemeta								 v1.2.1 \
-	github.com/bep/lazycache								 v0.9.0 \
+	github.com/bep/lazycache								 v0.9.1 \
 	github.com/bep/logg									 v0.4.0 \
 	github.com/bep/mclib									 v1.20401.20400 \
+	github.com/bep/myminify									 v0.3.1 \
 	github.com/bep/overlayfs								 v0.11.0 \
 	github.com/bep/simplecobra								 v0.7.0 \
 	github.com/bep/textandbinarywriter							 v0.1.0 \
 	github.com/bep/tmc									 v0.7.0 \
-	github.com/bits-and-blooms/bitset							 v1.30.0 \
+	github.com/bits-and-blooms/bitset							 v1.30.3 \
 	github.com/bmatcuk/doublestar/v4							 v4.10.0 \
 	github.com/cenkalti/backoff/v5								 v5.0.3 \
 	github.com/census-instrumentation/opencensus-proto					 v0.2.1 \
@@ -230,7 +232,7 @@ MODGO_MODULES =	\
 	github.com/davecgh/go-spew								 v1.1.2-0.20180830191138-d8f796af33cc \
 	github.com/djherbis/atime								 v1.1.0 \
 	github.com/dlclark/regexp2								 v1.12.0 \
-	github.com/dlclark/regexp2/v2								 v2.2.1 \
+	github.com/dlclark/regexp2/v2								 v2.10.1 \
 	github.com/dustin/go-humanize								 v1.1.0 \
 	github.com/envoyproxy/go-control-plane							 v0.14.0 \
 	github.com/envoyproxy/go-control-plane/envoy						 v1.37.0 \
@@ -242,7 +244,7 @@ MODGO_MODULES =	\
 	github.com/fortytw2/leaktest								 v1.3.0 \
 	github.com/frankban/quicktest								 v1.14.6 \
 	github.com/fsnotify/fsnotify								 v1.10.1 \
-	github.com/getkin/kin-openapi								 v0.153.0 \
+	github.com/getkin/kin-openapi								 v0.154.0 \
 	github.com/go-gl/glfw									 v0.0.0-20190409004039-e6da0acd62b1 \
 	github.com/go-gl/glfw/v3.3/glfw								 v0.0.0-20200222043503-6f7a984d4dc4 \
 	github.com/go-jose/go-jose/v4								 v4.1.6 \
@@ -309,7 +311,7 @@ MODGO_MODULES =	\
 	github.com/kr/pty									 v1.1.1 \
 	github.com/kr/text									 v0.2.0 \
 	github.com/kylelemons/godebug								 v1.1.0 \
-	github.com/kyokomi/emoji/v2								 v2.2.14 \
+	github.com/kyokomi/emoji/v2								 v2.2.15 \
 	github.com/lib/pq									 v1.10.9 \
 	github.com/lucasb-eyer/go-colorful							 v1.4.0 \
 	github.com/lyft/protoc-gen-star/v2							 v2.0.4 \
@@ -359,11 +361,11 @@ MODGO_MODULES =	\
 	github.com/stretchr/objx								 v0.5.0 \
 	github.com/stretchr/testify								 v1.12.1 \
 	github.com/tdewolff/argp								 v0.0.0-20260913163208-9b59948ed567 \
-	github.com/tdewolff/minify/v2								 v2.25.0 \
+	github.com/tdewolff/minify/v2								 v2.25.1 \
 	github.com/tdewolff/parse/v2								 v2.25.0 \
 	github.com/tdewolff/test								 v1.0.12 \
 	github.com/tetratelabs/wazero								 v1.12.0 \
-	github.com/yuin/goldmark								 v1.8.7 \
+	github.com/yuin/goldmark								 v1.8.8 \
 	github.com/yuin/goldmark-emoji								 v1.0.6 \
 	github.com/zeebo/errs									 v1.4.0 \
 	go.opencensus.io									 v0.24.0 \
@@ -392,21 +394,21 @@ MODGO_MODULES =	\
 	go.yaml.in/yaml/v3									 v3.0.5 \
 	go.yaml.in/yaml/v4									 v4.0.0 \
 	gocloud.dev										 v0.45.0 \
-	golang.org/x/crypto									 v0.59.0 \
+	golang.org/x/crypto									 v0.61.0 \
 	golang.org/x/exp									 v0.0.0-20200224162631-6cc2880d07d6 \
-	golang.org/x/image									 v0.48.0 \
+	golang.org/x/image									 v0.49.0 \
 	golang.org/x/lint									 v0.0.0-20201208152925-83fdc39ff7b5 \
 	golang.org/x/mobile									 v0.0.0-20190719004257-d2bd2a29d028 \
-	golang.org/x/mod									 v0.43.0 \
-	golang.org/x/net									 v0.63.0 \
+	golang.org/x/mod									 v0.44.0 \
+	golang.org/x/net									 v0.65.0 \
 	golang.org/x/oauth2									 v0.36.0 \
 	golang.org/x/sync									 v0.25.0 \
-	golang.org/x/sys									 v0.50.0 \
-	golang.org/x/telemetry									 v0.0.0-20261116191925-e77a43154acb \
-	golang.org/x/term									 v0.48.0 \
-	golang.org/x/text									 v0.44.0 \
+	golang.org/x/sys									 v0.51.0 \
+	golang.org/x/telemetry									 v0.0.0-20261209163622-71384a4e5764 \
+	golang.org/x/term									 v0.49.0 \
+	golang.org/x/text									 v0.45.0 \
 	golang.org/x/time									 v0.15.0 \
-	golang.org/x/tools									 v0.53.0 \
+	golang.org/x/tools									 v0.54.0 \
 	golang.org/x/xerrors									 v0.0.0-20240903120638-7835f813f4da \
 	gonum.org/v1/gonum									 v0.17.0 \
 	google.golang.org/api									 v0.276.0 \
@@ -417,7 +419,7 @@ MODGO_MODULES =	\
 	google.golang.org/genproto/googleapis/rpc						 v0.0.0-20260526163538-3dc84a4a5aaa \
 	google.golang.org/grpc									 v1.83.2 \
 	google.golang.org/grpc/examples								 v0.0.0-20250407062114-b368379ef8f6 \
-	google.golang.org/protobuf								 v1.36.11 \
+	google.golang.org/protobuf								 v1.36.12 \
 	gopkg.in/check.v1									 v1.0.0-20201130134442-10cb98267c6c \
 	gopkg.in/errgo.v2									 v2.1.0 \
 	gopkg.in/neurosnap/sentences.v1								 v1.0.6 \
@@ -508,7 +510,6 @@ MODGO_MODFILES =	\
 	github.com/!google!cloud!platform/opentelemetry-operations-go/detectors/gcp		 v1.32.0 \
 	github.com/!google!cloud!platform/opentelemetry-operations-go/exporter/metric		 v0.53.0 \
 	github.com/!google!cloud!platform/opentelemetry-operations-go/internal/resourcemapping	 v0.53.0 \
-	github.com/alecthomas/chroma/v2								 v2.5.0 \
 	github.com/aws/aws-sdk-go-v2								 v1.40.0 \
 	github.com/aws/aws-sdk-go-v2								 v1.41.5 \
 	github.com/aws/aws-sdk-go-v2/aws/protocol/eventstream					 v1.7.3 \
@@ -661,7 +662,6 @@ MODGO_MODFILES =	\
 	github.com/stretchr/testify								 v1.8.0 \
 	github.com/stretchr/testify								 v1.8.1 \
 	github.com/stretchr/testify								 v1.8.4 \
-	github.com/stretchr/testify								 v1.9.0 \
 	github.com/yuin/goldmark								 v1.1.25 \
 	github.com/yuin/goldmark								 v1.1.27 \
 	github.com/yuin/goldmark								 v1.1.32 \
@@ -746,6 +746,7 @@ MODGO_MODFILES =	\
 	golang.org/x/exp									 v0.0.0-20200207192155-f17229e696bd \
 	golang.org/x/image									 v0.0.0-20190227222117-0694c2d4d067 \
 	golang.org/x/image									 v0.0.0-20190802002840-cff245a6509b \
+	golang.org/x/image									 v0.48.0 \
 	golang.org/x/lint									 v0.0.0-20181026193005-c67002cb31c3 \
 	golang.org/x/lint									 v0.0.0-20190227174305-5b3e6a55c961 \
 	golang.org/x/lint									 v0.0.0-20190301231843-5614ed5bae6f \
@@ -768,7 +769,7 @@ MODGO_MODFILES =	\
 	golang.org/x/mod									 v0.32.0 \
 	golang.org/x/mod									 v0.4.0 \
 	golang.org/x/mod									 v0.4.1 \
-	golang.org/x/mod									 v0.42.0 \
+	golang.org/x/mod									 v0.43.0 \
 	golang.org/x/net									 v0.0.0-20180724234803-3673e40ba225 \
 	golang.org/x/net									 v0.0.0-20180826012351-8a410e7b638d \
 	golang.org/x/net									 v0.0.0-20190108225652-1e06a53dbb7e \
@@ -815,7 +816,7 @@ MODGO_MODFILES =	\
 	golang.org/x/net									 v0.52.0 \
 	golang.org/x/net									 v0.55.0 \
 	golang.org/x/net									 v0.58.0 \
-	golang.org/x/net									 v0.62.0 \
+	golang.org/x/net									 v0.64.0 \
 	golang.org/x/oauth2									 v0.0.0-20180821212333-d2e6202438be \
 	golang.org/x/oauth2									 v0.0.0-20190226205417-e64efc72b421 \
 	golang.org/x/oauth2									 v0.0.0-20190604053449-0f29369cfe45 \
@@ -906,6 +907,7 @@ MODGO_MODFILES =	\
 	golang.org/x/sys									 v0.47.0 \
 	golang.org/x/sys									 v0.48.0 \
 	golang.org/x/sys									 v0.5.0 \
+	golang.org/x/sys									 v0.50.0 \
 	golang.org/x/term									 v0.0.0-20201126162022-7de9c90e9dd1 \
 	golang.org/x/text									 v0.0.0-20170915032832-14c0d48ead0c \
 	golang.org/x/text									 v0.12.0 \
@@ -926,6 +928,7 @@ MODGO_MODFILES =	\
 	golang.org/x/text									 v0.35.0 \
 	golang.org/x/text									 v0.41.0 \
 	golang.org/x/text									 v0.42.0 \
+	golang.org/x/text									 v0.44.0 \
 	golang.org/x/time									 v0.0.0-20181108054448-85acf8d2951c \
 	golang.org/x/time									 v0.0.0-20190308202827-9d24e82272b4 \
 	golang.org/x/time									 v0.0.0-20191024005414-555d28b269f0 \
@@ -984,7 +987,7 @@ MODGO_MODFILES =	\
 	golang.org/x/tools									 v0.26.0 \
 	golang.org/x/tools									 v0.41.0 \
 	golang.org/x/tools									 v0.42.0 \
-	golang.org/x/tools									 v0.52.0 \
+	golang.org/x/tools									 v0.53.0 \
 	golang.org/x/xerrors									 v0.0.0-20190717185122-a985d3407aa7 \
 	golang.org/x/xerrors									 v0.0.0-20191011141410-1b5146add898 \
 	golang.org/x/xerrors									 v0.0.0-20191204190536-9bdfabe68543 \
@@ -1124,8 +1127,8 @@ MODGO_MODFILES =	\
 	google.golang.org/protobuf								 v1.25.0 \
 	google.golang.org/protobuf								 v1.31.0 \
 	google.golang.org/protobuf								 v1.34.2 \
-	google.golang.org/protobuf								 v1.35.2 \
 	google.golang.org/protobuf								 v1.36.10 \
+	google.golang.org/protobuf								 v1.36.11 \
 	google.golang.org/protobuf								 v1.36.7 \
 	google.golang.org/protobuf								 v1.36.9 \
 	gopkg.in/check.v1									 v0.0.0-20161208181325-20d25e280405 \
