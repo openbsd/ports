@@ -6,7 +6,7 @@ Index: src/core/worker.cpp
          return qgetenv("KIO_ENABLE_WORKER_THREADS") != "0";
      };
 -    static bool bUseThreads = useThreads();
-+    static bool bUseThreads = false; // useThreads();
++    static bool bUseThreads = false;
  
      // Threads have performance benefits, but degrade robustness
      // (a worker crashing kills the app). So let's only enable the feature for kio_file, for now.

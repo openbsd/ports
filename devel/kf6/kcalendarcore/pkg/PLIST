@@ -96,6 +96,7 @@ share/PySide6/typesystems/typesystem_kcalendarcore.xml
 share/locale/ar/LC_MESSAGES/kcalendarcore6_qt.qm
 share/locale/ca/LC_MESSAGES/kcalendarcore6_qt.qm
 share/locale/ca@valencia/LC_MESSAGES/kcalendarcore6_qt.qm
+share/locale/cs/LC_MESSAGES/kcalendarcore6_qt.qm
 share/locale/de/LC_MESSAGES/kcalendarcore6_qt.qm
 share/locale/en/LC_MESSAGES/kcalendarcore6_qt.qm
 share/locale/es/LC_MESSAGES/kcalendarcore6_qt.qm

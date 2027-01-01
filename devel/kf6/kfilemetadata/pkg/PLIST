@@ -43,6 +43,7 @@ lib/cmake/KF6FileMetaData/KF6FileMetaDataTargets${MODCMAKE_BUILD_SUFFIX}
 lib/cmake/KF6FileMetaData/KF6FileMetaDataTargets.cmake
 @lib lib/libKF6FileMetaData.so.${LIBKF6FileMetaData_VERSION}
 lib/qt6/plugins/kf6/kfilemetadata/
+@so lib/qt6/plugins/kf6/kfilemetadata/kfilemetadata_csvextractor.so
 @so lib/qt6/plugins/kf6/kfilemetadata/kfilemetadata_epubextractor.so
 @so lib/qt6/plugins/kf6/kfilemetadata/kfilemetadata_exiv2extractor.so
 @so lib/qt6/plugins/kf6/kfilemetadata/kfilemetadata_fb2extractor.so

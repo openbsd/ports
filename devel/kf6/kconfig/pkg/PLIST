@@ -82,11 +82,15 @@ share/locale/be@latin/LC_MESSAGES/kconfig6_qt.qm
 share/locale/bg/LC_MESSAGES/kconfig6_qt.qm
 share/locale/bn/LC_MESSAGES/kconfig6_qt.qm
 share/locale/bn_IN/LC_MESSAGES/kconfig6_qt.qm
+share/locale/br/
+share/locale/br/LC_MESSAGES/
 share/locale/br/LC_MESSAGES/kconfig6_qt.qm
 share/locale/bs/LC_MESSAGES/kconfig6_qt.qm
 share/locale/ca/LC_MESSAGES/kconfig6_qt.qm
 share/locale/ca@valencia/LC_MESSAGES/kconfig6_qt.qm
 share/locale/cs/LC_MESSAGES/kconfig6_qt.qm
+share/locale/csb/
+share/locale/csb/LC_MESSAGES/
 share/locale/csb/LC_MESSAGES/kconfig6_qt.qm
 share/locale/cy/LC_MESSAGES/kconfig6_qt.qm
 share/locale/da/LC_MESSAGES/kconfig6_qt.qm
@@ -117,6 +121,8 @@ share/locale/hsb/
 share/locale/hsb/LC_MESSAGES/
 share/locale/hsb/LC_MESSAGES/kconfig6_qt.qm
 share/locale/hu/LC_MESSAGES/kconfig6_qt.qm
+share/locale/ia/
+share/locale/ia/LC_MESSAGES/
 share/locale/ia/LC_MESSAGES/kconfig6_qt.qm
 share/locale/id/LC_MESSAGES/kconfig6_qt.qm
 share/locale/is/LC_MESSAGES/kconfig6_qt.qm
@@ -125,6 +131,8 @@ share/locale/ja/LC_MESSAGES/kconfig6_qt.qm
 share/locale/ka/LC_MESSAGES/kconfig6_qt.qm
 share/locale/kab/LC_MESSAGES/kconfig6_qt.qm
 share/locale/kk/LC_MESSAGES/kconfig6_qt.qm
+share/locale/km/
+share/locale/km/LC_MESSAGES/
 share/locale/km/LC_MESSAGES/kconfig6_qt.qm
 share/locale/kn/LC_MESSAGES/kconfig6_qt.qm
 share/locale/ko/LC_MESSAGES/kconfig6_qt.qm
@@ -184,6 +192,8 @@ share/locale/tr/LC_MESSAGES/kconfig6_qt.qm
 share/locale/ug/LC_MESSAGES/kconfig6_qt.qm
 share/locale/uk/LC_MESSAGES/kconfig6_qt.qm
 share/locale/uz/LC_MESSAGES/kconfig6_qt.qm
+share/locale/uz@cyrillic/
+share/locale/uz@cyrillic/LC_MESSAGES/
 share/locale/uz@cyrillic/LC_MESSAGES/kconfig6_qt.qm
 share/locale/vi/LC_MESSAGES/kconfig6_qt.qm
 share/locale/wa/LC_MESSAGES/kconfig6_qt.qm

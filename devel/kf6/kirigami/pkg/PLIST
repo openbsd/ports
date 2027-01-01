@@ -124,6 +124,7 @@ lib/qt6/qml/org/kde/kirigami/controls/qmldir
 lib/qt6/qml/org/kde/kirigami/delegates/
 lib/qt6/qml/org/kde/kirigami/delegates/CheckSubtitleDelegate.qml
 lib/qt6/qml/org/kde/kirigami/delegates/IconTitleSubtitle.qml
+lib/qt6/qml/org/kde/kirigami/delegates/IconTitleSubtitleWithActions.qml
 lib/qt6/qml/org/kde/kirigami/delegates/KirigamiDelegates.qmltypes
 lib/qt6/qml/org/kde/kirigami/delegates/RadioSubtitleDelegate.qml
 lib/qt6/qml/org/kde/kirigami/delegates/SubtitleDelegate.qml
@@ -155,6 +156,7 @@ lib/qt6/qml/org/kde/kirigami/forms/private/cards/FormAction.qml
 lib/qt6/qml/org/kde/kirigami/forms/private/cards/FormEntry.qml
 lib/qt6/qml/org/kde/kirigami/forms/private/cards/FormGroup.qml
 lib/qt6/qml/org/kde/kirigami/forms/private/cards/FormSeparator.qml
+lib/qt6/qml/org/kde/kirigami/forms/private/cards/GridFormGroup.qml
 lib/qt6/qml/org/kde/kirigami/forms/private/cards/KirigamiFormsPrivateCards.qmltypes
 lib/qt6/qml/org/kde/kirigami/forms/private/cards/kde-qmlmodule.version
 @so lib/qt6/qml/org/kde/kirigami/forms/private/cards/libKirigamiFormsPrivateCardsplugin.so
@@ -165,6 +167,7 @@ lib/qt6/qml/org/kde/kirigami/forms/private/flat/FormAction.qml
 lib/qt6/qml/org/kde/kirigami/forms/private/flat/FormEntry.qml
 lib/qt6/qml/org/kde/kirigami/forms/private/flat/FormGroup.qml
 lib/qt6/qml/org/kde/kirigami/forms/private/flat/FormSeparator.qml
+lib/qt6/qml/org/kde/kirigami/forms/private/flat/GridFormGroup.qml
 lib/qt6/qml/org/kde/kirigami/forms/private/flat/KirigamiFormsPrivateFlat.qmltypes
 lib/qt6/qml/org/kde/kirigami/forms/private/flat/kde-qmlmodule.version
 @so lib/qt6/qml/org/kde/kirigami/forms/private/flat/libKirigamiFormsPrivateFlatplugin.so
@@ -175,6 +178,7 @@ lib/qt6/qml/org/kde/kirigami/forms/private/templates/FormAction.qml
 lib/qt6/qml/org/kde/kirigami/forms/private/templates/FormEntry.qml
 lib/qt6/qml/org/kde/kirigami/forms/private/templates/FormGroup.qml
 lib/qt6/qml/org/kde/kirigami/forms/private/templates/FormSeparator.qml
+lib/qt6/qml/org/kde/kirigami/forms/private/templates/GridFormGroup.qml
 lib/qt6/qml/org/kde/kirigami/forms/private/templates/KirigamiFormsPrivateTemplates.qmltypes
 lib/qt6/qml/org/kde/kirigami/forms/private/templates/kde-qmlmodule.version
 @so lib/qt6/qml/org/kde/kirigami/forms/private/templates/libKirigamiFormsPrivateTemplatesplugin.so

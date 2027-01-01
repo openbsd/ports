@@ -44,6 +44,8 @@ share/locale/az/LC_MESSAGES/syntaxhighlighting6_qt.qm
 share/locale/be/LC_MESSAGES/syntaxhighlighting6_qt.qm
 share/locale/bg/LC_MESSAGES/syntaxhighlighting6_qt.qm
 share/locale/bn/LC_MESSAGES/syntaxhighlighting6_qt.qm
+share/locale/br/
+share/locale/br/LC_MESSAGES/
 share/locale/br/LC_MESSAGES/syntaxhighlighting6_qt.qm
 share/locale/bs/LC_MESSAGES/syntaxhighlighting6_qt.qm
 share/locale/ca/LC_MESSAGES/syntaxhighlighting6_qt.qm
@@ -74,6 +76,8 @@ share/locale/hsb/
 share/locale/hsb/LC_MESSAGES/
 share/locale/hsb/LC_MESSAGES/syntaxhighlighting6_qt.qm
 share/locale/hu/LC_MESSAGES/syntaxhighlighting6_qt.qm
+share/locale/ia/
+share/locale/ia/LC_MESSAGES/
 share/locale/ia/LC_MESSAGES/syntaxhighlighting6_qt.qm
 share/locale/id/LC_MESSAGES/syntaxhighlighting6_qt.qm
 share/locale/is/LC_MESSAGES/syntaxhighlighting6_qt.qm
@@ -81,6 +85,8 @@ share/locale/it/LC_MESSAGES/syntaxhighlighting6_qt.qm
 share/locale/ja/LC_MESSAGES/syntaxhighlighting6_qt.qm
 share/locale/ka/LC_MESSAGES/syntaxhighlighting6_qt.qm
 share/locale/kk/LC_MESSAGES/syntaxhighlighting6_qt.qm
+share/locale/km/
+share/locale/km/LC_MESSAGES/
 share/locale/km/LC_MESSAGES/syntaxhighlighting6_qt.qm
 share/locale/ko/LC_MESSAGES/syntaxhighlighting6_qt.qm
 share/locale/ku/LC_MESSAGES/syntaxhighlighting6_qt.qm
@@ -132,6 +138,8 @@ share/locale/tr/LC_MESSAGES/syntaxhighlighting6_qt.qm
 share/locale/ug/LC_MESSAGES/syntaxhighlighting6_qt.qm
 share/locale/uk/LC_MESSAGES/syntaxhighlighting6_qt.qm
 share/locale/uz/LC_MESSAGES/syntaxhighlighting6_qt.qm
+share/locale/uz@cyrillic/
+share/locale/uz@cyrillic/LC_MESSAGES/
 share/locale/uz@cyrillic/LC_MESSAGES/syntaxhighlighting6_qt.qm
 share/locale/vi/LC_MESSAGES/syntaxhighlighting6_qt.qm
 share/locale/wa/LC_MESSAGES/syntaxhighlighting6_qt.qm

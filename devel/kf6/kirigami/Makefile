@@ -37,4 +37,5 @@ post-extract:
 	@ln -sf ${LOCALBASE}/bin/gtar ${WRKDIR}/bin/tar
 
 Warning: LIBKirigamiPolyfill_VERSION unused ? (check SHARED_LIBS)
+Warning: LIBKirigamiPolyfill_VERSION unused ? (check SHARED_LIBS)
 .include <bsd.port.mk>

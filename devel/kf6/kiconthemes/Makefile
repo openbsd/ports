@@ -1,7 +1,7 @@
 COMMENT =	KDE icon GUI utility library
 DISTNAME =	kiconthemes-${VERSION}
 
-SHARED_LIBS +=  KF6IconThemes             0.0 # 0.0
+SHARED_LIBS +=  KF6IconThemes             0.1 # 0.0
 SHARED_LIBS +=  KF6IconWidgets            0.0 # 0.0
 
 WANTLIB += ${COMPILER_LIBCXX} GL KF6Archive KF6BreezeIcons KF6ColorScheme

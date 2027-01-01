@@ -1,7 +1,7 @@
 COMMENT =	plugin framework for KDE desktop services
 DISTNAME =	kservice-${VERSION}
 
-SHARED_LIBS +=  KF6Service                0.0 # 0.0
+SHARED_LIBS +=  KF6Service                0.1 # 0.0
 
 WANTLIB += ${COMPILER_LIBCXX} KF6ConfigCore KF6CoreAddons KF6I18n
 WANTLIB += Qt6Core Qt6Xml c m
