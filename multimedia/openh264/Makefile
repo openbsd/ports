@@ -1,7 +1,7 @@
 COMMENT =		Cisco implementation of H.264 codec
 
 DIST_TUPLE =		github	cisco	openh264	v2.7.0	.
-REVISION =		0
+REVISION =		1
 CATEGORIES =		multimedia
 
 SHARED_LIBS =		openh264	3.0
@@ -21,16 +21,17 @@ COMPILER =		base-clang ports-gcc
 BUILD_DEPENDS +=	devel/nasm
 .endif
 
-.if ${MACHINE_ARCH:Mi386}
-MAKE_ENV +=		LDFLAGS=-Wl,-z,notext
-.endif
-
 TEST_DEPENDS =		devel/gtest
 
 USE_GMAKE =		Yes
 
 # enable architecture specific optimizations, see ${WRKSRC}/build/arch.mk
 MAKE_FLAGS +=		ARCH=${MACHINE_ARCH:amd64=x86_64}
+
+# use position independent assembly to avoid text relocations
+.if ${MACHINE_ARCH:Mi386}
+MAKE_FLAGS +=		ENABLEPIC=Yes
+.endif
 
 # disable unneeded GMP API for now
 MAKE_FLAGS +=		HAVE_GMP_API=No
