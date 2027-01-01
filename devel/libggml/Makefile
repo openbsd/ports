@@ -2,8 +2,7 @@ COMMENT=		tensor library for machine learning
 
 GH_ACCOUNT=		ggml-org
 GH_PROJECT=		ggml
-GH_TAGNAME =		v1.3.0
-REVISION =		0
+GH_TAGNAME =		v1.4.0
 PKGNAME=		lib${DISTNAME}
 
 SHARED_LIBS +=		ggml 8.1
