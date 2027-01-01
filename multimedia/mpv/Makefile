@@ -2,8 +2,7 @@ COMMENT =		movie player based on MPlayer/mplayer2
 
 GH_ACCOUNT =		mpv-player
 GH_PROJECT =		mpv
-GH_TAGNAME =		v0.41.0
-REVISION =		3
+GH_TAGNAME =		v0.42.0
 
 SHARED_LIBS +=		mpv		2.1
 
@@ -15,11 +14,11 @@ HOMEPAGE =		https://mpv.io/
 PERMIT_PACKAGE =	Yes
 
 WANTLIB += ${MODLUA_WANTLIB} EGL X11 X11-xcb Xext Xfixes Xpresent
-WANTLIB += Xrandr Xss Xv archive ass avcodec avdevice avfilter avformat
-WANTLIB += avutil bluray c cdio cdio_cdda cdio_paranoia display-info
-WANTLIB += drm dvdnav iconv jpeg lcms2 m placebo pthread sndio
-WANTLIB += swresample swscale va va-drm va-x11 vulkan xcb xcb-shm z
-WANTLIB += zimg
+WANTLIB += Xrandr Xss Xv archive ass avcodec avdevice avfilter
+WANTLIB += avformat avutil bluray c cdio cdio_cdda cdio_paranoia curl
+WANTLIB += display-info drm dvdnav dvdread iconv jpeg lcms2 m placebo
+WANTLIB += pthread sndio swresample swscale va va-drm va-x11 vulkan
+WANTLIB += xcb xcb-shm z zimg
 
 MODULES =		devel/meson \
 			lang/lua \
@@ -37,15 +36,17 @@ LIB_DEPENDS =		archivers/libarchive \
 			audio/libcdio \
 			audio/libcdio-paranoia \
 			converters/libiconv \
+			devel/libdvdread>=7.1.1 \
 			graphics/ffmpeg>=9.1p0v1 \
 			graphics/jpeg \
 			graphics/lcms2 \
-			graphics/libplacebo \
+			graphics/libplacebo>=7.387.0v0 \
 			graphics/vulkan-loader \
 			graphics/zimg \
 			multimedia/libass \
 			multimedia/libbluray \
 			multimedia/libdvdnav \
+			net/curl \
 			sysutils/libdisplay-info
 
 MODPY_RUNDEP =		No
@@ -55,6 +56,7 @@ RUN_DEPENDS =		devel/desktop-file-utils \
 
 CONFIGURE_ARGS =	-Daaudio=disabled \
 			-Dalsa=disabled \
+			-Damf=disabled \
 			-Dandroid-media-ndk=disabled \
 			-Daudiotrack=disabled \
 			-Daudiounit=disabled \
@@ -101,6 +103,7 @@ CONFIGURE_ARGS =	-Daaudio=disabled \
 			-Dshaderc=disabled \
 			-Dsixel=disabled \
 			-Dspirv-cross=disabled \
+			-Dsubrandr=disabled \
 			-Dswift-build=disabled \
 			-Dswift-flags=disabled \
 			-Duchardet=disabled \

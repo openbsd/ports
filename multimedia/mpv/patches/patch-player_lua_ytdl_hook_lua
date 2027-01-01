@@ -1,7 +1,7 @@
 Index: player/lua/ytdl_hook.lua
 --- player/lua/ytdl_hook.lua.orig
 +++ player/lua/ytdl_hook.lua
-@@ -986,7 +986,7 @@ local function run_ytdl_hook(url)
+@@ -1031,7 +1031,7 @@ local function run_ytdl_hook(url)
          -- trim our stderr to avoid spurious newlines
          local ytdl_err = result.stderr:gsub("^%s*(.-)%s*$", "%1")
          msg.error(ytdl_err)
