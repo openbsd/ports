@@ -3,6 +3,7 @@ VERSION =	0.26.60
 DISTNAME =	okteta-${VERSION}
 CATEGORIES =	editors
 EPOCH =		0
+REVISION =	0
 
 KDE_COMMIT =		09e8c273159bc303ac7e7195e43b241c0474ccce
 DIST_TUPLE =		kde utilities okteta  ${KDE_COMMIT} .
