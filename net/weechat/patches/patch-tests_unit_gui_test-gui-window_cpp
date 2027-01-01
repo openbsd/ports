@@ -1,0 +1,18 @@
+Index: tests/unit/gui/test-gui-window.cpp
+--- tests/unit/gui/test-gui-window.cpp.orig
++++ tests/unit/gui/test-gui-window.cpp
+@@ -618,10 +618,12 @@ TEST(GuiWindowAction, BufferJumpSmart)
+         CHECK(window);
+         gui_hotlist_initial_buffer = NULL;
+         /* jump to buffer in hotlist, then back to initial buffer */
+-        if (i == 0)
++        if (i == 0) {
+             CHECK(gui_hotlist_add (buffer1, GUI_HOTLIST_MESSAGE, NULL, 0));
+-        else
++        }
++        else {
+             gui_hotlist_initial_buffer = buffer2;
++        }
+ 
+         test_gui_window_set_action (1, window, NULL, NULL);
+         gui_buffer_jump_smart (window);
