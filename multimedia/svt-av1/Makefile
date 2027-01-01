@@ -1,19 +1,13 @@
-# at least in svt_dav1d_blend_v_8bpc_avx2.w4
-# sync in dependent ports if changing
-USE_NOBTCFI-amd64= Yes
-
 COMMENT=	scalable AV1 encoder
 
-VER=		4.0.1
-DISTNAME=	SVT-AV1-v${VER}
+VER=		4.3.1
+GH_ACCOUNT=	aomediacodec
+GH_PROJECT=	SVT-AV1
+GH_TAGNAME=	v${VER}
 PKGNAME=	svt-av1-${VER}
 CATEGORIES=	multimedia
-SITES=		https://gitlab.com/AOMediaCodec/SVT-AV1/-/archive/v${VER}/
-EXTRACT_SUFX=	.tar.bz2
 
 SHARED_LIBS=	SvtAv1Enc	6.0
-
-HOMEPAGE=	https://gitlab.com/AOMediaCodec/SVT-AV1
 
 MAINTAINER=	Brad Smith <brad@comstyle.com>
 
@@ -24,6 +18,7 @@ WANTLIB=	c m pthread
 
 COMPILER=	base-clang ports-gcc
 COMPILER_LANGS=	c
+
 DEBUG_PACKAGES=	${BUILD_PACKAGES}
 
 MODULES=	devel/cmake
@@ -32,16 +27,21 @@ MODULES=	devel/cmake
 BUILD_DEPENDS+=	devel/nasm
 .endif
 
-# if tests are enabled, it wants to fetch DepLibAom using git during build
-# if built, tests can either be run with 'make test', or cd to WRKSRC and
-# "LD_LIBRARY_PATH=Bin/Release Bin/Release/SvtAv1UnitTests"
-#CONFIGURE_ARGS=	-DBUILD_TESTING=On
-NO_TEST=	Yes
+# BUILD_TESTING changes how the library is built, so the unit and API
+# tests get their own build directory. The E2E tests are not built, as
+# they need libaom from git and test vectors, but configuring them still
+# needs git(1).
+TEST_DEPENDS=	devel/git
 
+SVT_TEST_BUILD=	${WRKDIR}/build-test
 
-MODCMAKE_POLICY_VERSION_OVERRIDE = Yes
-
-
-MODCMAKE_POLICY_VERSION_OVERRIDE = Yes
+do-test:
+	mkdir -p ${SVT_TEST_BUILD}
+	${MODCMAKE_configure:S|${WRKBUILD}|${SVT_TEST_BUILD}|g} \
+		-DBUILD_TESTING=On -DCMAKE_OUTPUT_DIRECTORY=${SVT_TEST_BUILD}/Bin
+	${MODCMAKE_BUILD_TARGET:S|${WRKBUILD}|${SVT_TEST_BUILD}|g} \
+		--target SvtAv1UnitTests SvtAv1ApiTests
+	cd ${SVT_TEST_BUILD}/Bin && ${SETENV} ${ALL_TEST_ENV} ./SvtAv1UnitTests
+	cd ${SVT_TEST_BUILD}/Bin && ${SETENV} ${ALL_TEST_ENV} ./SvtAv1ApiTests
 
 .include <bsd.port.mk>

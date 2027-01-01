@@ -1,0 +1,643 @@
+Index: Source/Lib/ASM_AVX2/itx16_avx2.asm
+--- Source/Lib/ASM_AVX2/itx16_avx2.asm.orig
++++ Source/Lib/ASM_AVX2/itx16_avx2.asm
+@@ -471,6 +471,7 @@ cglobal idct_4x4_internal_10bpc, 0, 7, 6
+     pshufb               m0, m2
+     jmp                tx2q
+ .pass2:
++    ENDBR ; indirect jump target
+     vextracti128        xm1, m0, 1
+     WRAP_XMM IDCT4_1D_PACKED_WORD 0, 1, 2, 3, 4, 5
+     packssdw            xm5, xm5 ; pw_2048
+@@ -518,6 +519,7 @@ cglobal iadst_4x4_internal_10bpc, 0, 7,
+     pshufb               m0, m4
+     jmp                tx2q
+ .pass2:
++    ENDBR ; indirect jump target
+     lea                  r6, [deint_shuf+128]
+     vextracti128        xm1, m0, 1
+     call m(iadst_4x4_internal_8bpc).main
+@@ -592,6 +594,7 @@ cglobal iflipadst_4x4_internal_10bpc, 0,
+     pshufb               m0, m4
+     jmp                tx2q
+ .pass2:
++    ENDBR ; indirect jump target
+     lea                  r6, [deint_shuf+128]
+     vextracti128        xm1, m0, 1
+     call m(iadst_4x4_internal_8bpc).main
+@@ -640,6 +643,7 @@ cglobal iidentity_4x4_internal_10bpc, 0,
+     pshufb               m0, m3
+     jmp                tx2q
+ .pass2:
++    ENDBR ; indirect jump target
+     vpbroadcastd         m1, [pw_1697x8]
+     movq                xm2, [dstq+strideq*0]
+     movhps              xm2, [dstq+strideq*1]
+@@ -680,6 +684,7 @@ cglobal idct_4x4_internal_12bpc, 0, 7, 6
+     vpermd               m1, m4, m1
+     jmp m(iadst_4x4_internal_12bpc).pass1_end
+ .pass2:
++    ENDBR ; indirect jump target
+     vpermq               m0, m0, q3120
+     vpermq               m1, m1, q3120
+     call m(idct_4x4_internal_10bpc).main2
+@@ -708,6 +713,7 @@ cglobal iadst_4x4_internal_12bpc, 0, 7,
+     pminsd               m1, m4
+     jmp                tx2q
+ .pass2:
++    ENDBR ; indirect jump target
+     mova          [cq+16*0], m0
+     vextracti128  [cq+16*3], m1, 1
+     mova                 m2, m1
+@@ -753,6 +759,7 @@ cglobal iflipadst_4x4_internal_12bpc, 0,
+     punpcklqdq           m1, m2
+     jmp m(iadst_4x4_internal_12bpc).pass1_end2
+ .pass2:
++    ENDBR ; indirect jump target
+     mova          [cq+16*0], m0
+     vextracti128  [cq+16*3], m1, 1
+     mova                 m2, m1
+@@ -782,6 +789,7 @@ cglobal iidentity_4x4_internal_12bpc, 0,
+     vpermd               m1, m3, m1
+     jmp m(iadst_4x4_internal_12bpc).pass1_end
+ .pass2:
++    ENDBR ; indirect jump target
+     ; m0 = in0 in1
+     ; m1 = in2 in3
+     vpbroadcastd         m3, [pd_5793]
+@@ -866,6 +874,7 @@ cglobal idct_4x8_internal_10bpc, 0, 7, 8
+     IDCT4_1D              0, 1, 2, 3, 4, 5, 6, 7
+     jmp                tx2q
+ .pass2:
++    ENDBR ; indirect jump target
+     packssdw             m0, m2
+     packssdw             m1, m3
+     lea                  r6, [deint_shuf+128]
+@@ -921,6 +930,7 @@ cglobal iadst_4x8_internal_10bpc, 0, 7,
+     psrad                m3, 12
+     jmp                tx2q
+ .pass2:
++    ENDBR ; indirect jump target
+     call .pass2_main
+     mova                xm4, [pw_2048_m2048]
+     REPX  {pmulhrsw x, xm4}, xm0, xm1, xm2, xm3
+@@ -1042,6 +1052,7 @@ cglobal iflipadst_4x8_internal_10bpc, 0,
+     psrad                m3, m4, 12
+     jmp                tx2q
+ .pass2:
++    ENDBR ; indirect jump target
+     call m(iadst_4x8_internal_10bpc).pass2_main
+     mova                xm4, [pw_2048_m2048]
+     REPX  {pmulhrsw x, xm4}, xm3, xm2, xm1, xm0
+@@ -1095,6 +1106,7 @@ cglobal iidentity_4x8_internal_10bpc, 0,
+     REPX     {psrad  x, 12}, m0, m1, m2, m3
+     jmp                tx2q
+ .pass2:
++    ENDBR ; indirect jump target
+     vpbroadcastd         m6, [pixel_10bpc_max]
+     call .pass2_end
+     RET
+@@ -1151,6 +1163,7 @@ INV_TXFM_4X8_FN dct, flipadst, 12
+ cglobal idct_4x8_internal_12bpc, 0, 7, 10, dst, stride, c, eob, tx2
+     jmp m(idct_4x8_internal_10bpc).pass1
+ .pass2:
++    ENDBR ; indirect jump target
+     vpbroadcastd         m8, [clip_18b_min]
+     vpbroadcastd         m9, [clip_18b_max]
+     REPX     {pmaxsd x, m8}, m0, m1, m2, m3
+@@ -1188,6 +1201,7 @@ INV_TXFM_4X8_FN adst, identity, 12
+ cglobal iadst_4x8_internal_12bpc, 0, 7, 10, dst, stride, c, eob, tx2
+     jmp m(iadst_4x8_internal_10bpc).pass1
+ .pass2:
++    ENDBR ; indirect jump target
+     vpbroadcastd         m8, [clip_18b_min]
+     vpbroadcastd         m9, [clip_18b_max]
+     REPX     {pmaxsd x, m8}, m0, m1, m2, m3
+@@ -1264,6 +1278,7 @@ INV_TXFM_4X8_FN flipadst, identity, 12
+ cglobal iflipadst_4x8_internal_12bpc, 0, 7, 10, dst, stride, c, eob, tx2
+     jmp m(iflipadst_4x8_internal_10bpc).pass1
+ .pass2:
++    ENDBR ; indirect jump target
+     vpbroadcastd         m8, [clip_18b_min]
+     vpbroadcastd         m9, [clip_18b_max]
+     REPX     {pmaxsd x, m8}, m0, m1, m2, m3
+@@ -1285,6 +1300,7 @@ INV_TXFM_4X8_FN identity, identity, 12
+ cglobal iidentity_4x8_internal_12bpc, 0, 7, 10, dst, stride, c, eob, tx2
+     jmp m(iidentity_4x8_internal_10bpc).pass1
+ .pass2:
++    ENDBR ; indirect jump target
+     ; m0 = in0 in1
+     ; m1 = in2 in3
+     ; m2 = in4 in5
+@@ -1327,6 +1343,7 @@ cglobal idct_4x16_internal_10bpc, 0, 7,
+     REPX       {psrad x, 1}, m0, m1, m2, m3, m4, m5, m6, m7
+     jmp                tx2q
+ .pass2:
++    ENDBR ; indirect jump target
+     packssdw             m0, m4
+     packssdw             m1, m5
+     packssdw             m2, m6
+@@ -1435,6 +1452,7 @@ cglobal iadst_4x16_internal_10bpc, 0, 7,
+     psrad                m7, 13
+     jmp                tx2q
+ .pass2:
++    ENDBR ; indirect jump target
+     call .pass2_main
+     vpbroadcastd         m5, [pw_2048]
+     vpbroadcastd         m8, [pixel_10bpc_max]
+@@ -1615,6 +1633,7 @@ cglobal iflipadst_4x16_internal_10bpc, 0
+     psrad                m7, m8, 13
+     jmp                tx2q
+ .pass2:
++    ENDBR ; indirect jump target
+     call m(iadst_4x16_internal_10bpc).pass2_main
+     vpbroadcastd         m5, [pw_2048]
+     vpbroadcastd         m8, [pixel_10bpc_max]
+@@ -1677,6 +1696,7 @@ cglobal iidentity_4x16_internal_10bpc, 0
+     REPX      {psrad x, 13}, m0, m4, m1, m5, m2, m6, m3, m7
+     jmp                tx2q
+ .pass2:
++    ENDBR ; indirect jump target
+     packssdw             m0, m4
+     packssdw             m1, m5
+     packssdw             m2, m6
+@@ -1747,6 +1767,7 @@ INV_TXFM_4X16_FN dct, flipadst, 12
+ cglobal idct_4x16_internal_12bpc, 0, 7, 14, dst, stride, c, eob, tx2
+     jmp m(idct_4x16_internal_10bpc).pass1
+ .pass2:
++    ENDBR ; indirect jump target
+     punpckldq            m8, m0, m1
+     punpckhdq            m0, m1
+     punpckldq            m9, m2, m3
+@@ -1797,6 +1818,7 @@ INV_TXFM_4X16_FN adst, identity, 12
+ cglobal iadst_4x16_internal_12bpc, 0, 7, 14, dst, stride, c, eob, tx2
+     jmp m(iadst_4x16_internal_10bpc).pass1
+ .pass2:
++    ENDBR ; indirect jump target
+     vpbroadcastd        m12, [clip_18b_min]
+     vpbroadcastd        m13, [clip_18b_max]
+     REPX    {pmaxsd x, m12}, m0, m1, m2, m3, m4, m5, m6, m7
+@@ -1866,6 +1888,7 @@ INV_TXFM_4X16_FN flipadst, identity, 12
+ cglobal iflipadst_4x16_internal_12bpc, 0, 7, 14, dst, stride, c, eob, tx2
+     jmp m(iflipadst_4x16_internal_10bpc).pass1
+ .pass2:
++    ENDBR ; indirect jump target
+     vpbroadcastd        m12, [clip_18b_min]
+     vpbroadcastd        m13, [clip_18b_max]
+     REPX    {pmaxsd x, m12}, m0, m1, m2, m3, m4, m5, m6, m7
+@@ -1891,6 +1914,7 @@ INV_TXFM_4X16_FN identity, identity, 12
+ cglobal iidentity_4x16_internal_12bpc, 0, 7, 14, dst, stride, c, eob, tx2
+     jmp m(iidentity_4x16_internal_10bpc).pass1
+ .pass2:
++    ENDBR ; indirect jump target
+     vpbroadcastd        m12, [clip_18b_min]
+     vpbroadcastd        m13, [clip_18b_max]
+     REPX    {pmaxsd x, m12}, m0, m1, m2, m3, m4, m5, m6, m7
+@@ -1986,6 +2010,7 @@ cglobal idct_8x4_internal_10bpc, 0, 7, 1
+     pshufd               m3, m3, q1032
+     jmp                tx2q
+ .pass2:
++    ENDBR ; indirect jump target
+     vbroadcasti128       m4, [deint_shuf]
+     packssdw             m0, m1
+     packssdw             m2, m3
+@@ -2033,6 +2058,7 @@ cglobal iadst_8x4_internal_10bpc, 0, 7,
+     psignd               m1, m6           ; out2 out3
+     jmp                tx2q
+ .pass2:
++    ENDBR ; indirect jump target
+     call .pass2_main
+     vpermq               m0, m0, q3120 ; out0 out1
+     vpermq               m2, m1, q3120 ; out2 out3
+@@ -2125,6 +2151,7 @@ cglobal iflipadst_8x4_internal_10bpc, 0,
+     psignd               m2, m5, m6
+     jmp                tx2q
+ .pass2:
++    ENDBR ; indirect jump target
+     call m(iadst_8x4_internal_10bpc).pass2_main
+     vpermq               m2, m0, q2031
+     vpermq               m0, m1, q2031
+@@ -2149,6 +2176,7 @@ cglobal iidentity_8x4_internal_10bpc, 0,
+     REPX     {paddd  x, x }, m0, m1, m2, m3
+     jmp                tx2q
+ .pass2:
++    ENDBR ; indirect jump target
+     vpbroadcastd         m5, [pixel_10bpc_max]
+     vpbroadcastd         m4, [pw_1697x8]
+     packssdw             m0, m1
+@@ -2196,6 +2224,7 @@ cglobal idct_8x4_internal_12bpc, 0, 7, 1
+     vpbroadcastd         m9, [clip_20b_max]
+     jmp m(idct_8x4_internal_10bpc).pass1
+ .pass2:
++    ENDBR ; indirect jump target
+     vpbroadcastd         m8, [clip_18b_min]
+     vpbroadcastd         m9, [clip_18b_max]
+     REPX     {pmaxsd x, m8}, m0, m1, m2, m3
+@@ -2220,6 +2249,7 @@ cglobal iadst_8x4_internal_12bpc, 0, 7,
+     psignd               m1, m6           ; out2 out3
+     jmp                tx2q
+ .pass2:
++    ENDBR ; indirect jump target
+     vpbroadcastd         m8, [clip_18b_min]
+     vpbroadcastd         m9, [clip_18b_max]
+     REPX     {pmaxsd x, m8}, m0, m1, m2, m3
+@@ -2279,6 +2309,7 @@ cglobal iflipadst_8x4_internal_12bpc, 0,
+     psignd               m2, m5, m6
+     jmp                tx2q
+ .pass2:
++    ENDBR ; indirect jump target
+     vpbroadcastd         m8, [clip_18b_min]
+     vpbroadcastd         m9, [clip_18b_max]
+     REPX     {pmaxsd x, m8}, m0, m1, m2, m3
+@@ -2298,6 +2329,7 @@ INV_TXFM_8X4_FN identity, identity, 12
+ cglobal iidentity_8x4_internal_12bpc, 0, 7, 10, dst, stride, c, eob, tx2
+     jmp m(iidentity_8x4_internal_10bpc).pass1
+ .pass2:
++    ENDBR ; indirect jump target
+     ; m0 = in0 in1 (interleaved)
+     ; m1 = in2 in3 (interleaved)
+     ; m2 = in4 in5 (interleaved)
+@@ -2410,6 +2442,7 @@ cglobal idct_8x8_internal_10bpc, 0, 7, 1
+     call .round_shift1
+     jmp                tx2q
+ .pass2:
++    ENDBR ; indirect jump target
+     call .transpose_8x8_packed
+     call m(idct_8x8_internal_8bpc).main
+     vpbroadcastd        m12, [pw_2048]
+@@ -2529,6 +2562,7 @@ cglobal iadst_8x8_internal_10bpc, 0, 7,
+     call .main_end
+     jmp                tx2q
+ .pass2:
++    ENDBR ; indirect jump target
+     call m(idct_8x8_internal_10bpc).transpose_8x8_packed
+     pshufd               m4, m0, q1032
+     pshufd               m5, m1, q1032
+@@ -2590,6 +2624,7 @@ cglobal iflipadst_8x8_internal_10bpc, 0,
+     call .main_end
+     jmp                tx2q
+ .pass2:
++    ENDBR ; indirect jump target
+     call m(idct_8x8_internal_10bpc).transpose_8x8_packed
+     pshufd               m4, m0, q1032
+     pshufd               m5, m1, q1032
+@@ -2646,6 +2681,7 @@ cglobal iidentity_8x8_internal_10bpc, 0,
+     mova                 m7, [cq+32*7]
+     jmp                tx2q
+ .pass2:
++    ENDBR ; indirect jump target
+     packssdw             m3, m7
+     vpbroadcastd         m7, [pixel_10bpc_max]
+ .pass2_main:
+@@ -2736,6 +2772,7 @@ cglobal idct_8x8_internal_12bpc, 0, 7, 1
+     vpbroadcastd        m13, [clip_20b_max]
+     jmp m(idct_8x8_internal_10bpc).pass1
+ .pass2:
++    ENDBR ; indirect jump target
+     vpbroadcastd        m12, [clip_18b_min]
+     vpbroadcastd        m13, [clip_18b_max]
+     REPX    {pmaxsd x, m12}, m0, m1, m2, m3, m4, m5, m6, m7
+@@ -2780,6 +2817,7 @@ cglobal iadst_8x8_internal_12bpc, 0, 7,
+     vpbroadcastd        m13, [clip_20b_max]
+     jmp m(iadst_8x8_internal_10bpc).pass1
+ .pass2:
++    ENDBR ; indirect jump target
+     call .pass2_main
+ .pass2_end:
+     packssdw             m0, m1
+@@ -2827,6 +2865,7 @@ cglobal iflipadst_8x8_internal_12bpc, 0,
+     vpbroadcastd        m13, [clip_20b_max]
+     jmp m(iflipadst_8x8_internal_10bpc).pass1
+ .pass2:
++    ENDBR ; indirect jump target
+     call m(iadst_8x8_internal_12bpc).pass2_main
+     packssdw             m7, m7, m6
+     packssdw             m6, m1, m0
+@@ -2849,6 +2888,7 @@ INV_TXFM_8X8_FN identity, identity, 12
+ cglobal iidentity_8x8_internal_12bpc, 0, 7, 14, dst, stride, c, eob, tx2
+     jmp m(iidentity_8x8_internal_10bpc).pass1
+ .pass2:
++    ENDBR ; indirect jump target
+     packssdw             m3, m7
+     vpbroadcastd         m7, [pixel_12bpc_max]
+     jmp m(iidentity_8x8_internal_10bpc).pass2_main
+@@ -2907,6 +2947,7 @@ cglobal idct_8x16_internal_10bpc, 0, 7,
+     REPX       {mova x, m8}, m9, m10, m11, m12, m13, m14, m15
+     jmp                tx2q
+ .pass2:
++    ENDBR ; indirect jump target
+     call .transpose
+     call m(idct_8x16_internal_8bpc).main
+     vpbroadcastd        m12, [pw_2048]
+@@ -3104,6 +3145,7 @@ cglobal iadst_8x16_internal_10bpc, 0, 7,
+     REPX       {mova x, m8}, m9, m10, m11, m12, m13, m14, m15
+     jmp                tx2q
+ .pass2:
++    ENDBR ; indirect jump target
+     call m(idct_8x16_internal_10bpc).transpose
+     call m(iadst_8x16_internal_8bpc).main
+     call m(iadst_8x16_internal_8bpc).main_pass2_end
+@@ -3170,6 +3212,7 @@ cglobal iflipadst_8x16_internal_10bpc, 0
+     REPX       {mova x, m8}, m9, m10, m11, m12, m13, m14, m15
+     jmp                tx2q
+ .pass2:
++    ENDBR ; indirect jump target
+     call m(idct_8x16_internal_10bpc).transpose
+     call m(iadst_8x16_internal_8bpc).main
+     call m(iadst_8x16_internal_8bpc).main_pass2_end
+@@ -3233,6 +3276,7 @@ cglobal iidentity_8x16_internal_10bpc, 0
+                              m8,  m9,  m10, m11, m12, m13, m14, m15
+     jmp                tx2q
+ .pass2:
++    ENDBR ; indirect jump target
+     packssdw             m0, m8
+     packssdw             m1, m9
+     packssdw             m2, m10
+@@ -3298,6 +3342,7 @@ cglobal idct_8x16_internal_12bpc, 0, 7,
+     vpbroadcastd        m13, [clip_20b_max]
+     jmp m(idct_8x16_internal_10bpc).pass1
+ .pass2:
++    ENDBR ; indirect jump target
+     lea                  r6, [rsp+32*4]
+     call .transpose
+     vpbroadcastd        m12, [clip_18b_min]
+@@ -3392,6 +3437,7 @@ cglobal iadst_8x16_internal_12bpc, 0, 7,
+     vpbroadcastd        m13, [clip_20b_max]
+     jmp m(iadst_8x16_internal_10bpc).pass1
+ .pass2:
++    ENDBR ; indirect jump target
+     lea                  r6, [rsp+32*4]
+     call .pass2_main
+     call m(iadst_16x8_internal_10bpc).pass1_rotations
+@@ -3446,6 +3492,7 @@ cglobal iflipadst_8x16_internal_12bpc, 0
+     vpbroadcastd        m13, [clip_20b_max]
+     jmp m(iflipadst_8x16_internal_10bpc).pass1
+ .pass2:
++    ENDBR ; indirect jump target
+     lea                  r6, [rsp+32*4]
+     call m(iadst_8x16_internal_12bpc).pass2_main
+     call m(iflipadst_16x8_internal_10bpc).pass1_rotations
+@@ -3459,6 +3506,7 @@ INV_TXFM_8X16_FN identity, identity, 0,
+ cglobal iidentity_8x16_internal_12bpc, 0, 7, 16, 32*8, dst, stride, c, eob, tx2
+     jmp m(iidentity_8x16_internal_10bpc).pass1
+ .pass2:
++    ENDBR ; indirect jump target
+     call .pass2_main
+     packssdw             m0, m8
+     packssdw             m1, m9
+@@ -3577,6 +3625,7 @@ cglobal idct_16x4_internal_10bpc, 0, 7,
+     REPX      {psrad x, 1 }, m0, m1, m2, m3, m4, m5, m6, m7
+     jmp                tx2q
+ .pass2:
++    ENDBR ; indirect jump target
+     call .transpose_4x16_packed
+     lea                  r6, [deint_shuf+128]
+     call m(idct_16x4_internal_8bpc).main
+@@ -3692,6 +3741,7 @@ cglobal iadst_16x4_internal_10bpc, 0, 7,
+     REPX       {psrad x, 1}, m0, m1, m2, m3, m4, m5, m6, m7
+     jmp                tx2q
+ .pass2:
++    ENDBR ; indirect jump target
+     call m(idct_16x4_internal_10bpc).transpose_4x16_packed
+     lea                  r6, [deint_shuf+128]
+     call m(iadst_16x4_internal_8bpc).main
+@@ -3777,6 +3827,7 @@ cglobal iflipadst_16x4_internal_10bpc, 0
+     paddd                m0, m8, m11
+     jmp m(iadst_16x4_internal_10bpc).pass1_end
+ .pass2:
++    ENDBR ; indirect jump target
+     call m(idct_16x4_internal_10bpc).transpose_4x16_packed
+     lea                  r6, [deint_shuf+128]
+     call m(iadst_16x4_internal_8bpc).main
+@@ -3812,6 +3863,7 @@ cglobal iidentity_16x4_internal_10bpc, 0
+     REPX     {psrad  x, 13}, m0, m1, m2, m3, m4, m5, m6, m7
+     jmp                tx2q
+ .pass2:
++    ENDBR ; indirect jump target
+     call m(idct_16x4_internal_10bpc).transpose_4x16_packed
+     vpbroadcastd         m7, [pw_1697x8]
+     pmulhrsw             m4, m7, m0
+@@ -3834,6 +3886,7 @@ cglobal idct_16x4_internal_12bpc, 0, 7,
+     vpbroadcastd         m9, [clip_20b_max]
+     jmp m(idct_16x4_internal_10bpc).pass1
+ .pass2:
++    ENDBR ; indirect jump target
+     vpbroadcastd        m12, [clip_18b_min]
+     vpbroadcastd        m13, [clip_18b_max]
+     REPX    {pmaxsd x, m12}, m0, m1, m2, m3, m4, m5, m6, m7
+@@ -3885,6 +3938,7 @@ cglobal iadst_16x4_internal_12bpc, 0, 7,
+     vpbroadcastd        m13, [clip_20b_max]
+     jmp m(iadst_16x4_internal_10bpc).pass1
+ .pass2:
++    ENDBR ; indirect jump target
+     call .pass2_main
+     REPX {vpermq x, x, q3120}, m0, m1, m2, m3
+     REPX   {pmulhrsw x, m4}, m0, m1, m2, m3
+@@ -3940,6 +3994,7 @@ cglobal iflipadst_16x4_internal_12bpc, 0
+     vpbroadcastd        m13, [clip_20b_max]
+     jmp m(iflipadst_16x4_internal_10bpc).pass1
+ .pass2:
++    ENDBR ; indirect jump target
+     call m(iadst_16x4_internal_12bpc).pass2_main
+     vpermq               m7, m0, q3120
+     vpermq               m6, m1, q3120
+@@ -3959,6 +4014,7 @@ INV_TXFM_16X4_FN identity, identity, 12
+ cglobal iidentity_16x4_internal_12bpc, 0, 7, 14, dst, stride, c, eob, tx2
+     jmp m(iidentity_16x4_internal_10bpc).pass1
+ .pass2:
++    ENDBR ; indirect jump target
+     vpbroadcastd        m12, [clip_18b_min]
+     vpbroadcastd        m13, [clip_18b_max]
+     REPX    {pmaxsd x, m12}, m0, m1, m2, m3, m4, m5, m6, m7
+@@ -4026,6 +4082,7 @@ cglobal idct_16x8_internal_10bpc, 0, 7,
+                              m8,  m9,  m10, m11, m12, m13, m14, m15
+     jmp                tx2q
+ .pass2:
++    ENDBR ; indirect jump target
+     call .transpose
+     call m(idct_16x8_internal_8bpc).main
+     vpbroadcastd        m10, [pw_2048]
+@@ -4156,6 +4213,7 @@ cglobal iadst_16x8_internal_10bpc, 0, 7,
+     REPX      {psrad x, 13}, m4,  m5,  m6,  m7,  m8,  m9,  m10, m11
+     jmp                tx2q
+ .pass2:
++    ENDBR ; indirect jump target
+     call m(idct_16x8_internal_10bpc).transpose
+     call m(iadst_16x8_internal_8bpc).main
+     call m(iadst_16x8_internal_8bpc).main_pass2_end
+@@ -4373,6 +4431,7 @@ cglobal iflipadst_16x8_internal_10bpc, 0
+     call .pass1_rotations
+     jmp m(iadst_16x8_internal_10bpc).pass1_end
+ .pass2:
++    ENDBR ; indirect jump target
+     call m(idct_16x8_internal_10bpc).transpose
+     call m(iadst_16x8_internal_8bpc).main
+     call m(iadst_16x8_internal_8bpc).main_pass2_end
+@@ -4460,6 +4519,7 @@ cglobal iidentity_16x8_internal_10bpc, 0
+                              m8,  m9,  m10, m11, m12, m13, m14, m15
+     jmp                tx2q
+ .pass2:
++    ENDBR ; indirect jump target
+     call m(idct_16x8_internal_10bpc).transpose
+     vpbroadcastd        m10, [pw_4096]
+     jmp m(idct_16x8_internal_10bpc).end
+@@ -4474,6 +4534,7 @@ cglobal idct_16x8_internal_12bpc, 0, 7,
+     vpbroadcastd        m13, [clip_20b_max]
+     jmp m(idct_16x8_internal_10bpc).pass1
+ .pass2:
++    ENDBR ; indirect jump target
+     call .pass2_main
+     RET
+ ALIGN function_align
+@@ -4539,6 +4600,7 @@ cglobal iadst_16x8_internal_12bpc, 0, 7,
+     vpbroadcastd        m14, [clip_20b_max]
+     jmp m(iadst_16x8_internal_10bpc).pass1
+ .pass2:
++    ENDBR ; indirect jump target
+     call .pass2_main
+     call m(idct_16x8_internal_12bpc).end
+     RET
+@@ -4581,6 +4643,7 @@ cglobal iflipadst_16x8_internal_12bpc, 0
+     vpbroadcastd        m14, [clip_20b_max]
+     jmp m(iflipadst_16x8_internal_10bpc).pass1
+ .pass2:
++    ENDBR ; indirect jump target
+     call m(iadst_16x8_internal_12bpc).pass2_main
+     packssdw            m13, m0, [cq+32* 8]
+     packssdw            m12, m1, [cq+32* 9]
+@@ -4608,6 +4671,7 @@ INV_TXFM_16X8_FN identity, identity, 12
+ cglobal iidentity_16x8_internal_12bpc, 0, 7, 16, 32*8, dst, stride, c, eob, tx2
+     jmp m(iidentity_16x8_internal_10bpc).pass1
+ .pass2:
++    ENDBR ; indirect jump target
+     call m(idct_16x8_internal_10bpc).transpose2
+     vpbroadcastd        m10, [pw_4096]
+     pmulhrsw             m0, m10
+@@ -4725,6 +4789,7 @@ cglobal idct_16x16_internal_10bpc, 0, 7,
+                              m8,  m9,  m10, m11, m12, m13, m14, m15
+     jmp                tx2q
+ .pass2:
++    ENDBR ; indirect jump target
+     call .transpose
+     lea                  r6, [pw_5+128]
+     mova              [rsp], m15
+@@ -4961,6 +5026,7 @@ cglobal iadst_16x16_internal_10bpc, 0, 7
+     sub                  r6, 32*8
+     jmp                tx2q
+ .pass2:
++    ENDBR ; indirect jump target
+     call m(idct_16x16_internal_10bpc).transpose
+     lea                  r6, [pw_5+128]
+     mova              [rsp], m15
+@@ -5094,6 +5160,7 @@ cglobal iflipadst_16x16_internal_10bpc,
+     paddd                m1,     [r6-32*3]
+     jmp m(iadst_16x16_internal_10bpc).pass1_end
+ .pass2:
++    ENDBR ; indirect jump target
+     call m(idct_16x16_internal_10bpc).transpose
+     lea                  r6, [pw_5+128]
+     mova              [rsp], m15
+@@ -5181,6 +5248,7 @@ cglobal iidentity_16x16_internal_10bpc,
+                              m8,  m9,  m10, m11, m12, m13, m14, m15
+     jmp                tx2q
+ .pass2:
++    ENDBR ; indirect jump target
+     call m(idct_16x16_internal_10bpc).transpose
+ 
+     mova          [cq+32*0], m15
+@@ -5209,6 +5277,7 @@ cglobal idct_16x16_internal_12bpc, 0, 7,
+     vpbroadcastd        m13, [clip_20b_max]
+     jmp m(idct_16x16_internal_10bpc).pass1
+ .pass2:
++    ENDBR ; indirect jump target
+     mova         [cq+32* 8], m8
+     mova         [cq+32* 9], m9
+     mova         [cq+32*10], m10
+@@ -5336,6 +5405,7 @@ cglobal iadst_16x16_internal_12bpc, 0, 7
+     vpbroadcastd        m14, [clip_20b_max]
+     jmp m(iadst_16x16_internal_10bpc).pass1
+ .pass2:
++    ENDBR ; indirect jump target
+     call .pass2_part1
+     call m(iadst_16x8_internal_10bpc).pass1_rotations
+     call .pass2_part2
+@@ -5505,6 +5575,7 @@ cglobal iflipadst_16x16_internal_12bpc,
+     vpbroadcastd        m14, [clip_20b_max]
+     jmp m(iflipadst_16x16_internal_10bpc).pass1
+ .pass2:
++    ENDBR ; indirect jump target
+     call m(iadst_16x16_internal_12bpc).pass2_part1
+     call m(iflipadst_16x8_internal_10bpc).pass1_rotations
+     call m(iadst_16x16_internal_12bpc).pass2_part2
+@@ -5517,6 +5588,7 @@ INV_TXFM_16X16_FN identity, identity, 0,
+ cglobal iidentity_16x16_internal_12bpc, 0, 7, 16, 32*24, dst, stride, c, eob, tx2
+     jmp m(iidentity_16x16_internal_10bpc).pass1
+ .pass2:
++    ENDBR ; indirect jump target
+     call m(iidentity_8x16_internal_12bpc).pass2_main
+     call m(idct_16x16_internal_10bpc).transpose_fast
+     test               eobd, eobd
+@@ -6157,6 +6229,7 @@ cglobal inv_txfm_add_dct_dct_8x32_12bpc,
+ .eob171:
+     call .pass1_main
+ .pass2:
++    ENDBR ; indirect jump target
+     mov                  cq, r4
+     vpbroadcastd        m12, [clip_18b_min]
+     vpbroadcastd        m13, [clip_18b_max]
+@@ -6387,6 +6460,7 @@ cglobal inv_txfm_add_dct_dct_32x8_10bpc,
+     RET
+ ALIGN function_align
+ .pass2:
++    ENDBR ; indirect jump target
+     call m(idct_16x8_internal_8bpc).main
+     REPX  {pmulhrsw x, m11}, m0, m1, m2, m3
+     call m(idct_16x8_internal_10bpc).write_16x4_start
+@@ -7193,6 +7267,7 @@ cglobal inv_txfm_add_dct_dct_32x32_10bpc
+     cmp                  r6, r4
+     jl .fast_loop
+ .pass2:
++    ENDBR ; indirect jump target
+     lea                  r3, [rsp+32*3]
+     mov                  r4, r6
+     lea                  r5, [r6+32*8]
+@@ -7473,6 +7548,7 @@ cglobal inv_txfm_add_dct_dct_16x64_10bpc
+     cmp                  r6, r4
+     jl .fast_loop
+ .pass2:
++    ENDBR ; indirect jump target
+     lea                  r6, [pw_5+128]
+     mova                 m0, [rsp+32* 2] ; in0
+     mova                 m1, [rsp+32* 6] ; in4
+@@ -7816,6 +7892,7 @@ cglobal inv_txfm_add_dct_dct_32x64_10bpc
+     cmp                  r6, r4
+     jl .fast_loop
+ .pass2:
++    ENDBR ; indirect jump target
+     lea                  r6, [pw_5 + 128]
+     mov                 r10, rsp
+     lea                  r8, [strideq*4]
+@@ -8039,6 +8116,7 @@ cglobal inv_txfm_add_dct_dct_64x16_10bpc
+     dec                 r3d
+     jg .fast_loop
+ .pass2:
++    ENDBR ; indirect jump target
+     lea                  r7, [r6-32*64]
+     lea                  r4, [r6-32*32]
+     lea                  r6, [pw_5+128]
+@@ -8272,6 +8350,7 @@ cglobal inv_txfm_add_dct_dct_64x32_10bpc
+     cmp                  r6, r4
+     jl .fast_loop
+ .pass2:
++    ENDBR ; indirect jump target
+     lea                  r7, [r6-32*32]
+     lea                  r5, [r6+32*8]
+     lea                  r6, [pw_5+128]
+@@ -8416,6 +8495,7 @@ cglobal inv_txfm_add_dct_dct_64x64_10bpc
+     cmp                  r6, r4
+     jl .fast_loop
+ .pass2:
++    ENDBR ; indirect jump target
+     lea                 r10, [r6-32*32]
+     lea                  r6, [pw_5+128]
+     lea                  r8, [strideq*4]

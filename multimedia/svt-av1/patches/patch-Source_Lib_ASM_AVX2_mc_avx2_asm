@@ -1,0 +1,115 @@
+Index: Source/Lib/ASM_AVX2/mc_avx2.asm
+--- Source/Lib/ASM_AVX2/mc_avx2.asm.orig
++++ Source/Lib/ASM_AVX2/mc_avx2.asm
+@@ -84,6 +84,7 @@ cglobal blend_8bpc, 3, 7, 7, dst, ds, tm
+     lea                  r6, [dsq*3]
+     jmp                  wq
+ .w4:
++    ENDBR ; indirect jump target
+     movd                xm0, [dstq+dsq*0]
+     pinsrd              xm0, [dstq+dsq*1], 1
+     vpbroadcastd        xm1, [dstq+dsq*2]
+@@ -111,6 +112,7 @@ cglobal blend_8bpc, 3, 7, 7, dst, ds, tm
+     RET
+ ALIGN function_align
+ .w8:
++    ENDBR ; indirect jump target
+     movq                xm1, [dstq+dsq*0]
+     movhps              xm1, [dstq+dsq*1]
+     vpbroadcastq         m2, [dstq+dsq*2]
+@@ -141,6 +143,7 @@ ALIGN function_align
+     RET
+ ALIGN function_align
+ .w16:
++    ENDBR ; indirect jump target
+     mova                 m0, [maskq]
+     mova                xm1, [dstq+dsq*0]
+     vinserti128          m1, m1, [dstq+dsq*1], 1
+@@ -164,6 +167,7 @@ ALIGN function_align
+     RET
+ ALIGN function_align
+ .w32:
++    ENDBR ; indirect jump target
+     mova                 m0, [maskq]
+     mova                 m1, [dstq]
+     mova                 m6, [maskq+tmpq]
+@@ -195,6 +199,7 @@ cglobal blend_v_8bpc, 4, 7, 7, dst, ds,
+     add               maskq, obmc_masks-blend_v_avx2_table
+     jmp                  wq
+ .w2:
++    ENDBR ; indirect jump target
+     vpbroadcastd        xm2, [maskq+2*2]
+ .w2_s0_loop:
+     movd                xm0, [dstq+dsq*0]
+@@ -214,6 +219,7 @@ cglobal blend_v_8bpc, 4, 7, 7, dst, ds,
+     RET
+ ALIGN function_align
+ .w4:
++    ENDBR ; indirect jump target
+     vpbroadcastq        xm2, [maskq+4*2]
+ .w4_loop:
+     movd                xm0, [dstq+dsq*0]
+@@ -233,6 +239,7 @@ ALIGN function_align
+     RET
+ ALIGN function_align
+ .w8:
++    ENDBR ; indirect jump target
+     mova                xm3, [maskq+8*2]
+ .w8_loop:
+     movq                xm0, [dstq+dsq*0]
+@@ -255,6 +262,7 @@ ALIGN function_align
+     RET
+ ALIGN function_align
+ .w16:
++    ENDBR ; indirect jump target
+     vbroadcasti128       m3, [maskq+16*2]
+     vbroadcasti128       m4, [maskq+16*3]
+ .w16_loop:
+@@ -278,6 +286,7 @@ ALIGN function_align
+     RET
+ ALIGN function_align
+ .w32:
++    ENDBR ; indirect jump target
+     mova                xm3, [maskq+16*4]
+     vinserti128          m3, m3, [maskq+16*6], 1
+     mova                xm4, [maskq+16*5]
+@@ -315,6 +324,7 @@ cglobal blend_h_8bpc, 5, 8, 7, dst, ds,
+     neg                  hq
+     jmp                  wq
+ .w2:
++    ENDBR ; indirect jump target
+     movd                xm0, [dstq+dsq*0]
+     pinsrw              xm0, [dstq+dsq*1], 1
+     movd                xm2, [maskq+hq*2]
+@@ -334,6 +344,7 @@ cglobal blend_h_8bpc, 5, 8, 7, dst, ds,
+     RET
+ ALIGN function_align
+ .w4:
++    ENDBR ; indirect jump target
+     mova                xm3, [blend_shuf]
+ .w4_loop:
+     movd                xm0, [dstq+dsq*0]
+@@ -355,6 +366,7 @@ ALIGN function_align
+     RET
+ ALIGN function_align
+ .w8:
++    ENDBR ; indirect jump target
+     vbroadcasti128       m4, [blend_shuf]
+     shufpd               m4, m4, m4, 0x03
+ .w8_loop:
+@@ -380,6 +392,7 @@ ALIGN function_align
+     RET
+ ALIGN function_align
+ .w16:
++    ENDBR ; indirect jump target
+     vbroadcasti128       m4, [blend_shuf]
+     shufpd               m4, m4, m4, 0x0c
+ .w16_loop:
+@@ -405,6 +418,7 @@ ALIGN function_align
+     RET
+ ALIGN function_align
+ .w32: ; w32/w64/w128
++    ENDBR ; indirect jump target
+     sub                 dsq, r7
+     sub                 tmpsq, r7
+ .w32_loop0:

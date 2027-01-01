@@ -1,0 +1,27 @@
+Index: Source/Lib/ASM_SSE2/highbd_variance_impl_sse2.asm
+--- Source/Lib/ASM_SSE2/highbd_variance_impl_sse2.asm.orig
++++ Source/Lib/ASM_SSE2/highbd_variance_impl_sse2.asm
+@@ -29,6 +29,7 @@ SECTION .text
+ 
+ global sym(svt_aom_highbd_calc16x16var_sse2)PRIVATE
+ sym(svt_aom_highbd_calc16x16var_sse2):
++    ENDBR
+     push        rbp
+     mov         rbp, rsp
+     SHADOW_ARGS_TO_STACK 6
+@@ -182,6 +183,7 @@ sym(svt_aom_highbd_calc16x16var_sse2):
+ ;)
+ global sym(svt_aom_highbd_calc8x8var_sse2)PRIVATE
+ sym(svt_aom_highbd_calc8x8var_sse2):
++    ENDBR
+     push        rbp
+     mov         rbp, rsp
+     SHADOW_ARGS_TO_STACK 6
+@@ -331,6 +333,7 @@ sym(svt_aom_highbd_calc8x8var_sse2):
+ ;)
+ global sym(svt_aom_highbd_calc4x4var_sse2)PRIVATE
+ sym(svt_aom_highbd_calc4x4var_sse2):
++    ENDBR
+     push        rbp
+     mov         rbp, rsp
+     SHADOW_ARGS_TO_STACK 6

@@ -1,0 +1,45 @@
+Index: Source/Lib/ASM_SSE2/x64inc.asm
+--- Source/Lib/ASM_SSE2/x64inc.asm.orig
++++ Source/Lib/ASM_SSE2/x64inc.asm
+@@ -59,6 +59,7 @@
+     %endif
+     global %1
+     %1:
++    ENDBR
+ %endmacro
+ 
+ %macro cextern 1
+@@ -369,7 +370,32 @@ bits 64
+ %endmacro
+ %define NEED_EMMS 1
+ 
+-; This is needed for ELF, otherwise the GNU linker assumes the stack is executable by default.
++; Control-flow Enforcement Technology (CET) Indirect Branch Tracking (IBT):
++; every function, and anything else that can be the target of an indirect
++; call or jump, must begin with an endbr64. It is a NOP on CPUs without CET,
++; and is emitted as raw bytes since nasm only knows the mnemonic since 2.15.01.
+ %ifdef FORMAT_ELF
++    %define ENDBR db 0xf3, 0x0f, 0x1e, 0xfa ; endbr64
++%else
++    %define ENDBR
++%endif
++
++%ifdef FORMAT_ELF
++    ; This is needed for ELF, otherwise the GNU linker assumes the stack is executable by default.
+     [SECTION .note.GNU-stack noalloc noexec nowrite progbits]
++
++    %ifdef __NASM_VERSION_ID__
++        %if __NASM_VERSION_ID__ >= 0x020e0300 ; 2.14.03
++            ; Control-flow Enforcement Technology (CET) properties.
++            [SECTION .note.gnu.property alloc noexec nowrite note align=8]
++            dd 0x00000004  ; n_namesz
++            dd 16          ; n_descsz
++            dd 0x00000005  ; n_type = NT_GNU_PROPERTY_TYPE_0
++            db "GNU",0     ; n_name
++            dd 0xc0000002  ; pr_type = GNU_PROPERTY_X86_FEATURE_1_AND
++            dd 0x00000004  ; pr_datasz
++            dd 0x00000003  ; pr_data = GNU_PROPERTY_X86_FEATURE_1_IBT | GNU_PROPERTY_X86_FEATURE_1_SHSTK
++            dd 0x00000000  ; pr_padding
++        %endif
++    %endif
+ %endif

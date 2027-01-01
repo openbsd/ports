@@ -1,0 +1,131 @@
+Index: Source/Lib/ASM_AVX2/mc16_avx2.asm
+--- Source/Lib/ASM_AVX2/mc16_avx2.asm.orig
++++ Source/Lib/ASM_AVX2/mc16_avx2.asm
+@@ -79,6 +79,7 @@ cglobal blend_16bpc, 3, 7, 7, dst, ds, t
+     lea                  r6, [dsq*3]
+     jmp                  wq
+ .w4:
++    ENDBR ; indirect jump target
+     pmovzxbw             m3, [maskq]
+     movq                xm0, [dstq+dsq*0]
+     movhps              xm0, [dstq+dsq*1]
+@@ -102,6 +103,7 @@ cglobal blend_16bpc, 3, 7, 7, dst, ds, t
+     jg .w4
+     RET
+ .w8:
++    ENDBR ; indirect jump target
+     pmovzxbw             m4, [maskq+16*0]
+     pmovzxbw             m5, [maskq+16*1]
+     mova                xm0, [dstq+dsq*0]
+@@ -127,6 +129,7 @@ cglobal blend_16bpc, 3, 7, 7, dst, ds, t
+     jg .w8
+     RET
+ .w16:
++    ENDBR ; indirect jump target
+     pmovzxbw             m4, [maskq+16*0]
+     pmovzxbw             m5, [maskq+16*1]
+     mova                 m0,     [dstq+dsq*0]
+@@ -148,6 +151,7 @@ cglobal blend_16bpc, 3, 7, 7, dst, ds, t
+     jg .w16
+     RET
+ .w32:
++    ENDBR ; indirect jump target
+     pmovzxbw             m4, [maskq+16*0]
+     pmovzxbw             m5, [maskq+16*1]
+     mova                 m0,     [dstq+32*0]
+@@ -179,6 +183,7 @@ cglobal blend_v_16bpc, 4, 7, 7, dst, ds,
+     add                  wq, r6
+     jmp                  wq
+ .w2:
++    ENDBR ; indirect jump target
+     vpbroadcastd         m2, [base+obmc_masks_avx2+2*2]
+ .w2_loop:
+     movd                 m0, [dstq+dsq*0]
+@@ -196,6 +201,7 @@ cglobal blend_v_16bpc, 4, 7, 7, dst, ds,
+     jg .w2_loop
+     RET
+ .w4:
++    ENDBR ; indirect jump target
+     vpbroadcastq         m2, [base+obmc_masks_avx2+4*2]
+ .w4_loop:
+     movq                 m0, [dstq+dsq*0]
+@@ -214,6 +220,7 @@ cglobal blend_v_16bpc, 4, 7, 7, dst, ds,
+     RET
+ INIT_YMM avx2
+ .w8:
++    ENDBR ; indirect jump target
+     vbroadcasti128       m2, [base+obmc_masks_avx2+8*2]
+ .w8_loop:
+     movu                xm0, [dstq+dsq*0]
+@@ -231,6 +238,7 @@ INIT_YMM avx2
+     jg .w8_loop
+     RET
+ .w16:
++    ENDBR ; indirect jump target
+     mova                 m4, [base+obmc_masks_avx2+16*2]
+ .w16_loop:
+     movu                 m0,     [dstq+dsq*0]
+@@ -249,6 +257,7 @@ INIT_YMM avx2
+     jg .w16_loop
+     RET
+ .w32:
++    ENDBR ; indirect jump target
+ %if WIN64
+     movaps         [rsp+ 8], xmm6
+     movaps         [rsp+24], xmm7
+@@ -313,6 +322,7 @@ cglobal blend_h_16bpc, 4, 7, 6, dst, ds,
+     neg                  hq
+     jmp                  wq
+ .w2:
++    ENDBR ; indirect jump target
+     movd                 m0, [dstq+dsq*0]
+     pinsrd               m0, [dstq+dsq*1], 1
+     movd                 m2, [maskq+hq*2]
+@@ -330,6 +340,7 @@ cglobal blend_h_16bpc, 4, 7, 6, dst, ds,
+     jl .w2
+     RET
+ .w4:
++    ENDBR ; indirect jump target
+     mova                 m3, [blend_shuf]
+ .w4_loop:
+     movq                 m0, [dstq+dsq*0]
+@@ -350,6 +361,7 @@ cglobal blend_h_16bpc, 4, 7, 6, dst, ds,
+     RET
+ INIT_YMM avx2
+ .w8:
++    ENDBR ; indirect jump target
+     vbroadcasti128       m3, [blend_shuf]
+     shufpd               m3, m3, m3, 0x0c
+ .w8_loop:
+@@ -370,6 +382,7 @@ INIT_YMM avx2
+     jl .w8_loop
+     RET
+ .w16:
++    ENDBR ; indirect jump target
+     vpbroadcastw         m4, [maskq+hq*2]
+     vpbroadcastw         m5, [maskq+hq*2+2]
+     movu                 m0,     [dstq+dsq*0]
+@@ -388,6 +401,7 @@ INIT_YMM avx2
+     jl .w16
+     RET
+ .w32:
++    ENDBR ; indirect jump target
+     vpbroadcastw         m4, [maskq+hq*2]
+     BLEND_H_ROW           0, 0
+     add                dstq, dsq
+@@ -396,6 +410,7 @@ INIT_YMM avx2
+     jl .w32
+     RET
+ .w64:
++    ENDBR ; indirect jump target
+     vpbroadcastw         m4, [maskq+hq*2]
+     BLEND_H_ROW           0, 0
+     BLEND_H_ROW           2, 2
+@@ -405,6 +420,7 @@ INIT_YMM avx2
+     jl .w64
+     RET
+ .w128:
++    ENDBR ; indirect jump target
+     vpbroadcastw         m4, [maskq+hq*2]
+     BLEND_H_ROW           0,  0
+     BLEND_H_ROW           2,  2

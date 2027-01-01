@@ -1,0 +1,51 @@
+Index: Source/Lib/ASM_SSSE3/aom_subpixel_bilinear_ssse3.asm
+--- Source/Lib/ASM_SSSE3/aom_subpixel_bilinear_ssse3.asm.orig
++++ Source/Lib/ASM_SSSE3/aom_subpixel_bilinear_ssse3.asm
+@@ -112,6 +112,7 @@ SECTION .text
+ 
+ global sym(svt_aom_filter_block1d4_v2_ssse3)PRIVATE
+ sym(svt_aom_filter_block1d4_v2_ssse3):
++    ENDBR
+     push        rbp
+     mov         rbp, rsp
+     SHADOW_ARGS_TO_STACK 6
+@@ -136,6 +137,7 @@ sym(svt_aom_filter_block1d4_v2_ssse3):
+ 
+ global sym(svt_aom_filter_block1d8_v2_ssse3)PRIVATE
+ sym(svt_aom_filter_block1d8_v2_ssse3):
++    ENDBR
+     push        rbp
+     mov         rbp, rsp
+     SHADOW_ARGS_TO_STACK 6
+@@ -162,6 +164,7 @@ sym(svt_aom_filter_block1d8_v2_ssse3):
+ 
+ global sym(svt_aom_filter_block1d16_v2_ssse3)PRIVATE
+ sym(svt_aom_filter_block1d16_v2_ssse3):
++    ENDBR
+     push        rbp
+     mov         rbp, rsp
+     SHADOW_ARGS_TO_STACK 6
+@@ -189,6 +192,7 @@ sym(svt_aom_filter_block1d16_v2_ssse3):
+ 
+ global sym(svt_aom_filter_block1d4_h2_ssse3)PRIVATE
+ sym(svt_aom_filter_block1d4_h2_ssse3):
++    ENDBR
+     push        rbp
+     mov         rbp, rsp
+     SHADOW_ARGS_TO_STACK 6
+@@ -214,6 +218,7 @@ sym(svt_aom_filter_block1d4_h2_ssse3):
+ 
+ global sym(svt_aom_filter_block1d8_h2_ssse3)PRIVATE
+ sym(svt_aom_filter_block1d8_h2_ssse3):
++    ENDBR
+     push        rbp
+     mov         rbp, rsp
+     SHADOW_ARGS_TO_STACK 6
+@@ -241,6 +246,7 @@ sym(svt_aom_filter_block1d8_h2_ssse3):
+ 
+ global sym(svt_aom_filter_block1d16_h2_ssse3)PRIVATE
+ sym(svt_aom_filter_block1d16_h2_ssse3):
++    ENDBR
+     push        rbp
+     mov         rbp, rsp
+     SHADOW_ARGS_TO_STACK 6

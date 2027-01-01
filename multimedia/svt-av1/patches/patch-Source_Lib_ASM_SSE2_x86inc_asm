@@ -1,0 +1,47 @@
+Index: Source/Lib/ASM_SSE2/x86inc.asm
+--- Source/Lib/ASM_SSE2/x86inc.asm.orig
++++ Source/Lib/ASM_SSE2/x86inc.asm
+@@ -891,6 +891,7 @@ BRANCH_INSTR jz, je, jnz, jne, jl, jle,
+     %endif
+     align function_align
+     %2:
++    ENDBR
+     RESET_MM_PERMUTATION        ; needed for x86-64, also makes disassembly somewhat nicer
+     %xdefine rstk rsp           ; copy of the original stack pointer, used when greater alignment than the known stack alignment is required
+     %assign stack_offset 0      ; stack pointer offset relative to the return address
+@@ -927,9 +928,34 @@ BRANCH_INSTR jz, je, jnz, jne, jl, jle,
+     %1: %2
+ %endmacro
+ 
+-; This is needed for ELF, otherwise the GNU linker assumes the stack is executable by default.
++; Control-flow Enforcement Technology (CET) Indirect Branch Tracking (IBT):
++; every function, and anything else that can be the target of an indirect
++; call or jump, must begin with an endbr64. It is a NOP on CPUs without CET,
++; and is emitted as raw bytes since nasm only knows the mnemonic since 2.15.01.
++%if FORMAT_ELF && ARCH_X86_64
++    %define ENDBR db 0xf3, 0x0f, 0x1e, 0xfa ; endbr64
++%else
++    %define ENDBR
++%endif
++
+ %if FORMAT_ELF
++    ; This is needed for ELF, otherwise the GNU linker assumes the stack is executable by default.
+     [SECTION .note.GNU-stack noalloc noexec nowrite progbits]
++
++    %ifdef __NASM_VERSION_ID__
++        %if __NASM_VERSION_ID__ >= 0x020e0300 && ARCH_X86_64 ; 2.14.03
++            ; Control-flow Enforcement Technology (CET) properties.
++            [SECTION .note.gnu.property alloc noexec nowrite note align=gprsize]
++            dd 0x00000004  ; n_namesz
++            dd gprsize + 8 ; n_descsz
++            dd 0x00000005  ; n_type = NT_GNU_PROPERTY_TYPE_0
++            db "GNU",0     ; n_name
++            dd 0xc0000002  ; pr_type = GNU_PROPERTY_X86_FEATURE_1_AND
++            dd 0x00000004  ; pr_datasz
++            dd 0x00000003  ; pr_data = GNU_PROPERTY_X86_FEATURE_1_IBT | GNU_PROPERTY_X86_FEATURE_1_SHSTK
++            dd 0x00000000  ; pr_padding
++        %endif
++    %endif
+ %endif
+ 
+ ; Tell debuggers how large the function was.

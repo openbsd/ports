@@ -1,0 +1,14 @@
+Fix stale best_sad in the SSE4.1 svt_sad_loop_kernel fallback
+
+Index: Source/Lib/ASM_SSE4_1/compute_sad_intrin_sse4_1.c
+--- Source/Lib/ASM_SSE4_1/compute_sad_intrin_sse4_1.c.orig
++++ Source/Lib/ASM_SSE4_1/compute_sad_intrin_sse4_1.c
+@@ -122,6 +122,8 @@ void svt_sad_loop_kernel_anyxh_sse4_1(uint8_t*  src, /
+     int16_t   y_search_index;
+     const int skip_line_value = (block_width == 16 && block_height <= 16 && skip_search_line) ? 0 : -1;
+ 
++    *best_sad = 0xffffff;
++
+     for (y_search_index = 0; y_search_index < search_area_height; y_search_index++) {
+         if ((y_search_index & 1) == skip_line_value) {
+             ref += src_stride_raw;
