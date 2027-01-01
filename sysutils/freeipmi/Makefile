@@ -1,11 +1,11 @@
 COMMENT=	IPMI library and tools (in- and out-of-band)
 
-DISTNAME=	freeipmi-1.6.20
+DISTNAME=	freeipmi-1.7.1
 
-SHARED_LIBS +=  freeipmi             7.1      # 19.16
-SHARED_LIBS +=  ipmiconsole          3.1      # 5.7
-SHARED_LIBS +=  ipmimonitoring       1.1      # 6.10
-SHARED_LIBS +=  ipmidetect           1.1      # 0.1
+SHARED_LIBS +=  freeipmi             8.0      # 20.0
+SHARED_LIBS +=  ipmiconsole          4.0      # 5.8
+SHARED_LIBS +=  ipmimonitoring       2.0      # 6.12
+SHARED_LIBS +=  ipmidetect           2.0      # 0.3
 
 CATEGORIES=	sysutils
 

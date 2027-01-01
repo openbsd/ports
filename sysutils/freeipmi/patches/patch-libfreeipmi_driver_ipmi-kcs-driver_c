@@ -1,7 +1,7 @@
 Index: libfreeipmi/driver/ipmi-kcs-driver.c
 --- libfreeipmi/driver/ipmi-kcs-driver.c.orig
 +++ libfreeipmi/driver/ipmi-kcs-driver.c
-@@ -148,7 +148,7 @@
+@@ -149,7 +149,7 @@
  #if defined(__FreeBSD__)
  # include <machine/cpufunc.h>
  # include <machine/sysarch.h>
@@ -10,7 +10,7 @@ Index: libfreeipmi/driver/ipmi-kcs-driver.c
  # include <machine/pio.h>               /* inb/outb */
  # include <machine/sysarch.h>   /* sysarch call */
  #elif defined(HAVE_SYS_IO_H)
-@@ -159,7 +159,7 @@
+@@ -160,7 +160,7 @@
  # include <asm/io.h>
  #endif
  

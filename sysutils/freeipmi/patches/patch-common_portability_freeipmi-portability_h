@@ -1,7 +1,7 @@
 Index: common/portability/freeipmi-portability.h
 --- common/portability/freeipmi-portability.h.orig
 +++ common/portability/freeipmi-portability.h
-@@ -215,4 +215,8 @@ int freeipmi_gethostbyname_r (const char *name,
+@@ -215,6 +215,10 @@ int freeipmi_gethostbyname_r (const char *name,
                                int *h_errnop);
  #endif /* !defined(HAVE_FUNC_GETHOSTBYNAME_R_6) && !defined(HAVE_FUNC_GETHOSTBYNAME_R_5) */
  
@@ -9,4 +9,6 @@ Index: common/portability/freeipmi-portability.h
 +# define AI_V4MAPPED 0
 +#endif
 +
+ #define FREEIPMI_MAXHOSTNAMELEN 256
+ 
  #endif /* FREEIPMI_PORTABILITY_H */
