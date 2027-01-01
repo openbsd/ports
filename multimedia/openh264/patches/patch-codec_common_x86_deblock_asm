@@ -1,0 +1,24 @@
+x86: Add Control-flow Enforcement Technology (CET) support
+https://github.com/cisco/openh264/pull/4086
+
+Index: codec/common/x86/deblock.asm
+--- codec/common/x86/deblock.asm.orig
++++ codec/common/x86/deblock.asm
+@@ -689,7 +689,7 @@ WELS_EXTERN DeblockChromaEq4H_ssse3
+ ;
+ ;********************************************************************************
+ 
+-WELS_EXTERN DeblockLumaTransposeH2V_sse2
++WELS_EXTERN_NOENDBR DeblockLumaTransposeH2V_sse2
+     push     r3
+     push     r4
+     push     r5
+@@ -766,7 +766,7 @@ WELS_EXTERN DeblockLumaTransposeH2V_sse2
+ ;
+ ;*******************************************************************************************
+ 
+-WELS_EXTERN DeblockLumaTransposeV2H_sse2
++WELS_EXTERN_NOENDBR DeblockLumaTransposeV2H_sse2
+     push     r3
+     push     r4
+ 
