@@ -1,0 +1,22 @@
+Index: resize/resource_track.c
+--- resize/resource_track.c.orig
++++ resize/resource_track.c
+@@ -27,7 +27,6 @@ void init_resource_track(struct resource_track *track,
+ 	io_stats io_start = 0;
+ 
+ 	track->desc = desc;
+-	track->brk_start = sbrk(0);
+ 	gettimeofday(&track->time_start, 0);
+ #ifdef HAVE_GETRUSAGE
+ #ifdef sun
+@@ -91,9 +90,7 @@ void print_resource_track(ext2_resize_t rfs, struct re
+ 		kbytes(malloc_info.arena), kbytes(malloc_info.hblkhd),
+ 		kbytes(malloc_info.uordblks), kbytes(malloc_info.fordblks));
+ #else
+-	printf("Memory used: %lu, ",
+-		(unsigned long) (((char *) sbrk(0)) -
+-				 ((char *) track->brk_start)));
++	printf("Memory used: unknown, ");
+ #endif
+ #ifdef HAVE_GETRUSAGE
+ 	getrusage(RUSAGE_SELF, &r);

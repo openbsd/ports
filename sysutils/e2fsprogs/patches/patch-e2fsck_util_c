@@ -1,0 +1,21 @@
+Index: e2fsck/util.c
+--- e2fsck/util.c.orig
++++ e2fsck/util.c
+@@ -375,7 +375,6 @@ void init_resource_track(struct resource_track *track,
+ #endif
+ 	io_stats io_start = 0;
+ 
+-	track->brk_start = sbrk(0);
+ 	gettimeofday(&track->time_start, 0);
+ #ifdef HAVE_GETRUSAGE
+ #ifdef sun
+@@ -451,8 +450,7 @@ void print_resource_track(e2fsck_t ctx, const char *de
+ 			kbytes(malloc_info.fordblks));
+ 	} else
+ #endif
+-	log_out(ctx, _("Memory used: %lluk, "),
+-		kbytes(((char *)sbrk(0)) - ((char *)track->brk_start)));
++	log_out(ctx, _("Memory used: unknown, "));
+ 
+ #ifdef HAVE_GETRUSAGE
+ 	getrusage(RUSAGE_SELF, &r);
