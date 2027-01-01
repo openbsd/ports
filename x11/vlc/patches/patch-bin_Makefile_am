@@ -1,0 +1,15 @@
+Do not build vlc-static. It is not installed, and with more than one make job
+it can leave broken library links in bin/.libs which vlc is then linked with.
+
+Index: bin/Makefile.am
+--- bin/Makefile.am.orig
++++ bin/Makefile.am
+@@ -6,7 +6,7 @@ bin_PROGRAMS = vlc-osx
+ noinst_PROGRAMS = vlc-osx-static
+ else
+ bin_PROGRAMS = vlc
+-noinst_PROGRAMS = vlc-static
++EXTRA_PROGRAMS = vlc-static
+ endif
+ endif
+ EXTRA_DIST = vlc_win32_rc.rc.in
