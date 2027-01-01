@@ -1,6 +1,7 @@
 COMMENT =	client for Matrix chat
 DISTNAME =	neochat-${MODKDE_GEAR_VERSION}
 CATEGORIES=	net
+REVISION =	0
 
 SITES =		${SITE_KDE:=stable/release-service/${MODKDE_GEAR_VERSION}/src/}
 EXTRACT_SUFX =	.tar.xz
@@ -27,6 +28,7 @@ RUN_DEPENDS =	devel/desktop-file-utils \
 		devel/kf6/qqc2-desktop-style \
 		devel/kf6/prison \
 		graphics/kquickimageeditor>=0.4 \
+		graphics/kirigami-app-components \
 		devel/kf6/kquickcharts \
 		x11/gtk+4,-guic \
 		x11/qt6/qtlocation
@@ -35,6 +37,7 @@ BUILD_DEPENDS = devel/gettext,-tools \
 		devel/kf6/prison \
 		devel/kf6/qqc2-desktop-style \
 		graphics/kquickimageeditor>=0.4 \
+		graphics/kirigami-app-components \
 		devel/kf6/kquickcharts \
 		x11/qt6/qtlocation \
 		math/ecm
