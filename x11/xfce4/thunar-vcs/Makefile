@@ -1,6 +1,6 @@
 COMMENT =	Thunar vcs integration plugin
 
-XFCE_VERSION =	0.4.0
+XFCE_VERSION =	0.5.0
 THUNAR_PLUGIN =	thunar-vcs-plugin
 
 HOMEPAGE = https://docs.xfce.org/xfce/thunar/${THUNAR_PLUGIN}
