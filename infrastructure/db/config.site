@@ -1,4 +1,4 @@
-# $OpenBSD: config.site,v 1.34 2024/07/30 14:58:32 sthen Exp $
+# $OpenBSD: config.site,v 1.35 2027/01/01 18:36:44 naddy Exp $
 # Quick start macros for autoconf.
 # XXX kludge for a function we don't actually have.
 #ac_cv_func_getservbyname_r=${ac_cv_func_getservbyname_r=no}
@@ -106,7 +106,7 @@ ac_cv_func_bcmp=${ac_cv_func_bcmp=yes}
 ac_cv_func_bcopy=${ac_cv_func_bcopy=yes}
 ac_cv_func_bind=${ac_cv_func_bind=yes}	
 ac_cv_func_bindresvport=${ac_cv_func_bindresvport=yes}	
-ac_cv_func_brk=${ac_cv_func_brk=yes}	
+ac_cv_func_brk=${ac_cv_func_brk=no}	
 ac_cv_func_bsearch=${ac_cv_func_bsearch=yes}
 ac_cv_func_bzero=${ac_cv_func_bzero=yes}
 ac_cv_func_calloc=${ac_cv_func_calloc=yes}	
@@ -456,7 +456,7 @@ ac_cv_func_rewinddir=${ac_cv_func_rewinddir=yes}
 ac_cv_func_rindex=${ac_cv_func_rindex=yes}
 ac_cv_func_rmdir=${ac_cv_func_rmdir=yes}	
 ac_cv_func_ruserok=${ac_cv_func_ruserok=yes}	
-ac_cv_func_sbrk=${ac_cv_func_sbrk=yes}	
+ac_cv_func_sbrk=${ac_cv_func_sbrk=no}	
 ac_cv_func_scandir=${ac_cv_func_scandir=yes}	
 ac_cv_func_scanf=${ac_cv_func_scanf=yes}	
 ac_cv_func_seekdir=${ac_cv_func_seekdir=yes}	
