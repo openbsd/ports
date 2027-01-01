@@ -1,6 +1,6 @@
 COMMENT =	Z3 theorem prover
 
-V =		5.3.3
+V =		5.5.0
 GH_ACCOUNT =	Z3Prover
 GH_PROJECT =	z3
 GH_TAGNAME =	z3-${V}
