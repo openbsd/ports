@@ -1,35 +1,34 @@
-COMMENT =		look-like-nothing obfuscation protocol
+COMMENT =	look-like-nothing obfuscation protocol
 
-MODGO_MODNAME =		gitlab.torproject.org/tpo/anti-censorship/pluggable-transports/lyrebird
+V =	0.10.2
 
-MODGO_VERSION =		v0.0.0-20261217175654-0b5d00a0abb2
+MODGO_MODNAME =	gitlab.torproject.org/tpo/anti-censorship/pluggable-transports/lyrebird
+MODGO_VERSION =	v0.0.0-20261217175654-0b5d00a0abb2
 
-V =			0.10.2
+DISTNAME =	lyrebird-${MODGO_VERSION}
+PKGNAME =	lyrebird-${V}
 
-DISTNAME =		lyrebird-${MODGO_VERSION}
+CATEGORIES =	net www
 
-PKGNAME =		lyrebird-${V}
+HOMEPAGE =	https://gitlab.torproject.org/tpo/anti-censorship/pluggable-transports/lyrebird
 
-CATEGORIES =		net www
-
-HOMEPAGE =		https://gitlab.torproject.org/tpo/anti-censorship/pluggable-transports/lyrebird
-
-MAINTAINER =		Igor Zornik <mocheryl@mocheryl.org>
+MAINTAINER =	Igor Zornik <mocheryl@mocheryl.org>
 
 # GPLv3+ (due to x25519ell2, meeklite; other code is BSD)
 PERMIT_PACKAGE =	Yes
 
-WANTLIB +=		c pthread
+WANTLIB += c pthread
 
-MODULES +=		lang/go
+MODULES +=	lang/go
 
-MODGO_LDFLAGS =		-X 'main.lyrebirdVersion=${V}'
+MODGO_LDFLAGS =	-X main.lyrebirdVersion=${V}
 
-TEST_TARGET =		./...
+TEST_TARGET =	./...
 
 post-install:
 	${INSTALL_MAN} ${WRKSRC}/doc/lyrebird.1 \
 		${PREFIX}/man/man1/lyrebird.1
 
 .include "modules.inc"
+
 .include <bsd.port.mk>
