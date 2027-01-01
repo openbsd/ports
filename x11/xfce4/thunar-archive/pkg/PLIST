@@ -6,6 +6,7 @@ libexec/thunar-archive-plugin/gnome-file-roller.tap
 libexec/thunar-archive-plugin/mate-engrampa.tap
 libexec/thunar-archive-plugin/org.gnome.FileRoller.tap
 libexec/thunar-archive-plugin/org.kde.ark.tap
+libexec/thunar-archive-plugin/peazip.tap
 share/icons/hicolor/16x16/apps/tap-create.png
 share/icons/hicolor/16x16/apps/tap-extract-to.png
 share/icons/hicolor/16x16/apps/tap-extract.png
@@ -44,9 +45,12 @@ share/locale/ie/LC_MESSAGES/thunar-archive-plugin.mo
 share/locale/is/LC_MESSAGES/thunar-archive-plugin.mo
 share/locale/it/LC_MESSAGES/thunar-archive-plugin.mo
 share/locale/ja/LC_MESSAGES/thunar-archive-plugin.mo
+share/locale/ka/LC_MESSAGES/thunar-archive-plugin.mo
 share/locale/kab/LC_MESSAGES/thunar-archive-plugin.mo
 share/locale/kk/LC_MESSAGES/thunar-archive-plugin.mo
 share/locale/ko/LC_MESSAGES/thunar-archive-plugin.mo
+share/locale/la/LC_MESSAGES/thunar-archive-plugin.mo
+share/locale/lo/LC_MESSAGES/thunar-archive-plugin.mo
 share/locale/lt/LC_MESSAGES/thunar-archive-plugin.mo
 share/locale/lv/LC_MESSAGES/thunar-archive-plugin.mo
 share/locale/ms/LC_MESSAGES/thunar-archive-plugin.mo
@@ -67,6 +71,7 @@ share/locale/sr/LC_MESSAGES/thunar-archive-plugin.mo
 share/locale/sv/LC_MESSAGES/thunar-archive-plugin.mo
 share/locale/th/LC_MESSAGES/thunar-archive-plugin.mo
 share/locale/tr/LC_MESSAGES/thunar-archive-plugin.mo
+share/locale/tt/LC_MESSAGES/thunar-archive-plugin.mo
 share/locale/ug/LC_MESSAGES/thunar-archive-plugin.mo
 share/locale/uk/LC_MESSAGES/thunar-archive-plugin.mo
 share/locale/ur/LC_MESSAGES/thunar-archive-plugin.mo
