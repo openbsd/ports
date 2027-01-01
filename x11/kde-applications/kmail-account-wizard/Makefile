@@ -1,6 +1,7 @@
 COMMENT =	KMail account wizard
 DISTNAME =	kmail-account-wizard-${VERSION}
 CATEGORIES =	net www
+REVISION =	0
 
 WANTLIB += ${COMPILER_LIBCXX} GL KF6Codecs KF6ColorScheme KF6ConfigCore
 WANTLIB += KF6ConfigGui KF6ConfigWidgets KF6CoreAddons KF6Crash
@@ -19,10 +20,12 @@ MODKDE_ICON_CACHE = yes
 BUILD_DEPENDS =	devel/boost \
 		devel/kf6/knotifyconfig \
 		devel/kf6/ktexteditor \
+		graphics/kirigami-addons \
 		x11/kde-applications/akonadi-mime>=${VERSION}
 
 RUN_DEPENDS =	devel/kf6/knotifyconfig \
 		misc/shared-mime-info \
+		graphics/kirigami-addons \
 		x11/kde-applications/akonadi-mime>=${VERSION}
 
 LIB_DEPENDS =	devel/kf6/kcolorscheme \
