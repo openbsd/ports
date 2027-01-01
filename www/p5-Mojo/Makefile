@@ -3,7 +3,7 @@ COMMENT =	next generation web framework for Perl
 MODULES =	cpan
 CPAN_AUTHOR =	SRI
 PKG_ARCH =	*
-DISTNAME =	Mojolicious-9.48
+DISTNAME =	Mojolicious-9.57
 CATEGORIES =	www
 
 # Artistic 2.0
