@@ -1,6 +1,6 @@
 COMMENT=	interface wrapping compilers, for ExtUtils::Builder
 
-DISTNAME=	ExtUtils-Builder-Compiler-0.037
+DISTNAME=	ExtUtils-Builder-Compiler-0.039
 CPAN_AUTHOR=	LEONT
 
 CATEGORIES=	devel

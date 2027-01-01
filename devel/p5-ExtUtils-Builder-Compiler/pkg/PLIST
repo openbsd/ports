@@ -1,5 +1,3 @@
-${P5SITE}/ExtUtils/
-${P5SITE}/ExtUtils/Builder/
 ${P5SITE}/ExtUtils/Builder/ArgumentCollector.pm
 ${P5SITE}/ExtUtils/Builder/AutoDetect/
 ${P5SITE}/ExtUtils/Builder/AutoDetect/C.pm
