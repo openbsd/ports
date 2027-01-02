@@ -1,16 +1,26 @@
-avoid mkdir /, from freebsd ports
+- avoid mkdir /, from freebsd ports
+- ignore errors for the parent directories, mkdir(2) fails with ENOENT for
+  them after unveil(2) and album art could not be saved
 
 Index: utils.c
 --- utils.c.orig
 +++ utils.c
-@@ -287,7 +287,9 @@ make_dir(char * path, mode_t mode)
+@@ -287,14 +287,13 @@ make_dir(char * path, mode_t mode)
  			++s;
  		}
  
 -		if (mkdir(path, mode) < 0) {
 +		if (!(path[0] == '/' && s == path + 1) /* skip "/" */
 +		    && mkdir(path, mode) < 0) {
-+			int e = errno;
  			/* If we failed for any other reason than the directory
  			 * already exists, output a diagnostic and return -1.*/
- 			if ((errno != EEXIST && errno != EISDIR)
+-			if ((errno != EEXIST && errno != EISDIR)
+-			    || (stat(path, &st) < 0 || !S_ISDIR(st.st_mode))) {
++			if (!c && ((errno != EEXIST && errno != EISDIR)
++			    || (stat(path, &st) < 0 || !S_ISDIR(st.st_mode)))) {
+ 				DPRINTF(E_WARN, L_GENERAL, "make_dir: cannot create directory '%s'\n", path);
+-				if (c)
+-					*s = c;
+ 				return -1;
+ 			}
+ 		}

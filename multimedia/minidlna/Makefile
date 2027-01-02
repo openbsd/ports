@@ -6,15 +6,13 @@ COMMENT=		lightweight DLNA/UPnP-AV media server (aka ReadyMedia)
 COMMIT=			edebefe5725138402e43412c7bb10c3eb54a1b25
 DIST_TUPLE=		github	klemensn	minidlna ${COMMIT}	.
 PKGNAME=		minidlna-1.3.3
-REVISION=		5
+REVISION=		6
 
 DEBUG_PACKAGES=		${BUILD_PACKAGES}
 
 CATEGORIES=		multimedia
 
 HOMEPAGE=		https://sourceforge.net/projects/minidlna/
-
-MAINTAINER=		Klemens Nanni <kn@openbsd.org>
 
 # GPLv2 only
 PERMIT_PACKAGE=	Yes
