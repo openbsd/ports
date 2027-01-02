@@ -1,7 +1,6 @@
 COMMENT =	KDE Oxygen-style icon theme
 VERSION =	${MODKF6_VERSION}
 DISTNAME =	oxygen-icons-${VERSION}
-REVISION =	0
 
 SITES =		${SITE_KDE:=stable/frameworks/${VERSION:C/^([0-9]+\.[0-9]+).*/\1/}/}
 EXTRACT_SUFX =	.tar.xz
